@@ -20,6 +20,10 @@ public static class ProbarPadrePastaFases
         yield return null;
         yield return null;
         var padre = Object.FindFirstObjectByType<PadrePasta>();
+        // Prueba de regresión del prototipo conservado. El prefab de producción lo desactiva.
+        typeof(PadrePasta).GetField("habilitarContratiempo", Privado).SetValue(padre, true);
+        typeof(PadrePasta).GetField("factorIntervalos", Privado).SetValue(padre, 1f);
+        typeof(PadrePasta).GetField("repeticionesAbanico", Privado).SetValue(padre, 1);
         var jugador = GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
         jugador.Invulnerable = true;
         var vida = padre.GetComponent<Health>();
@@ -98,6 +102,8 @@ public static class ProbarPadrePastaFases
         yield return null;
         padre = Object.FindFirstObjectByType<PadrePasta>();
         jugador = GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
+        typeof(PadrePasta).GetField("habilitarContratiempo", Privado).SetValue(padre, true);
+        typeof(PadrePasta).GetMethod("RestaurarFase", Privado).Invoke(padre, null);
         Check(padre.SegundaFaseActiva && !padre.EnTransicion,
             "La vida de reserva conserva la segunda fase sin repetir el enfurecimiento");
 

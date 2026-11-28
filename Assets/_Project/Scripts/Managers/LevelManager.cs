@@ -23,6 +23,8 @@ public class LevelManager : MonoBehaviour
     private PlayerParry parry;
     private SegundaFaseRenato faseRenato;
     private GameObject resultados;
+    private double ultimoInstante;
+    private bool relojIniciado;
 
     private void Awake()
     {
@@ -39,7 +41,7 @@ public class LevelManager : MonoBehaviour
             jugador.DanioAplicado += ContarDanio;
         }
         if (jefe != null) jefe.OnMuerte += AlVencerJefe;
-        if (parry != null) parry.ParryPerfecto += ContarParryPerfecto;
+        if (parry != null) parry.BloqueoConfirmado += ContarParryPerfecto;
     }
 
     private void OnDisable()
@@ -50,14 +52,14 @@ public class LevelManager : MonoBehaviour
             jugador.DanioAplicado -= ContarDanio;
         }
         if (jefe != null) jefe.OnMuerte -= AlVencerJefe;
-        if (parry != null) parry.ParryPerfecto -= ContarParryPerfecto;
+        if (parry != null) parry.BloqueoConfirmado -= ContarParryPerfecto;
     }
 
     private bool Registrando => !combateFinalizado && !cambiandoEscena;
 
-    private void ContarParryPerfecto()
+    private void ContarParryPerfecto(Vector2 contacto, bool perfecto)
     {
-        if (Registrando) estadisticas.ParrysPerfectos++;
+        if (Registrando && perfecto) estadisticas.ParrysPerfectos++;
     }
 
     private void ContarDanio(int cantidad)
@@ -67,13 +69,24 @@ public class LevelManager : MonoBehaviour
 
     private void Update()
     {
-        if (Registrando && !SesionJuego.EnPausa && Time.timeScale > 0f && (faseRenato == null || !faseRenato.EnDialogo))
-            estadisticas.Segundos += Time.unscaledDeltaTime;
+        ActualizarReloj();
+        relojIniciado = true;
+    }
+
+    internal void ActualizarReloj()
+    {
+        double ahora = Time.realtimeSinceStartupAsDouble;
+        if (relojIniciado && Registrando && !SesionJuego.EnPausa && Time.timeScale > 0f &&
+            (faseRenato == null || !faseRenato.EnDialogo))
+            estadisticas.Segundos += (float)System.Math.Max(0, ahora - ultimoInstante);
+        ultimoInstante = ahora;
     }
 
     private void Start()
     {
         Time.timeScale = 1f;
+        ultimoInstante = Time.realtimeSinceStartupAsDouble;
+        relojIniciado = false;
         if (!ProgresoJuego.PuedeCargarEscena(gameObject.scene.name))
         {
             VolverASeleccion();
@@ -189,6 +202,7 @@ public class LevelManager : MonoBehaviour
     {
         // El primer resultado cierra la ronda; se ignoran impactos posteriores.
         if (combateFinalizado) return false;
+        ActualizarReloj();
         combateFinalizado = true;
 
         if (jugador != null)

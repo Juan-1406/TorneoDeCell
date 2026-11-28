@@ -1,0 +1,1645 @@
+fileFormatVersion: 2
+guid: 90f11e41d6988ad40b9788d5d3539b7b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8616126006489294879
+    second: CellJunior_Vuelo2026_0
+  - first:
+      213: 8416240837822285525
+    second: CellJunior_Vuelo2026_1
+  - first:
+      213: -2185863425179063525
+    second: CellJunior_Vuelo2026_2
+  - first:
+      213: 7638582760417511205
+    second: CellJunior_Vuelo2026_3
+  - first:
+      213: -6858262208254286705
+    second: CellJunior_Vuelo2026_4
+  - first:
+      213: 1873471932104532832
+    second: CellJunior_Vuelo2026_5
+  - first:
+      213: 2296081627745849667
+    second: CellJunior_Vuelo2026_6
+  - first:
+      213: 9099378305876253307
+    second: CellJunior_Vuelo2026_7
+  - first:
+      213: 372638276288716702
+    second: CellJunior_Vuelo2026_8
+  - first:
+      213: 7642351873333661260
+    second: CellJunior_Vuelo2026_9
+  - first:
+      213: 3748695611343660911
+    second: CellJunior_Vuelo2026_10
+  - first:
+      213: 5718843399678787289
+    second: CellJunior_Vuelo2026_11
+  - first:
+      213: -218240023625170656
+    second: CellJunior_Vuelo2026_12
+  - first:
+      213: 149940540630328781
+    second: CellJunior_Vuelo2026_13
+  - first:
+      213: -6719954709397015273
+    second: CellJunior_Vuelo2026_14
+  - first:
+      213: 4246611440088966497
+    second: CellJunior_Vuelo2026_15
+  - first:
+      213: -4086070854971680369
+    second: CellJunior_Vuelo2026_16
+  - first:
+      213: -7728333612575673405
+    second: CellJunior_Vuelo2026_17
+  - first:
+      213: 3324642063181889840
+    second: CellJunior_Vuelo2026_18
+  - first:
+      213: 720660359033130464
+    second: CellJunior_Vuelo2026_19
+  - first:
+      213: -9210499599191340552
+    second: CellJunior_Vuelo2026_20
+  - first:
+      213: 5122044741773656394
+    second: CellJunior_Vuelo2026_21
+  - first:
+      213: 2148696385328980386
+    second: CellJunior_Vuelo2026_22
+  - first:
+      213: 7612419757836456632
+    second: CellJunior_Vuelo2026_23
+  - first:
+      213: 6157126768964305756
+    second: CellJunior_Vuelo2026_24
+  - first:
+      213: -1669772295011546954
+    second: CellJunior_Vuelo2026_25
+  - first:
+      213: 3543195798881827385
+    second: CellJunior_Vuelo2026_26
+  - first:
+      213: -7588910857674046837
+    second: CellJunior_Vuelo2026_27
+  - first:
+      213: 4515760382570157987
+    second: CellJunior_Vuelo2026_28
+  - first:
+      213: 6313202017419206782
+    second: CellJunior_Vuelo2026_29
+  - first:
+      213: 2700783391334852618
+    second: CellJunior_Vuelo2026_30
+  - first:
+      213: -9198759352855677238
+    second: CellJunior_Vuelo2026_31
+  - first:
+      213: -4320417500124760540
+    second: CellJunior_Vuelo2026_32
+  - first:
+      213: -7947020348850259356
+    second: CellJunior_Vuelo2026_33
+  - first:
+      213: -5372638647354124832
+    second: CellJunior_Vuelo2026_34
+  - first:
+      213: 2490783614365622209
+    second: CellJunior_Vuelo2026_35
+  - first:
+      213: -1961809788387869768
+    second: CellJunior_Vuelo2026_36
+  - first:
+      213: 5330171590446734521
+    second: CellJunior_Vuelo2026_37
+  - first:
+      213: -3261346694050969649
+    second: CellJunior_Vuelo2026_38
+  - first:
+      213: 8205838391902777177
+    second: CellJunior_Vuelo2026_39
+  - first:
+      213: 5966151733775401878
+    second: CellJunior_Vuelo2026_40
+  - first:
+      213: 4761329247429167357
+    second: CellJunior_Vuelo2026_41
+  - first:
+      213: 1049504871598162587
+    second: CellJunior_Vuelo2026_42
+  - first:
+      213: 373888463655729361
+    second: CellJunior_Vuelo2026_43
+  - first:
+      213: -6603514553387951666
+    second: CellJunior_Vuelo2026_44
+  - first:
+      213: -3621724447670556861
+    second: CellJunior_Vuelo2026_45
+  - first:
+      213: 4299049734510103994
+    second: CellJunior_Vuelo2026_46
+  - first:
+      213: -884257816622054562
+    second: CellJunior_Vuelo2026_47
+  - first:
+      213: 538967874378532043
+    second: CellJunior_Vuelo2026_48
+  - first:
+      213: -3781933187553377888
+    second: CellJunior_Vuelo2026_49
+  - first:
+      213: 5640545918288476636
+    second: CellJunior_Vuelo2026_50
+  - first:
+      213: -1112153581135924551
+    second: CellJunior_Vuelo2026_51
+  - first:
+      213: 865729341940993331
+    second: CellJunior_Vuelo2026_52
+  - first:
+      213: 5036461578916909123
+    second: CellJunior_Vuelo2026_53
+  - first:
+      213: 6286840767728534015
+    second: CellJunior_Vuelo2026_54
+  - first:
+      213: -8263528937313339062
+    second: CellJunior_Vuelo2026_55
+  - first:
+      213: -6816671451597509880
+    second: CellJunior_Vuelo2026_56
+  - first:
+      213: -4331386219660361169
+    second: CellJunior_Vuelo2026_57
+  - first:
+      213: -5461864920793667875
+    second: CellJunior_Vuelo2026_58
+  - first:
+      213: 3516623027666365244
+    second: CellJunior_Vuelo2026_59
+  - first:
+      213: -1479891493376497463
+    second: CellJunior_Vuelo2026_60
+  - first:
+      213: -8792098317281581466
+    second: CellJunior_Vuelo2026_61
+  - first:
+      213: 1294716517014338494
+    second: CellJunior_Vuelo2026_62
+  - first:
+      213: -384801197271823687
+    second: CellJunior_Vuelo2026_63
+  - first:
+      213: -899686583755160618
+    second: CellJunior_Vuelo2026_64
+  - first:
+      213: -1163611680328992054
+    second: CellJunior_Vuelo2026_65
+  - first:
+      213: -3570490657548013831
+    second: CellJunior_Vuelo2026_66
+  - first:
+      213: 2388614699611302853
+    second: CellJunior_Vuelo2026_67
+  - first:
+      213: -6710075664883060383
+    second: CellJunior_Vuelo2026_68
+  - first:
+      213: -5042091888315066841
+    second: CellJunior_Vuelo2026_69
+  - first:
+      213: -1970454863127218947
+    second: CellJunior_Vuelo2026_70
+  - first:
+      213: -7577422028566323738
+    second: CellJunior_Vuelo2026_71
+  - first:
+      213: -3139538476634987608
+    second: CellJunior_Vuelo2026_72
+  - first:
+      213: -6921478143169361863
+    second: CellJunior_Vuelo2026_73
+  - first:
+      213: -6126094035900915848
+    second: CellJunior_Vuelo2026_74
+  - first:
+      213: -6872444263456987510
+    second: CellJunior_Vuelo2026_75
+  - first:
+      213: -2857993786167619913
+    second: CellJunior_Vuelo2026_76
+  - first:
+      213: 7665339578827670329
+    second: CellJunior_Vuelo2026_77
+  - first:
+      213: 1486837133530010194
+    second: CellJunior_Vuelo2026_78
+  - first:
+      213: -3748977947769645683
+    second: CellJunior_Vuelo2026_79
+  - first:
+      213: 3141812563203932769
+    second: CellJunior_Vuelo2026_80
+  - first:
+      213: 4154993254417617679
+    second: CellJunior_Vuelo2026_81
+  - first:
+      213: 1170899829631723643
+    second: CellJunior_Vuelo2026_82
+  - first:
+      213: 4304801906978850900
+    second: CellJunior_Vuelo2026_83
+  - first:
+      213: -6516555840854051752
+    second: CellJunior_Vuelo2026_84
+  - first:
+      213: 4651083424289196359
+    second: CellJunior_Vuelo2026_85
+  - first:
+      213: 4014934867248950064
+    second: CellJunior_Vuelo2026_86
+  - first:
+      213: 421650409910102565
+    second: CellJunior_Vuelo2026_87
+  - first:
+      213: -5218753815289857757
+    second: CellJunior_Vuelo2026_88
+  - first:
+      213: -6342567636551007790
+    second: CellJunior_Vuelo2026_89
+  - first:
+      213: -6774749354880151005
+    second: CellJunior_Vuelo2026_90
+  - first:
+      213: 7011918478042151421
+    second: CellJunior_Vuelo2026_91
+  - first:
+      213: 9047354855472898082
+    second: CellJunior_Vuelo2026_92
+  - first:
+      213: 8994363347151183019
+    second: CellJunior_Vuelo2026_93
+  - first:
+      213: 4526644332494696716
+    second: CellJunior_Vuelo2026_94
+  - first:
+      213: -3287377174113121981
+    second: CellJunior_Vuelo2026_95
+  - first:
+      213: -2619459396204100838
+    second: CellJunior_Vuelo2026_96
+  - first:
+      213: -561205519670374510
+    second: CellJunior_Vuelo2026_97
+  - first:
+      213: 4385123422475353470
+    second: CellJunior_Vuelo2026_98
+  - first:
+      213: 4605946847805014333
+    second: CellJunior_Vuelo2026_99
+  - first:
+      213: 1628868655965548935
+    second: CellJunior_Vuelo2026_100
+  - first:
+      213: -462992092295425931
+    second: CellJunior_Vuelo2026_101
+  - first:
+      213: -518893341804449749
+    second: CellJunior_Vuelo2026_102
+  - first:
+      213: 5455414751920812497
+    second: CellJunior_Vuelo2026_103
+  - first:
+      213: 3117469851155448698
+    second: CellJunior_Vuelo2026_104
+  - first:
+      213: -2036009431946039265
+    second: CellJunior_Vuelo2026_105
+  - first:
+      213: -5255159231302252712
+    second: CellJunior_Vuelo2026_106
+  - first:
+      213: 7743485054081344986
+    second: CellJunior_Vuelo2026_107
+  - first:
+      213: 5126008707108948948
+    second: CellJunior_Vuelo2026_108
+  - first:
+      213: 3754150459282105614
+    second: CellJunior_Vuelo2026_109
+  - first:
+      213: 3515334302734298698
+    second: CellJunior_Vuelo2026_110
+  - first:
+      213: -1747118087277881900
+    second: CellJunior_Vuelo2026_111
+  - first:
+      213: 7553615303637010164
+    second: CellJunior_Vuelo2026_112
+  - first:
+      213: -8411658130041568375
+    second: CellJunior_Vuelo2026_113
+  - first:
+      213: -3535046865634078095
+    second: CellJunior_Vuelo2026_114
+  - first:
+      213: 9210105434590296145
+    second: CellJunior_Vuelo2026_115
+  - first:
+      213: 6894659611894751951
+    second: CellJunior_Vuelo2026_116
+  - first:
+      213: 3151317814774117132
+    second: CellJunior_Vuelo2026_117
+  - first:
+      213: -4397892302540096948
+    second: CellJunior_Vuelo2026_118
+  - first:
+      213: 9176948081575203565
+    second: CellJunior_Vuelo2026_119
+  - first:
+      213: -4515693005236954789
+    second: CellJunior_Vuelo2026_120
+  - first:
+      213: 8271874969049516249
+    second: CellJunior_Vuelo2026_121
+  - first:
+      213: -7700858713833196041
+    second: CellJunior_Vuelo2026_122
+  - first:
+      213: -4813009390519459985
+    second: CellJunior_Vuelo2026_123
+  - first:
+      213: -5897186136688950173
+    second: CellJunior_Vuelo2026_124
+  - first:
+      213: 4268944377948776312
+    second: CellJunior_Vuelo2026_125
+  - first:
+      213: -3298969417000436624
+    second: CellJunior_Vuelo2026_126
+  - first:
+      213: 7887344484682973972
+    second: CellJunior_Vuelo2026_127
+  - first:
+      213: 984060706247296836
+    second: CellJunior_Vuelo2026_128
+  - first:
+      213: -5824765849459632522
+    second: CellJunior_Vuelo2026_129
+  - first:
+      213: -6650735034178960923
+    second: CellJunior_Vuelo2026_130
+  - first:
+      213: 7276127765527894919
+    second: CellJunior_Vuelo2026_131
+  - first:
+      213: 7130361974031283573
+    second: CellJunior_Vuelo2026_132
+  - first:
+      213: 3888830860972367539
+    second: CellJunior_Vuelo2026_133
+  - first:
+      213: -5369887787099989397
+    second: CellJunior_Vuelo2026_134
+  - first:
+      213: 5625513967267801068
+    second: CellJunior_Vuelo2026_135
+  - first:
+      213: 6534009807126483459
+    second: CellJunior_Vuelo2026_136
+  - first:
+      213: 368233444137139464
+    second: CellJunior_Vuelo2026_137
+  - first:
+      213: 965361494874539518
+    second: CellJunior_Vuelo2026_138
+  - first:
+      213: 221609773070393003
+    second: CellJunior_Vuelo2026_139
+  - first:
+      213: 8805060883585999930
+    second: CellJunior_Vuelo2026_140
+  - first:
+      213: -1296454068941587219
+    second: CellJunior_Vuelo2026_141
+  - first:
+      213: -2032357938062350128
+    second: CellJunior_Vuelo2026_142
+  - first:
+      213: -1587968644351407801
+    second: CellJunior_Vuelo2026_143
+  - first:
+      213: -6055584279975860252
+    second: CellJunior_Vuelo2026_144
+  - first:
+      213: -1484883273291254412
+    second: CellJunior_Vuelo2026_145
+  - first:
+      213: 853240257266874670
+    second: CellJunior_Vuelo2026_146
+  - first:
+      213: -3830991311859156908
+    second: CellJunior_Vuelo2026_147
+  - first:
+      213: -7232577259942997965
+    second: Cuadro_00_00
+  - first:
+      213: 1515036759058221295
+    second: Cuadro_00_01
+  - first:
+      213: -9021698880077302330
+    second: Cuadro_00_02
+  - first:
+      213: -2361635737171158656
+    second: Cuadro_00_03
+  - first:
+      213: 1794486823670633522
+    second: Cuadro_00_04
+  - first:
+      213: -5652411535112947030
+    second: Cuadro_00_05
+  - first:
+      213: 4482699360992885982
+    second: Cuadro_01_00
+  - first:
+      213: -7942247998448739084
+    second: Cuadro_01_01
+  - first:
+      213: -8139684123874861282
+    second: Cuadro_01_02
+  - first:
+      213: -5465748945053838226
+    second: Cuadro_01_03
+  - first:
+      213: -2622541230049220381
+    second: Cuadro_01_04
+  - first:
+      213: 3250841013527128342
+    second: Cuadro_01_05
+  - first:
+      213: 8112161704006537071
+    second: Cuadro_02_00
+  - first:
+      213: 3871779278858050033
+    second: Cuadro_02_01
+  - first:
+      213: 1633837228166000273
+    second: Cuadro_02_02
+  - first:
+      213: -8754686557933079354
+    second: Cuadro_02_03
+  - first:
+      213: 6513806971032873051
+    second: Cuadro_02_04
+  - first:
+      213: 567792967298768691
+    second: Cuadro_02_05
+  - first:
+      213: -8854819010806683797
+    second: Cuadro_03_00
+  - first:
+      213: -75098999133630822
+    second: Cuadro_03_01
+  - first:
+      213: 2648849741241764323
+    second: Cuadro_03_02
+  - first:
+      213: 8841945581995789784
+    second: Cuadro_03_03
+  - first:
+      213: 6521212004294546419
+    second: Cuadro_03_04
+  - first:
+      213: -7560610922159244046
+    second: Cuadro_03_05
+  - first:
+      213: -2984627897801567065
+    second: Cuadro_04_00
+  - first:
+      213: 6765873650722167795
+    second: Cuadro_04_01
+  - first:
+      213: -7057028930435364156
+    second: Cuadro_04_02
+  - first:
+      213: 8908954446893623679
+    second: Cuadro_04_03
+  - first:
+      213: -3537974109960409380
+    second: Cuadro_04_04
+  - first:
+      213: -8186618069449368622
+    second: Cuadro_04_05
+  - first:
+      213: 5573535085481030594
+    second: Cuadro_05_00
+  - first:
+      213: -6694228183685858311
+    second: Cuadro_05_01
+  - first:
+      213: -5541664879074999842
+    second: Cuadro_05_02
+  - first:
+      213: -245877193413003030
+    second: Cuadro_05_03
+  - first:
+      213: -19914805610923225
+    second: Cuadro_05_04
+  - first:
+      213: 5301067077952781325
+    second: Cuadro_05_05
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 116.03708
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cuadro_00_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1038
+        width: 210
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330978a4d49b0ab90800000000000000
+      internalID: -7232577259942997965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_00_01
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 1038
+        width: 211
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe80355c7ed760510800000000000000
+      internalID: 1515036759058221295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_00_02
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1038
+        width: 211
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c5f376eaac7cc280800000000000000
+      internalID: -9021698880077302330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_00_03
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 1038
+        width: 210
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0899b0d3fc8c93fd0800000000000000
+      internalID: -2361635737171158656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_00_04
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 1038
+        width: 210
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 234d10f224c47e810800000000000000
+      internalID: 1794486823670633522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_00_05
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 1038
+        width: 211
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaab54518a99e81b0800000000000000
+      internalID: -5652411535112947030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_01_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 830
+        width: 210
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edcf9d6815fb53e30800000000000000
+      internalID: 4482699360992885982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_01_01
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 830
+        width: 211
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fcd766768777c190800000000000000
+      internalID: -7942247998448739084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_01_02
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 830
+        width: 211
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f5d8c4a680a0f80800000000000000
+      internalID: -8139684123874861282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_01_03
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 830
+        width: 210
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6499921b42c524b0800000000000000
+      internalID: -5465748945053838226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_01_04
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 830
+        width: 210
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e8a91665acda9bd0800000000000000
+      internalID: -2622541230049220381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_01_05
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 830
+        width: 211
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6192e889dae4d1d20800000000000000
+      internalID: 3250841013527128342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_02_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 622
+        width: 210
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f46d7f610349070800000000000000
+      internalID: 8112161704006537071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_02_01
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 622
+        width: 211
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f95d059db25bb530800000000000000
+      internalID: 3871779278858050033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_02_02
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 622
+        width: 211
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ea4a57d4e8ca610800000000000000
+      internalID: 1633837228166000273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_02_03
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 622
+        width: 210
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4f28ab5fa118680800000000000000
+      internalID: -8754686557933079354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_02_04
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 622
+        width: 210
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b58a0e3bde0b56a50800000000000000
+      internalID: 6513806971032873051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_02_05
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 622
+        width: 211
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33fdec902b431e700800000000000000
+      internalID: 567792967298768691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_03_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 415
+        width: 210
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b67ed76460d5d1580800000000000000
+      internalID: -8854819010806683797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_03_01
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 415
+        width: 211
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e07a1bbd135fef0800000000000000
+      internalID: -75098999133630822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_03_02
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 415
+        width: 211
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9c9123eca92c420800000000000000
+      internalID: 2648849741241764323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_03_03
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 415
+        width: 210
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd813209a6e4ba70800000000000000
+      internalID: 8841945581995789784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_03_04
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 415
+        width: 210
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f35dfc54cfff7a50800000000000000
+      internalID: 6521212004294546419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_03_05
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 415
+        width: 211
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fc72c39c60531790800000000000000
+      internalID: -7560610922159244046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_04_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 210
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a411dc7db87496d0800000000000000
+      internalID: -2984627897801567065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_04_01
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 208
+        width: 211
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fb587afc3635ed50800000000000000
+      internalID: 6765873650722167795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_04_02
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 208
+        width: 211
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4caceb7d395601e90800000000000000
+      internalID: -7057028930435364156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_04_03
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 208
+        width: 210
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f792b372ed6f2ab70800000000000000
+      internalID: 8908954446893623679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_04_04
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 208
+        width: 210
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdee74fba4796eec0800000000000000
+      internalID: -3537974109960409380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_04_05
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 208
+        width: 211
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db1daa8d3a436e80800000000000000
+      internalID: -8186618069449368622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_05_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 210
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c3f54161ac295d40800000000000000
+      internalID: 5573535085481030594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_05_01
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 211
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fbfef93fe25913a0800000000000000
+      internalID: -6694228183685858311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_05_02
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 0
+        width: 211
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed10a7a472d0813b0800000000000000
+      internalID: -5541664879074999842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_05_03
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 0
+        width: 210
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae87f3ccef7769cf0800000000000000
+      internalID: -245877193413003030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_05_04
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 0
+        width: 210
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b3acdf69f39bff0800000000000000
+      internalID: -19914805610923225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuadro_05_05
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 0
+        width: 211
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0cb4efcb6c219940800000000000000
+      internalID: 5301067077952781325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CellJunior_Vuelo2026_0: -8616126006489294879
+      CellJunior_Vuelo2026_1: 8416240837822285525
+      CellJunior_Vuelo2026_10: 3748695611343660911
+      CellJunior_Vuelo2026_100: 1628868655965548935
+      CellJunior_Vuelo2026_101: -462992092295425931
+      CellJunior_Vuelo2026_102: -518893341804449749
+      CellJunior_Vuelo2026_103: 5455414751920812497
+      CellJunior_Vuelo2026_104: 3117469851155448698
+      CellJunior_Vuelo2026_105: -2036009431946039265
+      CellJunior_Vuelo2026_106: -5255159231302252712
+      CellJunior_Vuelo2026_107: 7743485054081344986
+      CellJunior_Vuelo2026_108: 5126008707108948948
+      CellJunior_Vuelo2026_109: 3754150459282105614
+      CellJunior_Vuelo2026_11: 5718843399678787289
+      CellJunior_Vuelo2026_110: 3515334302734298698
+      CellJunior_Vuelo2026_111: -1747118087277881900
+      CellJunior_Vuelo2026_112: 7553615303637010164
+      CellJunior_Vuelo2026_113: -8411658130041568375
+      CellJunior_Vuelo2026_114: -3535046865634078095
+      CellJunior_Vuelo2026_115: 9210105434590296145
+      CellJunior_Vuelo2026_116: 6894659611894751951
+      CellJunior_Vuelo2026_117: 3151317814774117132
+      CellJunior_Vuelo2026_118: -4397892302540096948
+      CellJunior_Vuelo2026_119: 9176948081575203565
+      CellJunior_Vuelo2026_12: -218240023625170656
+      CellJunior_Vuelo2026_120: -4515693005236954789
+      CellJunior_Vuelo2026_121: 8271874969049516249
+      CellJunior_Vuelo2026_122: -7700858713833196041
+      CellJunior_Vuelo2026_123: -4813009390519459985
+      CellJunior_Vuelo2026_124: -5897186136688950173
+      CellJunior_Vuelo2026_125: 4268944377948776312
+      CellJunior_Vuelo2026_126: -3298969417000436624
+      CellJunior_Vuelo2026_127: 7887344484682973972
+      CellJunior_Vuelo2026_128: 984060706247296836
+      CellJunior_Vuelo2026_129: -5824765849459632522
+      CellJunior_Vuelo2026_13: 149940540630328781
+      CellJunior_Vuelo2026_130: -6650735034178960923
+      CellJunior_Vuelo2026_131: 7276127765527894919
+      CellJunior_Vuelo2026_132: 7130361974031283573
+      CellJunior_Vuelo2026_133: 3888830860972367539
+      CellJunior_Vuelo2026_134: -5369887787099989397
+      CellJunior_Vuelo2026_135: 5625513967267801068
+      CellJunior_Vuelo2026_136: 6534009807126483459
+      CellJunior_Vuelo2026_137: 368233444137139464
+      CellJunior_Vuelo2026_138: 965361494874539518
+      CellJunior_Vuelo2026_139: 221609773070393003
+      CellJunior_Vuelo2026_14: -6719954709397015273
+      CellJunior_Vuelo2026_140: 8805060883585999930
+      CellJunior_Vuelo2026_141: -1296454068941587219
+      CellJunior_Vuelo2026_142: -2032357938062350128
+      CellJunior_Vuelo2026_143: -1587968644351407801
+      CellJunior_Vuelo2026_144: -6055584279975860252
+      CellJunior_Vuelo2026_145: -1484883273291254412
+      CellJunior_Vuelo2026_146: 853240257266874670
+      CellJunior_Vuelo2026_147: -3830991311859156908
+      CellJunior_Vuelo2026_15: 4246611440088966497
+      CellJunior_Vuelo2026_16: -4086070854971680369
+      CellJunior_Vuelo2026_17: -7728333612575673405
+      CellJunior_Vuelo2026_18: 3324642063181889840
+      CellJunior_Vuelo2026_19: 720660359033130464
+      CellJunior_Vuelo2026_2: -2185863425179063525
+      CellJunior_Vuelo2026_20: -9210499599191340552
+      CellJunior_Vuelo2026_21: 5122044741773656394
+      CellJunior_Vuelo2026_22: 2148696385328980386
+      CellJunior_Vuelo2026_23: 7612419757836456632
+      CellJunior_Vuelo2026_24: 6157126768964305756
+      CellJunior_Vuelo2026_25: -1669772295011546954
+      CellJunior_Vuelo2026_26: 3543195798881827385
+      CellJunior_Vuelo2026_27: -7588910857674046837
+      CellJunior_Vuelo2026_28: 4515760382570157987
+      CellJunior_Vuelo2026_29: 6313202017419206782
+      CellJunior_Vuelo2026_3: 7638582760417511205
+      CellJunior_Vuelo2026_30: 2700783391334852618
+      CellJunior_Vuelo2026_31: -9198759352855677238
+      CellJunior_Vuelo2026_32: -4320417500124760540
+      CellJunior_Vuelo2026_33: -7947020348850259356
+      CellJunior_Vuelo2026_34: -5372638647354124832
+      CellJunior_Vuelo2026_35: 2490783614365622209
+      CellJunior_Vuelo2026_36: -1961809788387869768
+      CellJunior_Vuelo2026_37: 5330171590446734521
+      CellJunior_Vuelo2026_38: -3261346694050969649
+      CellJunior_Vuelo2026_39: 8205838391902777177
+      CellJunior_Vuelo2026_4: -6858262208254286705
+      CellJunior_Vuelo2026_40: 5966151733775401878
+      CellJunior_Vuelo2026_41: 4761329247429167357
+      CellJunior_Vuelo2026_42: 1049504871598162587
+      CellJunior_Vuelo2026_43: 373888463655729361
+      CellJunior_Vuelo2026_44: -6603514553387951666
+      CellJunior_Vuelo2026_45: -3621724447670556861
+      CellJunior_Vuelo2026_46: 4299049734510103994
+      CellJunior_Vuelo2026_47: -884257816622054562
+      CellJunior_Vuelo2026_48: 538967874378532043
+      CellJunior_Vuelo2026_49: -3781933187553377888
+      CellJunior_Vuelo2026_5: 1873471932104532832
+      CellJunior_Vuelo2026_50: 5640545918288476636
+      CellJunior_Vuelo2026_51: -1112153581135924551
+      CellJunior_Vuelo2026_52: 865729341940993331
+      CellJunior_Vuelo2026_53: 5036461578916909123
+      CellJunior_Vuelo2026_54: 6286840767728534015
+      CellJunior_Vuelo2026_55: -8263528937313339062
+      CellJunior_Vuelo2026_56: -6816671451597509880
+      CellJunior_Vuelo2026_57: -4331386219660361169
+      CellJunior_Vuelo2026_58: -5461864920793667875
+      CellJunior_Vuelo2026_59: 3516623027666365244
+      CellJunior_Vuelo2026_6: 2296081627745849667
+      CellJunior_Vuelo2026_60: -1479891493376497463
+      CellJunior_Vuelo2026_61: -8792098317281581466
+      CellJunior_Vuelo2026_62: 1294716517014338494
+      CellJunior_Vuelo2026_63: -384801197271823687
+      CellJunior_Vuelo2026_64: -899686583755160618
+      CellJunior_Vuelo2026_65: -1163611680328992054
+      CellJunior_Vuelo2026_66: -3570490657548013831
+      CellJunior_Vuelo2026_67: 2388614699611302853
+      CellJunior_Vuelo2026_68: -6710075664883060383
+      CellJunior_Vuelo2026_69: -5042091888315066841
+      CellJunior_Vuelo2026_7: 9099378305876253307
+      CellJunior_Vuelo2026_70: -1970454863127218947
+      CellJunior_Vuelo2026_71: -7577422028566323738
+      CellJunior_Vuelo2026_72: -3139538476634987608
+      CellJunior_Vuelo2026_73: -6921478143169361863
+      CellJunior_Vuelo2026_74: -6126094035900915848
+      CellJunior_Vuelo2026_75: -6872444263456987510
+      CellJunior_Vuelo2026_76: -2857993786167619913
+      CellJunior_Vuelo2026_77: 7665339578827670329
+      CellJunior_Vuelo2026_78: 1486837133530010194
+      CellJunior_Vuelo2026_79: -3748977947769645683
+      CellJunior_Vuelo2026_8: 372638276288716702
+      CellJunior_Vuelo2026_80: 3141812563203932769
+      CellJunior_Vuelo2026_81: 4154993254417617679
+      CellJunior_Vuelo2026_82: 1170899829631723643
+      CellJunior_Vuelo2026_83: 4304801906978850900
+      CellJunior_Vuelo2026_84: -6516555840854051752
+      CellJunior_Vuelo2026_85: 4651083424289196359
+      CellJunior_Vuelo2026_86: 4014934867248950064
+      CellJunior_Vuelo2026_87: 421650409910102565
+      CellJunior_Vuelo2026_88: -5218753815289857757
+      CellJunior_Vuelo2026_89: -6342567636551007790
+      CellJunior_Vuelo2026_9: 7642351873333661260
+      CellJunior_Vuelo2026_90: -6774749354880151005
+      CellJunior_Vuelo2026_91: 7011918478042151421
+      CellJunior_Vuelo2026_92: 9047354855472898082
+      CellJunior_Vuelo2026_93: 8994363347151183019
+      CellJunior_Vuelo2026_94: 4526644332494696716
+      CellJunior_Vuelo2026_95: -3287377174113121981
+      CellJunior_Vuelo2026_96: -2619459396204100838
+      CellJunior_Vuelo2026_97: -561205519670374510
+      CellJunior_Vuelo2026_98: 4385123422475353470
+      CellJunior_Vuelo2026_99: 4605946847805014333
+      Cuadro_00_00: -7232577259942997965
+      Cuadro_00_01: 1515036759058221295
+      Cuadro_00_02: -9021698880077302330
+      Cuadro_00_03: -2361635737171158656
+      Cuadro_00_04: 1794486823670633522
+      Cuadro_00_05: -5652411535112947030
+      Cuadro_01_00: 4482699360992885982
+      Cuadro_01_01: -7942247998448739084
+      Cuadro_01_02: -8139684123874861282
+      Cuadro_01_03: -5465748945053838226
+      Cuadro_01_04: -2622541230049220381
+      Cuadro_01_05: 3250841013527128342
+      Cuadro_02_00: 8112161704006537071
+      Cuadro_02_01: 3871779278858050033
+      Cuadro_02_02: 1633837228166000273
+      Cuadro_02_03: -8754686557933079354
+      Cuadro_02_04: 6513806971032873051
+      Cuadro_02_05: 567792967298768691
+      Cuadro_03_00: -8854819010806683797
+      Cuadro_03_01: -75098999133630822
+      Cuadro_03_02: 2648849741241764323
+      Cuadro_03_03: 8841945581995789784
+      Cuadro_03_04: 6521212004294546419
+      Cuadro_03_05: -7560610922159244046
+      Cuadro_04_00: -2984627897801567065
+      Cuadro_04_01: 6765873650722167795
+      Cuadro_04_02: -7057028930435364156
+      Cuadro_04_03: 8908954446893623679
+      Cuadro_04_04: -3537974109960409380
+      Cuadro_04_05: -8186618069449368622
+      Cuadro_05_00: 5573535085481030594
+      Cuadro_05_01: -6694228183685858311
+      Cuadro_05_02: -5541664879074999842
+      Cuadro_05_03: -245877193413003030
+      Cuadro_05_04: -19914805610923225
+      Cuadro_05_05: 5301067077952781325
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

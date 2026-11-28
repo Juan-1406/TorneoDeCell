@@ -10,12 +10,13 @@ public static class ProgresoJuego
     internal static int GuardarRecordNivel(string escena, int puntos)
     {
         string clave = PrefijoRecord + escena;
-        int anterior = PlayerPrefs.GetInt(clave, -1);
-        if (anterior >= puntos) return anterior;
+        int guardado = PlayerPrefs.GetInt(clave, -1);
+        int record = Mathf.Max(Mathf.Clamp(guardado, 0, PuntuacionNivel.Maximo), Mathf.Clamp(puntos, 0, PuntuacionNivel.Maximo));
+        if (guardado == record) return record;
 
-        PlayerPrefs.SetInt(clave, puntos);
+        PlayerPrefs.SetInt(clave, record);
         PlayerPrefs.Save();
-        return puntos;
+        return record;
     }
 
     public static bool PadrePastaFaseUnoSuperada => PlayerPrefs.GetInt(FaseUnoPadrePasta, 0) == 1;

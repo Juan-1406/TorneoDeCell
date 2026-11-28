@@ -14,10 +14,46 @@ public class AtaqueExterno : BossAttack
     [SerializeField] private float limiteHorizontal = 8.1f;
     [SerializeField] private float alturaMinima = -2.8f;
     [SerializeField] private float margenCamara = 0.7f;
+    [Header("Renato participa en el arco")]
+    [SerializeField, Min(.1f)] private float preparacionTraslado = .25f;
+    [SerializeField, Min(4f)] private float velocidadTraslado = 22f;
+    [SerializeField, Min(.2f)] private float avisoLanzamiento = .35f;
+    private SeguirCamaraX movimiento;
 
     public override IEnumerator Ejecutar(Transform objetivo)
     {
         if (objetivo == null || balaPrefab == null) yield break;
+        movimiento = Presentacion != null ? Presentacion.GetComponent<SeguirCamaraX>() : null;
+        if (movimiento != null && movimiento.MovimientoEscenico)
+        {
+            for (int i = 0; i < Mathf.Max(1, cantidad); i++)
+            {
+                if (objetivo == null) yield break;
+                Vector2 posicion = movimiento.AcotarZonaArco(CalcularOrigen(objetivo.position));
+                // Evita quedarse en la misma esquina: cada moco tiene un traslado visible.
+                if (Vector2.Distance(posicion, Presentacion.transform.position) < 1.5f)
+                    posicion = movimiento.AcotarZonaArco(new Vector2(-posicion.x, posicion.y));
+                Presentacion.Preparar(this);
+                yield return new WaitForSeconds(preparacionTraslado);
+                yield return movimiento.TrasladoRapido(posicion, velocidadTraslado);
+                if (objetivo == null) yield break;
+                yield return Presentacion.GirarHacia(objetivo.position.x);
+                Presentacion.Preparar(this);
+                // Dirección fijada durante la advertencia, nunca persigue a Mateo en el último instante.
+                Vector2 blanco = objetivo.position;
+                yield return new WaitForSeconds(avisoLanzamiento);
+                Presentacion.IniciarAtaque(this);
+                yield return null;
+                Presentacion.SincronizarPuntoDisparo();
+                Vector2 nariz = OrigenDisparo;
+                Vector2 rumbo = (blanco - nariz).normalized;
+                DispararDesde(nariz, rumbo);
+                Presentacion.GetComponent<VisualTrasladoRenato>()?.Lanzar(nariz, rumbo);
+                if (i < cantidad - 1) yield return new WaitForSeconds(Mathf.Max(.1f, intervalo));
+            }
+            if (recuperacion > 0f) yield return new WaitForSeconds(recuperacion);
+            yield break;
+        }
 
         // Se fija el objetivo antes de la preparacion: el jugador puede esquivar la trayectoria.
         Vector2 destino = objetivo.position;
@@ -35,6 +71,8 @@ public class AtaqueExterno : BossAttack
 
         if (recuperacion > 0f) yield return new WaitForSeconds(recuperacion);
     }
+
+    public override void Cancelar() => movimiento?.CancelarTrasladoRapido();
 
     private Vector2 CalcularOrigen(Vector2 destino)
     {

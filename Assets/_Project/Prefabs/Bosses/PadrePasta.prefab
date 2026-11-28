@@ -1182,9 +1182,13 @@ MonoBehaviour:
   umbralContratiempo: 0.5
   descanso: 1.1
   descansoFinal: 0.7
+  factorIntervalos: 0.65
+  repeticionesAbanico: 2
+  recuperacionMicrofono: 0.3
+  recuperacionBorde: 0.25
   avisoMicrofono: 0.9
   intervaloRafaga: 0.24
-  notasPorRafaga: 3
+  notasPorRafaga: 5
   velocidadFrontal: 10
   danioFrontal: 1
   avisoCaida: 1.1
@@ -1193,6 +1197,7 @@ MonoBehaviour:
   avisoBorde: 1.05
   velocidadBorde: 8
   danioBorde: 1
+  habilitarContratiempo: 0
   multiplicadorCadencia: 1.5
   multiplicadorVelocidad: 1.25
   multiplicadorAviso: 0.75
@@ -1205,4 +1210,9 @@ MonoBehaviour:
   colorSegundaFase: {r: 1, g: 0.68, b: 0.48, a: 1}
   anchoTrayectoria: 0.055
   opacidadTrayectoria: 0.24
-  duracionEstela: 0.09
+  duracionEstela: 0.16
+  particulasPorLinea: 3
+  particulasViajePorSegundo: 8
+  particulasImpacto: 8
+  retrocesoVisual: 0.065
+  vibracionAtaquePotente: 0.025

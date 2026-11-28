@@ -103,6 +103,32 @@ public class SeguirCamaraX : MonoBehaviour
         return posicion;
     }
 
+    internal Vector2 AcotarZonaArco(Vector2 punto) => Acotar(punto);
+    internal IEnumerator TrasladoRapido(Vector2 destino, float rapidez)
+    {
+        var visual = GetComponent<VisualTrasladoRenato>();
+        if (visual == null) visual = gameObject.AddComponent<VisualTrasladoRenato>();
+        destino = AcotarZonaArco(destino);
+        Vector3 inicio = transform.position;
+        trasladando = true;
+        presentacion.Traslado();
+        visual.Comenzar();
+        float duracion = Mathf.Max(.12f, Vector2.Distance(inicio, destino) / Mathf.Max(1f, rapidez));
+        for (float t = 0f; t < duracion; t += Time.deltaTime)
+        {
+            transform.position = Vector3.Lerp(inicio, new Vector3(destino.x, destino.y, inicio.z), Mathf.SmoothStep(0f, 1f, t / duracion));
+            yield return null;
+        }
+        transform.position = new Vector3(destino.x, destino.y, inicio.z);
+        CancelarTrasladoRapido();
+    }
+    internal void CancelarTrasladoRapido()
+    {
+        ancla = transform.position;
+        trasladando = false;
+        GetComponent<VisualTrasladoRenato>()?.Terminar();
+    }
+
     public void ConfigurarOscilacion(float horizontal, float vertical, float ciclosPorSegundo)
     {
         objetivoHorizontal = Mathf.Max(0f, horizontal);

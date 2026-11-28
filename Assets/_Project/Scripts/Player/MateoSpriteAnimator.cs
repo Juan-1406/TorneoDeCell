@@ -43,6 +43,13 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
         (parry != null && parry.EscudoActivo);
     private float ladoDisparo;
     private bool disparoAgachado;
+    private AnimacionAccionesMateo acciones;
+
+    internal void ConfirmarParry(bool perfecto)
+    {
+        acciones?.Confirmar(perfecto);
+    }
+    internal void IntentarParry(float duracion) => acciones?.Intentar(duracion);
     private Sprite PoseAgachado => TieneSalto ? salto[4] : null;
 
     private void Awake()
@@ -51,6 +58,8 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         movimiento = GetComponent<PlayerMovement>();
         parry = GetComponent<PlayerParry>();
+        acciones = GetComponent<AnimacionAccionesMateo>();
+        if (acciones == null) acciones = gameObject.AddComponent<AnimacionAccionesMateo>();
     }
 
     private static int IndicePose(Vector2 direccion)
@@ -120,6 +129,7 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
 
     internal Vector3 PuntaCanon(Vector2 direccion, float lado)
     {
+        if (acciones != null && acciones.Activa) return acciones.PuntaCanon(lado);
         Sprite pose = SeleccionarPose(direccion, out Vector2 punta);
         if (pose == null) return transform.position;
         punta /= pose.pixelsPerUnit;
@@ -166,6 +176,13 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
         float lado = movimiento != null ? movimiento.DireccionMirada :
             Mathf.Abs(horizontalSpeed) > moveThreshold ? Mathf.Sign(horizontalSpeed) : spriteRenderer.flipX ? -1f : 1f;
         Vector2 direccion = movimiento != null ? movimiento.DireccionDisparo : Vector2.right;
+        if (acciones != null && acciones.Actualizar(lado))
+        {
+            MostrarPoseAnclada(null, 1f, 0f);
+            spriteRenderer.forceRenderingOff = true;
+            spriteRenderer.flipX = lado < 0f;
+            return;
+        }
         bool dash = Mathf.Abs(horizontalSpeed) >= dashThreshold || (movimiento != null && movimiento.HaciendoDash);
         bool enSuelo = !TieneSalto || movimiento.EnSueloVisual;
         bool impulso = TieneSalto && Time.time - movimiento.InstanteSalto < 0.055f;
@@ -223,8 +240,7 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
             Mathf.Abs(horizontalSpeed) <= moveThreshold && Mathf.Abs(verticalSpeed) <= 0.2f)
         {
             if (respiracion == null || !respiracion.enabled || respiracion.sprite != reposo) inicioReposo = Time.time;
-            float altura = 1f + 0.012f * (1f - Mathf.Cos((Time.time - inicioReposo) * 3.5f));
-            MostrarPoseAnclada(reposo, altura, reposo.bounds.min.y * (1f - altura));
+            MostrarPoseAnclada(reposo, 1f, 0f);
         }
         else MostrarPoseAnclada(null, 1f, 0f);
     }

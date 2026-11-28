@@ -91,7 +91,8 @@ public sealed class ProyectilRenato : MonoBehaviour
     {
         resuelto = true;
         transform.position = punto;
-        FeedbackCombate.Emitir(this, devuelto ? Devuelto : Oro, 16, 5f, 0.08f);
+        if (directo == null || directo.CompareTag("Player"))
+            FeedbackCombate.Emitir(this, devuelto ? Devuelto : Oro, 16, 5f, 0.08f);
         if (directo != null)
         {
             alcanzados.Add(directo);

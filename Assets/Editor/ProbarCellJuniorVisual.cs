@@ -121,7 +121,8 @@ public static class ProbarCellJuniorVisual
         foreach(var b in Balas())UnityEngine.Object.Destroy(b.gameObject);
         etapa="daño y pausa";
         melee.Vida.RecibirDanio(1);
-        Check(m.AnimacionActual=="Danio"&&melee.Vida.VidaActual==19,"El impacto muestra reacción y aplica el daño normal");
+        Check(melee.GetComponent<ReaccionDanioEnemigo>()!=null&&melee.Vida.VidaActual==19,
+            "El impacto usa el tinte común de silueta y aplica el daño normal");
         Capturar("06-danio");
         Time.timeScale=0;SesionJuego.EnPausa=true;yield return null;
         Vector3 pos=ranged.transform.position;float t=r.Animador.GetCurrentAnimatorStateInfo(0).normalizedTime;

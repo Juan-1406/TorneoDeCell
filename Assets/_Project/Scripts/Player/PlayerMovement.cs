@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("Movimiento")]
     [SerializeField] private float velocidad = 6f;
+    [SerializeField, Range(.2f, .8f)] private float velocidadAgachado = .45f;
 
     [Header("Salto")]
     [SerializeField] private float fuerzaSalto = 10f;
@@ -60,6 +61,7 @@ public class PlayerMovement : MonoBehaviour
     internal bool Agachado { get; private set; }
     internal bool EnSueloVisual => enSuelo && rb.linearVelocity.y >= -0.05f && rb.linearVelocity.y <= 0.2f;
     internal float InstanteSalto { get; private set; } = float.NegativeInfinity;
+    internal float InstanteDobleSalto { get; private set; } = float.NegativeInfinity;
     public Vector2 DireccionDisparo { get; private set; } = Vector2.right;
 
     private void Awake()
@@ -84,6 +86,12 @@ public class PlayerMovement : MonoBehaviour
             (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed);
         CambiarPostura(!ocupado && EnSueloVisual && abajo);
         float horizontal = Input.GetAxisRaw("Horizontal");
+        if (Keyboard.current != null)
+        {
+            bool izquierda = Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed;
+            bool derecha = Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed;
+            if (izquierda || derecha) horizontal = (derecha ? 1f : 0f) - (izquierda ? 1f : 0f);
+        }
         ApuntadoFijo = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
         inputHorizontal = ApuntadoFijo ? 0f : horizontal;
 
@@ -91,7 +99,8 @@ public class PlayerMovement : MonoBehaviour
 
         if (ocupado) return;
 
-        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) Saltar();
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) ||
+            (Keyboard.current != null && (Keyboard.current.wKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame))) Saltar();
 
         // Espacio inicia el dash. Se ignora justo después de pulsar un botón del menú de pausa.
         if (!SesionJuego.SoltarEntradaDeMenu && Input.GetKeyDown(KeyCode.Space) && dashDisponible)
@@ -108,7 +117,8 @@ public class PlayerMovement : MonoBehaviour
         if (camara == null) camara = Camera.main;
         if (camara != null)
         {
-            Vector2 mouse = camara.ScreenToWorldPoint(Input.mousePosition);
+            Vector2 mouse = camara.ScreenToWorldPoint(Mouse.current != null ?
+                (Vector3)Mouse.current.position.ReadValue() : Input.mousePosition);
             Vector2 centro = sprite != null ? (Vector2)sprite.bounds.center : (Vector2)transform.position;
             Vector2 delta = mouse - centro;
             if (delta.sqrMagnitude >= zonaMuertaMouse * zonaMuertaMouse)
@@ -134,6 +144,7 @@ public class PlayerMovement : MonoBehaviour
         {
             saltosAereosRestantes--;
             fuerza = fuerzaSalto * multiplicadorSaltoAereo;
+            InstanteDobleSalto = Time.time;
         }
         else return;
 
@@ -164,7 +175,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        rb.linearVelocity = new Vector2(Agachado ? 0f : inputHorizontal * velocidad, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(inputHorizontal * velocidad * (Agachado ? velocidadAgachado : 1f), rb.linearVelocity.y);
     }
 
     public void RecibirEmpuje(Vector2 impulso)
