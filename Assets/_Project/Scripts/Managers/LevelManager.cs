@@ -91,7 +91,10 @@ public class LevelManager : MonoBehaviour
         ActualizarTexto();
 
         if (jefe != null && SesionJuego.IntentarRestaurarVidaJefe(gameObject.scene.name, out int vidaJefe))
+        {
             jefe.RestaurarVida(vidaJefe);
+            if (jefe.TryGetComponent(out PadrePasta padrePasta)) padrePasta.RestaurarFase();
+        }
     }
 
     private void AlMorirJugador()
@@ -166,7 +169,7 @@ public class LevelManager : MonoBehaviour
         {
             if (!ProgresoJuego.PadrePastaFaseUnoSuperada) ProgresoJuego.MarcarPadrePastaFaseUnoSuperada();
         }
-        else if (!ProgresoJuego.JefeDerrotado(idJefe)) ProgresoJuego.MarcarDerrotado(idJefe);
+        if (!ProgresoJuego.JefeDerrotado(idJefe)) ProgresoJuego.MarcarDerrotado(idJefe);
 
         ResultadoNivel puntuacionFinal = puntuacion.Calcular(estadisticas);
         int record = ProgresoJuego.GuardarRecordNivel(gameObject.scene.name, puntuacionFinal.Total);
@@ -178,7 +181,7 @@ public class LevelManager : MonoBehaviour
         }
         string nombre = padrePasta ? "Padre Pasta" : "Renato Puente";
         resultados = ResultadosCombate.Mostrar(canvas, textoVidas.font, poseVictoriaMateo, nombre,
-            padrePasta ? "Fase 1 superada" : "Combate superado", estadisticas, puntuacionFinal,
+            "Combate superado", estadisticas, puntuacionFinal,
             record, puntuacion.Clasificar(puntuacionFinal.Total), this);
     }
 

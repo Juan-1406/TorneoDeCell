@@ -299,8 +299,8 @@ public static class ProbarProgresoJuego
             "La victoria desactiva las notas y los avisos al instante");
         yield return null;
         Check(ataquesPasta == null && notaActiva == null, "La victoria elimina los ataques desactivados");
-        Check(ProgresoJuego.PadrePastaFaseUnoSuperada && !ProgresoJuego.JefeDerrotado(1),
-            "Padre Pasta conserva la victoria de su fase disponible sin inventar una segunda fase");
+        Check(ProgresoJuego.PadrePastaFaseUnoSuperada && ProgresoJuego.JefeDerrotado(1),
+            "La victoria de Padre Pasta registra el combate completo y conserva el indicador anterior");
         var pantalla = GameObject.Find("Resultados del combate");
         string[] textos = pantalla.GetComponentsInChildren<TMPro.TMP_Text>().Select(t => t.text).ToArray();
         Check(new[] { "Parrys perfectos", "1", "60", "Daño recibido", "4", "133", "Tiempo", "300",
@@ -329,7 +329,7 @@ public static class ProbarProgresoJuego
         yield return null;
         Check(SceneManager.GetActiveScene().name == "LevelSelect" && !Entradas()[1].boton.interactable,
             "La fase disponible de Padre Pasta completada tambien queda bloqueada");
-        Check(Entradas()[1].estado.text == "FASE 1 SUPERADA", "El selector conserva el estado de fase de Padre Pasta");
+        Check(Entradas()[1].estado.text == "COMPLETADO", "El selector muestra el combate de Padre Pasta completado");
         Terminar(null);
     }
 
@@ -433,11 +433,10 @@ public static class ProbarProgresoJuego
         Check(salud.VidaActual == vidaMateo, "El salto normal esquiva la nota baja");
 
         VidaJefe().RestaurarVida(VidaJefe().VidaMaxima / 2);
-        yield return Esperar(() => senalCaida.activeSelf && efectos.Find("Trayectoria del micrófono") != null,
-            "combinación de caída y ráfaga alta");
-        cuerpo.position += Vector2.right * 2.5f;
-        yield return Esperar(() => !senalCaida.activeSelf, "impacto durante la combinación");
-        Check(salud.VidaActual == vidaMateo, "La combinación deja una salida horizontal sobre el muelle");
+        yield return Esperar(() => jefe.SegundaFaseActiva && !jefe.EnTransicion, "transición de Padre Pasta");
+        yield return Esperar(() => efectos.Find("Trayectoria del micrófono") != null, "ráfaga de segunda fase");
+        Check(!senalCaida.activeSelf && !senalBorde.activeSelf,
+            "La segunda fase anuncia el disparo dirigido sin superponer la caída ni la nota del borde");
 
         pausa.Pausar();
         pausa.Reintentar();

@@ -39,7 +39,7 @@ public static class ProgresoJuego
 
     public static bool NivelCompletado(int id)
     {
-        // Padre Pasta solo tiene su primera fase disponible por ahora.
+        // También reconoce victorias guardadas cuando solo existía la primera fase.
         return JefeDerrotado(id) || (id == 1 && PadrePastaFaseUnoSuperada);
     }
 

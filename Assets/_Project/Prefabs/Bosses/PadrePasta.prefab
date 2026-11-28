@@ -1193,3 +1193,16 @@ MonoBehaviour:
   avisoBorde: 1.05
   velocidadBorde: 8
   danioBorde: 1
+  multiplicadorCadencia: 1.5
+  multiplicadorVelocidad: 1.25
+  multiplicadorAviso: 0.75
+  avisoMinimo: 0.6
+  notasSegundaFase: 4
+  ladosAbanicoSegundaFase: 2
+  duracionEnfurecimiento: 1.2
+  descansoTransicion: 0.65
+  vibracionTransicion: 0.07
+  colorSegundaFase: {r: 1, g: 0.68, b: 0.48, a: 1}
+  anchoTrayectoria: 0.055
+  opacidadTrayectoria: 0.24
+  duracionEstela: 0.09
