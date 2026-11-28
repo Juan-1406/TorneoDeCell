@@ -96,8 +96,7 @@ public class BossController : MonoBehaviour
         if (segundaFase != null && segundaFase.FueraDePrimeraFase) return false;
         if (danio <= 0 || vida.VidaActual <= 0 || vida.EsInvulnerable) return false;
 
-        if (escudo.Registrar(disparosParaEscudo, ventanaDisparos, duracionEscudo, recargaEscudo))
-            FeedbackCombate.Emitir(presentacion.Cuerpo, Color.cyan, 14, 3f);
+        escudo.Registrar(disparosParaEscudo, ventanaDisparos, duracionEscudo, recargaEscudo);
         return vida.RecibirDanio(escudo.AjustarDanio(danio, reduccionDanioEscudo));
     }
 

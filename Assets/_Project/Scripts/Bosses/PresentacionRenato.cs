@@ -32,7 +32,7 @@ public class PresentacionRenato : MonoBehaviour
     private EstadoVisual estado;
     private string animacion = "Reposo";
     private int fase, signo = 1;
-    private float escala, objetivoEscala = 1f, golpeHasta;
+    private float escala, objetivoEscala = 1f;
     private SpriteRenderer areaManotazo;
     private SpriteRenderer brazoManotazo;
     private Vector3 posicionOrientacion;
@@ -219,15 +219,7 @@ public class PresentacionRenato : MonoBehaviour
     }
     private void ReaccionarDanio()
     {
-        if (controlador != null && controlador.EscudoActivo)
-        {
-            FeedbackCombate.Emitir(puntoDisparo, Color.cyan, 3, 2f);
-            return;
-        }
-
-        golpeHasta = Time.time + 0.12f;
-        reaccion.localPosition = new Vector3(0.1f * signo, 0.04f, 0f);
-        FeedbackCombate.Emitir(puntoDisparo, new Color(1f, 0.65f, 0.45f), 4, 2f);
+        // ReaccionDanioEnemigo aplica el tinte común sin desplazar ni deformar el cuerpo.
     }
     private void Morir()
     {
@@ -236,7 +228,6 @@ public class PresentacionRenato : MonoBehaviour
         if (hitbox != null) hitbox.enabled = false;
         if (movimiento != null) movimiento.enabled = false;
         Animar("Derrota", EstadoVisual.Derrota);
-        FeedbackCombate.Emitir(puntoDisparo, new Color(1f, 0.4f, 0.25f), 16, 4f, 0.1f);
         Destroy(gameObject, 0.7f);
     }
     private void LateUpdate()
@@ -263,7 +254,7 @@ public class PresentacionRenato : MonoBehaviour
         orientacion.localScale = new Vector3(signo * escala, escala, 1f);
         reaccion.localPosition = Vector3.Lerp(reaccion.localPosition, Vector3.zero, 15f * Time.deltaTime);
         Color tono = Color.Lerp(Color.white, new Color(1f, 0.8f, 0.72f), fase * 0.2f);
-        cuerpo.color = Time.time < golpeHasta ? new Color(1f, 0.92f, 0.82f) : tono;
+        cuerpo.color = tono;
         if (!muriendo && controlador != null && controlador.EscudoActivo)
             cuerpo.color = Color.Lerp(new Color(0.2f, 0.85f, 1f), Color.white, 0.2f + 0.15f * Mathf.Sin(Time.time * 14f));
         if (muriendo)
@@ -366,6 +357,11 @@ public class PresentacionRenato : MonoBehaviour
         if (texturaAura != null) Destroy(texturaAura);
     }
     private void FixedUpdate() { if (cuerpo != null) ActualizarGeometria(); }
+    internal void SincronizarPuntoDisparo()
+    {
+        animador.Update(0f);
+        ActualizarGeometria();
+    }
     private void ActualizarGeometria()
     {
         if (poses == null || poses.Length < 9 || cuerpo.sprite == null) return;

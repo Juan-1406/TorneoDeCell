@@ -41,6 +41,7 @@ public class PauseManager : MonoBehaviour
     {
         if (saliendo || !isActiveAndEnabled || Time.timeScale == 0f) return;
 
+        FindFirstObjectByType<LevelManager>()?.ActualizarReloj();
         SesionJuego.EnPausa = true;
         Time.timeScale = 0f;
         panelPausa.SetActive(true);
@@ -50,8 +51,10 @@ public class PauseManager : MonoBehaviour
     {
         if (saliendo || !SesionJuego.EnPausa) return;
 
+        FindFirstObjectByType<LevelManager>()?.ActualizarReloj();
         SesionJuego.EnPausa = false;
         SesionJuego.SoltarEntradaDeMenu = true;
+        FindFirstObjectByType<PlayerParry>()?.IgnorarClicDeMenu();
         Time.timeScale = 1f;
         panelPausa.SetActive(false);
     }

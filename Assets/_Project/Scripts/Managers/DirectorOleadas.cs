@@ -51,6 +51,18 @@ public class DirectorOleadas : MonoBehaviour
     [SerializeField] private float alturaAparicion = -2.7f;
     [Tooltip("Cuánto más arriba que los demás aparecen los Cell Junior voladores.")]
     [SerializeField, Min(1f)] private float alturaVoladores = 4.5f;
+    [SerializeField, Tooltip("Límite superior del área de vuelo, en coordenadas del escenario.")]
+    private float techoVuelo = 4.5f;
+
+    internal Rect AreaVuelo
+    {
+        get
+        {
+            Limites(out float izquierda, out float derecha);
+            float piso = sueloArena != null ? sueloArena.bounds.max.y : alturaAparicion - 1f;
+            return Rect.MinMaxRect(izquierda, piso, derecha, Mathf.Max(piso + 2f, techoVuelo));
+        }
+    }
 
     [Header("Indicadores")]
     [SerializeField] private GameObject barraJefe;

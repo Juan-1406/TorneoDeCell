@@ -16,16 +16,17 @@ public class PresentacionEnemigoMenor : MonoBehaviour
     private SpriteRenderer energia;
     private Vector2 salida;
     private bool vinculado;
-    private VueloCellVisual vuelo;
+    private AnimacionVueloCellJunior vuelo;
     public Transform VisualEntrada => visualEntrada;
     public SpriteRenderer Imagen => imagen;
     public Animator Animador => animador;
     public int Orientacion => orientacion.localScale.x < 0f ? -1 : 1;
-    public string AnimacionActual => clipActual;
+    public string AnimacionActual => vuelo != null && vuelo.UsaFotogramas ? vuelo.EstadoActual : clipActual;
 
     public void Vincular(EnemigoMenor comportamiento, Health salud)
     {
         enemigo = comportamiento; vida = salud;
+        vuelo = GetComponent<AnimacionVueloCellJunior>();
         if (!vinculado) { vida.OnDanioRecibido += RecibirDanio; vinculado = true; }
         estadoAnterior = enemigo.EstadoActual; inicioEstado = Time.time;
         if (enemigo.Tipo == EnemigoMenor.TipoAtaque.Proyectil)
@@ -38,15 +39,12 @@ public class PresentacionEnemigoMenor : MonoBehaviour
             energia.enabled = false;
         }
         Reproducir("Reposo");
-        if (enemigo.Tipo == EnemigoMenor.TipoAtaque.Volador)
-            vuelo = new VueloCellVisual(imagen);
     }
 
     private void RecibirDanio()
     {
         if (vida.VidaActual <= 0) return;
         danioHasta = Time.time + 0.14f;
-        if (!AnunciaCarga) Reproducir("Danio", true);
     }
 
     private bool AnunciaCarga => enemigo.EstadoActual == EnemigoMenor.EstadoEnemigo.Amago ||
@@ -62,6 +60,7 @@ public class PresentacionEnemigoMenor : MonoBehaviour
 
     private void Reproducir(string nombre, bool reiniciar = false)
     {
+        if (vuelo != null && vuelo.UsaFotogramas) return;
         if (!reiniciar && clipActual == nombre) return;
         clipActual = nombre;
         animador.Play(nombre, 0, 0f);
@@ -78,6 +77,8 @@ public class PresentacionEnemigoMenor : MonoBehaviour
             sentido = enemigo.SentidoCarga;
         else if (estado == EnemigoMenor.EstadoEnemigo.PreparandoRafaga || estado == EnemigoMenor.EstadoEnemigo.Disparando)
             sentido = enemigo.PuntoApuntado.x - transform.position.x;
+        else if (enemigo.Tipo == EnemigoMenor.TipoAtaque.Volador && Mathf.Abs(enemigo.VelocidadHorizontal) > .25f)
+            sentido = enemigo.VelocidadHorizontal;
         else if (enemigo.ObjetivoVisual != null) sentido = enemigo.ObjetivoVisual.position.x - transform.position.x;
         if (Mathf.Abs(sentido) > 0.01f)
             orientacion.localScale = new Vector3(Mathf.Sign(sentido), 1f, 1f);
@@ -95,14 +96,12 @@ public class PresentacionEnemigoMenor : MonoBehaviour
             case EnemigoMenor.EstadoEnemigo.Reposicion:
                 nombre = tirador && Time.time - inicioEstado < 0.2f ? "Recuperar" : "Desplazar"; break;
             case EnemigoMenor.EstadoEnemigo.Buscando:
-                nombre = vuelo == null && Mathf.Abs(enemigo.VelocidadHorizontal) > 0.2f ? "Desplazar" : "Reposo"; break;
+                nombre = enemigo.Tipo == EnemigoMenor.TipoAtaque.Volador ? "Reposo" :
+                    Mathf.Abs(enemigo.VelocidadHorizontal) > 0.2f ? "Desplazar" : "Reposo"; break;
         }
-        if (Time.time < danioHasta && !AnunciaCarga) nombre = "Danio";
-        else if (tirador && Time.time < pulsoHasta) nombre = "Disparar";
+        if (tirador && Time.time < pulsoHasta) nombre = "Disparar";
         Reproducir(nombre);
-        imagen.color = Time.time < danioHasta ? new Color(1f, 0.8f, 0.8f) : Color.white;
-        if (vuelo != null && !enemigo.Entrando)
-            vuelo.Animar(enemigo.VelocidadVisual, Orientacion, estado == EnemigoMenor.EstadoEnemigo.Carga);
+        imagen.color = Color.white;
         if (energia != null)
         {
             bool preparando = estado == EnemigoMenor.EstadoEnemigo.PreparandoRafaga;
@@ -120,16 +119,18 @@ public class PresentacionEnemigoMenor : MonoBehaviour
 
     public void MostrarDerrota()
     {
+        GetComponent<AnimacionVueloCellJunior>()?.RestaurarSprite();
         if (energia != null) energia.enabled = false;
         // Copia estrictamente gráfica: la baja, el loot y el cupo de oleada se resuelven de inmediato.
         GameObject salidaVisual = Instantiate(visualEntrada.gameObject, visualEntrada.position, visualEntrada.rotation);
+        Transform mallaVuelo = salidaVisual.transform.Find("Orientacion/Modelo/Malla de vuelo");
+        if (mallaVuelo != null) Destroy(mallaVuelo.gameObject);
         salidaVisual.name = "Derrota visual Cell Junior";
         salidaVisual.AddComponent<RetirarVisualEnemigo>().Preparar();
     }
 
     private void OnDestroy()
     {
-        vuelo?.Destruir();
         if (vida != null && vinculado) vida.OnDanioRecibido -= RecibirDanio;
     }
 }

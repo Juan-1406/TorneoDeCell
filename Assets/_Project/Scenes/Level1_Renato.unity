@@ -3411,7 +3411,7 @@ MonoBehaviour:
     - prefab: {fileID: 1402504173368668322, guid: 9dd00f3f338d04c4889670fcfa9915ee, type: 3}
       recompensa: {fileID: 3132039916405866104, guid: 5b344fee07e6cb842a0c9e63282ef1a4, type: 3}
       probabilidadRecompensa: 1
-    - prefab: {fileID: 2827110738937465021, guid: 80df72bd1b344c438203fe1758ac5a11, type: 3}
+    - prefab: {fileID: 6612319898798134389, guid: 7d17589044fb9964b961e346b87f4421, type: 3}
       recompensa: {fileID: 0}
       probabilidadRecompensa: 0
     maximoSimultaneos: 3
@@ -4097,11 +4097,11 @@ MonoBehaviour:
   idJefe: 0
   poseVictoriaMateo: {fileID: 725330007, guid: 8a31fbd1a1284ec9a8d04152baf26944, type: 3}
   puntuacion:
-    puntosMaximosParry: 300
+    pesoParry: 40
+    pesoDanio: 35
+    pesoTiempo: 25
     parrysParaMaximo: 8
-    puntosMaximosDanio: 400
     danioParaCero: 6
-    puntosMaximosTiempo: 300
     tiempoObjetivo: 180
     tiempoParaCero: 360
     minimoS: 90

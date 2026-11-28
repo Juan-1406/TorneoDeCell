@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f81a7e2a14dbd184ea3a6c1f59d2a517, type: 3}
+  m_Name: AnimacionesCombate
+  m_EditorClassIdentifier: Assembly-CSharp::RecursosAnimacionesCombate
+  mateo: {fileID: 9100000, guid: b7c0f8e775cd5394ab22eb1a3245a41d, type: 2}
+  parry: {fileID: 9100000, guid: 4d03176f31de4054586bdd543a59cc45, type: 2}
+  cellRojo: {fileID: 9100000, guid: e0d0dabddacc28048aa69a6c2c8ad118, type: 2}
+  cellMorado: {fileID: 9100000, guid: a4e1e63f077e1cc4992c1a5e12fa3497, type: 2}

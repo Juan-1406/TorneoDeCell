@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("Movimiento")]
     [SerializeField] private float velocidad = 6f;
+    [SerializeField, Range(.2f, .8f)] private float velocidadAgachado = .45f;
 
     [Header("Salto")]
     [SerializeField] private float fuerzaSalto = 10f;
@@ -60,6 +61,7 @@ public class PlayerMovement : MonoBehaviour
     internal bool Agachado { get; private set; }
     internal bool EnSueloVisual => enSuelo && rb.linearVelocity.y >= -0.05f && rb.linearVelocity.y <= 0.2f;
     internal float InstanteSalto { get; private set; } = float.NegativeInfinity;
+    internal float InstanteDobleSalto { get; private set; } = float.NegativeInfinity;
     public Vector2 DireccionDisparo { get; private set; } = Vector2.right;
     internal Vector2 DireccionParry => apuntado;
 
@@ -150,6 +152,7 @@ public class PlayerMovement : MonoBehaviour
         {
             saltosAereosRestantes--;
             fuerza = fuerzaSalto * multiplicadorSaltoAereo;
+            InstanteDobleSalto = Time.time;
         }
         else return;
 
@@ -180,7 +183,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        rb.linearVelocity = new Vector2(Agachado ? 0f : inputHorizontal * velocidad, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(inputHorizontal * velocidad * (Agachado ? velocidadAgachado : 1f), rb.linearVelocity.y);
     }
 
     public void RecibirEmpuje(Vector2 impulso)

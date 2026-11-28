@@ -25,10 +25,19 @@ public static class ProbarMandoEsquivas
     private static PadrePasta padre;
     private static readonly string[] Claves = { "jefe_derrotado_0", "jefe_derrotado_1", "jefe_derrotado_2", "jefe_derrotado_3", "padre_pasta_fase_1_superada", "record_nivel_Level1_Renato", "record_nivel_Level2_PadrePasta" };
     private static bool soloCombate;
+    private static bool soloMenus;
     public static void Run() { soloCombate=false; Ejecutar("Logs/MandoEsquivas", Recorrido); }
     public static void RunCombate() { soloCombate=true; Ejecutar("Logs/MandoCombate", Recorrido); }
     public static void RunPresion() => Ejecutar("Logs/PresionPadre", SoloPresion);
     public static void RunTeclado() => Ejecutar("Logs/MandoTeclado", Teclado);
+    public static void RunMenus() => Ejecutar("Logs/MandoMenus", RecorridoMenus);
+    private static IEnumerator RecorridoMenus()
+    {
+        soloMenus = true;
+        soloCombate = false;
+        try { yield return Recorrido(); }
+        finally { soloMenus = false; }
+    }
     private static IEnumerator Teclado()
     {
         mando=Gamepad.all.Last(g=>!g.native); AislarEntradas();
@@ -112,9 +121,12 @@ public static class ProbarMandoEsquivas
         {
             foreach (string clave in Claves.Take(5)) PlayerPrefs.SetInt(clave, 0);
             if (!soloCombate) yield return Menus();
-            yield return Geometria("Level1_Renato");
-            yield return Geometria("Level2_PadrePasta");
-            yield return PresionSegundaFase();
+            if (!soloMenus)
+            {
+                yield return Geometria("Level1_Renato");
+                yield return Geometria("Level2_PadrePasta");
+                yield return PresionSegundaFase();
+            }
         }
         finally
         {

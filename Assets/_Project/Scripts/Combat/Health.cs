@@ -24,6 +24,10 @@ public class Health : MonoBehaviour
     private void Awake()
     {
         VidaActual = vidaMaxima;
+        if (!CompareTag("Player") && (CompareTag("Boss") || GetComponent<EnemigoMenor>() != null ||
+            GetComponent<BossController>() != null || GetComponent<PadrePasta>() != null ||
+            gameObject.layer == LayerMask.NameToLayer("Enemy")) && GetComponent<ReaccionDanioEnemigo>() == null)
+            gameObject.AddComponent<ReaccionDanioEnemigo>();
     }
 
     private void Start()

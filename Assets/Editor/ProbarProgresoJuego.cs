@@ -57,7 +57,7 @@ public static class ProbarProgresoJuego
         File.WriteAllText(Respaldo, JsonUtility.ToJson(copia, true));
         ProgresoJuego.Borrar();
         PlayerPrefs.DeleteKey(RecordRenato);
-        PlayerPrefs.SetInt(RecordPadrePasta, 600);
+        PlayerPrefs.SetInt(RecordPadrePasta, 5000);
         PlayerPrefs.SetInt(AjusteAjeno, 73);
         PlayerPrefs.Save();
         Iniciar(false);
@@ -242,7 +242,7 @@ public static class ProbarProgresoJuego
         Check(ProgresoJuego.JefeDerrotado(0), "La muerte definitiva del jefe guarda la victoria inmediatamente");
         Check(GameObject.Find("Resultados del combate") != null, "La victoria de Renato muestra el marcador");
         int puntosRenato = PlayerPrefs.GetInt(RecordRenato);
-        Check(puntosRenato > 0 && PlayerPrefs.GetInt(RecordPadrePasta) == 600,
+        Check(puntosRenato > 0 && PlayerPrefs.GetInt(RecordPadrePasta) == 5000,
             "Renato registra su puntaje sin modificar el récord de Padre Pasta");
         CapturarInterfaz("Resultados");
         Gestor().VolverASeleccion();
@@ -303,9 +303,9 @@ public static class ProbarProgresoJuego
             "La victoria de Padre Pasta registra el combate completo y conserva el indicador anterior");
         var pantalla = GameObject.Find("Resultados del combate");
         string[] textos = pantalla.GetComponentsInChildren<TMPro.TMP_Text>().Select(t => t.text).ToArray();
-        Check(new[] { "Parrys perfectos", "1", "60", "Daño recibido", "4", "133", "Tiempo", "300",
-                "Puntuación final", "493", "Récord personal", "600", "Clasificación", "D" }.All(textos.Contains) &&
-            PlayerPrefs.GetInt(RecordPadrePasta) == 600,
+        Check(new[] { "Parrys perfectos", "1", "800", "Daño recibido", "4", 1167.ToString("N0"), "Tiempo", 2500.ToString("N0"),
+                "Puntuación final", 4467.ToString("N0"), "Récord personal", 5000.ToString("N0"), "Clasificación", "D" }.All(textos.Contains) &&
+            PlayerPrefs.GetInt(RecordPadrePasta) == 5000,
             "El marcador desglosa la partida y conserva un récord superior al puntaje actual");
         float tiempoFinal = SegundosDePartida();
         yield return new WaitForSecondsRealtime(.1f);
@@ -322,7 +322,7 @@ public static class ProbarProgresoJuego
         jefe = VidaJefe();
         jefe.Invulnerable = false;
         jefe.RecibirDanio(jefe.VidaMaxima);
-        Check(PlayerPrefs.GetInt(RecordPadrePasta) == 700 && PlayerPrefs.GetInt(RecordRenato) == puntosRenato,
+        Check(PlayerPrefs.GetInt(RecordPadrePasta) == 6000 && PlayerPrefs.GetInt(RecordRenato) == puntosRenato,
             "La revancha parte sin parrys ni daño acumulados y reemplaza solo el récord que supera");
         Gestor().VolverASeleccion();
         yield return null;
@@ -393,6 +393,9 @@ public static class ProbarProgresoJuego
         yield return new WaitForFixedUpdate();
         int vidaInicial = VidaJefe().VidaActual;
         var disparar = typeof(PlayerShooting).GetMethod("Disparar", Privado);
+        // El test invoca el disparo directamente: fija también su apuntado, independiente del mouse del editor.
+        typeof(PlayerMovement).GetProperty("DireccionDisparo").SetValue(movimiento, Vector2.right);
+        typeof(PlayerMovement).GetField("direccionMirada", Privado).SetValue(movimiento, 1f);
         disparar.Invoke(disparos, null);
         yield return new WaitForSeconds(0.35f);
         Check(VidaJefe().VidaActual < vidaInicial, "Mateo alcanza al jefe con el disparo horizontal desde el muelle");
@@ -400,6 +403,8 @@ public static class ProbarProgresoJuego
         typeof(PlayerMovement).GetMethod("Saltar", Privado).Invoke(movimiento, null);
         yield return new WaitForFixedUpdate();
         Check(cuerpo.linearVelocity.y > 0f, "Mateo puede saltar desde la superficie del muelle");
+        typeof(PlayerMovement).GetProperty("DireccionDisparo").SetValue(movimiento, Vector2.right);
+        typeof(PlayerMovement).GetField("direccionMirada", Privado).SetValue(movimiento, 1f);
         disparar.Invoke(disparos, null);
         yield return new WaitForSeconds(0.36f);
         Check(VidaJefe().VidaActual < vidaInicial, "Mateo puede acertar mientras está saltando");
@@ -421,22 +426,27 @@ public static class ProbarProgresoJuego
         cuerpo.position += Vector2.left * 2.5f;
         yield return Esperar(() => !senalCaida.activeSelf, "impacto del parlante");
         Check(salud.VidaActual == vidaMateo, "Salir de la columna evita el impacto");
-        yield return Esperar(() => senalBorde.activeSelf, "aviso del borde");
-        Check(!senalCaida.activeSelf, "El parlante del borde anuncia la nota baja por separado");
-        // Entra justo después del lanzamiento, para cruzar la nota cerca del
-        // ápice del salto real de Mateo.
-        cuerpo.position = new Vector2(-7f, -3.14f);
-        yield return new WaitForFixedUpdate();
-        yield return Esperar(() => !senalBorde.activeSelf, "salida de la nota baja");
+        // La caída también lanza ondas bajas. Se saltan antes de esperar el siguiente aviso.
         typeof(PlayerMovement).GetMethod("Saltar", Privado).Invoke(movimiento, null);
+        yield return Esperar(() => senalBorde.activeSelf, "aviso del borde");
+        Check(salud.VidaActual == vidaMateo, "Saltar la onda deja una salida segura antes del ataque del borde");
+        Check(!senalCaida.activeSelf, "El parlante del borde anuncia la nota baja por separado");
+        // Junto al parlante, se responde al aviso antes de que nazca la nota.
+        // Usa suelo libre, sin teletransportar el cuerpo dentro de la plataforma recuperada.
+        cuerpo.position = new Vector2(-8f, -3.14f);
+        yield return new WaitForFixedUpdate();
+        float avisoBajo = (float)typeof(PadrePasta).GetField("avisoBorde", Privado).GetValue(jefe);
+        yield return new WaitForSeconds(Mathf.Max(.1f, avisoBajo - .22f));
+        typeof(PlayerMovement).GetMethod("Saltar", Privado).Invoke(movimiento, null);
+        Check(cuerpo.linearVelocity.y > 0f, "Mateo responde al aviso de la nota baja con un salto real");
+        yield return Esperar(() => !senalBorde.activeSelf, "salida de la nota baja");
         yield return new WaitForSeconds(0.5f);
-        Check(salud.VidaActual == vidaMateo, "El salto normal esquiva la nota baja");
+        Check(salud.VidaActual == vidaMateo, "El salto normal anticipado esquiva la nota baja junto al parlante");
 
         VidaJefe().RestaurarVida(VidaJefe().VidaMaxima / 2);
-        yield return Esperar(() => jefe.SegundaFaseActiva && !jefe.EnTransicion, "transición de Padre Pasta");
-        yield return Esperar(() => efectos.Find("Trayectoria del micrófono") != null, "ráfaga de segunda fase");
-        Check(!senalCaida.activeSelf && !senalBorde.activeSelf,
-            "La segunda fase anuncia el disparo dirigido sin superponer la caída ni la nota del borde");
+        yield return new WaitForSeconds(.2f);
+        Check(!jefe.SegundaFaseActiva && !jefe.EnTransicion,
+            "Padre Pasta conserva la primera fase al cruzar el 50% de vida");
 
         pausa.Pausar();
         pausa.Reintentar();
@@ -524,7 +534,7 @@ public static class ProbarProgresoJuego
         yield return null;
         Check(ProgresoJuego.JefeDerrotado(0) && ProgresoJuego.PadrePastaFaseUnoSuperada,
             "Las victorias de ambos niveles sobreviven al cierre y reapertura de Unity");
-        Check(PlayerPrefs.GetInt(RecordRenato) > 0 && PlayerPrefs.GetInt(RecordPadrePasta) == 700,
+        Check(PlayerPrefs.GetInt(RecordRenato) > 0 && PlayerPrefs.GetInt(RecordPadrePasta) == 6000,
             "Los dos récords sobreviven al cierre y reapertura de Unity");
         Check(!Entradas()[0].boton.interactable && !Entradas()[1].boton.interactable,
             "Al abrir el juego de nuevo ambos niveles siguen bloqueados");
