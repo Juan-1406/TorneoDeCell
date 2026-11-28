@@ -27,7 +27,7 @@ public sealed class PadrePasta : MonoBehaviour
     [SerializeField] private Vector2 limitesMuelle = new Vector2(-9.75f, 4.65f);
     [SerializeField] private float alturaMuelle = -4.15f;
     [SerializeField, Range(0.1f, 0.9f)] private float umbralContratiempo = 0.5f;
-    [SerializeField, Min(0.25f)] private float descanso = 1.1f, descansoFinal = 0.7f;
+    [SerializeField, Min(0.15f)] private float descanso = .38f, descansoFinal = .25f;
 
     [Header("Micrófono")]
     [SerializeField, Min(0.6f)] private float avisoMicrofono = 0.9f;
@@ -74,6 +74,7 @@ public sealed class PadrePasta : MonoBehaviour
 
     public bool SegundaFaseActiva { get; private set; }
     public bool EnTransicion { get; private set; }
+    internal event System.Action<string> AvisoPatron;
     private SpriteRenderer aura;
     private SpriteRenderer brilloMicrofono;
     private float destelloHasta;
@@ -232,6 +233,7 @@ public sealed class PadrePasta : MonoBehaviour
 
     private void OnDisable()
     {
+        AvisoPatron?.Invoke("");
         vida.OnDanioRecibido -= Reaccionar;
         StopAllCoroutines();
         EnTransicion = false;
@@ -263,39 +265,32 @@ public sealed class PadrePasta : MonoBehaviour
 
     private IEnumerator Combate()
     {
-        if (!SegundaFaseActiva) yield return new WaitForSeconds(1.2f);
+        if (!SegundaFaseActiva) yield return new WaitForSeconds(.85f);
         while (vida.VidaActual > 0)
         {
-            if (!SegundaFaseActiva)
-            {
-                yield return PresentarPatrones();
-                continue;
-            }
-
-            // Cada patrón termina su recorrido antes del siguiente aviso.
-            // Evita encerrar al jugador entre el parlante y una ráfaga dirigida.
-            yield return RafagaMicrofono(alta: true);
-            yield return new WaitForSeconds(descansoFinal);
-            yield return RafagaMicrofono(alta: true);
-            yield return new WaitForSeconds(descansoFinal);
+            yield return RafagaMicrofono(SegundaFaseActiva);
+            yield return PrepararSiguiente(Advertencia(avisoBorde));
+            yield return NotaHorizontal(alternarNotaAlta);
+            yield return PrepararSiguiente(Advertencia(avisoCaida));
             pose = avisoVertical;
             yield return CaidaParlante();
-            yield return new WaitForSeconds((limitesMuelle.y - limitesMuelle.x + 1f) / Rapidez(velocidadOndas) + descansoFinal);
-            yield return NotaDelBorde();
-            yield return new WaitForSeconds(descansoFinal);
+            pose = reposo;
+            yield return PrepararSiguiente(Advertencia(avisoBorde));
+            yield return NotaHorizontal(false);
+            yield return PrepararSiguiente(Advertencia(avisoMicrofono));
         }
     }
 
-    private IEnumerator PresentarPatrones()
+    private IEnumerator PrepararSiguiente(float avisoSiguiente)
     {
-        yield return RafagaMicrofono(alta: false);
-        yield return new WaitForSeconds(descanso);
-        pose = avisoVertical;
-        yield return CaidaParlante();
-        pose = reposo;
-        yield return new WaitForSeconds(descanso);
-        yield return NotaDelBorde();
-        yield return new WaitForSeconds(descanso);
+        float restante = 0f;
+        foreach (Bullet bala in Bullet.Activas)
+            if (bala != null && bala.gameObject.layer == LayerMask.NameToLayer("EnemyBullet") &&
+                bala.transform.IsChildOf(efectos)) restante = Mathf.Max(restante, bala.SegundosRestantes);
+        // El siguiente aviso ocupa parte del viaje anterior. Su disparo llega después de despejarse
+        // la arena, con 0,12 s de separación: nunca exige saltar y agacharse simultáneamente.
+        yield return new WaitForSeconds(Mathf.Max(SegundaFaseActiva ? descansoFinal : descanso,
+            restante - avisoSiguiente + .12f));
     }
 
     // La primera fase alterna ráfagas celestes y abanicos de tres notas.
@@ -316,6 +311,8 @@ public sealed class PadrePasta : MonoBehaviour
             rumbos[i] = Rotar(rumbo, (i - lados) * aperturaAbanico);
 
         pose = carga;
+        AvisoPatron?.Invoke(abanico ? "<b>MUÉVETE · ABANICO</b>\nBusca un hueco entre las trayectorias." :
+            "<b>MUÉVETE O SALTA</b>\nLa ráfaga apunta a tu posición anterior.");
         GameObject aviso = new GameObject("Trayectoria del micrófono");
         aviso.transform.SetParent(efectos, false);
         foreach (Vector2 r in rumbos)
@@ -358,7 +355,7 @@ public sealed class PadrePasta : MonoBehaviour
         }
 
         pose = reposo;
-        yield return new WaitForSeconds(duracion);
+        AvisoPatron?.Invoke("");
     }
 
     // Distancia que recorre una nota hasta salir por la izquierda del muelle o tocar el suelo.
@@ -395,6 +392,7 @@ public sealed class PadrePasta : MonoBehaviour
 
     private IEnumerator CaidaParlante()
     {
+        AvisoPatron?.Invoke("<b>MUÉVETE · CAÍDA</b>\nDespués, salta las ondas del suelo.");
         float x = Mathf.Clamp(cuerpoJugador.bounds.center.x, limitesMuelle.x + 1.1f, limitesMuelle.y - 1.1f);
         Vector3 origen = new Vector3(x, 3.22f, 0f);
         Transform soporte = parlanteVertical.transform;
@@ -454,7 +452,7 @@ public sealed class PadrePasta : MonoBehaviour
             if (viaje < 0.05f) continue;
             Bullet onda = Lanzar(notaNaranja, origen, new Vector2(lado, 0f), Rapidez(velocidadOndas), danioCaida, viaje);
             onda.PermiteParry = false;
-            onda.transform.localScale = Vector3.one * escalaOndas;
+            FranjaEsquiva.AjustarProyectil(onda, .19f * escalaOndas);
             onda.GetComponent<SpriteRenderer>().flipX = lado > 0f;
         }
     }
@@ -469,52 +467,50 @@ public sealed class PadrePasta : MonoBehaviour
 
     private IEnumerator NotaDelBorde()
     {
-        pose = avisoHorizontal;
         // Primero baja (se salta) y la siguiente alta (se esquiva agachado), y así sucesivamente.
         bool alta = alternarNotaAlta && notasDelBorde++ % 2 == 1;
-        Vector2 origen = new Vector2(limitesMuelle.x + 0.85f, alta ? AlturaNotaAlta() : alturaMuelle + 0.36f);
+        yield return NotaHorizontal(alta);
+    }
+
+    private IEnumerator NotaHorizontal(bool alta)
+    {
+        pose = avisoHorizontal;
+        AvisoPatron?.Invoke(alta ? "<b>AGÁCHATE</b>\nLa nota alta pasa sobre tu cabeza." : "<b>SALTA O MUÉVETE</b>\nLa nota baja recorre el muelle.");
+        // Si Mateo está junto al parlante, usa el borde opuesto: nunca aparece dentro de su hitbox
+        // ni lo alcanza al aterrizar antes de que pueda agacharse después de una ráfaga.
+        bool desdeDerecha = Mathf.Abs(jugador.transform.position.x - (limitesMuelle.x + .85f)) < 2.5f;
+        Vector2 rumbo = desdeDerecha ? Vector2.left : Vector2.right;
+        Vector2 origen = new Vector2(desdeDerecha ? limitesMuelle.y - .85f : limitesMuelle.x + .85f,
+            alta ? AlturaNotaAlta() : alturaMuelle + .36f);
+        parlanteHorizontal.transform.position = new Vector2(desdeDerecha ? limitesMuelle.y - .43f : limitesMuelle.x + .43f, alturaMuelle);
+        parlanteHorizontal.flipX = desdeDerecha;
         senalesHorizontales.transform.position = origen;
         MostrarAviso(senalesHorizontales, parlanteHorizontal, true);
         GameObject aviso = new GameObject("Trayectoria del borde");
         aviso.transform.SetParent(efectos, false);
-        DibujarFlechas(aviso.transform, origen, Vector2.right, limitesMuelle.y - origen.x + .5f, false);
+        float recorrido = desdeDerecha ? origen.x - limitesMuelle.x + .5f : limitesMuelle.y - origen.x + .5f;
+        DibujarFlechas(aviso.transform, origen, rumbo, recorrido, false);
         yield return new WaitForSeconds(Advertencia(avisoBorde));
         aviso.SetActive(false);
         Destroy(aviso);
 
         MostrarAviso(senalesHorizontales, parlanteHorizontal, false);
         pose = disparo;
-        float viaje = (limitesMuelle.y - origen.x + 0.5f) / Rapidez(velocidadBorde);
-        Bullet nota = Lanzar(notaNaranja, origen, Vector2.right, Rapidez(velocidadBorde), danioBorde, viaje);
+        float viaje = recorrido / Rapidez(velocidadBorde);
+        Bullet nota = Lanzar(notaNaranja, origen, rumbo, Rapidez(velocidadBorde), danioBorde, viaje);
         nota.PermiteParry = false;
-        nota.transform.localScale = Vector3.one * (alta ? EscalaNotaAlta(nota) : 1.25f);
-        nota.GetComponent<SpriteRenderer>().flipX = true;
+        FranjaEsquiva.AjustarProyectil(nota, alta ? FranjaEsquiva.RadioAlto(movimientoJugador) : .22f);
+        nota.GetComponent<SpriteRenderer>().flipX = !desdeDerecha;
         FeedbackCombate.Emitir(parlanteHorizontal, new Color32(255, 174, 74, 255), 4);
         yield return new WaitForSeconds(0.25f);
         pose = reposo;
-        yield return new WaitForSeconds(Mathf.Max(0f, viaje - 0.25f));
-    }
-
-    // Altura de pie de Mateo, aunque en este momento esté agachado.
-    private float AlturaDePie()
-    {
-        float alto = cuerpoJugador.bounds.size.y;
-        return movimientoJugador != null && movimientoJugador.Agachado ? alto / PlayerMovement.AlturaAgachado : alto;
+        AvisoPatron?.Invoke("");
     }
 
     // Entre la cabeza de Mateo agachado y la cabeza de Mateo de pie.
     private float AlturaNotaAlta()
     {
-        float alto = AlturaDePie();
-        return alturaMuelle + alto * (PlayerMovement.AlturaAgachado + 1f) * 0.5f;
-    }
-
-    // La nota alta se achica si hace falta para que pase sobre Mateo agachado sin rozarlo.
-    private float EscalaNotaAlta(Bullet nota)
-    {
-        if (!nota.TryGetComponent(out CircleCollider2D circulo) || circulo.radius <= 0f) return 1f;
-        float radioMaximo = AlturaDePie() * (1f - PlayerMovement.AlturaAgachado) * 0.35f;
-        return Mathf.Min(1.25f, radioMaximo / circulo.radius);
+        return FranjaEsquiva.AlturaAlta(alturaMuelle, movimientoJugador);
     }
 
     private static void MostrarAviso(GameObject senales, SpriteRenderer parlante, bool activo)
@@ -527,6 +523,7 @@ public sealed class PadrePasta : MonoBehaviour
     {
         Bullet proyectil = Instantiate(notaPrefab, origen, Quaternion.identity, efectos);
         proyectil.DispararNota(nota, direccion, rapidez, impacto, duracion);
+        FranjaEsquiva.AjustarProyectil(proyectil, .19f);
         if (((Vector2)bocaMicrofono.position - origen).sqrMagnitude < .01f) destelloHasta = Time.time + .1f;
         proyectil.gameObject.AddComponent<VisualNotaPadrePasta>().Configurar(materialLineas, duracionEstela);
         return proyectil;

@@ -9,6 +9,11 @@ public static class SesionJuego
 
     private static string escenaJefePendiente;
     private static int vidaJefePendiente = -1;
+    // Sólo vive en esta partida; nunca se escribe en el progreso permanente.
+    private static string escenaPuntoControlRenato;
+    internal static bool TienePuntoControlRenato(string escena) => escenaPuntoControlRenato == escena;
+    internal static void ActivarPuntoControlRenato(string escena) => escenaPuntoControlRenato = escena;
+    internal static void LimpiarPuntoControlRenato() => escenaPuntoControlRenato = null;
     private static string escenaOleadasPendiente;
     private static int siguienteOleada;
     private static string escenaEstadisticasPendientes;
@@ -81,6 +86,7 @@ public static class SesionJuego
         VidasExtra = VidasIniciales;
         EnPausa = false;
         LimpiarVidaJefe();
+        LimpiarPuntoControlRenato();
         LimpiarProgresoOleadas();
         GuardarEstadisticas(null, null);
     }

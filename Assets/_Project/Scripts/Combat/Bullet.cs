@@ -22,6 +22,7 @@ public class Bullet : MonoBehaviour
     private ProyectilRenato proyectilRenato;
     private bool notaMusical;
     internal bool EsProyectilRenato => proyectilRenato != null;
+    internal float SegundosRestantes => Mathf.Max(0f, expira - Time.time);
     private static readonly HashSet<Bullet> activas = new HashSet<Bullet>();
     public static IEnumerable<Bullet> Activas => activas;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

@@ -13,6 +13,9 @@ public class PlayerParry : MonoBehaviour
     internal event Action ProyectilDevuelto;
     private float inicioParry;
     private bool premioNotificado;
+    private SpriteRenderer imagenEscudo;
+    private Vector3 escalaEscudo;
+    private Quaternion rotacionEscudo;
 
     private bool parryActivo;
     internal bool EscudoActivo => parryActivo;
@@ -20,7 +23,18 @@ public class PlayerParry : MonoBehaviour
 
     private void Awake()
     {
-        if (escudo != null) escudo.SetActive(false);
+        if (escudo != null)
+        {
+            imagenEscudo = escudo.GetComponent<SpriteRenderer>();
+            escalaEscudo = escudo.transform.localScale;
+            rotacionEscudo = escudo.transform.localRotation;
+            if (imagenEscudo != null)
+            {
+                imagenEscudo.sprite = FeedbackCombate.BurbujaParry;
+                imagenEscudo.color = Color.white;
+            }
+            escudo.SetActive(false);
+        }
     }
 
     private void OnDisable()
@@ -34,7 +48,7 @@ public class PlayerParry : MonoBehaviour
     {
         if (SesionJuego.EnPausa) return;
         // El parry usa el clic derecho: se ignora el clic con el que se cerró el menú de pausa.
-        if (!SesionJuego.SoltarEntradaDeMenu && Input.GetButtonDown("Fire2") && Time.time >= siguienteParry)
+        if (!SesionJuego.SoltarEntradaDeMenu && EntradaJugador.Pulsada("Parry") && Time.time >= siguienteParry)
         {
             StartCoroutine(Parry());
         }
@@ -54,15 +68,33 @@ public class PlayerParry : MonoBehaviour
         parryActivo = false;
     }
 
+    private void LateUpdate()
+    {
+        if (!parryActivo || escudo == null || SesionJuego.EnPausa || Time.timeScale == 0f) return;
+        float t = Mathf.Clamp01((Time.time - inicioParry) / Mathf.Max(.001f, ventanaParry));
+        escudo.transform.localScale = escalaEscudo * Mathf.Lerp(.9f, 1.04f, Mathf.Sin(t * Mathf.PI * .5f));
+        escudo.transform.localRotation = rotacionEscudo * Quaternion.Euler(0f, 0f, Mathf.Lerp(-6f, 6f, t));
+        if (imagenEscudo != null) imagenEscudo.color = new Color(1f, 1f, 1f, 1f - .3f * t);
+    }
+
     public bool IntentarParry(Bullet bala)
     {
         if (!isActiveAndEnabled || !parryActivo || SesionJuego.EnPausa || Time.timeScale == 0f ||
             bala == null || !bala.EsReflejable) return false;
 
         Vector2 direccion = Vector2.zero;
-        if (bala.EsProyectilRenato && Camera.main != null)
-            direccion = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition) - (Vector2)bala.transform.position;
+        if (bala.EsProyectilRenato)
+        {
+            if (EntradaJugador.UsaMando && TryGetComponent(out PlayerMovement movimiento))
+                direccion = movimiento.DireccionParry;
+            else if (Camera.main != null)
+                direccion = (Vector2)Camera.main.ScreenToWorldPoint(EntradaJugador.Puntero) - (Vector2)bala.transform.position;
+        }
+        Vector2 contacto = bala.TryGetComponent(out Collider2D colision)
+            ? colision.ClosestPoint(transform.position) : (Vector2)bala.transform.position;
+        bool perfecto = Time.time - inicioParry <= Mathf.Min(ventanaPerfecta, ventanaParry);
         bala.Reflejar(direccion);
+        FeedbackCombate.ParryExitoso(this, contacto, perfecto);
         ProyectilDevuelto?.Invoke();
         if (!premioNotificado && Time.time - inicioParry <= Mathf.Min(ventanaPerfecta, ventanaParry))
         {

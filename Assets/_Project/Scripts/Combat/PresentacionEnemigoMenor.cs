@@ -16,6 +16,7 @@ public class PresentacionEnemigoMenor : MonoBehaviour
     private SpriteRenderer energia;
     private Vector2 salida;
     private bool vinculado;
+    private VueloCellVisual vuelo;
     public Transform VisualEntrada => visualEntrada;
     public SpriteRenderer Imagen => imagen;
     public Animator Animador => animador;
@@ -37,6 +38,8 @@ public class PresentacionEnemigoMenor : MonoBehaviour
             energia.enabled = false;
         }
         Reproducir("Reposo");
+        if (enemigo.Tipo == EnemigoMenor.TipoAtaque.Volador)
+            vuelo = new VueloCellVisual(imagen);
     }
 
     private void RecibirDanio()
@@ -92,12 +95,14 @@ public class PresentacionEnemigoMenor : MonoBehaviour
             case EnemigoMenor.EstadoEnemigo.Reposicion:
                 nombre = tirador && Time.time - inicioEstado < 0.2f ? "Recuperar" : "Desplazar"; break;
             case EnemigoMenor.EstadoEnemigo.Buscando:
-                nombre = Mathf.Abs(enemigo.VelocidadHorizontal) > 0.2f ? "Desplazar" : "Reposo"; break;
+                nombre = vuelo == null && Mathf.Abs(enemigo.VelocidadHorizontal) > 0.2f ? "Desplazar" : "Reposo"; break;
         }
         if (Time.time < danioHasta && !AnunciaCarga) nombre = "Danio";
         else if (tirador && Time.time < pulsoHasta) nombre = "Disparar";
         Reproducir(nombre);
         imagen.color = Time.time < danioHasta ? new Color(1f, 0.8f, 0.8f) : Color.white;
+        if (vuelo != null && !enemigo.Entrando)
+            vuelo.Animar(enemigo.VelocidadVisual, Orientacion, estado == EnemigoMenor.EstadoEnemigo.Carga);
         if (energia != null)
         {
             bool preparando = estado == EnemigoMenor.EstadoEnemigo.PreparandoRafaga;
@@ -124,6 +129,7 @@ public class PresentacionEnemigoMenor : MonoBehaviour
 
     private void OnDestroy()
     {
+        vuelo?.Destruir();
         if (vida != null && vinculado) vida.OnDanioRecibido -= RecibirDanio;
     }
 }

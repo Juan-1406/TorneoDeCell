@@ -34,7 +34,7 @@ internal sealed class VistaMenuCombate : MonoBehaviour
         arte = GetComponentInParent<HudCombate>(true);
         var area = AreaSeguraCombate.Crear(transform, derrota ? "Área segura de derrota" : "Área segura de pausa");
         var marco = EstiloTorneo.Caja(area.Contenido, derrota ? "Marco de derrota" : "Marco de pausa");
-        float alto = 46 + 154 + botones.Length * 12 + 100 + (botones.Length - 1) * 76;
+        float alto = 98 + 154 + botones.Length * 12 + 100 + (botones.Length - 1) * 76;
         EstiloTorneo.Anclar(marco, new Vector2(.5f, .5f), Vector2.zero, new Vector2(792, alto));
         var sombra = PlacaCombate.Crear(marco, "Sombra", new Color32(3, 6, 12, 205), Color.clear, 0, 25);
         sombra.rectTransform.anchoredPosition = new Vector2(0, -10);
@@ -61,6 +61,12 @@ internal sealed class VistaMenuCombate : MonoBehaviour
                 selectOnDown = i + 1 < botones.Length ? botones[i + 1] : null
             };
         }
+        TMP_FontAsset fuente = botones[0].GetComponentInChildren<TMP_Text>(true).font;
+        var ayuda = EstiloTorneo.Texto(columna, "Controles del menú", fuente, 27, 0, 0, 1, 1, EstiloTorneo.Foco);
+        ayuda.gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
+        ayuda.gameObject.AddComponent<IndicacionesControl>().Configurar(
+            derrota ? "Flechas: elegir  ·  Enter: confirmar" : "Flechas: elegir  ·  Enter: confirmar  ·  Esc: continuar",
+            derrota ? "Stick / cruceta: elegir  ·  {Aceptar}: confirmar" : "{Aceptar}: confirmar  ·  {Volver} / {Pausa}: continuar");
     }
 
     private void ComponerCabecera(RectTransform columna, TMP_Text titulo, Color acento)

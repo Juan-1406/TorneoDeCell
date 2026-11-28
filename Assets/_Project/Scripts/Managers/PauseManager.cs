@@ -31,7 +31,7 @@ public class PauseManager : MonoBehaviour
     private void Update()
     {
         bool cancelarUI = entradaUI?.cancel?.action?.WasPerformedThisFrame() == true;
-        if (!cancelarUI && !Input.GetButtonDown("Cancel")) return;
+        if (!EntradaJugador.Pulsada("Pause") && !(SesionJuego.EnPausa && cancelarUI)) return;
 
         if (SesionJuego.EnPausa) Reanudar();
         else Pausar();

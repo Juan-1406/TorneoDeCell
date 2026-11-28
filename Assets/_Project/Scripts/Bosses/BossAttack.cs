@@ -18,14 +18,15 @@ public abstract class BossAttack : MonoBehaviour
         DispararDesde(OrigenDisparo, direccion);
     }
 
-    protected void DispararDesde(Vector2 origen, Vector2 direccion)
+    protected Bullet DispararDesde(Vector2 origen, Vector2 direccion)
     {
-        if (balaPrefab == null || direccion.sqrMagnitude < 0.001f) return;
+        if (balaPrefab == null || direccion.sqrMagnitude < 0.001f) return null;
 
         GameObject bala = Instantiate(balaPrefab, origen, Quaternion.identity);
         var proyectil = bala.GetComponent<Bullet>();
         proyectil.Disparar(direccion);
         if (Presentacion != null) Presentacion.PulsoDisparo(!(this is AtaqueExterno));
         ProyectilEmitido?.Invoke(proyectil);
+        return proyectil;
     }
 }

@@ -43,7 +43,7 @@ public sealed class ProyectilRenato : MonoBehaviour
         velocidad = direccion.normalized * velocidad.magnitude * 1.45f;
         imagen.color = Devuelto;
         vence = Time.time + 6f;
-        FeedbackCombate.Emitir(this, Devuelto, 10, 3f);
+        // PlayerParry emite el pulso en el contacto; evita duplicar anillos y chispas.
     }
 
     private void FixedUpdate()

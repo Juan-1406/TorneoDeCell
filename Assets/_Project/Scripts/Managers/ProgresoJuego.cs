@@ -45,6 +45,7 @@ public static class ProgresoJuego
 
     public static bool PuedeJugarNivel(int id)
     {
+        if (RegistroMandoFisico.Activo) return id == 0 || id == 1;
         return id >= 0 && id < TotalJefes && NivelDesbloqueado(id) && !NivelCompletado(id);
     }
 
@@ -63,6 +64,7 @@ public static class ProgresoJuego
 
     public static bool NivelDesbloqueado(int id)
     {
+        if (RegistroMandoFisico.Activo && (id == 0 || id == 1)) return true;
         if (id == 1) return JefeDerrotado(0);
         if (id < TotalJefes - 1) return true;
 

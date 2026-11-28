@@ -120,6 +120,12 @@ public class DirectorOleadas : MonoBehaviour
             return;
         }
         indiceOleada = Mathf.Clamp(SesionJuego.ProgresoOleadas(gameObject.scene.name), 0, oleadas.Length);
+        if (SesionJuego.TienePuntoControlRenato(gameObject.scene.name))
+        {
+            indiceOleada = oleadas.Length;
+            ActivarJefe();
+            return;
+        }
         if (indiceOleada == oleadas.Length) StartCoroutine(EntrarJefe());
         else StartCoroutine(EjecutarOleadas());
     }
@@ -337,6 +343,15 @@ public class DirectorOleadas : MonoBehaviour
 
     internal void ObjetivoFaseDorada() => MostrarObjetivo("RENATO PUENTE · FASE 2/2", SegundaFaseRenato.InstruccionFaseDorada);
 
+    internal void MostrarAvisoEsquiva(string texto) => MostrarObjetivo("RENATO PUENTE · FASE 1/2", texto);
+
+    internal void RestaurarObjetivoJefe()
+    {
+        if (detenido || !jefeActivo) return;
+        if (jefe.TryGetComponent(out SegundaFaseRenato fase) && fase.FueraDePrimeraFase) return;
+        MostrarObjetivo("RENATO PUENTE · FASE 1/2", "Esquiva y dispara.");
+    }
+
     private void CambiarEstado(EstadoOleadas estado)
     {
         Estado = estado;
@@ -359,6 +374,11 @@ public class DirectorOleadas : MonoBehaviour
         jefe.Invulnerable = false;
         if (imagenJefe != null) imagenJefe.enabled = true;
         if (colisionJefe != null) colisionJefe.enabled = true;
+        if (jefe.TryGetComponent(out SegundaFaseRenato segundaFase) && segundaFase.RestaurarPuntoControl())
+        {
+            JefeHabilitado?.Invoke();
+            return;
+        }
         controladorJefe.enabled = true;
         JefeHabilitado?.Invoke();
     }

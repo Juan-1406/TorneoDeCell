@@ -1180,8 +1180,8 @@ MonoBehaviour:
   limitesMuelle: {x: -9.75, y: 4.65}
   alturaMuelle: -4.15
   umbralContratiempo: 0.5
-  descanso: 1.1
-  descansoFinal: 0.7
+  descanso: 0.38
+  descansoFinal: 0.25
   avisoMicrofono: 0.9
   intervaloRafaga: 0.24
   notasPorRafaga: 3

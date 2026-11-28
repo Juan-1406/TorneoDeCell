@@ -62,6 +62,7 @@ public class EnemigoMenor : MonoBehaviour
     public bool Entrando => EstadoActual == EstadoEnemigo.Entrada;
     public TipoAtaque Tipo => tipoAtaque;
     public float VelocidadHorizontal => velocidadX;
+    internal Vector2 VelocidadVisual => tipoAtaque == TipoAtaque.Volador ? velocidadVuelo : Vector2.right * velocidadX;
     public Health Vida => vida;
     public Transform ObjetivoVisual => jugador != null ? jugador.transform : null;
     public Vector2 PuntoApuntado => objetivoAtaque;
