@@ -16,17 +16,19 @@ public sealed class VisualProyectilNeon : MonoBehaviour {
    animator=go.AddComponent<Animator>();animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
    trail=go.AddComponent<TrailRenderer>();trail.sharedMaterial=original.sharedMaterial;trail.time=.13f;trail.startWidth=.09f;trail.endWidth=0;trail.minVertexDistance=.06f;trail.sortingOrder=imagen.sortingOrder-1;
   }
-  imagen.transform.localRotation=Quaternion.Euler(0,0,tipo==1?180:0);
+  imagen.transform.localRotation=Quaternion.identity;
   original.forceRenderingOff=true;animator.runtimeAnimatorController=datos.controladores[tipo];animator.Play("Vuelo",0,0);animator.Update(0);
   // Las animaciones nunca alteran escala o collider de la bala.
   imagen.transform.localScale=Vector3.one*(tipo==2?1.35f:2f)/Mathf.Max(.01f,Mathf.Abs(transform.lossyScale.x));
   Color color=tipo==0?Color.cyan:tipo==1?new Color(.6f,1,.1f):new Color(.8f,.3f,1);trail.startColor=color*.6f;trail.endColor=Color.clear;
   if(gotas==null){gotas=imagen.gameObject.AddComponent<ParticleSystem>();gotas.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);var main=gotas.main;main.maxParticles=12;main.startLifetime=.2f;main.startSize=.035f;main.startSpeed=.25f;main.simulationSpace=ParticleSystemSimulationSpace.World;var e=gotas.emission;e.rateOverTime=8;var r=gotas.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=original.sharedMaterial;r.sortingOrder=imagen.sortingOrder-1;}var m=gotas.main;m.startColor=color;gotas.Play();
  }
+ public SpriteRenderer Imagen=>imagen;
+ public void FijarContacto(Vector2 punto){if(imagen!=null)imagen.transform.position=punto;}
  public void Reflejar(){if(imagen!=null){imagen.color=new Color(.45f,1,1);trail.startColor=Color.cyan;}}
  public void Terminar(bool impacto) {
   if(final)return;final=true;if(imagen==null)return;
-  var go=imagen.gameObject;go.transform.SetParent(null,true);trail.emitting=false;
+  var go=imagen.gameObject;go.transform.SetParent(null,true);go.transform.rotation=Quaternion.identity;trail.emitting=false;
   if(gotas!=null)gotas.Stop();
   animator.Play(impacto?"Impacto":"Disipacion",0,0);animator.Update(0);Destroy(go,.42f);
  }

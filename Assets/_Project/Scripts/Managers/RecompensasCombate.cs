@@ -88,6 +88,7 @@ public class RecompensasCombate : MonoBehaviour
     public void AlRecoger(RecogibleCombate item)
     {
         objetos.Remove(item);
+        if (gameObject.scene.name == "Level1_Renato") FindFirstObjectByType<EfectosRenatoFinal>()?.Recoger();
         MostrarMensaje(item.Tipo == RecogibleCombate.TipoRecompensa.Curacion
             ? "Vida recuperada" : "Disparo rápido activado");
     }

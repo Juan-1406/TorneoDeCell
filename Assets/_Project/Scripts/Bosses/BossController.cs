@@ -30,6 +30,7 @@ public class BossController : MonoBehaviour
     [SerializeField, Range(0f, 0.95f)] private float reduccionDanioEscudo = 0.65f;
     [SerializeField, Min(0f)] private float recargaEscudo = 5f;
 
+    [SerializeField, Range(0f, .25f)] private float variacionPausa = .12f;
     private Transform objetivo;
     private SeguirCamaraX movimiento;
     private int faseActual = -1;
@@ -181,6 +182,7 @@ public class BossController : MonoBehaviour
             }
             ataqueActual = ataque;
             yield return StartCoroutine(ataque.Ejecutar(objetivo));
+            ataque.Completado();
             if (ataqueActual != null) ataqueActual.Cancelar();
             ataqueActual = null;
 
@@ -192,7 +194,7 @@ public class BossController : MonoBehaviour
                 presentacion.Reposo();
             }
             float pausa = Mathf.Max(0f, fase.pausaEntreAtaques - (presentacion != null ? 0.4f : 0f));
-            float finPausa = Time.time + pausa;
+            float finPausa = Time.time + pausa * Random.Range(1f - variacionPausa, 1f + variacionPausa);
             while (Time.time < finPausa)
             {
                 if (PuedeDarManotazo()) yield return DarManotazo();
@@ -279,7 +281,7 @@ public class BossController : MonoBehaviour
         bool puedeRepetir = false;
         foreach (BossAttack ataque in fase.ataques)
         {
-            if (ataque == null || !ataque.isActiveAndEnabled) continue;
+            if (ataque == null || !ataque.isActiveAndEnabled || ataque.Peso <= 0f || ataque.Disponible > Time.time) continue;
             if (ataque == ultimoAtaque)
             {
                 puedeRepetir = true;
@@ -288,7 +290,14 @@ public class BossController : MonoBehaviour
             if (!candidatos.Contains(ataque)) candidatos.Add(ataque);
         }
 
-        if (candidatos.Count > 0) return candidatos[Random.Range(0, candidatos.Count)];
+        float total = 0f;
+        BossAttack elegido = null;
+        foreach (var candidato in candidatos)
+        {
+            total += candidato.Peso;
+            if (Random.value * total <= candidato.Peso) elegido = candidato;
+        }
+        if (elegido != null) return elegido;
         return puedeRepetir ? ultimoAtaque : null;
     }
 
@@ -303,7 +312,11 @@ public class BossController : MonoBehaviour
         siguienteManotazo = 0f;
         siguienteManotazoSuperior = 0f; golpeSuperior = false;
         if (avisoSuperior != null) avisoSuperior.enabled = false;
-        if (movimiento != null) movimiento.enabled = false;
+        if (movimiento != null)
+        {
+            movimiento.CancelarTrasladoRapido();
+            movimiento.enabled = false;
+        }
     }
     private void OnDestroy() { if (materialAvisoSuperior != null) Destroy(materialAvisoSuperior); }
 }

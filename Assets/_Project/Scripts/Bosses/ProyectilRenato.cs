@@ -23,12 +23,79 @@ public sealed class ProyectilRenato : MonoBehaviour
     private EfectosRenatoFinal efectos;
     private float nacimiento, siguienteGota;
     private bool giganteNuevo;
-    internal void ConfigurarGigante(){giganteNuevo=true; transform.localScale=Vector3.one*1.8f;}
+    private RecursosNeon neon;
+    private Bullet bala;
+    private CircleCollider2D circulo;
+    private Collider2D cuerpoMateo;
+    private PlayerParry defensa;
+    private Vector2 posicionAnteriorMateo, puntoContacto;
+    private float gravedad, radioDanio;
+    private bool contactoPendiente;
+    private int fotograma = -1;
+    private ContactFilter2D filtroJugador;
+    private readonly List<RaycastHit2D> contactosJugador = new List<RaycastHit2D>(2);
+    private float pausaImpactoHasta;
+    internal void PausaPerfecta() => pausaImpactoHasta = Time.time + .045f;
+    internal bool DevueltoAlJefe => devuelto;
+
+    internal void ConfigurarGigante()
+    {
+        giganteNuevo = true;
+        transform.localScale = Vector3.one * 1.8f;
+        neon = RecursosNeon.Cargar();
+        // La cabeza ocupa el extremo izquierdo del atlas. El cuerpo físico queda en el
+        // origen nasal y el dibujo se desplaza en torno a él, incluso al darse vuelta.
+        var original = imagen;
+        imagen = new GameObject("Cabeza y cola del gigante").AddComponent<SpriteRenderer>();
+        imagen.transform.SetParent(transform, false);
+        imagen.sharedMaterial = original.sharedMaterial;
+        imagen.sortingLayerID = original.sortingLayerID;
+        imagen.sortingOrder = original.sortingOrder;
+        imagen.sprite = original.sprite;
+        original.forceRenderingOff = true;
+        borde.transform.SetParent(imagen.transform, false);
+        cuerpoMateo = origen.CuerpoMateo;
+        defensa = cuerpoMateo.GetComponent<PlayerParry>();
+        posicionAnteriorMateo = cuerpoMateo.bounds.center;
+        filtroJugador.SetLayerMask(1 << cuerpoMateo.gameObject.layer);
+        filtroJugador.useTriggers = true;
+        ActualizarDibujo();
+    }
+
+    internal void AplicarCaida(float aceleracion) => gravedad = Mathf.Max(0f, aceleracion);
+
+    private void ActualizarDibujo()
+    {
+        transform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.left, velocidad));
+        var cuadros = giganteNuevo && neon != null ? neon.gigantes : recursos?.moco;
+        if (cuadros == null || cuadros.Length == 0) return;
+        int indice = Mathf.FloorToInt((Time.time - nacimiento) * 14f) % cuadros.Length;
+        if (indice == fotograma) return;
+        fotograma = indice;
+        imagen.sprite = borde.sprite = cuadros[indice];
+        if (!giganteNuevo) return;
+        var puntos = neon?.Silueta(imagen.sprite);
+        Bounds silueta = imagen.sprite.bounds;
+        if (puntos != null && puntos.Length > 0)
+        {
+            silueta = new Bounds(puntos[0], Vector3.zero);
+            foreach (var punto in puntos) silueta.Encapsulate((Vector3)punto);
+        }
+        float mitadAlto = silueta.extents.y;
+        var cabeza = new Vector2(silueta.min.x + mitadAlto, silueta.center.y);
+        imagen.transform.localPosition = -cabeza;
+        float radioLocal = mitadAlto * origen.EscalaDanioGigante;
+        if (circulo != null) { circulo.offset = Vector2.zero; circulo.radius = radioLocal; }
+        radioDanio = radioLocal * Mathf.Abs(transform.lossyScale.x);
+    }
 
     internal void Configurar(SegundaFaseRenato jefe, Rigidbody2D rb, SpriteRenderer sprite,
         Vector2 direccion, float rapidez, int danioBase, int retorno, int aEnemigos, float radioExplosion)
     {
         origen = jefe;
+        bala = GetComponent<Bullet>();
+        circulo = GetComponent<CircleCollider2D>();
+        radioDanio = .26f;
         imagen = sprite;
         rb.simulated = false;
         recursos = RecursosRenatoFinal.Cargar(); efectos = jefe.GetComponent<EfectosRenatoFinal>();
@@ -59,19 +126,18 @@ public sealed class ProyectilRenato : MonoBehaviour
 
     internal void Devolver(Vector2 direccion)
     {
+        if (devuelto || resuelto) return;
         devuelto = true;
+        contactoPendiente = false;
+        gravedad = 0f;
+        if (giganteNuevo) direccion = origen.CentroVulnerable - (Vector2)transform.position;
         if (direccion.sqrMagnitude < 0.001f) direccion = -velocidad;
         velocidad = direccion.normalized * velocidad.magnitude * 1.45f;
-<<<<<<< HEAD
         if (borde != null) borde.color = Devuelto;
         if (estela != null) estela.startColor = new Color(.25f, 1f, 1f, .6f);
         vence = Time.time + 12f;
+        ActualizarDibujo();
         // El efecto de parry confirmado lo reproduce Mateo una sola vez.
-=======
-        imagen.color = Devuelto;
-        vence = Time.time + 6f;
-        // PlayerParry emite el pulso en el contacto; evita duplicar anillos y chispas.
->>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
     }
 
     private void FixedUpdate()
@@ -83,47 +149,106 @@ public sealed class ProyectilRenato : MonoBehaviour
             return;
         }
 
+        if (contactoPendiente || Time.time < pausaImpactoHasta) return;
         Vector2 salida = transform.position;
         if (origen.FueraDeArena(salida))
         {
             Retirar();
             return;
         }
-        Vector2 avance = velocidad * Time.fixedDeltaTime;
-        Physics2D.CircleCast(salida, (giganteNuevo?.55f:.26f), avance.normalized, filtro, impactos, avance.magnitude);
-        foreach (RaycastHit2D impacto in impactos)
+        float dt = Time.fixedDeltaTime;
+        Vector2 avance = velocidad * dt + Vector2.down * (.5f * gravedad * dt * dt);
+        velocidad.y -= gravedad * dt;
+        ActualizarDibujo();
+        bool tocaSuelo = ContactoSueloProyectil.Barrer(imagen, avance, out var suelo);
+        float limite = tocaSuelo ? Mathf.Clamp01(suelo.distance / Mathf.Max(.0001f, avance.magnitude)) : 1f;
+        if (giganteNuevo && !devuelto && BarrerMateo(salida, avance, limite)) return;
+
+        Physics2D.CircleCast(salida, radioDanio, avance.normalized, filtro, impactos, avance.magnitude * limite);
+        foreach (var impacto in impactos)
         {
-            Collider2D colision = impacto.collider;
-            Health vida = colision.GetComponentInParent<Health>();
+            Health vida = impacto.collider.GetComponentInParent<Health>();
+            if (vida == null || vida.VidaActual <= 0) continue;
             bool esJefe = vida == origen.Vida;
-            bool jugador = vida != null && vida.CompareTag("Player");
-            bool enemigo = vida != null && vida.TryGetComponent<EnemigoMenor>(out _);
-            bool suelo = colision.gameObject.layer == LayerMask.NameToLayer("Ground") && !colision.isTrigger;
-            if (esJefe && !devuelto || jugador && devuelto) continue;
-            if (!esJefe && !jugador && !enemigo && !suelo) continue;
-            if (vida != null && vida.VidaActual <= 0) continue;
-
-            transform.position = impacto.centroid;
-            if (jugador && vida.TryGetComponent(out PlayerParry parry) &&
-                parry.IntentarParry(GetComponent<Bullet>())) return;
-
-            Vector2 punto = impacto.distance > 0f ? impacto.point : colision.ClosestPoint(salida);
+            bool jugador = vida.CompareTag("Player");
+            if (esJefe && !devuelto || jugador && (devuelto || giganteNuevo)) continue;
+            if (!esJefe && !jugador && (giganteNuevo || !vida.TryGetComponent<EnemigoMenor>(out _))) continue;
+            transform.position = salida + avance.normalized * impacto.distance;
+            Vector2 punto = impacto.collider.ClosestPoint(transform.position);
+            if (jugador && vida.TryGetComponent(out PlayerParry parry) && parry.IntentarParryEn(bala, punto)) return;
             Explotar(punto, vida);
             return;
         }
 
+        if (tocaSuelo) { Explotar(suelo.point, null); return; }
         transform.position = salida + avance;
+    }
+
+    private bool BarrerMateo(Vector2 salida, Vector2 avance, float limite)
+    {
+        Vector2 centroActual = cuerpoMateo.bounds.center;
+        Vector2 pasoMateo = centroActual - posicionAnteriorMateo;
+        posicionAnteriorMateo = centroActual;
+        Vector2 relativo = avance - pasoMateo;
+        Vector2 desde = salida + pasoMateo;
+        if (defensa.EscudoActivo && ContactoMateo(desde, relativo, limite, radioDanio + origen.MargenDefensa, out float tParry))
+        {
+            transform.position = salida + avance * tParry;
+            puntoContacto = cuerpoMateo.ClosestPoint(desde + relativo * tParry);
+            if (defensa.IntentarParryEn(bala, puntoContacto)) return true;
+        }
+        if (!ContactoMateo(desde, relativo, limite, radioDanio, out float t)) return false;
+        transform.position = salida + avance * t;
+        puntoContacto = cuerpoMateo.ClosestPoint(desde + relativo * t);
+        // FixedUpdate puede anteceder a la lectura del clic del mismo fotograma.
+        // Congela sólo este proyectil hasta que Mateo haya leído la entrada.
+        contactoPendiente = true;
+        return true;
+    }
+
+    private bool ContactoMateo(Vector2 desde, Vector2 paso, float limite, float radioConsulta, out float t)
+    {
+        t = 0f;
+        if ((cuerpoMateo.ClosestPoint(desde) - desde).sqrMagnitude <= radioConsulta * radioConsulta) return true;
+        float largo = paso.magnitude;
+        if (largo < .0001f) return false;
+        Physics2D.CircleCast(desde, radioConsulta, paso / largo, filtroJugador, contactosJugador, largo * limite);
+        foreach (var hit in contactosJugador)
+            if (hit.collider == cuerpoMateo) { t = hit.distance / largo; return true; }
+        return false;
     }
 
     private void LateUpdate()
     {
-        if (resuelto || imagen == null || recursos == null || recursos.moco == null || recursos.moco.Length == 0) return;
-        var nuevos=RecursosNeon.Cargar();
-        var cuadros=giganteNuevo && nuevos!=null?nuevos.gigantes:recursos.moco;
-        imagen.sprite = cuadros[Mathf.FloorToInt((Time.time - nacimiento) * 14f) % cuadros.Length];
-        if (borde != null) borde.sprite = imagen.sprite;
-        transform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.left, velocidad));
-        if (Time.time >= siguienteGota && !SesionJuego.EnPausa) { efectos?.Gota(transform.position); siguienteGota = Time.time + .12f; }
+        if (resuelto || origen == null || !origen.CombateTransformado || SesionJuego.EnPausa || Time.timeScale == 0f) return;
+        if (contactoPendiente)
+        {
+            contactoPendiente = false;
+            if (!defensa.IntentarParryEn(bala, puntoContacto)) Explotar(puntoContacto, origen.VidaMateo);
+            return;
+        }
+        if (giganteNuevo && !devuelto && defensa.EscudoActivo)
+        {
+            Vector2 centro = transform.position;
+            puntoContacto = cuerpoMateo.ClosestPoint(centro);
+            float alcance = radioDanio + origen.MargenDefensa;
+            if ((centro - puntoContacto).sqrMagnitude <= alcance * alcance && defensa.IntentarParryEn(bala, puntoContacto)) return;
+        }
+        if (Time.time >= siguienteGota) { efectos?.Gota(estela.transform.position); siguienteGota = Time.time + .12f; }
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (!giganteNuevo || origen == null || !origen.VerContactos) return;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, radioDanio);
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, radioDanio + origen.MargenDefensa);
+        if (contactoPendiente || devuelto)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawSphere(puntoContacto, .055f);
+        }
     }
 
     private void Explotar(Vector2 punto, Health directo)
@@ -139,7 +264,7 @@ public sealed class ProyectilRenato : MonoBehaviour
             else directo.RecibirDanio(directo.CompareTag("Player") ? danio : danioEnemigos);
         }
 
-        if (origen.CombateTransformado)
+        if (radio > 0f && origen.CombateTransformado)
         {
             Physics2D.OverlapCircle(punto, radio, filtro, vecinos);
             foreach (Collider2D colision in vecinos)

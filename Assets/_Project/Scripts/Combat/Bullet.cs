@@ -71,6 +71,11 @@ public class Bullet : MonoBehaviour
         Disparar(direccion);
     }
 
+    private void FixedUpdate(){
+        if(terminado||neon==null||proyectilRenato!=null)return;
+        if(ContactoSueloProyectil.Barrer(neon.Imagen,rb.linearVelocity*Time.fixedDeltaTime,out var hit)){neon.FijarContacto(hit.point);Terminar(true);}
+    }
+
     private void Update()
     {
         if (expira > 0f && Time.time >= expira) Terminar(false);
@@ -166,7 +171,7 @@ public class Bullet : MonoBehaviour
             return;
         }
 
-        if (other.gameObject.layer == LayerMask.NameToLayer("Ground"))
+        if (neon==null && other.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
             Terminar(true);
         }
@@ -178,7 +183,21 @@ public class Bullet : MonoBehaviour
         if(rb!=null){rb.linearVelocity=Vector2.zero;rb.simulated=false;}
         neon?.Terminar(impacto);gameObject.SetActive(false);Destroy(gameObject);
     }
-    internal void VisualMoco()=>neon=VisualProyectilNeon.Instalar(this,1);
+    internal void DispararMoco(Vector2 direccion)
+    {
+        if (gameObject.scene.name != "Level1_Renato") { Disparar(direccion); return; }
+        rb.linearVelocity = direccion.normalized * velocidad;
+        VisualMoco();
+        expira = Time.time + Mathf.Max(10f, tiempoVida);
+    }
+
+    internal void VisualMoco()
+    {
+        neon = VisualProyectilNeon.Instalar(this, 1);
+        if (neon == null) return;
+        orientacionSpriteGrados = 0f;
+        Orientar(rb.linearVelocity);
+    }
 
     internal void DispararEnergia(SegundaFaseRenato origen, Vector2 direccion, float rapidez,
         int danioDevuelto, int danioEnemigos, float radio)

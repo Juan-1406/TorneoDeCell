@@ -38,7 +38,8 @@ public class AtaqueExterno : BossAttack
             for (int i = 0; i < Mathf.Max(1, cantidad); i++)
             {
                 if (objetivo == null) yield break;
-                Vector2 posicion = movimiento.AcotarZonaArco(CalcularOrigen(objetivo.position));
+                float alcance = patron == PatronExterno.Diagonal ? Random.Range(4.5f, 7f) : Random.Range(7f, 12f);
+                Vector2 posicion = movimiento.DestinoDeLanzamiento(objetivo.position.x, alcance);
                 // Evita quedarse en la misma esquina: cada moco tiene un traslado visible.
                 if (Vector2.Distance(posicion, Presentacion.transform.position) < 1.5f)
                     posicion = movimiento.AcotarZonaArco(new Vector2(-posicion.x, posicion.y));

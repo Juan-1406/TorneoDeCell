@@ -1,0 +1,618 @@
+fileFormatVersion: 2
+guid: c357e2b54ba31b344860b12bca38cfd1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1871629055153023591
+    second: Capsulas2026_0
+  - first:
+      213: -181492848814605220
+    second: Capsulas2026_1
+  - first:
+      213: 4924765155751990127
+    second: Capsulas2026_2
+  - first:
+      213: -4717754640861902402
+    second: Capsulas2026_3
+  - first:
+      213: -2195588410228275189
+    second: Capsulas2026_4
+  - first:
+      213: -6083595049398347832
+    second: Capsulas2026_5
+  - first:
+      213: -3893041163844726711
+    second: Capsulas2026_6
+  - first:
+      213: 7031813947277732399
+    second: Capsulas2026_7
+  - first:
+      213: 2465108818924206788
+    second: Capsulas2026_8
+  - first:
+      213: -8460487769304862337
+    second: Capsulas2026_9
+  - first:
+      213: 1334258568520418366
+    second: Capsulas2026_10
+  - first:
+      213: 2244669402652867639
+    second: Capsulas2026_11
+  - first:
+      213: -4067272840000460774
+    second: Capsulas2026_12
+  - first:
+      213: -3782072105889403633
+    second: Capsulas2026_13
+  - first:
+      213: 5167314718531499337
+    second: Capsulas2026_14
+  - first:
+      213: -1440792962913770721
+    second: Capsulas2026_15
+  - first:
+      213: 23074648841115148
+    second: Capsulas2026_16
+  - first:
+      213: -57932258573027574
+    second: Capsulas2026_17
+  - first:
+      213: 4347301717460495936
+    second: Capsulas2026_18
+  - first:
+      213: 1384358341643961787
+    second: Capsulas2026_19
+  - first:
+      213: 2557230242131576109
+    second: Capsulas2026_20
+  - first:
+      213: -6311683713471400390
+    second: Capsulas2026_21
+  - first:
+      213: -8309633509368143508
+    second: Capsulas2026_22
+  - first:
+      213: -4568406312963002857
+    second: Capsulas2026_23
+  - first:
+      213: -9072180831292762419
+    second: Capsulas2026_24
+  - first:
+      213: -3740686533657074008
+    second: Capsulas2026_25
+  - first:
+      213: -4165094747374764786
+    second: Capsulas2026_26
+  - first:
+      213: -2168915576728471080
+    second: Capsulas2026_27
+  - first:
+      213: 7986358822904837677
+    second: Capsulas2026_28
+  - first:
+      213: 5048784278885309579
+    second: Capsulas2026_29
+  - first:
+      213: 7310381075180826582
+    second: Capsulas2026_30
+  - first:
+      213: 1086885564372116276
+    second: Capsulas2026_31
+  - first:
+      213: -1899653791314031148
+    second: Capsulas2026_32
+  - first:
+      213: -5442080491857280728
+    second: Capsulas2026_33
+  - first:
+      213: 1892380024875890413
+    second: Capsulas2026_34
+  - first:
+      213: -6956360154779686316
+    second: Capsulas2026_35
+  - first:
+      213: 7305436477735582079
+    second: Capsulas2026_36
+  - first:
+      213: -8144015387904868160
+    second: Capsulas2026_37
+  - first:
+      213: 392412004972729437
+    second: Capsulas2026_38
+  - first:
+      213: 7635955716865768623
+    second: Capsulas2026_39
+  - first:
+      213: 6350842500804041932
+    second: Capsulas2026_40
+  - first:
+      213: 7781383742923738059
+    second: Capsulas2026_41
+  - first:
+      213: 2206948456198292290
+    second: Capsulas2026_42
+  - first:
+      213: -1984396381019893727
+    second: Capsulas2026_43
+  - first:
+      213: -3117826640191657074
+    second: Capsulas2026_44
+  - first:
+      213: -7595290188576646987
+    second: Capsulas2026_45
+  - first:
+      213: -6786579299864049752
+    second: Capsulas2026_46
+  - first:
+      213: -2162848439042767789
+    second: Capsulas2026_47
+  - first:
+      213: 1208749382075229512
+    second: Capsulas2026_48
+  - first:
+      213: -4766589886666718317
+    second: Capsulas2026_49
+  - first:
+      213: 4739379918862734382
+    second: Capsulas2026_50
+  - first:
+      213: -3001587939507103599
+    second: Capsulas2026_51
+  - first:
+      213: -3207634442297651589
+    second: Capsulas2026_52
+  - first:
+      213: -8762995801137681035
+    second: Capsulas2026_53
+  - first:
+      213: 6395169390337844541
+    second: Capsulas2026_54
+  - first:
+      213: -6529807841990374209
+    second: Capsulas2026_55
+  - first:
+      213: -2929690462235281748
+    second: Capsulas2026_56
+  - first:
+      213: -8043208083431033662
+    second: Capsulas2026_57
+  - first:
+      213: 8148848024411765110
+    second: Capsulas2026_58
+  - first:
+      213: 9113207328592116789
+    second: Capsulas2026_59
+  - first:
+      213: 3612787947438913056
+    second: Capsulas2026_60
+  - first:
+      213: 7262662114517941441
+    second: Capsulas2026_61
+  - first:
+      213: -4469330767801134926
+    second: Capsulas2026_62
+  - first:
+      213: 8908642820391636951
+    second: Capsulas2026_63
+  - first:
+      213: -6263387407912983571
+    second: Capsulas2026_64
+  - first:
+      213: 2627302334320997822
+    second: Capsulas2026_65
+  - first:
+      213: -2149166856241615334
+    second: Capsulas2026_66
+  - first:
+      213: 1907227462811686532
+    second: Capsulas2026_67
+  - first:
+      213: -1157232029777488756
+    second: Capsulas2026_68
+  - first:
+      213: -9010467103818066886
+    second: Capsulas2026_69
+  - first:
+      213: -6450583857543092422
+    second: Capsulas2026_70
+  - first:
+      213: 9059686916207095268
+    second: Capsulas2026_71
+  - first:
+      213: -1904704191842928975
+    second: Capsulas2026_72
+  - first:
+      213: -1362151668457698136
+    second: Capsulas2026_73
+  - first:
+      213: -4891565989047877725
+    second: Capsulas2026_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vida0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 362
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55bf5473d2d5dd4289e242f5136a7b7
+      internalID: 1992368117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vida1
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 362
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f60f460f06483ed40be82c7a33699fa5
+      internalID: 1205253592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vida2
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 362
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ae7550189135048b285fe6ad8d5224
+      internalID: -1074498609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vida3
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 362
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18889173e9dc11f4f8ca44d4d42f822e
+      internalID: 458782805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vida4
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 362
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10825481acde2a74289d95fecf4a1a7a
+      internalID: 575613113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vida5
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 362
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652ba944d555423469b44e1c269d289c
+      internalID: -1338352225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rapido0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0059e0f3db2447149b162ea5d032fbfb
+      internalID: -545967571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rapido1
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 0
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b94375041acf8448e94c62721f632f
+      internalID: -222404461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rapido2
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85810b28af3167c4cad400fb1794a474
+      internalID: -466553393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rapido3
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 0
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a80902e0c82d7468f3213b63280932
+      internalID: 1428703661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rapido4
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b61a6582ade2d5439398a30f24f922f
+      internalID: -681372196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rapido5
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 0
+        width: 362
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56c24662503bfd44b8d91daea821990
+      internalID: 742410570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bbafa4113b5125c4fabaf2c8d3750d64
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Rapido0: -545967571
+      Rapido1: -222404461
+      Rapido2: -466553393
+      Rapido3: 1428703661
+      Rapido4: -681372196
+      Rapido5: 742410570
+      Vida0: 1992368117
+      Vida1: 1205253592
+      Vida2: -1074498609
+      Vida3: 458782805
+      Vida4: 575613113
+      Vida5: -1338352225
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

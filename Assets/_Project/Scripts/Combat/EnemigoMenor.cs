@@ -44,6 +44,7 @@ public class EnemigoMenor : MonoBehaviour
     [SerializeField, Min(0f)] private float margenVisualVuelo = .2f;
 
     private Health vida, jugador;
+    internal SegundaFaseRenato JefeDeRefuerzo { get; set; }
     private Rigidbody2D cuerpo;
     private CircleCollider2D colision;
     private SpriteRenderer imagen;
@@ -232,7 +233,8 @@ public class EnemigoMenor : MonoBehaviour
                 if (bala != null && bala.gameObject.scene == gameObject.scene && bala.AmenazaA(cuerpo.position))
                 { Reposicionar(); break; }
         }
-        if (EstadoActual != EstadoEnemigo.Buscando || Time.time < siguienteAtaque) return;
+        if (EstadoActual != EstadoEnemigo.Buscando || Time.time < siguienteAtaque ||
+            JefeDeRefuerzo != null && JefeDeRefuerzo.ReservandoLanzamiento) return;
         Vector2 delta = (Vector2)jugador.transform.position - cuerpo.position;
         // La carga apunta una vez y sólo recorre el eje horizontal.
         float recorrido = velocidadCarga * Mathf.Max(0f, duracionCarga - Time.fixedDeltaTime);

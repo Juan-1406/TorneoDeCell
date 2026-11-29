@@ -10,6 +10,8 @@ public class RecogibleCombate : MonoBehaviour
     [SerializeField, Min(0.1f)] private float duracionMejora = 8f;
     [SerializeField, Min(0.1f)] private float tiempoEnSuelo = 15f;
     [SerializeField, Min(0f)] private float demoraRecogida = 0.35f;
+    [SerializeField] private Sprite[] cuadros;
+    [SerializeField, Range(4f,20f)] private float fotogramasPorSegundo=10f;
     private static readonly Sprite[] figuras = new Sprite[2];
     private Health jugador;
     private RecompensasCombate director;
@@ -33,7 +35,8 @@ public class RecogibleCombate : MonoBehaviour
         zona.isTrigger = true;
         imagen = GetComponent<SpriteRenderer>();
         colorBase = imagen.color;
-        if (imagen.sprite == null) imagen.sprite = Figura(tipo);
+        if(cuadros!=null&&cuadros.Length>0){imagen.sprite=cuadros[0];colorBase=tipo==TipoRecompensa.Curacion?new Color(1,.3f,.3f):new Color(1,.7f,.15f);}
+        else if (imagen.sprite == null) imagen.sprite = Figura(tipo);
         restante = Mathf.Max(1f, tiempoEnSuelo);
         demora = demoraRecogida;
     }
@@ -95,7 +98,9 @@ public class RecogibleCombate : MonoBehaviour
         if (director == null || !director.EnDescanso) restante -= Time.deltaTime;
         demora = Mathf.Max(0f, demora - Time.deltaTime);
         if (restante <= 0f) { Destroy(gameObject); return; }
-        Color color = colorBase;
+        bool animado=cuadros!=null&&cuadros.Length>0;
+        if(animado)imagen.sprite=cuadros[Mathf.FloorToInt(Time.time*fotogramasPorSegundo)%cuadros.Length];
+        Color color = animado?Color.white:colorBase;
         if (restante < 3f) color.a *= 0.45f + 0.55f * Mathf.Abs(Mathf.Sin(Time.time * 9f));
         imagen.color = color;
         if (demora > 0f) imagen.color = Color.Lerp(color, Color.white, 0.6f);

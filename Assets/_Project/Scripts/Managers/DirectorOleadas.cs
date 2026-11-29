@@ -313,6 +313,7 @@ public class DirectorOleadas : MonoBehaviour
             }
             Limites(out float izquierda, out float derecha);
             var enemigo = Instantiate(prefab, posicion, Quaternion.identity, transform);
+            if (refuerzo) enemigo.JefeDeRefuerzo = jefe.GetComponent<SegundaFaseRenato>();
             enemigo.Configurar(jugador, izquierda, derecha);
             if (entrada != null && !refuerzo)
                 enemigo.ConfigurarRecompensa(entrada.recompensa, entrada.probabilidadRecompensa, recompensas);
@@ -421,6 +422,18 @@ public class DirectorOleadas : MonoBehaviour
     }
 
     private void AlMorirJugador() => Detener();
+
+    internal bool RefuerzoComprometido
+    {
+        get
+        {
+            foreach (var enemigo in activos)
+                if (enemigo != null && enemigo.isActiveAndEnabled && (enemigo.PreparandoAtaque ||
+                    enemigo.EstadoActual == EnemigoMenor.EstadoEnemigo.Carga ||
+                    enemigo.EstadoActual == EnemigoMenor.EstadoEnemigo.Disparando)) return true;
+            return false;
+        }
+    }
 
     internal void IniciarRefuerzosRenato(int maximo, float intervalo)
     {

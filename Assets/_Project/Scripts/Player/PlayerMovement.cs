@@ -66,7 +66,6 @@ public class PlayerMovement : MonoBehaviour
     internal float InstanteSalto { get; private set; } = float.NegativeInfinity;
     internal float InstanteDobleSalto { get; private set; } = float.NegativeInfinity;
     public Vector2 DireccionDisparo { get; private set; } = Vector2.right;
-<<<<<<< HEAD
     internal float SentidoDash => direccionDash;
     internal float DuracionDash => duracionDash;
     internal float InicioDash { get; private set; } = float.NegativeInfinity;
@@ -75,9 +74,7 @@ public class PlayerMovement : MonoBehaviour
     private CollisionDetectionMode2D deteccionAntesDash;
     private ContactFilter2D filtroDash;
     private readonly RaycastHit2D[] contactosDash = new RaycastHit2D[16];
-=======
     internal Vector2 DireccionParry => apuntado;
->>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
 
     private void Awake()
     {
@@ -118,12 +115,7 @@ public class PlayerMovement : MonoBehaviour
         if (!SesionJuego.SoltarEntradaDeMenu && EntradaJugador.Pulsada("Jump")) Saltar();
 
         // Espacio inicia el dash. Se ignora justo después de pulsar un botón del menú de pausa.
-<<<<<<< HEAD
-        if (!SesionJuego.SoltarEntradaDeMenu && (Input.GetKeyDown(KeyCode.Space) ||
-            (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)) && dashDisponible)
-=======
         if (!SesionJuego.SoltarEntradaDeMenu && EntradaJugador.Pulsada("Dash") && dashDisponible)
->>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
         {
             // El dash sigue la tecla de movimiento pulsada; sin tecla, va hacia donde mira el personaje.
             direccionDash = horizontal != 0f ? Mathf.Sign(horizontal) : direccionMirada;

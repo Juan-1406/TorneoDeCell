@@ -73,6 +73,8 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
         Emitir(origen, false, 5, new Color(.55f, .95f, .2f), 1.6f, direccion);
         if (recursos != null) Sonar(recursos.lanzamiento, .75f);
     }
+    internal void Preparar() { if (recursos != null) Sonar(recursos.traslado, .28f); }
+    internal void Recoger() { if (recursos != null) Sonar(recursos.recogida, .75f, true); }
     internal void Traslado() { if (recursos != null) Sonar(recursos.traslado, .7f); }
     internal void Transicion()
     {

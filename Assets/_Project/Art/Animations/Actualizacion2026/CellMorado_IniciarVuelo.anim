@@ -29,11 +29,7 @@ AnimationClip:
     - time: 0.16666667
       value: {fileID: -2984627897801567065, guid: 90f11e41d6988ad40b9788d5d3539b7b, type: 3}
     attribute: m_Sprite
-<<<<<<< HEAD
     path:
-=======
-    path: 
->>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
     classID: 212
     script: {fileID: 0}
     flags: 2

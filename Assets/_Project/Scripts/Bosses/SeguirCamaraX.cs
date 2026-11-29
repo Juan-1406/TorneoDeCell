@@ -49,7 +49,7 @@ public class SeguirCamaraX : MonoBehaviour
         float semiancho = sueloEscenario != null ? sueloEscenario.bounds.extents.x : 12f;
         float lado = transform.position.x >= centro ? 1f : -1f;
         if (ataque is AtaqueExterno && faseEscenica > 0) lado = -lado;
-        float x = centro + lado * semiancho * (movimientos % 2 == 0 ? 0.52f : 0.64f);
+        float x = centro + lado * semiancho * Random.Range(.48f, .68f);
         float y = PlanoPosteriorY;
         if (ataque is AtaqueAbanico)
         {
@@ -104,6 +104,18 @@ public class SeguirCamaraX : MonoBehaviour
     }
 
     internal Vector2 AcotarZonaArco(Vector2 punto) => Acotar(punto);
+    internal Vector2 DestinoDeLanzamiento(float blancoX, float separacion)
+    {
+        float y = PlanoPosteriorY;
+        Vector2 izquierda = AcotarZonaArco(new Vector2(blancoX - separacion, y));
+        Vector2 derecha = AcotarZonaArco(new Vector2(blancoX + separacion, y));
+        bool aptaI = Mathf.Abs(izquierda.x - blancoX) >= 3.8f && Mathf.Abs(izquierda.x - transform.position.x) >= 1.5f;
+        bool aptaD = Mathf.Abs(derecha.x - blancoX) >= 3.8f && Mathf.Abs(derecha.x - transform.position.x) >= 1.5f;
+        if (aptaI != aptaD) return aptaI ? izquierda : derecha;
+        if (!aptaI) return Mathf.Abs(izquierda.x - blancoX) > Mathf.Abs(derecha.x - blancoX) ? izquierda : derecha;
+        return Random.value < .5f ? izquierda : derecha;
+    }
+
     internal IEnumerator TrasladoRapido(Vector2 destino, float rapidez)
     {
         var visual = GetComponent<VisualTrasladoRenato>();
@@ -111,7 +123,10 @@ public class SeguirCamaraX : MonoBehaviour
         destino = AcotarZonaArco(destino);
         Vector3 inicio = transform.position;
         trasladando = true;
-        presentacion.Traslado();
+        float sentido = Mathf.Sign(destino.x - inicio.x);
+        presentacion.AnticiparTraslado(sentido);
+        yield return new WaitForSeconds(.14f);
+        presentacion.Deslizar(sentido);
         visual.Comenzar();
         GetComponent<EfectosRenatoFinal>()?.Traslado();
         float duracion = Mathf.Max(.12f, Vector2.Distance(inicio, destino) / Mathf.Max(1f, rapidez));
@@ -121,11 +136,15 @@ public class SeguirCamaraX : MonoBehaviour
             yield return null;
         }
         transform.position = new Vector3(destino.x, destino.y, inicio.z);
+        visual.Terminar();
+        presentacion.Frenar(sentido);
+        yield return new WaitForSeconds(.14f);
         CancelarTrasladoRapido();
     }
     internal void CancelarTrasladoRapido()
     {
         ancla = transform.position;
+        presentacion?.Nivelar();
         trasladando = false;
         GetComponent<VisualTrasladoRenato>()?.Terminar();
     }

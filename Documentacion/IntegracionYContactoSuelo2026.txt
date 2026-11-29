@@ -1,0 +1,148 @@
+INTEGRACION, RETROCESO, CAPSULAS Y CONTACTO CON EL SUELO — 2026-11-29
+Rama main, HEAD f16e3ec. Sin commits ni push. No se repitió merge: ambos historiales ya estaban
+incluidos en HEAD. Se reparó el resultado que contenía 20 bloques de conflicto en 16 archivos.
+
+RESPALDO RECUPERABLE PREVIO
+C:/Users/nacho/.codex/backups/TorneoDeCell/20261129_122728_merge/
+- historial.bundle: referencias e historia Git, incluido el estado previo 6f0c762 y merge f16e3ec.
+- archivos.zip: copia de archivos versionados y nuevos no ignorados, con contenido físico de assets.
+- estado.txt: HEAD y estado de trabajo inicial. No había cambios locales sin commit al comenzar.
+
+DECISIONES DE INTEGRACION
+PlayerMovement conserva barridos/restricciones del dash, velocidad independiente y sus estados,
+y añade la entrada por acciones y DireccionParry para mando. PlayerShooting usa Attack sin perder
+LateUpdate, cadencia, punto del arma ni independencia de los proyectiles. Clic derecho sigue en Parry.
+ProgresoJuego combina el modo opcional de prueba de mando con acceso libre y repetible a Padre Pasta.
+ProyectilRenato conserva duración 12 s, borde/estela cian y una sola confirmación visual del parry.
+SegundaFaseRenato conserva efectos y gigantes exclusivos; DevolverControl se ejecuta desde la
+transición que capturó el estado previo, no indiscriminadamente al restaurar un checkpoint.
+Los cuatro meta Cell conservan una identidad GUID coherente con sus clips; se eliminan únicamente
+los estados alternativos duplicados/huérfanos de los controllers. Se conservan las animaciones reales.
+Se mantienen los cambios del compañero en mando, HUD, menús, checkpoint y patrones de Padre Pasta.
+
+CAUSA DEL ESCALON INVISIBLE
+Mateo_Retroceso2026 tenía pivote Y=0, mientras el pie visible del reposo está a -0,9269677 unidades
+respecto de la raíz. Por eso cambiar de sprite levantaba visualmente a Mateo casi una unidad.
+El clip sólo anima m_Sprite; ni Rigidbody2D ni collider provocaban ese salto. Se ajustan los seis
+pivotes para usar la misma línea de pies. No se cambia PNG, gravedad, suelo, física ni clip corporal.
+El API antiguo TextureImporter.spritesheet no persistía correctamente las modificaciones con el
+proveedor de sprites de esta versión. Se usa ISpriteEditorDataProvider, se preservan identidades
+disponibles y se reparan las referencias por nombre si cambian los identificadores internos.
+Las referencias de CaminarAtras y Neon se verificaron al cargar y reproducir los recursos reales.
+
+PROYECTILES Y SUELO
+El radio circular de combate/bloqueo no representaba el borde opaco de los mocos. Utilizarlo
+contra el suelo adelantaba algunos impactos respecto del dibujo. Además, las balas normales
+confiaban en los eventos trigger y la configuración de colisiones para detectar Ground.
+ContactoSueloProyectil barre puntos de la silueta opaca real de cada fotograma contra Ground,
+independientemente de la matriz entre capas. Las siluetas se calculan en Editor y se guardan en
+RecursosNeon; no se leen píxeles durante gameplay. Los rayos reutilizan un buffer, sin RaycastAll.
+Los colliders de combate y las ventanas de parry se conservan. Al contactar se anula el daño y se
+sitúa el efecto en el punto real del suelo. Las salpicaduras verdes usan pivote en la base visible.
+Las estelas y efectos residuales no tienen colliders ni generan daño. La nueva lógica visual se
+aplica a los proyectiles Neon del nivel 1 y a los mocos de Renato; no altera las ondas de Padre Pasta.
+
+POTENCIADORES
+Nuevo atlas transparente Capsulas2026.png: seis fotogramas rojos con corazón y seis ámbar con rayo,
+carcasas metálicas, reflejo móvil, luz interior y destellos. Se conecta a los dos prefabs existentes.
+RecogibleCombate reproduce el ciclo desde su Update ya existente, respetando pausa y caducidad.
+Un ParticleSystem por cápsula, máximo ocho partículas, emisión moderada. Se mantienen curación,
+bonus temporal de cadencia, demoras, límite de objetos y el vuelo/rebote/flotación que ya existían.
+Point, sin mipmaps ni compresión; no se sustituyen mecánicas de recompensa.
+Inspector: cuadros, fotogramasPorSegundo, puntosCuracion, multiplicadorCadencia, duracionMejora,
+tiempoEnSuelo y demoraRecogida; partículas editables en el hijo Destellos de la capsula.
+
+ARCHIVOS PRINCIPALES
+Conflictos: ProbarEntradaParryYLimites.cs; PlayerMovement.cs; PlayerShooting.cs; ProgresoJuego.cs;
+SegundaFaseRenato.cs; ProyectilRenato.cs; CellRojo.controller y CellMorado.controller;
+los cuatro clips IniciarVuelo/FinalizarVuelo de Cell y sus cuatro meta.
+Suelo: Bullet.cs, VisualProyectilNeon.cs, ProyectilRenato.cs, RecursosNeon.cs y Neon2026.asset;
+ContactoSueloProyectil.cs nuevo. Metadatos Neon y clips/referencias que los usan.
+Retroceso: Mateo_Retroceso2026.png.meta y referencias de CaminarAtras.anim. PNG conservado.
+Cápsulas: RecogibleCombate.cs, RecompensaCuracion.prefab, RecompensaCadencia.prefab;
+Art/Sprites/Recompensas/Capsulas2026.png y meta nuevos.
+Preparación/pruebas: Assets/Editor/PrepararIntegracionFinal.cs y ProbarIntegracionFinal.cs nuevos.
+Se adjunta inventario exacto final debajo al cerrar la verificación.
+
+PROCEDENCIA GRAFICA
+Generación integrada image_gen, fondo transparente real. Destino:
+Assets/_Project/Art/Sprites/Recompensas/Capsulas2026.png.
+Prompt: production pixel-art pickup spritesheet, two rows of six equally spaced frames; metallic
+teal/silver capsule with bright red heart above, amber/silver capsule with yellow-orange lightning
+below. Constant silhouette and scale, moving specular highlight, animated core and tiny sparks;
+crisp outlines matching colorful nighttime 2D fighting game, no text, ground shadows, giant bloom
+or circular substitute icons. Se preserva el PNG generado; el recorte lo define Unity.
+
+PRUEBAS
+Unity 6000.3.26f1, Play Mode con D3D11. Batería principal: OK 79 comprobaciones.
+- Seis pies alineados, clip sin curvas de Transform, retroceso real sin cambio de altura física.
+- Contacto de energía azul, moco pequeño y energía morada en la superficie; gigante salpica allí.
+- Ciclos completos de ambas cápsulas, un ParticleSystem por objeto, curación y cadencia reales.
+- Entrada por teclado y mando virtual, salto y agachado, velocidad diagonal/analógica.
+- Checkpoint, dos recargas tras muerte, vida de segunda barra restaurada, controles/física activos;
+  limpieza de proyectiles/refuerzos, fin de vidas, Revancha y abandono/victoria eliminan checkpoint.
+- Disparo durante dash, parry perfecto durante dash, cooldowns, derrota de Mateo y menús.
+- Recorrido completo mediante disparos/parrys reales hasta resultados, récord y Revancha.
+Registro: Logs/IntegracionFinal/Pruebas.txt y Logs/IntegracionFinal.log. Capturas en la misma carpeta.
+El recorrido completo usa invulnerabilidad y velocidad x2 para observar todo el flujo; las pruebas
+focalizadas preparan condiciones reproducibles. No son prueba de balance humano sin asistencia.
+La revisión adicional de Padre Pasta y menús de mando pasó 179 comprobaciones, incluidas pantallas
+1280x720, 2560x1080 y 1080x2340; enfoque, navegación, pausa, Game Over y Revancha con mando virtual.
+Registro: Logs/IntegracionExtras/Pruebas.txt y Logs/IntegracionExtras.log. TOTAL: 258 comprobaciones.
+Ambas ejecuciones terminaron con salida 0, sin errores de compilación ni excepciones en los registros
+finales. Los intentos diagnósticos anteriores no son los resultados definitivos. Se verificó el CRC de
+los 783 archivos del respaldo ZIP y la integridad del bundle Git. Sin meta con identidades ambiguas.
+No se generó una nueva build independiente. Los registros previos de compilación corresponden a
+versiones anteriores y no certifican una distribución Windows de esta integración.
+Se respaldan y restauran preferencias antes/después de las pruebas, incluso al salir por fallo.
+Pendientes: mando físico real, evaluación humana de dificultad y rendimiento en otro equipo.
+
+INVENTARIO EXACTO FINAL (M=modificado, A=archivo nuevo no versionado)
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/Editor/ProbarEntradaParryYLimites.cs
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellMorado.controller
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellMorado_FinalizarVuelo.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellMorado_FinalizarVuelo.anim.meta
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellMorado_IniciarVuelo.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellMorado_IniciarVuelo.anim.meta
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellRojo.controller
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellRojo_FinalizarVuelo.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellRojo_FinalizarVuelo.anim.meta
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellRojo_IniciarVuelo.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Actualizacion2026/CellRojo_IniciarVuelo.anim.meta
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/AzulDisipacion.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/AzulImpacto.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/AzulVuelo.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/CaminarAtras.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/GiganteDisipacion.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/GiganteImpacto.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/GiganteVuelo.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/MocoDisipacion.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/MocoImpacto.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/MocoVuelo.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/MoradoDisipacion.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/MoradoImpacto.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Animations/Neon2026/MoradoVuelo.anim
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Sprites/Player/Mateo_Retroceso2026.png.meta
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Sprites/Proyectiles/Neon2026/NeonFuente.png.meta
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Prefabs/Recompensas/RecompensaCadencia.prefab
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Prefabs/Recompensas/RecompensaCuracion.prefab
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Resources/Neon2026.asset
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Bosses/ProyectilRenato.cs
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Bosses/SegundaFaseRenato.cs
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Combat/Bullet.cs
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Combat/RecogibleCombate.cs
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Combat/RecursosNeon.cs
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Combat/VisualProyectilNeon.cs
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Managers/ProgresoJuego.cs
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Player/PlayerMovement.cs
+M C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Player/PlayerShooting.cs
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/Editor/PrepararIntegracionFinal.cs
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/Editor/PrepararIntegracionFinal.cs.meta
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/Editor/ProbarIntegracionFinal.cs
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/Editor/ProbarIntegracionFinal.cs.meta
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Sprites/Recompensas.meta
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Sprites/Recompensas/Capsulas2026.png
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Art/Sprites/Recompensas/Capsulas2026.png.meta
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Combat/ContactoSueloProyectil.cs
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Assets/_Project/Scripts/Combat/ContactoSueloProyectil.cs.meta
+A C:/Users/nacho/OneDrive/Documentos/GitHub/TorneoDeCell/Documentacion/IntegracionYContactoSuelo2026.txt

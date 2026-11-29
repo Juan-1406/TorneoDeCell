@@ -83,6 +83,13 @@ public class PlayerParry : MonoBehaviour
 
     public bool IntentarParry(Bullet bala)
     {
+        Vector2 contacto = bala != null && bala.TryGetComponent(out Collider2D colision)
+            ? colision.ClosestPoint(transform.position) : (Vector2)transform.position;
+        return IntentarParryEn(bala, contacto);
+    }
+
+    internal bool IntentarParryEn(Bullet bala, Vector2 contacto)
+    {
         if (!isActiveAndEnabled || !parryActivo || SesionJuego.EnPausa || Time.timeScale == 0f ||
             bala == null || !bala.EsReflejable) return false;
 
@@ -94,10 +101,9 @@ public class PlayerParry : MonoBehaviour
             else if (Camera.main != null)
                 direccion = (Vector2)Camera.main.ScreenToWorldPoint(EntradaJugador.Puntero) - (Vector2)bala.transform.position;
         }
-        Vector2 contacto = bala.TryGetComponent(out Collider2D colision)
-            ? colision.ClosestPoint(transform.position) : (Vector2)bala.transform.position;
         bool perfecto = Time.time - inicioParry <= Mathf.Min(ventanaPerfecta, ventanaParry);
         bala.Reflejar(direccion);
+        if (perfecto && bala.TryGetComponent(out ProyectilRenato moco)) moco.PausaPerfecta();
         BloqueoConfirmado?.Invoke(contacto, perfecto);
         visual.Mostrar(contacto, perfecto);
         GetComponent<MateoSpriteAnimator>()?.ConfirmarParry(perfecto);

@@ -4,6 +4,12 @@ using UnityEngine;
 public abstract class BossAttack : MonoBehaviour
 {
     [SerializeField] protected GameObject balaPrefab;
+    [Header("Selección de patrón")]
+    [SerializeField, Min(0f)] private float peso = 1f;
+    [SerializeField, Min(0f)] private float recarga = 1.5f;
+    internal float Peso => peso;
+    internal float Disponible { get; private set; }
+    internal void Completado() => Disponible = Time.time + recarga;
     public event System.Action<Bullet> ProyectilEmitido;
     private PresentacionRenato presentacion;
     protected PresentacionRenato Presentacion => presentacion != null ? presentacion : presentacion = GetComponentInParent<PresentacionRenato>();
@@ -33,7 +39,7 @@ public abstract class BossAttack : MonoBehaviour
         var proyectil = bala.GetComponent<Bullet>();
         var segunda = GetComponentInParent<SegundaFaseRenato>();
         if (segunda != null && segunda.CombateTransformado) segunda.ConfigurarMocoRafaga(proyectil, direccion);
-        else {proyectil.Disparar(direccion);proyectil.VisualMoco();}
+        else proyectil.DispararMoco(direccion);
         GetComponentInParent<EfectosRenatoFinal>()?.Lanzar(origen, direccion);
         ProyectilEmitido?.Invoke(proyectil);
         return proyectil;

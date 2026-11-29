@@ -49,4 +49,5 @@ MonoBehaviour:
   parryNormal: {fileID: 8300000, guid: 3913c5576f4c6354695d96da3a88f9e6, type: 3}
   parryPerfecto: {fileID: 8300000, guid: 1b68b53170e935f48b800b6fa300d082, type: 3}
   ambiente: {fileID: 8300000, guid: 7f61c9435455abd44b1f1b50d99c0a6c, type: 3}
+  recogida: {fileID: 8300000, guid: 5518c83a6bddbfb47abaca096a544dc0, type: 3}
   musica: {fileID: 8300000, guid: 62e9e96c217e9a540bc3f7aff05f3b48, type: 3}

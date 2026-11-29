@@ -113,6 +113,28 @@ public class PresentacionRenato : MonoBehaviour
         signo = nuevo;
         yield return new WaitForSeconds(0.16f);
     }
+    private float inclinacion;
+    internal void AnticiparTraslado(float sentido)
+    {
+        signo = sentido > 0f ? -1 : 1;
+        if (segundaFase != null && segundaFase.CombateTransformado) ReposoDorado();
+        else Animar("PrepararExterno", EstadoVisual.Preparacion);
+        inclinacion = -4f;
+    }
+    internal void Deslizar(float sentido)
+    {
+        if (segundaFase != null && segundaFase.CombateTransformado)
+            Animar("RenatoDoradoReposo", EstadoVisual.Movimiento);
+        else Traslado();
+        inclinacion = 9f;
+    }
+    internal void Frenar(float sentido)
+    {
+        inclinacion = -5f;
+        if (segundaFase != null && segundaFase.CombateTransformado) ReposoDorado();
+        else Recuperar();
+    }
+    internal void Nivelar() => inclinacion = 0f;
     public void Traslado() { objetivoEscala = 0.96f; Animar("Traslado", EstadoVisual.Movimiento); }
     public void Reposo() { objetivoEscala = 1f; Animar("Reposo", EstadoVisual.Reposo); }
     public float Preparar(BossAttack ataque)
@@ -266,6 +288,8 @@ public class PresentacionRenato : MonoBehaviour
         }
         escala = Mathf.MoveTowards(escala, deseada, Time.deltaTime * 1.1f);
         orientacion.localScale = new Vector3(signo * escala, escala, 1f);
+        reaccion.localRotation = Quaternion.RotateTowards(reaccion.localRotation,
+            Quaternion.Euler(0, 0, inclinacion), Time.deltaTime * 95f);
         reaccion.localPosition = Vector3.Lerp(reaccion.localPosition, Vector3.zero, 15f * Time.deltaTime);
         Color tono = Color.Lerp(Color.white, new Color(1f, 0.8f, 0.72f), fase * 0.2f);
         cuerpo.color = tono;
@@ -322,6 +346,18 @@ public class PresentacionRenato : MonoBehaviour
         if (!Mathf.Approximately(xObjetivo, transform.position.x))
             signo = xObjetivo > transform.position.x ? -1 : 1;
         Animar("RenatoDoradoDisparo", EstadoVisual.Ataque);
+    }
+
+    internal IEnumerator EsperarSalidaDorada()
+    {
+        animador.Update(0f);
+        var estadoDorado = animador.GetCurrentAnimatorStateInfo(0);
+        while (estadoDorado.IsName("RenatoDoradoDisparo") &&
+            estadoDorado.normalizedTime * estadoDorado.length < InstanteDisparoDorado)
+        {
+            yield return null;
+            estadoDorado = animador.GetCurrentAnimatorStateInfo(0);
+        }
     }
 
     internal void PrepararMocoGigante(float xObjetivo)

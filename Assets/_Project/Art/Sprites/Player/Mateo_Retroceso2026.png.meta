@@ -318,15 +318,15 @@ TextureImporter:
         width: 362
         height: 353
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.5, y: 0.4651096}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6f17015347e61bd70800000000000000
-      internalID: 9057141771004310006
+      spriteID: a294fae17b7c60240bb328c3cfe71f36
+      internalID: 1756770897
       vertices: []
       indices: 
       edges: []
@@ -340,15 +340,15 @@ TextureImporter:
         width: 362
         height: 356
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.5, y: 0.46119013}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 42710a8ebbda179e0800000000000000
-      internalID: -1625326967930743004
+      spriteID: e6d4705e94752504f91d603b309d8dbb
+      internalID: 1345337567
       vertices: []
       indices: 
       edges: []
@@ -362,15 +362,15 @@ TextureImporter:
         width: 362
         height: 353
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.5, y: 0.4651096}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4a1437a75861fa730800000000000000
-      internalID: 4012450555551236516
+      spriteID: a7ce49be81e00aa4aba69c84b1db99ee
+      internalID: -1812224861
       vertices: []
       indices: 
       edges: []
@@ -384,15 +384,15 @@ TextureImporter:
         width: 362
         height: 355
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.5, y: 0.46248925}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d96693c223fe06500800000000000000
-      internalID: 387572566723225245
+      spriteID: 53c4b82a0c600aa4f96bf3a31639d86d
+      internalID: 1573097691
       vertices: []
       indices: 
       edges: []
@@ -406,15 +406,15 @@ TextureImporter:
         width: 362
         height: 353
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.5, y: 0.4651096}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 547bac9ccbf3d6ac0800000000000000
-      internalID: -3860359225514739899
+      spriteID: a2cbd88f78f72894fb2549d1da7971ad
+      internalID: -298375317
       vertices: []
       indices: 
       edges: []
@@ -428,15 +428,15 @@ TextureImporter:
         width: 362
         height: 353
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.5, y: 0.4651096}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 055208ca4b12e9d10800000000000000
-      internalID: 2134180333292102992
+      spriteID: d6c62acd36c003442852d2f8f18b04ba
+      internalID: -1333297281
       vertices: []
       indices: 
       edges: []
@@ -445,7 +445,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 74a8482400c3c8347bc0b4b4dc09ee5a
     internalID: 0
     vertices: []
     indices: 
@@ -455,77 +455,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Mateo_Retroceso2026_0: -6594683003658602187
-      Mateo_Retroceso2026_1: 3040921739738243713
-      Mateo_Retroceso2026_10: 4787303063873362369
-      Mateo_Retroceso2026_11: -5218697824065543072
-      Mateo_Retroceso2026_12: -2619112142308735229
-      Mateo_Retroceso2026_13: 3898160832035274514
-      Mateo_Retroceso2026_14: 4886770393252893289
-      Mateo_Retroceso2026_15: 5691537776784951004
-      Mateo_Retroceso2026_16: 6562351955928160675
-      Mateo_Retroceso2026_17: 4129416860753435828
-      Mateo_Retroceso2026_18: -3726410626720626908
-      Mateo_Retroceso2026_19: 8605349595352710250
-      Mateo_Retroceso2026_2: 6241063248813863605
-      Mateo_Retroceso2026_20: 208969645362220437
-      Mateo_Retroceso2026_21: 5791963305023651020
-      Mateo_Retroceso2026_22: -3562944699631374123
-      Mateo_Retroceso2026_23: 4416213818498720743
-      Mateo_Retroceso2026_24: -7910219316769343339
-      Mateo_Retroceso2026_25: 2109407864793689919
-      Mateo_Retroceso2026_26: 2413431111616835646
-      Mateo_Retroceso2026_27: -3074613804703533515
-      Mateo_Retroceso2026_28: -7210863465210562375
-      Mateo_Retroceso2026_29: -7199493528191911525
-      Mateo_Retroceso2026_3: -3565425521856423294
-      Mateo_Retroceso2026_30: 8219402260250598266
-      Mateo_Retroceso2026_31: -8706681236147468692
-      Mateo_Retroceso2026_32: 6575915727821117009
-      Mateo_Retroceso2026_33: 5997614029769693914
-      Mateo_Retroceso2026_34: -2501772728937189173
-      Mateo_Retroceso2026_35: -4946291911633777677
-      Mateo_Retroceso2026_36: -6972486577045634103
-      Mateo_Retroceso2026_37: -4066540228846246115
-      Mateo_Retroceso2026_38: -546029508634175756
-      Mateo_Retroceso2026_39: -7062727180060746436
-      Mateo_Retroceso2026_4: 1268536767179224409
-      Mateo_Retroceso2026_40: 6838717290870740429
-      Mateo_Retroceso2026_41: -5805396100546549362
-      Mateo_Retroceso2026_42: 6172530382995135468
-      Mateo_Retroceso2026_43: -3421626650749661652
-      Mateo_Retroceso2026_44: -2600935768037041209
-      Mateo_Retroceso2026_45: 1490209312761771294
-      Mateo_Retroceso2026_46: -4994498190506666504
-      Mateo_Retroceso2026_47: -5570682080803084091
-      Mateo_Retroceso2026_48: -7910361016367802404
-      Mateo_Retroceso2026_49: -2999632621194976188
-      Mateo_Retroceso2026_5: -4110309418164269455
-      Mateo_Retroceso2026_50: -208262972025964164
-      Mateo_Retroceso2026_51: 3729355363092974099
-      Mateo_Retroceso2026_52: -6227179841915703321
-      Mateo_Retroceso2026_53: -8102161244514773885
-      Mateo_Retroceso2026_54: -6362954241099381338
-      Mateo_Retroceso2026_55: 8113527904210204115
-      Mateo_Retroceso2026_56: 5826234774003604685
-      Mateo_Retroceso2026_57: -2850318779400635535
-      Mateo_Retroceso2026_58: 5239807032594106940
-      Mateo_Retroceso2026_59: -2237082210735184068
-      Mateo_Retroceso2026_6: 8212981609695489210
-      Mateo_Retroceso2026_60: 6376722638896561225
-      Mateo_Retroceso2026_61: -5571045721062067784
-      Mateo_Retroceso2026_62: 6949814097878243480
-      Mateo_Retroceso2026_63: -2370130877653516431
-      Mateo_Retroceso2026_64: -7206528254821715853
-      Mateo_Retroceso2026_7: -5298738737200686329
-      Mateo_Retroceso2026_8: -9122817460189701351
-      Mateo_Retroceso2026_9: 8698025228407156356
-      Retroceso0: 9057141771004310006
-      Retroceso1: -1625326967930743004
-      Retroceso2: 4012450555551236516
-      Retroceso3: 387572566723225245
-      Retroceso4: -3860359225514739899
-      Retroceso5: 2134180333292102992
+      Retroceso0: 1756770897
+      Retroceso1: 1345337567
+      Retroceso2: -1812224861
+      Retroceso3: 1573097691
+      Retroceso4: -298375317
+      Retroceso5: -1333297281
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

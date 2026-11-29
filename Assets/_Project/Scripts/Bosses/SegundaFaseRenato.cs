@@ -38,6 +38,38 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     [SerializeField, Range(1.5f,3f)] private float intervaloGigantes=1.8f;
     [SerializeField, Range(.15f,.6f)] private float duracionTraslado=.25f;
     [SerializeField, Range(.35f,1f)] private float avisoGigante=.5f;
+    private enum Trayectoria { Directa, Diagonal, Globo }
+    [System.Serializable]
+    private class PatronGigante
+    {
+        public Trayectoria trayectoria;
+        [Min(0f)] public float peso;
+        [Min(0f)] public float recarga;
+        [System.NonSerialized] public float disponible;
+        public PatronGigante(Trayectoria tipo, float probabilidad, float descanso)
+        { trayectoria = tipo; peso = probabilidad; recarga = descanso; }
+    }
+
+    [SerializeField] private PatronGigante[] repertorio = {
+        new PatronGigante(Trayectoria.Directa, 1.2f, 1.5f),
+        new PatronGigante(Trayectoria.Diagonal, 1f, 2.5f),
+        new PatronGigante(Trayectoria.Globo, .85f, 3.6f)
+    };
+    [SerializeField, Range(.5f, 3f)] private float alturaGlobo = 1.8f;
+    [SerializeField, Range(.45f, 1f)] private float vueloMinimo = .58f;
+    [SerializeField, Range(0f, .25f)] private float variacionRitmo = .13f;
+    [Header("Contacto del gigante (unidades de cancha)")]
+    [SerializeField, Range(.65f, 1f)] private float escalaNucleo = .92f;
+    [SerializeField, Range(.05f, .5f)] private float margenParry = .28f;
+    [SerializeField] private bool visualizarContactos;
+    internal bool VerContactos => visualizarContactos;
+    internal float EscalaDanioGigante => escalaNucleo;
+    internal float MargenDefensa => margenParry;
+    internal Collider2D CuerpoMateo { get; private set; }
+    internal Health VidaMateo => jugador;
+    internal Vector2 CentroVulnerable => hitbox.bounds.center;
+    internal bool ReservandoLanzamiento { get; private set; }
+    private PatronGigante ultimoPatron;
     private AtaqueMocoGiganteRenato gigante;
     private EfectosRenatoFinal efectos;
     private AtaqueExterno trasladoRafaga;
@@ -79,6 +111,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
 
         director = directorOleadas;
         jugador = objetivo;
+        CuerpoMateo = objetivo.GetComponent<Collider2D>();
         fuente = fuenteUI;
         Vida = GetComponent<Health>();
         controlador = GetComponent<BossController>();
@@ -175,34 +208,85 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         hitbox.enabled = true;
         director.ObjetivoFaseDorada();
         presentacion.ReposoDorado();
-<<<<<<< HEAD
         efectos?.SegundaFase();
-        DevolverControl();
-=======
->>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
         director.IniciarRefuerzosRenato(maximoRefuerzos, intervaloRefuerzos);
     }
 
     private IEnumerator CombatirTransformado()
     {
         yield return new WaitForSeconds(.85f);
-        var mover=GetComponent<SeguirCamaraX>();
-        while(CombateTransformado && jugador!=null && jugador.VidaActual>0) {
-            PatronActual="Traslado y gigante de parry";
-            float inicio=Time.time;
-            Vector2 destino=mover.AcotarZonaArco(new Vector2(transform.position.x>=0?-8f:8f,mover.PlanoPosteriorY));
-            yield return mover.TrasladoRapido(destino,Vector2.Distance(transform.position,destino)/duracionTraslado);
-            presentacion.PrepararDisparoDorado(jugador.transform.position.x);
-            yield return new WaitForSeconds(avisoGigante);
-            if(!CombateTransformado || jugador.VidaActual<=0)yield break;
+        var mover = GetComponent<SeguirCamaraX>();
+        while (CombateTransformado && jugador != null && jugador.VidaActual > 0)
+        {
+            var patron = ElegirPatron();
+            if (patron == null) { yield return null; continue; }
+            ultimoPatron = patron;
+            PatronActual = patron.trayectoria.ToString();
+            float inicio = Time.time;
+            float distancia = patron.trayectoria == Trayectoria.Diagonal ? Random.Range(4.5f, 6.7f) : Random.Range(7f, 13f);
+            Vector2 destino = mover.DestinoDeLanzamiento(CuerpoMateo.bounds.center.x, distancia);
+            yield return mover.TrasladoRapido(destino, Vector2.Distance(transform.position, destino) / duracionTraslado);
+            ReservandoLanzamiento = true;
+            // Un refuerzo que ya anunció un ataque conserva tiempo para acabarlo.
+            while (director.RefuerzoComprometido) yield return null;
+
+            Vector2 blanco = CuerpoMateo.bounds.center;
+            float aviso = avisoGigante * Random.Range(1f - variacionRitmo, 1f + variacionRitmo);
+            if (patron.trayectoria == Trayectoria.Globo)
+            {
+                presentacion.PrepararMocoGigante(blanco.x);
+                yield return new WaitForSeconds(.18f);
+            }
+            presentacion.PrepararDisparoDorado(blanco.x);
+            presentacion.Animador.speed = PresentacionRenato.InstanteDisparoDorado / Mathf.Max(.32f, aviso);
+            efectos?.Preparar();
+            yield return presentacion.EsperarSalidaDorada();
             presentacion.SincronizarPuntoDisparo();
-            var bala=Instantiate(proyectil,presentacion.OrigenDisparo,Quaternion.identity);
-            bala.DispararEnergia(this,(Vector2)jugador.GetComponent<Collider2D>().bounds.center-presentacion.OrigenDisparo,rapidezProyectil,danioDevuelto,danioEnemigos,0f);
-            bala.GetComponent<ProyectilRenato>().ConfigurarGigante();
-            efectos?.Lanzar(presentacion.OrigenDisparo,jugador.transform.position-presentacion.transform.position);
-            PatronesCompletados++;presentacion.ReposoDorado();
-            yield return new WaitForSeconds(Mathf.Max(.25f,intervaloGigantes-(Time.time-inicio)));
+            Vector2 nariz = presentacion.OrigenDisparo;
+            Vector2 delta = blanco - nariz;
+            float vuelo = Mathf.Max(vueloMinimo, delta.magnitude / rapidezProyectil);
+            float caida = patron.trayectoria == Trayectoria.Globo ? 8f * alturaGlobo / (vuelo * vuelo) : 0f;
+            Vector2 salida = delta / vuelo + Vector2.up * (.5f * caida * vuelo);
+            var bala = Instantiate(proyectil, nariz, Quaternion.identity);
+            bala.DispararEnergia(this, salida, salida.magnitude, danioDevuelto, danioEnemigos, 0f);
+            var moco = bala.GetComponent<ProyectilRenato>();
+            moco.ConfigurarGigante();
+            moco.AplicarCaida(caida);
+            efectos?.Lanzar(nariz, salida);
+            presentacion.PulsoDisparo(false);
+            presentacion.Animador.speed = 1f;
+            PatronesCompletados++;
+            patron.disponible = Time.time + patron.recarga;
+            yield return new WaitForSeconds(.27f);
+            presentacion.ReposoDorado();
+            // Protege el cruce por Mateo y deja al lanzador en su sitio para la devolución.
+            yield return new WaitForSeconds(Mathf.Max(.05f, vuelo - .27f + .12f));
+            ReservandoLanzamiento = false;
+            float siguiente = inicio + intervaloGigantes * Random.Range(1f - variacionRitmo, 1f + variacionRitmo);
+            while (Time.time < siguiente || moco != null && moco.DevueltoAlJefe) yield return null;
         }
+    }
+
+    private PatronGigante ElegirPatron()
+    {
+        bool otraLista = System.Array.Exists(repertorio, p =>
+            p != null && p != ultimoPatron && p.peso > 0f && p.disponible <= Time.time);
+        float suma = 0f;
+        PatronGigante elegido = null;
+        foreach (var p in repertorio)
+        {
+            if (p == null || p.peso <= 0f || p.disponible > Time.time || otraLista && p == ultimoPatron) continue;
+            suma += p.peso;
+            if (Random.value * suma <= p.peso) elegido = p;
+        }
+        return elegido;
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (!visualizarContactos || CuerpoMateo == null) return;
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireCube(CuerpoMateo.bounds.center, CuerpoMateo.bounds.size);
     }
 
     private IEnumerator EsperarProyectiles()
@@ -220,6 +304,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         bala.DispararEnergia(this, rumbo, rapidezRafaga, danioDevueltoRafaga, danioEnemigos, radioExplosion * .5f);
     private void CancelarAtaques()
     {
+        ReservandoLanzamiento = false;
         gigante?.Cancelar(); trasladoRafaga?.Cancelar();
         controlador?.DetenerCombate();
         GetComponent<SeguirCamaraX>()?.CancelarTrasladoRapido();

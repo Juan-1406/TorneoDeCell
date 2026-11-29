@@ -326,7 +326,7 @@ public static class ProbarRenatoFinal
                 foreach(var b in Bullet.Activas)
                     if(b!=null&&b.EsReflejable&&b.GetComponent<ProyectilRenato>()!=null)
                         distancia=Mathf.Min(distancia,Vector2.Distance(b.transform.position,jugador.GetComponent<Collider2D>().bounds.center));
-                if(distancia<2.2f&&Time.time-ultimoParry>.66f){ultimoParry=Time.time;parryHasta=Time.time+.075f;}
+                if(distancia<1.65f&&Time.time-ultimoParry>.66f){ultimoParry=Time.time;parryHasta=Time.time+.075f;}
                 derecho=Time.time<parryHasta;
             }
             else if(!dialogo&&Time.time>=siguienteSalto)
@@ -345,7 +345,9 @@ public static class ProbarRenatoFinal
         Check(vioOleadas&&director.JefeActivo,"Las oleadas terminan mediante disparos de Mateo y dan paso al jefe");
         Check(vioFase2,"Los disparos de Mateo agotan realmente la primera barra y activan la segunda");
         Check(vida.VidaActual==0&&bloqueos>0&&perfectos>0,"Los proyectiles devueltos por parry real agotan la segunda barra: bloqueos="+bloqueos+", perfectos="+perfectos);
-        Check(patrones.Contains("Traslado y gigante de parry"),"El combate autónomo recorre los nuevos patrones de la segunda fase");
+        patrones.Remove("");
+        Check(patrones.Count >= 2 && patrones.All(p => p == "Directa" || p == "Diagonal" || p == "Globo"),
+            "Variantes observadas durante el combate: " + string.Join(", ", patrones));
         Check(!gigante.Activo&&!Bullet.Activas.Any(b=>b!=null&&b.gameObject.scene==jefe.gameObject.scene),"La derrota definitiva cancela áreas y limpia todos los proyectiles");
         Check((AudioClip)typeof(EfectosRenatoFinal).GetProperty("UltimoSonido",Privado).GetValue(jefe.GetComponent<EfectosRenatoFinal>())==Resources.Load<RecursosRenatoFinal>("RenatoFinal").derrota,
             "La última devolución reproduce realmente el evento sonoro de derrota");
