@@ -29,6 +29,10 @@ public class PresentacionRenato : MonoBehaviour
     [SerializeField, Min(0.5f)] private float escalaBase = 2f;
     [SerializeField] private bool medioCuerpo;
     [SerializeField] private float bordePrimerPlanoY = -2.376f;
+    [Header("Temporización del manotazo")]
+    [SerializeField, Range(.45f, 1.25f)] private float avisoManotazo = .7f;
+    [SerializeField, Range(.3f, 1f)] private float recuperacionManotazo = .48f;
+    private int versionManotazo;
     private EstadoVisual estado;
     private string animacion = "Reposo";
     private int fase, signo = 1;
@@ -140,31 +144,35 @@ public class PresentacionRenato : MonoBehaviour
     {
         const string nombre = "Manotazo";
         // RenatoManotazo_Contacto entra en el segundo 0.70 del clip de 1.15 segundos.
-        const float puntoImpacto = 0.70f / 1.15f;
+        const float segundoImpacto = 0.70f;
         int estadoManotazo = Animator.StringToHash(nombre);
+        int version = ++versionManotazo;
         if (!Mathf.Approximately(objetivoX, centro.x)) signo = objetivoX > centro.x ? -1 : 1;
         Vector3 posicionImpacto = new Vector3(centro.x, centro.y, transform.position.z);
         MostrarAreaManotazo(posicionImpacto, radio);
         Animar(nombre, EstadoVisual.Ataque);
+        animador.speed = segundoImpacto / Mathf.Max(.45f, avisoManotazo);
         yield return null;
 
         bool impactoAplicado = false;
         AnimatorStateInfo cuadro = animador.GetCurrentAnimatorStateInfo(0);
-        while (cuadro.shortNameHash == estadoManotazo && !muriendo && isActiveAndEnabled)
+        while (version == versionManotazo && cuadro.shortNameHash == estadoManotazo && !muriendo && isActiveAndEnabled)
         {
             if (!impactoAplicado)
             {
                 AjustarAreaManotazo(posicionImpacto, radio);
-                float avance = Mathf.Clamp01(cuadro.normalizedTime / puntoImpacto);
+                float avance = Mathf.Clamp01(cuadro.normalizedTime * cuadro.length / segundoImpacto);
                 areaManotazo.color = new Color(1f, Mathf.Lerp(0.65f, 0.28f, avance), 0.14f,
                     Mathf.Lerp(0.72f, 1f, avance));
             }
-            if (!impactoAplicado && cuadro.normalizedTime >= puntoImpacto)
+            if (!impactoAplicado && cuadro.normalizedTime * cuadro.length >= segundoImpacto)
             {
                 impactoAplicado = true;
                 OcultarAreaManotazo();
-                FeedbackCombate.Emitir(areaManotazo, new Color(1f, 0.62f, 0.2f), 16, 5f, 0.1f);
+                // Polvo, sonido y sacudida se emiten con la hitbox real en BossController.
                 impacto();
+                if (version != versionManotazo) yield break;
+                animador.speed = Mathf.Max(.1f, cuadro.length - segundoImpacto) / Mathf.Max(.3f, recuperacionManotazo);
             }
 
             if (cuadro.normalizedTime >= 1f) break;
@@ -173,7 +181,7 @@ public class PresentacionRenato : MonoBehaviour
         }
 
         OcultarAreaManotazo();
-        if (!muriendo && isActiveAndEnabled) Reposo();
+        if (version == versionManotazo && !muriendo && isActiveAndEnabled) { animador.speed = 1f; Reposo(); }
     }
 
     private void MostrarAreaManotazo(Vector3 posicion, float radio)
@@ -205,6 +213,12 @@ public class PresentacionRenato : MonoBehaviour
     public void OcultarAreaManotazo()
     {
         if (areaManotazo != null) areaManotazo.enabled = false;
+    }
+    internal void CancelarManotazo()
+    {
+        versionManotazo++;
+        OcultarAreaManotazo();
+        if (animador != null && animacion == "Manotazo") animador.speed = 1f;
     }
 
     public void EstablecerFase(int indice) { fase = Mathf.Clamp(indice, 0, 2); }
@@ -302,6 +316,20 @@ public class PresentacionRenato : MonoBehaviour
         if (!Mathf.Approximately(xObjetivo, transform.position.x))
             signo = xObjetivo > transform.position.x ? -1 : 1;
         Animar("RenatoDoradoDisparo", EstadoVisual.Ataque);
+    }
+
+    internal void PrepararMocoGigante(float xObjetivo)
+    {
+        if (!Mathf.Approximately(xObjetivo, transform.position.x)) signo = xObjetivo > transform.position.x ? -1 : 1;
+        animador.speed = 1f;
+        Animar("PrepararGigante", EstadoVisual.Preparacion);
+    }
+    internal void LanzarMocoGigante() => Animar("LanzarGigante", EstadoVisual.Ataque);
+    internal void RepetirLanzamientoDorado()
+    {
+        Animar("RenatoDoradoDisparo", EstadoVisual.Ataque);
+        animador.Play("RenatoDoradoDisparo", 0, .6f);
+        animador.Update(0f);
     }
 
     internal void MostrarAbatido()

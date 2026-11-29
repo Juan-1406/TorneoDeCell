@@ -21,6 +21,9 @@ public class Bullet : MonoBehaviour
     private float expira;
     private ProyectilRenato proyectilRenato;
     private bool notaMusical;
+    private VisualProyectilNeon neon;
+    private bool terminado;
+    private Collider2D terreno;
     internal bool EsProyectilRenato => proyectilRenato != null;
     private static readonly HashSet<Bullet> activas = new HashSet<Bullet>();
     public static IEnumerable<Bullet> Activas => activas;
@@ -46,13 +49,15 @@ public class Bullet : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
+        if(gameObject.scene.name=="Level1_Renato") terreno=GameObject.Find("Ground")?.GetComponent<Collider2D>();
     }
 
     public void Disparar(Vector2 direccion)
     {
         rb.linearVelocity = direccion.normalized * velocidad;
         Orientar(direccion);
-        expira = Time.time + Mathf.Max(0.1f, tiempoVida);
+        if (!notaMusical) neon=VisualProyectilNeon.Instalar(this, gameObject.layer==LayerMask.NameToLayer("PlayerBullet")?0:2);
+        expira = Time.time + Mathf.Max(gameObject.scene.name=="Level1_Renato"?10f:.1f, tiempoVida);
     }
 
     internal void DispararNota(Sprite nota, Vector2 direccion, float rapidez, int impacto, float duracion)
@@ -67,7 +72,8 @@ public class Bullet : MonoBehaviour
 
     private void Update()
     {
-        if (expira > 0f && Time.time >= expira) Destroy(gameObject);
+        if (expira > 0f && Time.time >= expira) Terminar(false);
+        if(terreno!=null && proyectilRenato==null){var b=terreno.bounds;Vector2 p=transform.position;if(p.x<b.min.x-3 || p.x>b.max.x+3 || p.y<b.max.y-3 || p.y>b.max.y+18)Terminar(false);}
     }
 
     public void Reflejar()
@@ -77,7 +83,8 @@ public class Bullet : MonoBehaviour
 
     internal void Reflejar(Vector2 direccionJugador)
     {
-        if (!EsReflejable) return;
+        if (!EsReflejable || terminado) return;
+        neon?.Reflejar();
         if (proyectilRenato != null)
         {
             proyectilRenato.Devolver(direccionJugador);
@@ -85,7 +92,7 @@ public class Bullet : MonoBehaviour
             gameObject.tag = "Untagged";
             return;
         }
-        expira = Time.time + Mathf.Max(0.1f, tiempoVida);
+        expira = Time.time + Mathf.Max(gameObject.scene.name=="Level1_Renato"?10f:.1f, tiempoVida);
         Vector2 direccion = -rb.linearVelocity;
 
         GameObject jefe = GameObject.FindGameObjectWithTag("Boss");
@@ -131,7 +138,7 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (proyectilRenato != null) return;
+        if (proyectilRenato != null || terminado) return;
         int capaEnemiga = LayerMask.NameToLayer("EnemyBullet");
         int capaJugador = LayerMask.NameToLayer("PlayerBullet");
         if (gameObject.layer == capaEnemiga &&
@@ -154,15 +161,23 @@ public class Bullet : MonoBehaviour
                 recibioDanio = jefe.RecibirDisparoRenato(danio);
             else
                 recibioDanio = vida.RecibirDanio(danio);
-            if (recibioDanio) Destroy(gameObject);
+            if (recibioDanio || neon!=null && vida.EsInvulnerable) Terminar(true);
             return;
         }
 
         if (other.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
-            Destroy(gameObject);
+            Terminar(true);
         }
     }
+
+    internal void Terminar(bool impacto) {
+        if(terminado)return;terminado=true;
+        foreach(var c in GetComponents<Collider2D>())c.enabled=false;
+        if(rb!=null){rb.linearVelocity=Vector2.zero;rb.simulated=false;}
+        neon?.Terminar(impacto);gameObject.SetActive(false);Destroy(gameObject);
+    }
+    internal void VisualMoco()=>neon=VisualProyectilNeon.Instalar(this,1);
 
     internal void DispararEnergia(SegundaFaseRenato origen, Vector2 direccion, float rapidez,
         int danioDevuelto, int danioEnemigos, float radio)

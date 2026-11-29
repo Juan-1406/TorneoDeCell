@@ -1,0 +1,122 @@
+ACTUALIZACIÓN DE ANIMACIONES Y COMBATE — ENTREGA
+Proyecto TorneoDeCell. Trabajo sobre main. No se realizaron commits ni push en esta continuación.
+Al retomar, main ya contenía los cambios anteriores en 90bb547; se conservaron.
+
+RESULTADO
+- Parry disponible con clic derecho: intento azul inmediato durante la ventana activa, aunque no haya ataques.
+- Bloqueo normal confirmado: verde. Bloqueo perfecto confirmado: dorado, con partículas más intensas.
+- El intento y el bloqueo normal no incrementan los perfectos. El bloqueo perfecto sí incrementa las estadísticas.
+- El cuerpo de Mateo usa fotogramas defensivos con la pistola. La prioridad defensiva evita que caminar o saltar corte el gesto.
+- Agacharse, incorporarse, reposo agachado y marcha agachada tienen clips separados. S+A/D permiten caminar agachado.
+- Segundo salto con seis fotogramas corporales, impulso azul, partículas y estela. El primer salto no emite ese impulso.
+- Cell Juniors: fotogramas de suspensión, vuelo horizontal, transición, preparación, ataque y recuperación; variantes roja y morada.
+- La variante roja conserva su picada; la morada usa ráfaga aérea. Una aparición de volador en Level1 usa el prefab morado sin cambiar cupos, recompensas ni tiempos.
+- Se mantienen los límites de vuelo, gravedad cero, barridos de obstáculos y colliders independientes de los sprites.
+- Daño enemigo: oscurecimiento de la silueta durante 0,12 s, sin ondas ni deformación. Se retiraron también los aros genéricos de aparición y carga de los Cell.
+- Ataque externo de Renato: preparación, posición válida en el arco, traslado rápido con estela e imágenes residuales, nuevo aviso y disparo desde la nariz real.
+- Se mantienen los otros ataques, las dos barras de Renato, las puntuaciones, los récords y Revancha.
+
+CAUSAS IDENTIFICADAS
+1. El código ocultaba el antiguo SpriteRenderer del escudo al iniciar el parry y esperaba un bloqueo real para llamar al efecto nuevo. Un clic vacío no producía respuesta visual.
+   Ahora Parry() inicia explícitamente la animación azul y la pose defensiva; IntentarParry(Bullet) confirma de forma separada verde/dorado y sus premios.
+2. La animación de vuelo podía reiniciarse al interpretar como reposo un frame de render sin desplazamiento físico. Ahora usa la velocidad estable de la IA, independiente de la frecuencia de render.
+3. Los círculos procedían de llamadas a FeedbackCombate al recibir daño, activar escudo y ejecutar gestos del enemigo. Se sustituyó la reacción de daño por ReaccionDanioEnemigo y se ocultó el aro corporal del escudo de Padre Pasta, manteniendo su mecánica.
+
+RECURSOS
+84 sprites importados: 24 Mateo, 36 Cell y 24 efectos de parry.
+29 Animation Clips y 4 Animator Controllers en Assets/_Project/Art/Animations/Actualizacion2026.
+Las curvas de los clips cambian SpriteRenderer.m_Sprite; no animan escala, física ni hitboxes.
+Transparencia alfa, filtrado Point, mipmaps desactivados, PPU común por hoja y pivotes de pie coherentes.
+Las texturas quedan sin lectura CPU después del proceso de preparación.
+
+ARCHIVOS DE LA ACTUALIZACIÓN
+Jugador:
+Assets/_Project/Scripts/Player/PlayerParry.cs
+Assets/_Project/Scripts/Player/VisualParryMateo.cs
+Assets/_Project/Scripts/Player/AnimacionAccionesMateo.cs
+Assets/_Project/Scripts/Player/MateoSpriteAnimator.cs
+Assets/_Project/Scripts/Player/PlayerMovement.cs
+
+Daño y enemigos:
+Assets/_Project/Scripts/Combat/Health.cs
+Assets/_Project/Scripts/Combat/ReaccionDanioEnemigo.cs
+Assets/_Project/Scripts/Combat/EnemigoMenor.cs
+Assets/_Project/Scripts/Combat/PresentacionEnemigoMenor.cs
+Assets/_Project/Scripts/Combat/AnimacionVueloCellJunior.cs
+Assets/_Project/Scripts/Combat/RecursosAnimacionesCombate.cs
+Assets/_Project/Prefabs/Enemigos/CellVoladorMorado.prefab
+Assets/_Project/Scenes/Level1_Renato.unity
+
+Jefes:
+Assets/_Project/Scripts/Bosses/AtaqueExterno.cs
+Assets/_Project/Scripts/Bosses/SeguirCamaraX.cs
+Assets/_Project/Scripts/Bosses/VisualTrasladoRenato.cs
+Assets/_Project/Scripts/Bosses/PresentacionRenato.cs
+Assets/_Project/Scripts/Bosses/BossController.cs
+Assets/_Project/Scripts/Bosses/PadrePasta.cs
+Assets/_Project/Scripts/Bosses/ProyectilRenato.cs
+Assets/_Project/Scripts/Bosses/VisualCombatePadrePasta.cs
+Assets/_Project/Scripts/Bosses/VisualNotaPadrePasta.cs
+
+Arte y vínculos:
+Assets/_Project/Art/Sprites/Player/Mateo_Acciones2026.png
+Assets/_Project/Art/Sprites/Enemigos/CellJunior/CellJunior_Vuelo2026.png
+Assets/_Project/Art/Sprites/VFX/Parry_Estados.png
+Assets/_Project/Resources/AnimacionesCombate.asset
+Assets/_Project/Art/Animations/Actualizacion2026/*.anim y *.controller
+Se incluyen los .meta correspondientes.
+
+Preparación y pruebas:
+Assets/Editor/PrepararAnimaciones2026.cs
+Assets/Editor/ProbarActualizacion2026.cs
+Assets/Editor/ProbarEntradaParryYLimites.cs
+Assets/Editor/ProbarAgachado.cs
+Assets/Editor/ProbarPuntuacionYAnimaciones.cs
+Assets/Editor/ProbarCellJuniorVisual.cs
+
+INSPECTOR
+AtaqueExterno: preparacionTraslado 0,25 s; velocidadTraslado 22; avisoLanzamiento 0,35 s; cantidad, intervalo y recuperación existentes.
+AnimacionVueloCellJunior: variante de camiseta, fotogramasPorSegundo 12, oscilación corporal configurable. Los prefabs conservan su amplitud previa.
+PlayerMovement: velocidadAgachado 0,45 de la velocidad de pie. Las fuerzas y alturas de los saltos se conservaron.
+PlayerParry: ventana activa, ventana perfecta y recarga existentes. La duración azul sigue la ventana activa.
+ReaccionDanioEnemigo: duración 0,08–0,15 s (por defecto 0,12); luminosidad por defecto 0,58. Health lo incorpora una sola vez a enemigos y jefes.
+Los clips y controladores están vinculados mediante Resources/AnimacionesCombate.asset.
+
+COSTE Y LIMPIEZA
+Parry: máximo 64 partículas. Segundo salto: máximo 24 partículas y estela de 0,1 s.
+Renato: pool fijo de 8 imágenes residuales, estela de 0,16 s y máximo 40 partículas de salida.
+Los hijos y materiales propios se destruyen al retirar al dueño; las animaciones no añaden colliders.
+
+VERIFICACIÓN
+Unity 6000.3.26f1, Play Mode y render D3D11. Resultados finales:
+- ProbarActualizacion2026: 50 comprobaciones de recursos, parry físico, estadísticas, movimiento agachado, doble salto, daño, Renato, vuelo y Revancha.
+- ProbarEntradaParryYLimites: 43 comprobaciones, incluyendo clic derecho en las tres escenas, pausa, proyectiles no reflejables, obstáculos y picada a 180 unidades/s.
+- ProbarAgachado: 18 comprobaciones de postura, pies, salto, pausa y colisión con notas altas/bajas en ambos niveles.
+- ProbarPuntuacionYAnimaciones.ProbarMatematicas: 23 comprobaciones, que incluyen 650 escenarios de límites y monotonía, pesos 40/35/25, total 10.000 y récord superior conservado.
+- ProbarProgresoJuego: 71 comprobaciones de combate, ambas fases de Renato, UI, puntuación, cronómetro, progreso, reinicios y récords.
+- ProbarProgresoJuego.VerificarPersistencia: 10 comprobaciones en otra apertura de Unity.
+TOTAL: 215 comprobaciones aprobadas. Todos los procesos terminaron con código 0.
+No se detectaron errores de compilación ni referencias faltantes. Las preferencias originales se restauraron y no quedó respaldo pendiente.
+Los logs finales están en Logs/Animaciones2026, Logs/EntradaParryYLimites, Logs/Agachado, Logs/Matematicas2026 y Logs/ProgresoJuego.
+Las capturas se generan desde la cámara real durante Play Mode, después de LateUpdate, y fueron revisadas visualmente.
+Capturas: Logs/Animaciones2026/01-Parry-intento-azul.png, 02-Parry-normal-verde.png, 03-Parry-perfecto-dorado.png,
+04-Marcha-agachado.png, 05-Doble-salto.png, 06-Danio-silueta.png, 07-Renato-traslado.png,
+08-Cell-vuelo.png, 09-Cell-ataques-aereos.png y 10-Renato-salida-mocos.png.
+No se encontró un combate independiente de Papi Micky en los scripts, escenas o prefabs disponibles; no se pudo verificar visualmente ese jefe.
+Pendiente una sesión manual de sensaciones y medición de rendimiento en equipos objetivo.
+
+ADAPTACIÓN GRÁFICA Y PROMPTS
+Se utilizó la herramienta integrada de imagen, sin CLI ni API externa configurada.
+Mateo se adaptó desde a_detailed_pixel_art_sprite_sheet_on_a_black_backg.png y a_detailed_pixel_art_spritesheet_with_transparent.png.
+Cell se adaptó desde a_clean_transparent_background_pixel_art_sprite_sh.png y CellJunior_Melee.png del proyecto.
+Parry_Estados.png conserva la hoja pixel_art_parry_effects_sprite_sheet.png suministrada por el usuario; se separa mediante metadatos de sprites.
+Los originales se conservaron. Los PNG finales utilizados por el juego están dentro de Assets, no dependen de Downloads ni de .codex.
+
+Prompt de Mateo:
+Use case: background-extraction / identity-preserve. Asset type: production Unity sprite sheet. Edit target image 1 (Mateo action sheet), supporting reference image 2 (same Mateo defensive pistol pose). Extract and carefully adapt the supplied Mateo poses into ONE clean, fully TRANSPARENT PNG sheet, exactly 6 equal columns by 4 equal rows, no margins beyond equal cells. NO text, labels, numbers, borders, arrows, background, ground shadows, layout lines. Every cell contains the SAME Mateo facing RIGHT, dark spiky brown hair, green hoodie with blue pendant, dark jeans, green white shoes, futurist blue pistol ALWAYS held visibly in hand pointing right. Same head size, character scale and colors across ALL 24 frames. Keep crisp illustrated pixel game art faithful to supplied characters. Feet or body center aligned consistently within each row, generous transparent padding. Top row 6 frames: smooth standing to deep crouch transition, bending knees and arms naturally, gun forward, last two frames crouch idle. Second row 6 frames: deep crouched WALK cycle, six distinct alternating legs and body poses, staying crouched with gun right. Third row 6 frames: SECOND JUMP body motion, tuck then extend legs with hoodie hair moving, preserve pistol, airborne body not a scaled version of standing. A few small blue thrust shards underneath middle two frames only, no huge effect. Fourth row 6 frames: defensive PARRY body gesture, pistol remains in hand, other arm bracing/guarding, recoil posture in middle, return to guard, NO ENERGY EFFECTS in this row because separate supplied energy sprite sheet will overlay it. Actual different hand-drawn body frames; never stretch, squash, zoom or rotate copies. The character should nearly fill each cell height for standing, crouch proportional lower height, airborne same body proportions. Output only the cleaned animation asset.
+
+Prompt de extracción final de Mateo:
+Precise background extraction edit of this complete 6-column 4-row Mateo game sprite sheet. KEEP ALL 24 CHARACTER FRAMES EXACTLY, same pixel positions, dimensions, pistol, colors, frame layout and body gestures. REMOVE THE ENTIRE dark green/black/grey gradient background and all ground shadows to genuine fully transparent alpha=0 empty pixels. No replacement solid color, no checkerboard painted into image. Preserve dark outline, dark hair, dark clothing and blue glow belonging to sprites. Background only must become transparency. Output same canvas and 24 isolated sprites ready for Unity.
+
+Prompt de Cell:
+Use case: identity-preserve. Production Unity sprite sheet, adapt the supplied Cell Junior flying enemy from BOTTOM ROW of input1, original identity and colors from input2. Output a CLEAN fully TRANSPARENT sprite sheet exactly 6 equal columns and 6 equal rows, 36 sprites, no labels, no borders, no text, no numbers, no floor shadows, no scenery. Characters face RIGHT. Keep same head/helmet size in ALL frames, same blue spotted helmet and skin, yellow ears, pale face, small black dark wings, gloves and red-white sneakers, proportions of provided original sprite. Row1 RED T-SHIRT stationary airborne hover cycle, six distinct wing flap poses with arms and legs relaxed suspended, not standing. Row2 RED T-SHIRT lateral flying cycle: body actually almost HORIZONTAL, leaning forward like a superhero, feet trailing LEFT, six distinct flapping wing poses and leg motion. Row3 RED T-SHIRT aerial melee attack sequence: wind-up pulling fist back while horizontal, punch/lunge extending arm, recovery to horizontal flight. Row4 PURPLE T-SHIRT stationary airborne hover cycle, same identity/size except purple shirt, six flaps. Row5 PURPLE T-SHIRT horizontal lateral flight cycle with six actual distinct wing flaps, feet trailing behind. Row6 PURPLE T-SHIRT aerial ranged attack sequence: hand braces, palm points right, releases small purple energy spark from palm, returns to horizontal flight. Each sprite fully contained in its own equal cell with generous transparent padding, aligned body center, identical anatomical/head scale across all six rows. Use separate drawn body and wing frames; do NOT rotate, stretch or squash a standing sprite. Crisp faithful illustrated game sprite style, black outlines, vibrant blue and shirt colors, no blur. ONLY Cell Juniors, NO Mateo.

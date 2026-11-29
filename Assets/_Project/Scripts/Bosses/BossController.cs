@@ -15,6 +15,13 @@ public class BossController : MonoBehaviour
     [SerializeField, Min(1)] private int danioManotazo = 1;
     [SerializeField, Min(0f)] private float fuerzaEmpujeManotazo = 11f;
     [SerializeField, Min(0f)] private float recargaManotazo = 5f;
+    [Header("Respuesta a Mateo sobre Renato")]
+    [SerializeField, Min(1f)] private float alcanceSuperior = 2.8f;
+    [SerializeField, Range(.2f, .8f)] private float inicioZonaSuperior = .4f;
+    [SerializeField, Min(.5f)] private float alturaZonaGolpe = .5f;
+    [SerializeField, Range(-1f, 0f), Tooltip("Desplazamiento desde el centro del jugador. La franja baja permite superar el golpe con el doble salto.")]
+    private float desplazamientoVerticalZonaGolpe = -.3f;
+    [SerializeField, Min(1f)] private float recargaManotazoSuperior = 6f;
 
     [Header("Escudo de Renato")]
     [SerializeField, Min(1)] private int disparosParaEscudo = 4;
@@ -34,6 +41,12 @@ public class BossController : MonoBehaviour
     private SegundaFaseRenato segundaFase;
     private int faseVisualPendiente = -1;
     private float siguienteManotazo;
+    private float siguienteManotazoSuperior;
+    private bool golpeSuperior;
+    private Bounds zonaSuperiorAnunciada;
+    private LineRenderer avisoSuperior;
+    private Material materialAvisoSuperior;
+    public int ManotazosSuperiores { get; private set; }
     private readonly EscudoPorDisparos escudo = new EscudoPorDisparos();
     public int FaseActual => faseActual;
     public bool EscudoActivo => escudo.Activo;
@@ -188,26 +201,51 @@ public class BossController : MonoBehaviour
         }
     }
 
-    private bool PuedeDarManotazo()
+    internal bool PuedeDarManotazo()
     {
         return presentacion != null && presentacion.isActiveAndEnabled && objetivo != null && !SesionJuego.EnPausa &&
-            Time.time >= siguienteManotazo &&
+            (EnZonaSuperior() && Time.time >= siguienteManotazoSuperior || Time.time >= siguienteManotazo &&
             ((Vector2)objetivo.position - presentacion.CentroManotazo).sqrMagnitude <=
-                distanciaActivacionManotazo * distanciaActivacionManotazo;
+                distanciaActivacionManotazo * distanciaActivacionManotazo);
     }
 
-    private IEnumerator DarManotazo()
+    private bool EnZonaSuperior()
     {
-        Vector2 centro = presentacion.CentroManotazo;
+        if (objetivo == null || presentacion == null) return false;
+        Bounds dibujo = presentacion.Cuerpo.bounds;
+        Vector2 punto = objetivo.TryGetComponent(out Collider2D c) ? c.bounds.center : objetivo.position;
+        return Mathf.Abs(punto.x - dibujo.center.x) <= alcanceSuperior &&
+            punto.y >= dibujo.min.y + dibujo.size.y * inicioZonaSuperior && punto.y <= dibujo.max.y + 1.5f;
+    }
+
+    internal IEnumerator DarManotazo()
+    {
+        golpeSuperior = EnZonaSuperior() && Time.time >= siguienteManotazoSuperior;
+        var suelo = GameObject.Find("Ground").GetComponent<Collider2D>();
+        Vector2 centro = new Vector2(presentacion.CentroManotazo.x, suelo.bounds.max.y + .04f);
+        if (golpeSuperior)
+        {
+            Vector3 centroSuperior = objetivo.TryGetComponent(out Collider2D jugadorCollider) ? jugadorCollider.bounds.center : objetivo.position;
+            centroSuperior.y += desplazamientoVerticalZonaGolpe;
+            zonaSuperiorAnunciada = new Bounds(centroSuperior, new Vector3(alcanceSuperior * 1.5f, alturaZonaGolpe, 1f));
+            MostrarAvisoSuperior();
+        }
         yield return presentacion.ManoAlSuelo(centro, radioManotazo, objetivo.position.x, () => ImpactarManotazo(centro));
+        if (avisoSuperior != null) avisoSuperior.enabled = false;
+        if (golpeSuperior) siguienteManotazoSuperior = Time.time + recargaManotazoSuperior;
         siguienteManotazo = Time.time + recargaManotazo;
+        golpeSuperior = false;
     }
 
     private void ImpactarManotazo(Vector2 centro)
     {
         if (objetivo == null) return;
+        if (golpeSuperior) ManotazosSuperiores++;
+        GetComponent<EfectosRenatoFinal>()?.Impactar(centro, true, .065f);
         Vector2 distancia = (Vector2)objetivo.position - centro;
-        if (distancia.sqrMagnitude > radioManotazo * radioManotazo) return;
+        var colision = objetivo.GetComponent<Collider2D>();
+        Bounds sueloGolpe = new Bounds(centro + Vector2.up * .38f, new Vector3(radioManotazo * 2f, .85f, 2f));
+        if (colision == null || !(sueloGolpe.Intersects(colision.bounds) || golpeSuperior && zonaSuperiorAnunciada.Intersects(colision.bounds))) return;
         if (!objetivo.TryGetComponent(out Health vidaJugador) || !vidaJugador.RecibirDanio(danioManotazo)) return;
 
         if (objetivo.TryGetComponent(out PlayerMovement jugador))
@@ -215,6 +253,22 @@ public class BossController : MonoBehaviour
             float direccion = Mathf.Approximately(distancia.x, 0f) ? -presentacion.Orientacion : Mathf.Sign(distancia.x);
             jugador.RecibirEmpuje(new Vector2(direccion, 0.4f) * fuerzaEmpujeManotazo);
         }
+    }
+
+    private void MostrarAvisoSuperior()
+    {
+        if (avisoSuperior == null)
+        {
+            var go = new GameObject("Aviso del manotazo superior"); go.transform.SetParent(transform, false);
+            avisoSuperior = go.AddComponent<LineRenderer>(); materialAvisoSuperior = new Material(Shader.Find("Sprites/Default"));
+            avisoSuperior.sharedMaterial = materialAvisoSuperior; avisoSuperior.useWorldSpace = true;
+            avisoSuperior.loop = true; avisoSuperior.positionCount = 4; avisoSuperior.widthMultiplier = .045f;
+            avisoSuperior.sortingOrder = 23;
+            avisoSuperior.startColor = avisoSuperior.endColor = new Color(1f, .5f, .15f, .7f);
+        }
+        Vector3 a = zonaSuperiorAnunciada.min, b = zonaSuperiorAnunciada.max;
+        avisoSuperior.SetPositions(new[] { new Vector3(a.x,a.y,0),new Vector3(b.x,a.y,0),new Vector3(b.x,b.y,0),new Vector3(a.x,b.y,0) });
+        avisoSuperior.enabled = true;
     }
 
     private BossAttack SeleccionarAtaque(FaseJefe fase)
@@ -244,9 +298,12 @@ public class BossController : MonoBehaviour
         // Cancelar la corutina no garantiza que se retiren sus avisos visuales.
         if (ataqueActual != null) ataqueActual.Cancelar();
         ataqueActual = null;
-        if (presentacion != null) presentacion.OcultarAreaManotazo();
+        if (presentacion != null) presentacion.CancelarManotazo();
         escudo.Reiniciar();
         siguienteManotazo = 0f;
+        siguienteManotazoSuperior = 0f; golpeSuperior = false;
+        if (avisoSuperior != null) avisoSuperior.enabled = false;
         if (movimiento != null) movimiento.enabled = false;
     }
+    private void OnDestroy() { if (materialAvisoSuperior != null) Destroy(materialAvisoSuperior); }
 }

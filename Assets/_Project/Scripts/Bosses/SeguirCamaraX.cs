@@ -113,6 +113,7 @@ public class SeguirCamaraX : MonoBehaviour
         trasladando = true;
         presentacion.Traslado();
         visual.Comenzar();
+        GetComponent<EfectosRenatoFinal>()?.Traslado();
         float duracion = Mathf.Max(.12f, Vector2.Distance(inicio, destino) / Mathf.Max(1f, rapidez));
         for (float t = 0f; t < duracion; t += Time.deltaTime)
         {

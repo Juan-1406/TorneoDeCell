@@ -294,7 +294,7 @@ public class LevelSelectUI : MonoBehaviour
                 ? (ProgresoJuego.JefeDerrotado(i) ? "COMPLETADO" : "FASE 1 SUPERADA")
                 : bloqueado ? "Bloqueado" : existe ? "Disponible" : "Por estrenar";
             nivel.estado.color = bloqueado ? OroClaro : !existe && !completado ? EstiloTorneo.Foco : Estado;
-            nivel.requisito.text = completado ? "Reinicia el progreso\npara repetir" : bloqueado
+            nivel.requisito.text = completado && !disponible ? "Reinicia el progreso\npara repetir" : bloqueado
                 ? (i == 1 ? "Derrota a Renato" : "Vence a los tres\njefes anteriores") : "";
 
             if (!disponible)

@@ -1,0 +1,137 @@
+DASH Y DISPARO DE MATEO / ACCESO DE PRUEBAS A PADRE PASTA
+Trabajo directo en main. Sin commits ni push. Se conservaron los cambios locales anteriores.
+
+CAUSA REPRODUCIDA ANTES DE MODIFICAR EL COMBATE
+La bala ya se instanciaba sin padre y con velocidad propia: no estaba unida al Transform de Mateo.
+En la reproducción original, durante el mismo intervalo:
+  Mateo avanzó 1,44 unidades con velocidad 18.
+  La bala avanzó 1,20 unidades con velocidad 15.
+  El destello avanzó 1,44 unidades porque era hijo de Mateo.
+Además, la pose visible era Mateo_Salto, pero el origen se calculaba con Mateo_Horizontal.
+El dash alcanzaba a la bala; el destello la confundía visualmente con un elemento que seguía a Mateo.
+La actualización del destello se omitía cuando el animador retornaba antes por una acción corporal.
+Registro original: Logs/DashDisparo/Base-Unity.log y Logs/DashDisparoBase/Pruebas.txt.
+
+CORRECCIÓN
+- PlayerShooting dispara en LateUpdate después de resolver la pose y su pistola. La entrada se lee
+  con el Input System actual y se conservan los controles existentes de disparo y Espacio para dash.
+- Una instancia por vencimiento de cadencia; siguienteDisparo nunca se reinicia al entrar/salir del dash.
+  No se recuperan disparos atrasados ni se suma velocidad del jugador.
+- La bala del jugador usa rapidez fija 24 en vez de 15. Supera al dash (18), incluso sin estar en dash.
+  No se cambiaron las balas de enemigos ni la lógica genérica de reflexión de Bullet.
+- FirePoint resuelto con la boca de pistola del fotograma real, incluyendo su reflejo horizontal.
+  Las 42 poses de acciones/dash tienen calibración en un ScriptableObject editable.
+- El destello pertenece a la escena y permanece en el mundo, con vida actualizada también en dash/parry.
+  Se oculta al deshabilitar al jugador y se destruye al descargarlo.
+- Dash conserva velocidad 18, duración 0,15 y recarga 1. Barrido de la hitbox antes de cada paso físico,
+  detección continua temporal, margen ante sólidos y límite horizontal del Ground existente.
+  Respeta el paso lateral/inferior de las plataformas de un sentido. No añade paredes.
+- Al finalizar/deshabilitar el movimiento se restauran gravedad, detección, invulnerabilidad previa
+  y velocidad de marcha. Se detienen las corrutinas propias al deshabilitar.
+
+ANIMACIÓN
+18 fotogramas nuevos, 3 clips añadidos al Animator existente:
+  DashFrontal (6), DashRetroceso (6), DashSalida (6).
+Mateo mantiene su pistola, chaqueta, cabello y proporciones. Sin curvas de escala ni cambios de hitbox.
+El dash desplaza el cuerpo inclinado; el retroceso conserva la dirección del apuntado.
+Salida breve a locomoción, interrumpible por salto/parry. El parry conserva prioridad defensiva.
+VisualDashMateo reutiliza seis imágenes residuales, una estela azul y un ParticleSystem (máximo 32).
+Residuos anclados al mundo, partículas al iniciar/terminar y limpieza al descargar la escena.
+
+PADRE PASTA PARA PRUEBAS
+Confirmado por el usuario: se trataba de Padre Pasta, no de un nivel independiente de Papi Micky.
+Corrección posterior: Padre Pasta queda habilitado directamente en ProgresoJuego, sin exigir
+derrotar a Renato y sin depender de Resources, un asset opcional ni una casilla de pruebas.
+Permite entrar desde el selector y repetirlo aunque esté completado, sin atribuir victorias a Renato
+ni borrar progreso/récords. Se retiró AccesoPruebasNivel y su asset para evitar otro bloqueo por configuración.
+Las pruebas de progreso comprueban ahora la entrada y el reintento antes de vencer a Renato.
+Verificación de esta corrección: 75 comprobaciones de progreso y 10 de persistencia aprobadas.
+La prueba parte con Renato sin derrotar, pulsa Padre Pasta en el selector, confirma jugador/jefe
+activos y reintenta el mismo nivel. Las preferencias originales se restauran al terminar.
+Registros: Logs/ProgresoJuego/AccesoLibre-Unity.log, AccesoLibre-Persistencia-Unity.log,
+Partida.txt y Persistencia.txt. Sin errores de compilación. Sin commits ni push.
+
+ARCHIVOS DE ESTA TAREA (RUTAS RELATIVAS A LA RAÍZ DEL PROYECTO)
+Modificados:
+  Assets/_Project/Scripts/Player/PlayerMovement.cs
+  Assets/_Project/Scripts/Player/PlayerShooting.cs
+  Assets/_Project/Scripts/Player/MateoSpriteAnimator.cs
+  Assets/_Project/Scripts/Player/AnimacionAccionesMateo.cs (conserva las mejoras previas)
+  Assets/_Project/Scripts/Managers/ProgresoJuego.cs
+  Assets/_Project/Scripts/UI/LevelSelectUI.cs
+  Assets/_Project/Prefabs/Proyectiles/Bala.prefab
+  Assets/_Project/Art/Animations/Actualizacion2026/Mateo.controller
+  Assets/Editor/ProbarProgresoJuego.cs (acceso libre sin victorias previas)
+Agregados, con sus .meta cuando corresponde:
+  Assets/_Project/Scripts/Player/PuntosDisparoMateo.cs
+  Assets/_Project/Scripts/Player/VisualDashMateo.cs
+  Assets/_Project/Resources/PuntosDisparoMateo.asset
+  Assets/_Project/Art/Sprites/Player/Mateo_Dash2026.png
+  Assets/_Project/Art/Animations/Actualizacion2026/DashFrontal.anim
+  Assets/_Project/Art/Animations/Actualizacion2026/DashRetroceso.anim
+  Assets/_Project/Art/Animations/Actualizacion2026/DashSalida.anim
+  Assets/Editor/PrepararDashMateo.cs
+  Assets/Editor/DiagnosticarDashDisparo.cs
+  Assets/Editor/ProbarDashDisparo.cs
+  Documentacion/DashDisparoMateo2026.txt
+No se reescribieron escenas para estos ajustes. Otros archivos ya modificados al comenzar se conservaron.
+
+INSPECTOR
+PlayerMovement: velocidadDash, duracionDash, recargaDash; nuevos limitesDash (opcional, resuelve Ground)
+y separacionDash (0,015 de origen). No hace falta asignarlos manualmente para jugar.
+PlayerShooting: cadencia y balaPrefab existentes.
+Bala.prefab > Bullet: velocidad = 24 (velocidad constante para todas las acciones de Mateo).
+MateoSpriteAnimator: firePoint opcional, creado y actualizado automáticamente cuando no se asigna.
+PuntosDisparoMateo.asset: sprite y boca local para cada fotograma.
+El acceso a Padre Pasta no necesita configuración: está habilitado directamente en ProgresoJuego.
+VisualDashMateo se añade una sola vez: en Play Mode permite inspeccionar duración, intervalo y
+opacidad de los residuos. Sus valores de origen son 0,14 s, 0,03 s y 0,26 respectivamente.
+PrepararDashMateo regenera los cortes, clips y calibraciones conservando los otros estados del Animator.
+
+RECURSO GRÁFICO
+Generación integrada con image_gen, fondo alfa transparente conservado; sin CLI ni API externa.
+Destino final: Assets/_Project/Art/Sprites/Player/Mateo_Dash2026.png.
+Referencias: Mateo_Acciones2026.png del proyecto y la hoja adjunta del usuario
+a_detailed_pixel_art_sprite_sheet_on_a_black_backg.png (poses aéreas con pistola).
+Especificación de generación: hoja transparente de pixel art, 6 columnas y 3 filas, 18 poses de Mateo,
+misma identidad y ropa originales: cabello castaño oscuro, chaqueta verde, pantalones oscuros,
+zapatillas verdes/blancas y pistola azul. Fila superior: dash hacia delante a la derecha, postura
+inclinada, variación de piernas, cabello y chaqueta. Fila central: retroceso/strafe con pistola hacia
+la derecha. Fila inferior: seis poses de recuperación desde inclinada hasta erguida. Personaje entero
+en cada celda con márgenes, sin texto, etiquetas, fondo ni efectos de energía incrustados.
+Refinamiento final: corregir únicamente la fila central para conservar todas las pistolas hacia la
+derecha y una postura de retroceso; preservar las filas superior/inferior, diseño, colores y alfa.
+Los efectos de energía se crean con los sistemas de Unity, separados del sprite.
+
+VERIFICACIÓN
+Unity 6000.3.26f1, Play Mode, renderizado D3D11, dispositivos de teclado/mouse del Input System,
+Rigidbody2D y contactos físicos reales. Las capturas se toman después de LateUpdate.
+ProbarDashDisparo.Run: 186 comprobaciones aprobadas; Logs/DashDisparo/Pruebas.txt.
+Se probaron disparos antes/durante/después, clic mantenido con cadencia, dash frontal/izquierdo/
+retroceso, salto y doble salto, parry perfecto por contacto físico tras dash, paredes de 0,05,
+ambos límites del Ground, superficies y pasos de un sentido, limpieza al deshabilitar y Revancha.
+Todas las combinaciones se repitieron después de pulsar el botón Revancha en la derrota real.
+Se verificaron velocidad/posición de balas, boca de arma por fotograma, residuos en el render,
+vida de destellos y ausencia de componentes duplicados/faltantes. Progreso y récords conservados.
+Regresiones ejecutadas en procesos independientes:
+  ProbarPuntuacionYAnimaciones.Run: 73 aprobadas (incluye 650 escenarios matemáticos).
+    Logs/PuntuacionYAnimaciones/Pruebas.txt y Logs/DashDisparo/Animaciones-Unity.log.
+  ProbarAgachado.Run: 18 aprobadas en ambos niveles.
+    Logs/Agachado/Pruebas.txt y Logs/DashDisparo/Agachado-Unity.log.
+  ProbarProgresoJuego.Run: 71 aprobadas en la entrega de dash; 75 tras corregir el acceso libre.
+    Logs/ProgresoJuego/Partida.txt y Logs/ProgresoJuego/AccesoLibre-Unity.log (última ejecución).
+  ProbarProgresoJuego.VerificarPersistencia: 10 aprobadas tras cerrar y reabrir Unity.
+    Logs/ProgresoJuego/Persistencia.txt y Logs/DashDisparo/Persistencia-Unity.log.
+    Las preferencias originales quedaron restauradas; no quedó respaldo pendiente.
+358 comprobaciones principales aprobadas en total. Sin errores de compilación ni excepciones en
+estas cinco ejecuciones de dash. La corrección posterior del desbloqueo se verifica por separado
+en Logs/ProgresoJuego/AccesoLibre-Unity.log y AccesoLibre-Persistencia-Unity.log.
+Incidencia detectada en una prueba ampliada ajena al dash: al combinar los recorridos existentes,
+el barrido de un Cell Junior contra un obstáculo registró un solapamiento de 0,00332 unidades.
+La prueba falló; no se presenta como aprobada. Registro: Logs/RegresionAmpliadaDash/Pruebas.txt
+y Unity.log. La IA y los colliders de los Cell no se modificaron en esta tarea. Su revisión queda pendiente.
+Las baterías finales de Mateo, animación, puntuación, colisiones y progreso se ejecutaron por separado
+para aislar sus dispositivos y estados de entrada. Un recorrido agrupado no se usa como resultado final.
+Pendiente: prueba manual de sensación de manejo y ejecución de un build independiente del Editor.
+No se afirma haber probado esos dos casos. Las pruebas ejecutadas usan entradas simuladas sobre
+los controles reales del juego, física Unity y render activo; no son solo comprobaciones de compilación.

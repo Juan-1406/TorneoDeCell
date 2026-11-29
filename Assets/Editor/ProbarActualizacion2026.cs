@@ -126,9 +126,13 @@ public static class ProbarActualizacion2026
         Teclado(); yield return new WaitForSeconds(.2f);
         movimiento.SendMessage("Saltar"); yield return new WaitForSeconds(.12f);
         Check(acciones.EstadoActual!="DobleSalto","El primer salto no activa el impulso exclusivo del segundo");
+        var impulso = acciones.transform.Find("Impulso del segundo salto").GetComponent<ParticleSystem>();
+        Check(impulso.particleCount == 0, "El primer salto no emite partículas del impulso aéreo");
         movimiento.SendMessage("Saltar"); yield return null; yield return null;
         Check(acciones.EstadoActual=="DobleSalto" && rb.linearVelocity.y>0f,"El segundo impulso ejecuta su clip corporal exclusivo");
-        Time.timeScale=.2f; yield return new WaitForSeconds(.08f); yield return Captura("05-Doble-salto"); Time.timeScale=1f;
+        Check(impulso.particleCount > 0 && acciones.transform.Find("Estela del segundo salto").GetComponent<TrailRenderer>().emitting,
+            "Solo el segundo salto emite fragmentos azules y una estela breve");
+        Time.timeScale=.2f; yield return new WaitForSeconds(.14f); yield return Captura("05-Doble-salto"); Time.timeScale=1f;
         yield return new WaitForSeconds(.6f);
 
         var vidaPadre=padre.GetComponent<Health>(); vidaPadre.Invulnerable=false;
@@ -158,18 +162,35 @@ public static class ProbarActualizacion2026
         bool terminado=false;
         jefe.StartCoroutine(Ejecutar());
         IEnumerator Ejecutar(){yield return ataque.Ejecutar(jugador.transform);terminado=true;}
-        bool capturado=false;
+        bool capturado=false, salidaCapturada=false;
         float limite=Time.realtimeSinceStartup+18f;
         while(!terminado && Time.realtimeSinceStartup<limite)
         {
             movido+=Vector3.Distance(ultima,jefe.transform.position); ultima=jefe.transform.position;
-            if(movilidad.Trasladando && !capturado){yield return Captura("07-Renato-traslado");capturado=true;}
+            bool ecoSeparado=jefe.GetComponentsInChildren<SpriteRenderer>().Any(r=>r.name=="Imagen residual de Renato" &&
+                r.enabled && r.color.a>.08f && Vector2.Distance(r.bounds.center,vista.Cuerpo.bounds.center)>1.2f);
+            if(movilidad.Trasladando && ecoSeparado && !capturado){yield return Captura("07-Renato-traslado");capturado=true;}
+            if(emitidos>0 && !salidaCapturada)
+            {
+                yield return new WaitForSeconds(.04f);
+                yield return Captura("10-Renato-salida-mocos");
+                salidaCapturada=true;
+            }
             yield return null;
         }
         Check(terminado && emitidos>=2 && movido>3f,"Renato se prepara y cambia de posición antes de repetir sus mocos");
         Check(desdeNariz,"Todos los mocos del patrón nacen en la nariz real de Renato");
+        Check(capturado,"La captura de traslado observa a Renato mientras ya recorre el arco");
+        Check(salidaCapturada,"La salida de mocos se captura durante el lanzamiento real");
         Check(jefe.GetComponent<VisualTrasladoRenato>()!=null,"El traslado tiene estela e imágenes residuales reutilizables");
         ataque.ProyectilEmitido-=registrar;
+        bool renatoOscuro=false;
+        Color colorRenato=vista.Cuerpo.color;
+        var saludRenato=jefe.GetComponent<Health>(); saludRenato.Invulnerable=false;
+        sonda.AlFinalDelFrame=()=>renatoOscuro|=vista.Cuerpo.color.r<colorRenato.r*.8f;
+        saludRenato.RecibirDanio(1); yield return null; yield return null;
+        Check(renatoOscuro,"Renato recibe el mismo oscurecimiento de silueta que Padre Pasta y los Cell");
+        sonda.AlFinalDelFrame=null;
 
         var voladores=new List<EnemigoMenor>();
         foreach(string nombre in new[]{"CellVolador","CellVoladorMorado"})

@@ -1,0 +1,192 @@
+RENATO PUENTE — PULIDO DEL NIVEL 1
+Trabajo sobre main. Sin commits ni push. Se conservaron los cambios locales anteriores, incluidos
+el dash/disparo de Mateo, los Cell Juniors y el acceso libre a Padre Pasta.
+
+COMBATE
+Primera barra: se conservan los 1000 puntos de vida actuales del prefab, el escudo por disparos,
+las subetapas al 66% y 33%, las ráfagas y el abanico existentes.
+Cada llegada de AtaqueExterno ahora dispara 3 mocos separados por 0,30 s; las dos llegadas del
+patrón existente se conservan. El blanco se fija durante la preparación y no persigue al jugador
+en el último instante. En fase 1 son tiros directos; en la segunda barra se abren en abanico corto.
+El lanzamiento se sincroniza con la pose y el punto nasal actualizado antes de instanciar cada bala.
+
+La segunda barra conserva la transformación de 4,4 s y los 375 puntos de vida. Alterna:
+  1. Moco de parry, con devolución de 75 de daño como antes.
+  2. Traslados con triples de devolución de 25 por moco.
+  3. Moco gigante con círculo de destino.
+  4. Abanico secuencial de tres, con blanco fijado y apertura de 26 grados.
+Entre patrones hay recuperación. Antes de los golpes pesados se espera a que salgan los mocos
+anteriores, con límite temporal. Los refuerzos de fase 2 quedan limitados a uno simultáneo.
+El objetivo del HUD distingue devolver los rosados y esquivar los verdes gigantes.
+
+MOCO GIGANTE
+AtaqueMocoGiganteRenato crea el aviso en el suelo, fija un destino válido dentro de la cancha,
+prepara a Renato, lanza desde su nariz y recorre un arco visible hasta ese mismo punto.
+Aviso inicial 0,85 s; vuelo 1,1 s; radio de impacto 1,65; daño 1; recuperación 0,65 s; recarga 7 s.
+El círculo y la sombra permanecen fijos. La intensidad crece hacia el impacto.
+El vuelo no aplica daño de contacto ni puede devolverse: la salpicadura aplica una sola consulta
+contra la hitbox del jugador al aterrizar. Se puede abandonar el área caminando, saltando o con dash.
+No se añade veneno persistente ni daño oculto del charco decorativo.
+La cancelación invalida la ejecución activa incluso si su IEnumerator lo está ejecutando otro dueño.
+
+MANOTAZO REACTIVO
+Se mantiene el golpe de cercanía y se añade la detección de la parte superior de Renato.
+La zona usa la hitbox física de Mateo, no un Transform que pueda estar pendiente de sincronizar.
+Se anuncia un área superior fija y el círculo de suelo. El brazo se levanta y desciende por dibujos
+distintos; el contacto de la palma del clip activa polvo, sonido, sacudida y una sola aplicación de daño.
+La advertencia superior queda fijada en una banda de 0,5 unidades de alto, con un desplazamiento
+vertical de -0,3 respecto del centro físico de Mateo al fijarla. La prueba con doble salto real,
+gravedad normal y sin invulnerabilidad confirma que se puede superar. También se comprueba la
+salida horizontal. La zona baja del golpe de suelo se puede saltar.
+El dash conserva su invulnerabilidad y permite parry.
+Cooldown superior independiente de 6 s. La zona no sigue al jugador después de la advertencia.
+Las zonas de suelo y superior se unen antes de dañar para impedir contar dos veces al mismo jugador.
+
+ANIMACIÓN Y PRESENTACIÓN
+36 fotogramas nuevos de Renato: reposo, inhalación, estornudo/lanzamiento, manotazo, traslado y derrota.
+18 fotogramas del moco: vuelo, salpicadura y residuo que se disipa. Dos recortes de manos permiten
+mostrar el contacto por delante de la cancha sin poner todo el torso delante del escenario.
+6 fotogramas nuevos de derrota de Mateo, solo instalados en Level1_Renato.
+Los clips de Renato ahora animan SpriteRenderer.m_Sprite. Se retiraron sus antiguas curvas de
+escala, posición y giro; se mantiene el tamaño uniforme, la orientación y la colocación escénica del jefe.
+La transición dorada y el diálogo de despedida se conservan, con audio y una recarga breve de la barra.
+Se conserva ReaccionDanioEnemigo para el oscurecimiento; no se añaden círculos de daño genéricos.
+
+SONIDO Y EFECTOS
+9 WAV originales generados e importados: lanzamiento, traslado, impacto húmedo, manotazo,
+transformación, derrota, parry normal, parry perfecto y ambiente de cancha.
+Se reutiliza Torneo_Nocturno.wav como base musical a volumen moderado; la segunda fase cambia
+su tono ligeramente y la transformación lo atenúa. Pausa detiene/resume las fuentes.
+La música y el ambiente solo se inician en Level1_Renato. El sonido de derrota tiene prioridad
+sobre el filtro temporal entre efectos y detiene los efectos previos para no quedar silenciado.
+Gotas y polvo tienen límites de partículas. Los mocos de fase 2 tienen borde rosado para parry y
+estela; las devoluciones cambian el borde a cian. Los grandes verdes usan sprites propios.
+El audio de parry se suscribe al bloqueo confirmado, no a pulsaciones vacías.
+Los mocos pequeños aplican daño al jugador por contacto directo; su impacto contra una pared
+o el suelo no produce daño de área invisible al jugador. La salpicadura visual se conserva.
+
+ERRORES CORREGIDOS
+- La fase dorada dibujaba los proyectiles con FeedbackCombate.Aro. Ahora usa mocos animados.
+- Los desplazamientos emitían un solo moco por llegada; ahora emiten triples con intervalos reales.
+- El retroceso podía actualizar el punto nasal después de calcular el origen. Se resuelve antes de crear la bala.
+- El manotazo no tenía detección superior independiente ni una zona superior fijada previamente.
+- Una referencia visual al Transform podía diferir de la hitbox física al fijar el aviso. Se usa Collider2D.bounds.
+- Se añaden cancelaciones explícitas de vuelo, avisos, manotazo y traslado al cambiar de etapa, morir o reiniciar.
+- Mateo carecía de una secuencia corporal de derrota para este nivel; ahora se reproduce antes de Game Over.
+- El sonido de derrota podía perderse por el filtro entre efectos; ahora se emite con prioridad.
+- Los mocos pequeños podían dañar al jugador desde una explosión sin zona anunciada; se conserva
+  el daño de contacto y se limita el efecto de área a los enemigos menores alcanzados.
+
+ARCHIVOS MODIFICADOS EN ESTA TAREA
+Assets/_Project/Scripts/Bosses/AtaqueExterno.cs
+Assets/_Project/Scripts/Bosses/BossAttack.cs
+Assets/_Project/Scripts/Bosses/BossController.cs
+Assets/_Project/Scripts/Bosses/PresentacionRenato.cs
+Assets/_Project/Scripts/Bosses/ProyectilRenato.cs
+Assets/_Project/Scripts/Bosses/SeguirCamaraX.cs
+Assets/_Project/Scripts/Bosses/SegundaFaseRenato.cs
+Assets/_Project/Scripts/UI/HealthBarUI.cs (recarga/tono solo cuando existe SegundaFaseRenato)
+Assets/_Project/Prefabs/Bosses/BossRenato.prefab
+Assets/_Project/Scenes/Level1_Renato.unity
+Assets/_Project/Art/Animations/Renato/*.anim y RenatoPresentacion.controller
+Assets/_Project/Art/Animations/Actualizacion2026/Mateo.controller (se añade DerrotaMateo)
+Assets/Editor/ProbarRenatoVisual.cs (aserciones del nuevo atlas, 1000 de vida y clips por fotogramas)
+
+AGREGADOS, CON SUS META
+Assets/_Project/Scripts/Bosses/RecursosRenatoFinal.cs
+Assets/_Project/Scripts/Bosses/EfectosRenatoFinal.cs
+Assets/_Project/Scripts/Bosses/AtaqueMocoGiganteRenato.cs
+Assets/_Project/Scripts/Player/DerrotaMateoRenato.cs
+Assets/_Project/Resources/RenatoFinal.asset
+Assets/_Project/Art/Sprites/Bosses/RenatoExpresivo/Renato_Final2026.png
+Assets/_Project/Art/Sprites/Proyectiles/Renato_MocoGigante2026.png
+Assets/_Project/Art/Sprites/Player/Mateo_DerrotaRenato2026.png
+Assets/_Project/Art/Animations/Renato/PrepararGigante.anim y LanzarGigante.anim
+Assets/_Project/Art/Animations/Actualizacion2026/DerrotaMateo.anim
+Assets/_Project/Audio/RenatoFinal/*.wav
+Assets/Editor/PrepararRenatoFinal.cs
+Assets/Editor/ProbarRenatoFinal.cs
+Documentacion/RenatoFinal2026.txt
+
+INSPECTOR
+BossController: alcance y umbral de zona superior, alturaZonaGolpe (0,5),
+desplazamientoVerticalZonaGolpe (-0,3), cooldown superior;
+se conservan radio, daño, empuje y recarga de manotazo cercano, escudo y subetapas anteriores.
+PresentacionRenato: avisoManotazo y recuperacionManotazo sincronizan la velocidad del clip con la palma.
+AtaqueExterno: mocosPorLlegada, intervaloRafaga, abanicoSegundaFase, descansoPorLlegada,
+preparacionTraslado, velocidadTraslado, avisoLanzamiento y número de llegadas.
+SegundaFaseRenato: vida, transformación, rapidez, daño devuelto, refuerzos y sus intervalos;
+descansoEntrePatrones, rapidezRafaga, danioDevueltoRafaga, aperturaTriple e intervaloTriple.
+AtaqueMocoGiganteRenato: advertencia, tiempoVuelo, alturaArco, radioImpacto, danio,
+recuperacion, recarga y sacudida.
+EfectosRenatoFinal: volúmenes de efectos, música y ambiente.
+RecursosRenatoFinal: sprites y clips sonoros. Los recursos ya están conectados, sin pasos manuales.
+
+PROCEDENCIA Y ESPECIFICACIÓN DE LOS SPRITES
+Generación integrada image_gen, sin CLI, conservando alfa transparente y los originales.
+Referencias: Renato_Busto.png, Renato_Fase2.png, Renato_Moco_Furioso.png y Mateo_Acciones2026.png.
+Prompt Renato: identidad exacta del busto pixel art, camisa roja, gafas y bolso negros, pelo rizado;
+grilla 6x6 de 36 bustos completos hacia la izquierda, cámara fija y proporciones comunes. Filas de
+reposo, inhalación nasal, estornudo, brazo que sube y golpea la cancha, traslado y agotamiento/derrota.
+Sin fondos, letras, bordes ni efectos incorporados; dibujos diferentes por fotograma, no deformaciones.
+Prompt moco: grilla 6x3 de 18 efectos pixel art verde lima brillante con borde oliva y reflejos claros.
+Seis vuelos hacia la izquierda con hebras detrás; seis impactos de gel y gotas; seis charcos que se
+asientan y desvanecen. Alfa real, celdas completas separadas, sin fuego, aros, personajes ni texto.
+Prompt Mateo: una fila de seis cuerpos completos, diseño y pistola azul originales, derrota no violenta;
+piernas ceden, cae de rodillas, se sienta apoyado en una mano y termina agotado con la cabeza baja.
+Mantiene la pistola, proporciones y línea de suelo; sin sangre, letras, efectos ni deformación rígida.
+
+VERIFICACIÓN REALIZADA Y LÍMITES
+Unity 6000.3.26f1, Play Mode, D3D11. Las capturas se toman después de LateUpdate.
+La batería final ProbarRenatoFinal.Suite pasó 131 comprobaciones en una misma sesión:
+- Justicia: 19 comprobaciones. Doble salto real para superar la banda superior, pausa/reanudación
+  del gigante, colisión de mocos pequeños contra pared, contacto único sin área oculta al jugador,
+  parry normal sin sumar perfectos y prioridad del sonido de derrota ante un impacto simultáneo.
+- Ataques: 80 comprobaciones. Avisos, origen y trayectoria del gigante, impacto en el destino,
+  aplicación única de daño, triples por llegada, manotazo, fases y cancelaciones.
+  Se comprueba el daño único tanto quedándose en el destino como abandonándolo.
+- Controles y derrota: 16 comprobaciones. Dash, salto/doble salto, disparo/parry combinados,
+  derrota de Mateo, pantalla de opciones y Revancha sin componentes duplicados.
+  Incluye una segunda derrota y el botón Menú principal, además de Revancha.
+- Flujo completo: 16 comprobaciones. Oleadas, primera barra mediante disparos, segunda barra
+  mediante parrys reales, despedida, resultados, récord, cronómetro detenido y Revancha.
+  Se registraron 21 bloqueos, 20 de ellos perfectos: 4000 de parry + 3500 de daño + 2372 de tiempo
+  = 9872 puntos, clasificación S. La letra visible coincide con el cálculo.
+  Registro definitivo de los cuatro recorridos: Logs/RenatoFinal/Suite/Pruebas.txt.
+  Captura de resultados: Logs/RenatoFinal/Suite/Victoria-1280x720.png.
+- Prueba visual heredada adaptada: 86 comprobaciones, resultado en Logs/PruebasRenatoVisual.txt; capturas en
+  Logs/RenatoVisual. Comprueba poses, hitboxes, nariz, orientación, disparos, pausa y fases.
+- Regresión de puntuación y animaciones: 73 comprobaciones, incluidos 650 escenarios matemáticos
+  de límites y monotonía, suma exacta de categorías, clasificación y conservación del mejor récord.
+  Registro: Logs/PuntuacionYAnimaciones/Pruebas.txt.
+- Progreso e interfaz: 75 comprobaciones; persistencia entre sesiones: 10 comprobaciones.
+  Registros: Logs/ProgresoJuego/Partida.txt y Logs/ProgresoJuego/Persistencia.txt.
+
+El recorrido completo utiliza explícitamente jugador invulnerable y Time.timeScale = 2 para
+observar todo el flujo. Dispara y devuelve proyectiles mediante entradas del Input System, sin
+quitar directamente salud a enemigos/jefe. La invulnerabilidad permite recorrer todos los patrones,
+pero impide usar este recorrido como prueba de supervivencia o de equilibrio de la dificultad.
+Se restauran victorias y récords originales al cerrar la prueba de flujo. Las pruebas aisladas de
+ataques también manipulan condiciones iniciales para comprobar cada caso de forma reproducible.
+
+Audio: se analizaron los 9 WAV con lectura PCM, sin reproducción auditiva humana. Todos son
+PCM de 16 bits, mono, 24000 Hz, con duraciones entre 0,20 y 8 s. No hay muestras recortadas ni
+muestras que alcancen el límite de amplitud 0,8 del generador. Picos entre -17,38 y -3,87 dBFS;
+RMS entre -27,64 y -18,99 dBFS. Esto comprueba integridad y margen digital de los archivos
+individuales; no verifica la mezcla simultánea, calidad percibida ni claridad durante el combate.
+
+Las pruebas de gameplay y visuales finales terminaron con salida 0, sin excepciones ni errores de
+compilación C#. Los registros de intentos previos pueden contener fallos de diagnóstico ya resueltos;
+los resultados definitivos son RenatoFinal-Suite.log y RenatoFinal-Visual.log.
+La compilación completa de Windows de 64 bits (Mono, D3D11) también terminó con resultado Success
+y salida 0. Registro: Logs/RenatoFinal-Build.log. Ejecutable local: Logs/RenatoFinal/Build/TorneoDeCell.exe,
+con sus carpetas de datos y bibliotecas contiguas. Se conservaron la configuración original del
+proyecto y las preferencias previas a las pruebas. No se hicieron commits ni push.
+
+No se ha validado el equilibrio mediante una partida humana sin asistencia ni se han escuchado
+los sonidos para evaluar su mezcla. Las pruebas de gameplay se ejecutaron en el Editor; no se ha
+recorrido la versión Windows independiente ni medido rendimiento en otro equipo. Estas limitaciones
+impiden afirmar una validación humana de nivel definitivo.
+El prefab de Renato y sus clips también se reutilizan en SandBox; sus cambios visuales y de combate
+se reflejan allí. Los otros jefes no reciben los nuevos ataques. El controlador de Mateo compartido
+incluye el estado DerrotaMateo, pero el componente que lo activa se añade solo a Level1_Renato.

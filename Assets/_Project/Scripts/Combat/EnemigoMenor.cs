@@ -168,7 +168,6 @@ public class EnemigoMenor : MonoBehaviour
         visual.localScale = Vector3.one; visual.localPosition = Vector3.zero;
         if (jugador == null || jugador.VidaActual <= 0) yield break;
         colision.enabled = true; vida.Invulnerable = false; EstadoActual = EstadoEnemigo.Buscando;
-        FeedbackCombate.Emitir(this, colorBase, 5, 1.7f);
     }
     private bool PuedeActuar => jugador != null && jugador.VidaActual > 0 && vida.VidaActual > 0 && !eliminado;
     private void FixedUpdate()
@@ -348,7 +347,6 @@ public class EnemigoMenor : MonoBehaviour
         direccionPicada = (objetivoAtaque - cuerpo.position).normalized;
         picadaInterrumpida = false;
         EstadoActual = EstadoEnemigo.Carga;
-        FeedbackCombate.Emitir(this, colorBase, 4, 1f);
         float recorrido = Vector2.Distance(cuerpo.position, objetivoAtaque) + 1.5f;
         float duracion = Mathf.Min(1.2f, recorrido / velocidadPicada);
         for (float tiempo = 0f; tiempo < duracion && !picadaInterrumpida; tiempo += Time.deltaTime)
@@ -367,7 +365,6 @@ public class EnemigoMenor : MonoBehaviour
         yield return new WaitForSeconds(Mathf.Max(0.45f, avisoAtaque));
         if (!PuedeActuar) yield break;
         velocidadX = 0f; EstadoActual = EstadoEnemigo.Carga;
-        FeedbackCombate.Emitir(this, colorBase, 4, 1f);
         yield return new WaitForSeconds(duracionCarga);
         EstadoActual = EstadoEnemigo.Recuperacion;
         yield return new WaitForSeconds(0.55f);
@@ -377,6 +374,7 @@ public class EnemigoMenor : MonoBehaviour
     private IEnumerator Rafaga()
     {
         EstadoActual = EstadoEnemigo.PreparandoRafaga;
+        if(gameObject.scene.name=="Level1_Renato")VisualProyectilNeon.Destello(transform.position,2,.45f);
         objetivoAtaque = jugador.transform.position;
         yield return new WaitForSeconds(Mathf.Max(0.55f, avisoAtaque));
         if (!PuedeActuar) yield break;
@@ -392,6 +390,7 @@ public class EnemigoMenor : MonoBehaviour
                     Vector2 vector = Quaternion.Euler(0, 0, angulo) * direccion.normalized;
                     var bala = Instantiate(proyectilPrefab, transform.position + (Vector3)(vector * 0.7f), Quaternion.identity);
                     bala.Disparar(vector);
+                    if(gameObject.scene.name=="Level1_Renato")VisualProyectilNeon.Destello(bala.transform.position,2,.3f);
                 }
                 flashHasta = Time.time + 0.08f;
                 if (presentacion != null) presentacion.PulsoDisparo(direccion.normalized);

@@ -1,0 +1,1173 @@
+fileFormatVersion: 2
+guid: dc00e3b40da7001428d24384ae304e3a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6942243284241260482
+    second: Renato_Final2026_0
+  - first:
+      213: -3313162531757558911
+    second: Renato_Final2026_1
+  - first:
+      213: -6308131006445444809
+    second: Renato_Final2026_2
+  - first:
+      213: -8384130794802854370
+    second: Renato_Final2026_3
+  - first:
+      213: 5117027419314997401
+    second: Renato_Final2026_4
+  - first:
+      213: -5803583281444080567
+    second: Renato_Final2026_5
+  - first:
+      213: 860483231393116227
+    second: Renato_Final2026_6
+  - first:
+      213: 5231201862580744311
+    second: Renato_Final2026_7
+  - first:
+      213: 6096987318627716597
+    second: Renato_Final2026_8
+  - first:
+      213: -1308137971330175758
+    second: Renato_Final2026_9
+  - first:
+      213: 3865339150256573279
+    second: Renato_Final2026_10
+  - first:
+      213: 2903259499890176888
+    second: Renato_Final2026_11
+  - first:
+      213: -2231451380414707610
+    second: Renato_Final2026_12
+  - first:
+      213: -6075129458893063186
+    second: Renato_Final2026_13
+  - first:
+      213: -7963650685523488796
+    second: Renato_Final2026_14
+  - first:
+      213: 4063296322517179451
+    second: Renato_Final2026_15
+  - first:
+      213: -2906557059151152553
+    second: Renato_Final2026_16
+  - first:
+      213: -1017320142064479491
+    second: RenatoFinal_00_00
+  - first:
+      213: 3320640788495213721
+    second: RenatoFinal_00_01
+  - first:
+      213: 2444295904081563243
+    second: RenatoFinal_00_02
+  - first:
+      213: -247870081054976677
+    second: RenatoFinal_00_03
+  - first:
+      213: 8991081314414269529
+    second: RenatoFinal_00_04
+  - first:
+      213: 5143315813539221044
+    second: RenatoFinal_00_05
+  - first:
+      213: 641542774309400788
+    second: RenatoFinal_01_00
+  - first:
+      213: 6636071245687779836
+    second: RenatoFinal_01_01
+  - first:
+      213: 6655603170611678511
+    second: RenatoFinal_01_02
+  - first:
+      213: -1211065703997168846
+    second: RenatoFinal_01_03
+  - first:
+      213: -585053862702316817
+    second: RenatoFinal_01_04
+  - first:
+      213: 7029425541979038687
+    second: RenatoFinal_01_05
+  - first:
+      213: -7363115637074915422
+    second: RenatoFinal_02_00
+  - first:
+      213: 2565511707073197024
+    second: RenatoFinal_02_01
+  - first:
+      213: 8015905199125611610
+    second: RenatoFinal_02_02
+  - first:
+      213: -7724717316151885717
+    second: RenatoFinal_02_03
+  - first:
+      213: 4945474653669329080
+    second: RenatoFinal_02_04
+  - first:
+      213: 8465538308516334374
+    second: RenatoFinal_02_05
+  - first:
+      213: -4964904206351658931
+    second: RenatoFinal_03_00
+  - first:
+      213: -3071036671043639056
+    second: RenatoFinal_03_01
+  - first:
+      213: -3286796747641699937
+    second: RenatoFinal_03_02
+  - first:
+      213: 7821944154191418497
+    second: RenatoFinal_03_03
+  - first:
+      213: -365468886181111494
+    second: RenatoFinal_03_04
+  - first:
+      213: -718674597718271080
+    second: Mano_4
+  - first:
+      213: 4249704712406990212
+    second: RenatoFinal_03_05
+  - first:
+      213: 5821536006655589762
+    second: Mano_5
+  - first:
+      213: 2910346809771891008
+    second: RenatoFinal_04_00
+  - first:
+      213: 5711994722711425564
+    second: RenatoFinal_04_01
+  - first:
+      213: 403878721418287483
+    second: RenatoFinal_04_02
+  - first:
+      213: 1940552453832966598
+    second: RenatoFinal_04_03
+  - first:
+      213: -1843182324704348389
+    second: RenatoFinal_04_04
+  - first:
+      213: -52004758701916188
+    second: RenatoFinal_04_05
+  - first:
+      213: -6829174928436568766
+    second: RenatoFinal_05_00
+  - first:
+      213: 3551567880171397030
+    second: RenatoFinal_05_01
+  - first:
+      213: 686930562661125552
+    second: RenatoFinal_05_02
+  - first:
+      213: 6737131693877739754
+    second: RenatoFinal_05_03
+  - first:
+      213: -5477113360573006117
+    second: RenatoFinal_05_04
+  - first:
+      213: 9205868128808399220
+    second: RenatoFinal_05_05
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 47.35376
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RenatoFinal_00_00
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 1054
+        width: 184
+        height: 170
+      alignment: 9
+      pivot: {x: 0.4918478, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df2956588b0c1e1f0800000000000000
+      internalID: -1017320142064479491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_00_01
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 1054
+        width: 183
+        height: 174
+      alignment: 9
+      pivot: {x: 0.4945355, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9942ee02439451e20800000000000000
+      internalID: 3320640788495213721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_00_02
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1054
+        width: 182
+        height: 179
+      alignment: 9
+      pivot: {x: 0.49725273, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6e49b0ac22ebe120800000000000000
+      internalID: 2444295904081563243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_00_03
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 1054
+        width: 185
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b55554c79736f8cf0800000000000000
+      internalID: -247870081054976677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_00_04
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 1054
+        width: 183
+        height: 174
+      alignment: 9
+      pivot: {x: 0.48907104, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 954905491dcb6cc70800000000000000
+      internalID: 8991081314414269529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_00_05
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 1054
+        width: 182
+        height: 170
+      alignment: 9
+      pivot: {x: 0.48626372, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e87a16b7ab06740800000000000000
+      internalID: 5143315813539221044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_01_00
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 845
+        width: 183
+        height: 173
+      alignment: 9
+      pivot: {x: 0.48907104, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d03ee211c737e800800000000000000
+      internalID: 641542774309400788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_01_01
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 846
+        width: 188
+        height: 175
+      alignment: 9
+      pivot: {x: 0.50265956, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1776773af081c50800000000000000
+      internalID: 6636071245687779836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_01_02
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 846
+        width: 189
+        height: 181
+      alignment: 9
+      pivot: {x: 0.505291, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2dc54e12d37d5c50800000000000000
+      internalID: 6655603170611678511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_01_03
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 846
+        width: 189
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2332791a82e613fe0800000000000000
+      internalID: -1211065703997168846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_01_04
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 846
+        width: 188
+        height: 184
+      alignment: 9
+      pivot: {x: 0.50265956, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe288239c9871e7f0800000000000000
+      internalID: -585053862702316817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_01_05
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 845
+        width: 187
+        height: 186
+      alignment: 9
+      pivot: {x: 0.5, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd3e7b479498d8160800000000000000
+      internalID: 7029425541979038687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_02_00
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 636
+        width: 189
+        height: 186
+      alignment: 9
+      pivot: {x: 0.505291, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af860ce655f0d990800000000000000
+      internalID: -7363115637074915422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_02_01
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 636
+        width: 196
+        height: 179
+      alignment: 9
+      pivot: {x: 0.502551, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e3343f0e478a9320800000000000000
+      internalID: 2565511707073197024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_02_02
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 636
+        width: 200
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5075, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54c61bfe473e3f60800000000000000
+      internalID: 8015905199125611610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_02_03
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 636
+        width: 200
+        height: 170
+      alignment: 9
+      pivot: {x: 0.4875, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b60457c378a4cc490800000000000000
+      internalID: -7724717316151885717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_02_04
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 636
+        width: 203
+        height: 178
+      alignment: 9
+      pivot: {x: 0.48522168, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b888a9cefad1a440800000000000000
+      internalID: 4945474653669329080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_02_05
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 636
+        width: 197
+        height: 175
+      alignment: 9
+      pivot: {x: 0.48984772, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62bc39f3d32ab7570800000000000000
+      internalID: 8465538308516334374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_03_00
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 428
+        width: 185
+        height: 171
+      alignment: 9
+      pivot: {x: 0.4783784, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d401194fded191bb0800000000000000
+      internalID: -4964904206351658931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_03_01
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 428
+        width: 199
+        height: 176
+      alignment: 9
+      pivot: {x: 0.49497488, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8ee323b6c7165d0800000000000000
+      internalID: -3071036671043639056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_03_02
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 428
+        width: 189
+        height: 189
+      alignment: 9
+      pivot: {x: 0.489418, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9148efa5c3f262d0800000000000000
+      internalID: -3286796747641699937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_03_03
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 428
+        width: 202
+        height: 175
+      alignment: 9
+      pivot: {x: 0.49752474, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184d58b04c02d8c60800000000000000
+      internalID: 7821944154191418497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_03_04
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 425
+        width: 196
+        height: 171
+      alignment: 9
+      pivot: {x: 0.46683672, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3997befbf79deaf0800000000000000
+      internalID: -365468886181111494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mano_4
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 425
+        width: 90.16
+        height: 51.300003
+      alignment: 9
+      pivot: {x: 1.0148624, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89bd7e5d241c606f0800000000000000
+      internalID: -718674597718271080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_03_05
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 426
+        width: 188
+        height: 171
+      alignment: 9
+      pivot: {x: 0.47606382, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d72578bebf9fa30800000000000000
+      internalID: 4249704712406990212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mano_5
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 426
+        width: 86.48
+        height: 51.300003
+      alignment: 9
+      pivot: {x: 1.0349213, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d3adb77204ac050800000000000000
+      internalID: 5821536006655589762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_04_00
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 222
+        width: 192
+        height: 164
+      alignment: 9
+      pivot: {x: 0.47135416, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04915a9f001a36820800000000000000
+      internalID: 2910346809771891008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_04_01
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 222
+        width: 197
+        height: 171
+      alignment: 9
+      pivot: {x: 0.4746193, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12de16dfe4154f40800000000000000
+      internalID: 5711994722711425564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_04_02
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 222
+        width: 160
+        height: 174
+      alignment: 9
+      pivot: {x: 0.490625, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79d97aae8dda9500800000000000000
+      internalID: 403878721418287483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_04_03
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 222
+        width: 193
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5103627, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c10abedc2a3eea10800000000000000
+      internalID: 1940552453832966598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_04_04
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 222
+        width: 201
+        height: 173
+      alignment: 9
+      pivot: {x: 0.4950249, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17f7b7f073bb66e0800000000000000
+      internalID: -1843182324704348389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_04_05
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 221
+        width: 197
+        height: 175
+      alignment: 9
+      pivot: {x: 0.47969544, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef31fe82fd374ff0800000000000000
+      internalID: -52004758701916188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_05_00
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 11
+        width: 189
+        height: 175
+      alignment: 9
+      pivot: {x: 0.47354499, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24dd889c595e931a0800000000000000
+      internalID: -6829174928436568766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_05_01
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 11
+        width: 186
+        height: 173
+      alignment: 9
+      pivot: {x: 0.4543011, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af9d458b24b94130800000000000000
+      internalID: 3551567880171397030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_05_02
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 9
+        width: 183
+        height: 170
+      alignment: 9
+      pivot: {x: 0.4726776, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bd86cc05b7788900800000000000000
+      internalID: 686930562661125552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_05_03
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 10
+        width: 186
+        height: 165
+      alignment: 9
+      pivot: {x: 0.48118278, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0cb9aa4991f7d50800000000000000
+      internalID: 6737131693877739754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_05_04
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 9
+        width: 185
+        height: 154
+      alignment: 9
+      pivot: {x: 0.48918918, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdeff74ea626df3b0800000000000000
+      internalID: -5477113360573006117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RenatoFinal_05_05
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 9
+        width: 181
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5, y: -0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 471f6b2d940d1cf70800000000000000
+      internalID: 9205868128808399220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Mano_4: -718674597718271080
+      Mano_5: 5821536006655589762
+      RenatoFinal_00_00: -1017320142064479491
+      RenatoFinal_00_01: 3320640788495213721
+      RenatoFinal_00_02: 2444295904081563243
+      RenatoFinal_00_03: -247870081054976677
+      RenatoFinal_00_04: 8991081314414269529
+      RenatoFinal_00_05: 5143315813539221044
+      RenatoFinal_01_00: 641542774309400788
+      RenatoFinal_01_01: 6636071245687779836
+      RenatoFinal_01_02: 6655603170611678511
+      RenatoFinal_01_03: -1211065703997168846
+      RenatoFinal_01_04: -585053862702316817
+      RenatoFinal_01_05: 7029425541979038687
+      RenatoFinal_02_00: -7363115637074915422
+      RenatoFinal_02_01: 2565511707073197024
+      RenatoFinal_02_02: 8015905199125611610
+      RenatoFinal_02_03: -7724717316151885717
+      RenatoFinal_02_04: 4945474653669329080
+      RenatoFinal_02_05: 8465538308516334374
+      RenatoFinal_03_00: -4964904206351658931
+      RenatoFinal_03_01: -3071036671043639056
+      RenatoFinal_03_02: -3286796747641699937
+      RenatoFinal_03_03: 7821944154191418497
+      RenatoFinal_03_04: -365468886181111494
+      RenatoFinal_03_05: 4249704712406990212
+      RenatoFinal_04_00: 2910346809771891008
+      RenatoFinal_04_01: 5711994722711425564
+      RenatoFinal_04_02: 403878721418287483
+      RenatoFinal_04_03: 1940552453832966598
+      RenatoFinal_04_04: -1843182324704348389
+      RenatoFinal_04_05: -52004758701916188
+      RenatoFinal_05_00: -6829174928436568766
+      RenatoFinal_05_01: 3551567880171397030
+      RenatoFinal_05_02: 686930562661125552
+      RenatoFinal_05_03: 6737131693877739754
+      RenatoFinal_05_04: -5477113360573006117
+      RenatoFinal_05_05: 9205868128808399220
+      Renato_Final2026_0: -6942243284241260482
+      Renato_Final2026_1: -3313162531757558911
+      Renato_Final2026_10: 3865339150256573279
+      Renato_Final2026_11: 2903259499890176888
+      Renato_Final2026_12: -2231451380414707610
+      Renato_Final2026_13: -6075129458893063186
+      Renato_Final2026_14: -7963650685523488796
+      Renato_Final2026_15: 4063296322517179451
+      Renato_Final2026_16: -2906557059151152553
+      Renato_Final2026_2: -6308131006445444809
+      Renato_Final2026_3: -8384130794802854370
+      Renato_Final2026_4: 5117027419314997401
+      Renato_Final2026_5: -5803583281444080567
+      Renato_Final2026_6: 860483231393116227
+      Renato_Final2026_7: 5231201862580744311
+      Renato_Final2026_8: 6096987318627716597
+      Renato_Final2026_9: -1308137971330175758
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

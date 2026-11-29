@@ -86,6 +86,13 @@ MonoBehaviour:
   limiteHorizontal: 11.7
   alturaMinima: -2.8
   margenCamara: 0.7
+  preparacionTraslado: 0.25
+  velocidadTraslado: 22
+  avisoLanzamiento: 0.35
+  mocosPorLlegada: 3
+  intervaloRafaga: 0.3
+  abanicoSegundaFase: 14
+  descansoPorLlegada: 0.45
 --- !u!1 &310000000000000004
 GameObject:
   m_ObjectHideFlags: 0
@@ -140,6 +147,13 @@ MonoBehaviour:
   limiteHorizontal: 11.7
   alturaMinima: -2.8
   margenCamara: 0.7
+  preparacionTraslado: 0.25
+  velocidadTraslado: 22
+  avisoLanzamiento: 0.35
+  mocosPorLlegada: 3
+  intervaloRafaga: 0.3
+  abanicoSegundaFase: 14
+  descansoPorLlegada: 0.45
 --- !u!1 &704664092994526583
 GameObject:
   m_ObjectHideFlags: 0
@@ -602,6 +616,8 @@ GameObject:
   - component: {fileID: 1997553605195989562}
   - component: {fileID: 1259758373023884908}
   - component: {fileID: 764901099001}
+  - component: {fileID: 5804750967227267542}
+  - component: {fileID: 4194270487577371273}
   m_Layer: 7
   m_Name: BossRenato
   m_TagString: Boss
@@ -801,6 +817,11 @@ MonoBehaviour:
   danioManotazo: 1
   fuerzaEmpujeManotazo: 11
   recargaManotazo: 5
+  alcanceSuperior: 2.8
+  inicioZonaSuperior: 0.4
+  alturaZonaGolpe: 0.5
+  desplazamientoVerticalZonaGolpe: -0.3
+  recargaManotazoSuperior: 6
   disparosParaEscudo: 4
   ventanaDisparos: 1
   duracionEscudo: 2.5
@@ -850,47 +871,68 @@ MonoBehaviour:
     origenNasal: {x: -0.49, y: 2.25}
     centroVulnerable: {x: 0, y: 1.7}
     tamanoVulnerable: {x: 2.35, y: 3.1}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 742931614, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
     origenNasal: {x: -1.52, y: 2.06}
     centroVulnerable: {x: 0, y: 1.7}
     tamanoVulnerable: {x: 2.1, y: 3.1}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 403073213, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
     origenNasal: {x: -0.12, y: 2.16}
     centroVulnerable: {x: 0, y: 1.7}
     tamanoVulnerable: {x: 2.35, y: 3.1}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: -1160763150, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
     origenNasal: {x: -0.24, y: 2.6}
     centroVulnerable: {x: 0, y: 1.7}
     tamanoVulnerable: {x: 2.35, y: 3.1}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 191582632, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
     origenNasal: {x: -1.88, y: 1.6}
     centroVulnerable: {x: -0.4, y: 1.4}
     tamanoVulnerable: {x: 2.7, y: 2.6}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: -196160990, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
     origenNasal: {x: -0.39, y: 2.65}
     centroVulnerable: {x: 0, y: 1.7}
     tamanoVulnerable: {x: 2.35, y: 3.1}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 2145054771, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
     origenNasal: {x: -0.26, y: 1.97}
     centroVulnerable: {x: 0, y: 1.7}
     tamanoVulnerable: {x: 2.35, y: 3.1}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: -2027599794, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
     origenNasal: {x: -0.17, y: 2.28}
     centroVulnerable: {x: 0, y: 1.7}
     tamanoVulnerable: {x: 2.35, y: 3.1}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: -1655249686, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
     origenNasal: {x: 0.1, y: 2.62}
     centroVulnerable: {x: 0, y: 1.7}
     tamanoVulnerable: {x: 2.35, y: 3.1}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 763201001, guid: d361f0db22f84da8b80f36e31ee296cb, type: 3}
     origenNasal: {x: -0.67, y: 2.25}
     centroVulnerable: {x: 0.42, y: 1.55}
     tamanoVulnerable: {x: 2.35, y: 2.9}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 763201002, guid: d361f0db22f84da8b80f36e31ee296cb, type: 3}
     origenNasal: {x: -0.93, y: 1.85}
     centroVulnerable: {x: 0.38, y: 1.56}
     tamanoVulnerable: {x: 2.42, y: 2.95}
     brazoFrente: {fileID: 763201005, guid: d361f0db22f84da8b80f36e31ee296cb, type: 3}
+    palmaEnSuelo: 0
   - sprite: {fileID: 763201003, guid: d361f0db22f84da8b80f36e31ee296cb, type: 3}
     origenNasal: {x: -0.75, y: 2.15}
     centroVulnerable: {x: 0.48, y: 1.69}
@@ -901,26 +943,253 @@ MonoBehaviour:
     origenNasal: {x: -0.52, y: 2.02}
     centroVulnerable: {x: 0.44, y: 1.65}
     tamanoVulnerable: {x: 2.35, y: 3.05}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 764901001, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
     origenNasal: {x: -0.15, y: 2.02}
     centroVulnerable: {x: 0, y: 1.58}
     tamanoVulnerable: {x: 2.25, y: 2.85}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 764901002, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
     origenNasal: {x: -0.05, y: 2.13}
     centroVulnerable: {x: 0.09, y: 1.55}
     tamanoVulnerable: {x: 2.25, y: 2.85}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 764901003, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
     origenNasal: {x: -2.28, y: 1.64}
     centroVulnerable: {x: 0, y: 1.5}
     tamanoVulnerable: {x: 2.25, y: 2.85}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   - sprite: {fileID: 764901004, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
     origenNasal: {x: -0.15, y: 1.65}
     centroVulnerable: {x: 0, y: 1.33}
     tamanoVulnerable: {x: 2.25, y: 2.85}
     brazoFrente: {fileID: 764901007, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -1017320142064479491, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.2791754, y: 2.0822}
+    centroVulnerable: {x: 0, y: 1.6514001}
+    tamanoVulnerable: {x: 2.2, y: 2.9438002}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 3320640788495213721, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.28804472, y: 2.131193}
+    centroVulnerable: {x: 0, y: 1.6902565}
+    tamanoVulnerable: {x: 2.2, y: 3.0130658}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 2444295904081563243, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.29691416, y: 2.192434}
+    centroVulnerable: {x: 0, y: 1.7388271}
+    tamanoVulnerable: {x: 2.2, y: 3.0996482}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -247870081054976677, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.31254122, y: 2.2046824}
+    centroVulnerable: {x: 0, y: 1.7485412}
+    tamanoVulnerable: {x: 2.2, y: 3.1169648}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 8991081314414269529, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.26692715, y: 2.131193}
+    centroVulnerable: {x: 0, y: 1.6902565}
+    tamanoVulnerable: {x: 2.2, y: 3.0130658}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 5143315813539221044, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.2546789, y: 2.0822}
+    centroVulnerable: {x: 0, y: 1.6514001}
+    tamanoVulnerable: {x: 2.2, y: 2.9438002}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 641542774309400788, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.26692715, y: 2.1189446}
+    centroVulnerable: {x: 0, y: 1.6805423}
+    tamanoVulnerable: {x: 2.2, y: 2.9957495}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 6636071245687779836, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.32816833, y: 2.1434412}
+    centroVulnerable: {x: 0, y: 1.6999707}
+    tamanoVulnerable: {x: 2.2, y: 3.0303824}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 6655603170611678511, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.34041655, y: 2.2169306}
+    centroVulnerable: {x: 0, y: 1.7582554}
+    tamanoVulnerable: {x: 2.2, y: 3.1342812}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -1211065703997168846, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.1995618, y: 2.229179}
+    centroVulnerable: {x: 0, y: 1.7679695}
+    tamanoVulnerable: {x: 2.2, y: 3.1515977}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -585053862702316817, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.20906478, y: 2.2536752}
+    centroVulnerable: {x: 0, y: 1.7873976}
+    tamanoVulnerable: {x: 2.2, y: 3.1862307}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 7029425541979038687, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.19745006, y: 2.2781718}
+    centroVulnerable: {x: 0, y: 1.806826}
+    tamanoVulnerable: {x: 2.2, y: 3.2208636}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -7363115637074915422, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.22067949, y: 2.474566}
+    centroVulnerable: {x: 0, y: 1.806826}
+    tamanoVulnerable: {x: 2.2, y: 3.2208636}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 2565511707073197024, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.30029294, y: 2.381437}
+    centroVulnerable: {x: 0, y: 1.7388271}
+    tamanoVulnerable: {x: 2.2, y: 3.0996482}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 8015905199125611610, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.87638235, y: 1.8055588}
+    centroVulnerable: {x: 0, y: 1.6611141}
+    tamanoVulnerable: {x: 2.2, y: 2.9611163}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -7724717316151885717, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.7919116, y: 1.7950001}
+    centroVulnerable: {x: 0, y: 1.6514001}
+    tamanoVulnerable: {x: 2.2, y: 2.9438002}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 4945474653669329080, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: 0.020484278, y: 2.3305435}
+    centroVulnerable: {x: 0, y: 1.729113}
+    tamanoVulnerable: {x: 2.2, y: 3.0823317}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 8465538308516334374, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: 0.00063364656, y: 2.2912648}
+    centroVulnerable: {x: 0, y: 1.6999707}
+    tamanoVulnerable: {x: 2.2, y: 3.0303824}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -4964904206351658931, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.2280706, y: 2.094448}
+    centroVulnerable: {x: 0, y: 1.6611141}
+    tamanoVulnerable: {x: 2.2, y: 2.9611163}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -3071036671043639056, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.3150753, y: 2.1556895}
+    centroVulnerable: {x: 0, y: 1.7096848}
+    tamanoVulnerable: {x: 2.2, y: 3.047699}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -3286796747641699937, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.2770635, y: 2.0754423}
+    centroVulnerable: {x: 0, y: 1.8359683}
+    tamanoVulnerable: {x: 2.2, y: 3.2728128}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 7821944154191418497, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.3307024, y: 2.1434412}
+    centroVulnerable: {x: 0, y: 1.6999707}
+    tamanoVulnerable: {x: 2.2, y: 3.0303824}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -365468886181111494, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.19386005, y: 2.094448}
+    centroVulnerable: {x: 0, y: 1.6611141}
+    tamanoVulnerable: {x: 2.2, y: 2.9611163}
+    brazoFrente: {fileID: -718674597718271080, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    palmaEnSuelo: 1
+  - sprite: {fileID: 4249704712406990212, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.22258, y: 2.094448}
+    centroVulnerable: {x: 0, y: 1.6611141}
+    tamanoVulnerable: {x: 2.2, y: 2.9611163}
+    brazoFrente: {fileID: 5821536006655589762, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    palmaEnSuelo: 1
+  - sprite: {fileID: 2910346809771891008, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.20822008, y: 2.0087106}
+    centroVulnerable: {x: 0, y: 1.5931154}
+    tamanoVulnerable: {x: 2.2, y: 2.8399012}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 5711994722711425564, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.227226, y: 2.094448}
+    centroVulnerable: {x: 0, y: 1.6611141}
+    tamanoVulnerable: {x: 2.2, y: 2.9611163}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 403878721418287483, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.23862952, y: 2.131193}
+    centroVulnerable: {x: 0, y: 1.6902565}
+    tamanoVulnerable: {x: 2.2, y: 3.0130658}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 1940552453832966598, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.3682919, y: 2.131193}
+    centroVulnerable: {x: 0, y: 1.6902565}
+    tamanoVulnerable: {x: 2.2, y: 3.0130658}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -1843182324704348389, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.31845412, y: 2.1189446}
+    centroVulnerable: {x: 0, y: 1.6805423}
+    tamanoVulnerable: {x: 2.2, y: 2.9957495}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -52004758701916188, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.24834369, y: 2.1434412}
+    centroVulnerable: {x: 0, y: 1.6999707}
+    tamanoVulnerable: {x: 2.2, y: 3.0303824}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -6829174928436568766, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.21371068, y: 1.8477942}
+    centroVulnerable: {x: 0, y: 1.6999707}
+    tamanoVulnerable: {x: 2.2, y: 3.0303824}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 3551567880171397030, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.13473067, y: 1.8266765}
+    centroVulnerable: {x: 0, y: 1.6805423}
+    tamanoVulnerable: {x: 2.2, y: 2.9957495}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 686930562661125552, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.20357423, y: 1.7950001}
+    centroVulnerable: {x: 0, y: 1.6514001}
+    tamanoVulnerable: {x: 2.2, y: 2.9438002}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 6737131693877739754, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.24031886, y: 1.7422059}
+    centroVulnerable: {x: 0, y: 1.6028295}
+    tamanoVulnerable: {x: 2.2, y: 2.8572176}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -5477113360573006117, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.27030596, y: 1.6260588}
+    centroVulnerable: {x: 0, y: 1.4959742}
+    tamanoVulnerable: {x: 2.2, y: 2.6667364}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 9205868128808399220, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+    origenNasal: {x: -0.3057836, y: 1.5627059}
+    centroVulnerable: {x: 0, y: 1.4376894}
+    tamanoVulnerable: {x: 2.2, y: 2.5628376}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   escalaBase: 2
   medioCuerpo: 1
   bordePrimerPlanoY: -2.376
+  avisoManotazo: 0.7
+  recuperacionManotazo: 0.48
 --- !u!114 &764901099001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -938,10 +1207,53 @@ MonoBehaviour:
   retratoAbatido: {fileID: 764901006, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
   vidaTransformado: 375
   proyectil: {fileID: 2645662892533427466, guid: 2a6aaff5eccd24c4b83476b6a2a1edd1, type: 3}
-  intervaloDisparo: 2.6
+  intervaloDisparo: 1.8
   rapidezProyectil: 7
   danioDevuelto: 75
   danioEnemigos: 12
   radioExplosion: 2.2
   maximoRefuerzos: 2
-  intervaloRefuerzos: 5
+  intervaloRefuerzos: 10
+  descansoEntrePatrones: 1
+  rapidezRafaga: 8
+  danioDevueltoRafaga: 25
+  aperturaTriple: 26
+  intervaloTriple: 0.28
+  intervaloGigantes: 1.8
+  duracionTraslado: 0.25
+  avisoGigante: 0.5
+--- !u!114 &5804750967227267542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7395158996645031858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5919899db497d2e41ae1719b8117d269, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EfectosRenatoFinal
+  volumenEfectos: 0.24
+  volumenMusica: 0.12
+  volumenAmbiente: 0.035
+--- !u!114 &4194270487577371273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7395158996645031858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e321d7954bf29854eb4d27cd8fb8a8e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::AtaqueMocoGiganteRenato
+  advertencia: 0.85
+  tiempoVuelo: 1.1
+  alturaArco: 1.6
+  radioImpacto: 1.65
+  danio: 1
+  recuperacion: 0.65
+  sacudida: 0.075
+  recarga: 7

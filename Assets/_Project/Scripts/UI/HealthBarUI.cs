@@ -19,6 +19,8 @@ public class HealthBarUI : MonoBehaviour
     private float proporcion;
     private float inicioRastro;
     private Coroutine impacto;
+    private Coroutine recargaFase;
+    private int ultimaMaxima;
 
     internal Sprite RetratoActual => ilustracion != null ? ilustracion.sprite : null;
 
@@ -102,11 +104,15 @@ public class HealthBarUI : MonoBehaviour
             objetivo.OnDanioRecibido -= MostrarImpacto;
         }
         DetenerImpacto();
+        if (recargaFase != null) StopCoroutine(recargaFase);
+        recargaFase = null;
     }
 
     private void Actualizar(int actual, int maxima)
     {
         float anterior = proporcion;
+        bool nuevaBarra = faseRenato != null && faseRenato.CombateTransformado && ultimaMaxima > 0 && ultimaMaxima != maxima && actual == maxima;
+        ultimaMaxima = maxima;
         proporcion = maxima > 0 ? Mathf.Clamp01((float)actual / maxima) : 0f;
         slider.normalizedValue = proporcion;
         if (rastro == null) return;
@@ -123,7 +129,28 @@ public class HealthBarUI : MonoBehaviour
             relleno.color = critica ? EstiloTorneo.Oro : EstiloTorneo.Energia;
         }
         else if (faseRenato != null)
+        {
             EstiloTorneo.MostrarPrimerPlano(ilustracion, faseRenato.RetratoEnSegundaFase);
+            if (faseRenato.CombateTransformado)
+            {
+                estado.text = "FASE 2"; estado.color = EstiloTorneo.Oro; relleno.color = EstiloTorneo.Oro;
+                if (nuevaBarra)
+                {
+                    if (recargaFase != null) StopCoroutine(recargaFase);
+                    recargaFase = StartCoroutine(RellenarSegundaBarra());
+                }
+            }
+        }
+    }
+
+    private IEnumerator RellenarSegundaBarra()
+    {
+        for (float t = 0; t < .45f; t += Time.deltaTime)
+        {
+            slider.normalizedValue = Mathf.SmoothStep(0, proporcion, t / .45f);
+            yield return null;
+        }
+        slider.normalizedValue = proporcion; recargaFase = null;
     }
 
     private void MostrarImpacto()

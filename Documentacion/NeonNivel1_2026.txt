@@ -1,0 +1,102 @@
+ACTUALIZACION NEON DEL NIVEL 1 — 2026-11-29
+Este informe reemplaza la descripción de patrones de segunda fase de RenatoFinal2026.txt.
+Trabajo en main, sin commits ni push. Se conservaron los cambios locales previos, incluidos los
+ajustes existentes en los tres assets de renderizado que estaban modificados al comenzar.
+
+IMPLEMENTACION
+- Primera barra: conserva daño directo, escudo, patrones, triples tras traslado y manotazo.
+- Segunda barra: un único ciclo de traslado lateral, aviso, gigante físico reflejable y recuperación.
+  No usa las ráfagas pequeñas ni el antiguo ataque de círculo/área. Ese código de área permanece
+  disponible pero no se invoca en esta fase. Los normales de Mateo siguen sin poder dañar al jefe.
+- Refuerzos: mantiene el director y sus entradas seguras, con máximo 2 e intervalo 10 segundos.
+- Recursos: la hoja Neon adjunta se copia íntegra como fuente; los recortes de SpriteImporter
+  excluyen etiquetas y divisiones sin alterar los píxeles ni la transparencia de los dibujos.
+  Cuatro controladores con Vuelo cíclico, Impacto y Disipacion de una sola ejecución.
+- Mateo: energía azul, destello de salida, partículas, estela, impacto y disipación sin collider.
+  Se conserva el retroceso de arma existente. Nuevo clip CaminarAtras y atlas de 6 dibujos,
+  elegido cuando velocidad horizontal y orientación de apuntado tienen signos contrarios.
+  No se reutiliza el avance invertido. El ciclo agachado existente se conserva.
+- Renato: se recuperan las referencias originales de sprites de los clips en HEAD 90bb547 mediante
+  git show, conservando las duraciones y solo las curvas de SpriteRenderer; no se restauran las
+  antiguas deformaciones. Se reutilizan Renato_Busto, Renato_Manotazo y Renato_Fase2 donde los
+  clips originales los referenciaban. Los PNG originales no se sobreescriben ni recomprimen.
+- Los gigantes usan la fila propia Gigante, diferente de los Moco pequeños; la devolución conserva
+  el proyectil y cambia a borde/estela cian. Daño solo al contacto, sin explosión oculta al jugador.
+- Cell Juniors: mantienen vuelo/hitboxes/límites; efectos morados de carga, salida, vuelo e impacto.
+
+CAUSAS DE DESAPARICION
+Bullet.Update destruía directamente a los 3 segundos por defecto: a 8 unidades/s podía desaparecer
+tras solo 24 unidades, todavía dentro de una cancha de 26,1. Bullet.OnTriggerEnter2D también
+eliminaba la bala directamente al colisionar sin efecto final. ProyectilRenato tenía su retirada
+inmediata independiente a los 6 segundos. No había un pool que estuviese perdiendo estados.
+Ahora se conserva cada propiedad durante el parry; las balas normales del nivel tienen al menos
+10 s de vida y límite externo holgado. Los gigantes disponen de 12 s y los límites existentes.
+Al terminar se retiran la lógica, simulación y colliders inmediatamente; el efecto separado termina
+como impacto o disipación en 0,42 s. Los residuos no llevan Health, Bullet ni colliders.
+Los límites no dependen del borde de la cámara. Transición, muerte y revancha siguen limpiando
+los proyectiles; los objetos residuales pertenecen a la escena y se descargan con ella.
+
+ARCHIVOS DE ESTA ACTUALIZACION (MAS SUS META)
+Assets/_Project/Scripts/Combat/Bullet.cs
+Assets/_Project/Scripts/Combat/EnemigoMenor.cs
+Assets/_Project/Scripts/Combat/RecursosNeon.cs (nuevo)
+Assets/_Project/Scripts/Combat/VisualProyectilNeon.cs (nuevo)
+Assets/_Project/Scripts/Bosses/BossAttack.cs
+Assets/_Project/Scripts/Bosses/ProyectilRenato.cs
+Assets/_Project/Scripts/Bosses/SegundaFaseRenato.cs
+Assets/_Project/Scripts/Player/AnimacionAccionesMateo.cs
+Assets/_Project/Scripts/Player/PlayerShooting.cs
+Assets/_Project/Scenes/Level1_Renato.unity
+Assets/_Project/Prefabs/Bosses/BossRenato.prefab
+Assets/_Project/Art/Animations/Renato/*.anim (referencias de dibujos originales)
+Assets/_Project/Art/Animations/Actualizacion2026/Mateo.controller (estado CaminarAtras)
+Assets/_Project/Art/Animations/Neon2026/ (12 clips de proyectiles, 4 controladores, clip de retroceso)
+Assets/_Project/Art/Sprites/Proyectiles/Neon2026/NeonFuente.png (imagen del usuario)
+Assets/_Project/Art/Sprites/Player/Mateo_Retroceso2026.png (nuevo)
+Assets/_Project/Resources/Neon2026.asset (nuevo)
+Assets/Editor/PrepararNeon2026.cs (nuevo)
+Assets/Editor/ProbarNeon2026.cs (nuevo)
+Assets/Editor/ProbarRenatoFinal.cs (expectativa del nuevo patrón de fase 2)
+
+INSPECTOR
+SegundaFaseRenato: intervaloGigantes 1,8 s; duracionTraslado 0,25 s; avisoGigante 0,5 s;
+rapidezProyectil, danioDevuelto, vidaTransformado, maximoRefuerzos 2, intervaloRefuerzos 10 s.
+Level1_Renato / Player: recargaDash 0,5 s y recargaParry 0,65 s. Otras escenas conservan sus valores.
+Bullet: velocidad, tiempoVida y daño existentes. RecursosNeon: controladores, sprites gigantes.
+Los parámetros antiguos de abanico/ráfaga quedan conservados pero no gobiernan esta segunda fase.
+
+PROCEDENCIA DEL NUEVO RETROCESO
+Generado con image_gen integrado usando Mateo_Acciones2026.png como referencia; se conserva el
+alfa y se copia al proyecto. Prompt: six equally spaced full-body frames in one row, transparent
+background; preserve exact Mateo design, green jacket, black hair, blue futuristic pistol and shoes.
+Faces right and keeps torso/pistol aimed right while walking backward left; rear foot reaches back,
+weight shifts back, front foot follows, alternating planted heels/toes. Distinct leg poses, upright
+slightly backward torso, jacket secondary motion, fixed proportions and baseline. No text, effects
+or rigid sprite deformation. Los otros efectos utilizan directamente la hoja facilitada.
+
+VERIFICACION
+Unity 6000.3.26f1, D3D11, pruebas reales en Play Mode, 68 comprobaciones aprobadas:
+- ProbarNeon2026.Run: 32, incluidos cambios de fotograma de las tres familias, impacto/desacople,
+  disipación sin daño, permanencia en la cancha tras el antiguo lifetime, restauración de dibujos,
+  inmunidad a disparos normales, emisión exclusiva de gigantes, devolución con daño, retroceso y disparo.
+  Logs/Neon2026/Pruebas.txt; capturas en la misma carpeta.
+- ProbarNeon2026.Refuerzos: 4. Segunda fase prolongada durante 23 segundos, apariciones progresivas,
+  máximo 2 simultáneos y hitboxes activas dentro de la cancha. Logs/NeonRefuerzos/Pruebas.txt.
+- ProbarRenatoFinal.ControlesYDerrota: 16. Clic derecho confirmado durante dash, salto/doble salto,
+  cooldowns, disparo durante dash, animación de derrota, Revancha y regreso al menú.
+  Logs/RenatoFinal/Controles/Pruebas.txt.
+- ProbarRenatoFinal.Flujo: 16. Oleadas y primera barra mediante disparos reales; segunda mediante
+  cinco parrys perfectos por Input System, 8500 puntos, clasificación A, resultados, reloj detenido,
+  récord y Revancha sin borrar récord. Logs/RenatoFinal/Flujo/Pruebas.txt.
+El recorrido completo utilizó invulnerabilidad y velocidad x2 para comprobar el flujo. Las pruebas
+focalizadas manipulan sus condiciones iniciales para ser reproducibles; no son una partida humana.
+El muestreo de entrada del recorrido automático se adelantó al contacto del collider gigante para
+que no perdiera la ventana entre pasos de física. No se amplió la ventana del parry del juego.
+Las cuatro ejecuciones finales terminaron con salida 0, sin errores de compilación C# ni excepciones.
+Se restauraron las preferencias/ récords originales. git diff --check sin errores de espacios.
+Los intentos diagnósticos anteriores pueden contener fallos; los registros definitivos son
+ProbarNeon2026-Run.log, NeonRefuerzos.log, ProbarRenatoFinal-ControlesYDerrota.log y
+ProbarRenatoFinal-Flujo.log. Los informes previos de 131/86 comprobaciones corresponden a otra
+versión y no validan por sí solos esta actualización. No se generó una nueva build independiente.
+Se revisaron capturas de los gigantes, el retroceso/disparo y los recursos originales de Renato.
+Pendientes: revisión humana del balance sin asistencia y escucha de mezcla; rendimiento en otro equipo.

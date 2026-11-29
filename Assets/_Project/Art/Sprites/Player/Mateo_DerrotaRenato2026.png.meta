@@ -1,0 +1,317 @@
+fileFormatVersion: 2
+guid: 7684e2a340f9ec9459424249c2eaad92
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7070279745894184202
+    second: Mateo_DerrotaRenato2026_0
+  - first:
+      213: -2617190351600330159
+    second: Mateo_DerrotaRenato2026_1
+  - first:
+      213: 8880758845866574805
+    second: Mateo_DerrotaRenato2026_2
+  - first:
+      213: -5933306186328552109
+    second: Mateo_DerrotaRenato2026_3
+  - first:
+      213: 7623481221068780183
+    second: Mateo_DerrotaRenato2026_4
+  - first:
+      213: 7190598048384268697
+    second: Mateo_DerrotaRenato2026_5
+  - first:
+      213: -744377376142236601
+    second: Mateo_DerrotaRenato2026_6
+  - first:
+      213: 5705319151880220192
+    second: Mateo_DerrotaRenato2026_7
+  - first:
+      213: 2607461039897730089
+    second: Mateo_DerrotaRenato2026_8
+  - first:
+      213: -3270017174084614553
+    second: Mateo_DerrotaRenato2026_9
+  - first:
+      213: -3697371513143087993
+    second: Mateo_DerrotaRenato2026_10
+  - first:
+      213: 2841894956063415432
+    second: DerrotaMateo_00_00
+  - first:
+      213: 4246004686143840852
+    second: DerrotaMateo_00_01
+  - first:
+      213: 52651051793245454
+    second: DerrotaMateo_00_02
+  - first:
+      213: 1045017666198121970
+    second: DerrotaMateo_00_03
+  - first:
+      213: -7715718811406979863
+    second: DerrotaMateo_00_04
+  - first:
+      213: -7900076082893634502
+    second: DerrotaMateo_00_05
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 212.04399
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DerrotaMateo_00_00
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 135
+        width: 229
+        height: 425
+      alignment: 9
+      pivot: {x: 0.49344978, y: 0.47000006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88c5221d760707720800000000000000
+      internalID: 2841894956063415432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DerrotaMateo_00_01
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 135
+        width: 222
+        height: 392
+      alignment: 9
+      pivot: {x: 0.5720721, y: 0.50956637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4526f3804c6dcea30800000000000000
+      internalID: 4246004686143840852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DerrotaMateo_00_02
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 133
+        width: 274
+        height: 341
+      alignment: 9
+      pivot: {x: 0.620438, y: 0.58577716}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e05ef274add0bb000800000000000000
+      internalID: 52651051793245454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DerrotaMateo_00_03
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 135
+        width: 273
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5787546, y: 0.642283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd2fb9d706a08e00800000000000000
+      internalID: 1045017666198121970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DerrotaMateo_00_04
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 134
+        width: 277
+        height: 289
+      alignment: 9
+      pivot: {x: 0.55595666, y: 0.69117653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eca943ee924ce490800000000000000
+      internalID: -7715718811406979863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DerrotaMateo_00_05
+      rect:
+        serializedVersion: 2
+        x: 1841
+        y: 131
+        width: 268
+        height: 265
+      alignment: 9
+      pivot: {x: 0.5597015, y: 0.7537737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a34c094b8aa4d5290800000000000000
+      internalID: -7900076082893634502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DerrotaMateo_00_00: 2841894956063415432
+      DerrotaMateo_00_01: 4246004686143840852
+      DerrotaMateo_00_02: 52651051793245454
+      DerrotaMateo_00_03: 1045017666198121970
+      DerrotaMateo_00_04: -7715718811406979863
+      DerrotaMateo_00_05: -7900076082893634502
+      Mateo_DerrotaRenato2026_0: 7070279745894184202
+      Mateo_DerrotaRenato2026_1: -2617190351600330159
+      Mateo_DerrotaRenato2026_10: -3697371513143087993
+      Mateo_DerrotaRenato2026_2: 8880758845866574805
+      Mateo_DerrotaRenato2026_3: -5933306186328552109
+      Mateo_DerrotaRenato2026_4: 7623481221068780183
+      Mateo_DerrotaRenato2026_5: 7190598048384268697
+      Mateo_DerrotaRenato2026_6: -744377376142236601
+      Mateo_DerrotaRenato2026_7: 5705319151880220192
+      Mateo_DerrotaRenato2026_8: 2607461039897730089
+      Mateo_DerrotaRenato2026_9: -3270017174084614553
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

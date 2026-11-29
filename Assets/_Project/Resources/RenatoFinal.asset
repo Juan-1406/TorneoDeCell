@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d963af254ec5d4a4eaa927575832437e, type: 3}
+  m_Name: RenatoFinal
+  m_EditorClassIdentifier: Assembly-CSharp::RecursosRenatoFinal
+  moco:
+  - {fileID: -4695076075306230091, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: -8136206068537204605, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: -7759985457340404915, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 7500956441889430321, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: -9216587116713193699, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 5908407621827000571, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  impacto:
+  - {fileID: -5112110363270477364, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 1446353681463373809, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 7939898091313240084, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 5903486354718361654, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 9098101956299380379, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: -5228777967275007121, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  residuo:
+  - {fileID: -7880123014580582620, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 8849593907480234095, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 7001149846942658652, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 793987623237547366, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: -3693714818017239322, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  - {fileID: 704339590437706356, guid: 06fe508cc11cdec4f83952c0b265928b, type: 3}
+  derrotaMateo:
+  - {fileID: 2841894956063415432, guid: 7684e2a340f9ec9459424249c2eaad92, type: 3}
+  - {fileID: 4246004686143840852, guid: 7684e2a340f9ec9459424249c2eaad92, type: 3}
+  - {fileID: 52651051793245454, guid: 7684e2a340f9ec9459424249c2eaad92, type: 3}
+  - {fileID: 1045017666198121970, guid: 7684e2a340f9ec9459424249c2eaad92, type: 3}
+  - {fileID: -7715718811406979863, guid: 7684e2a340f9ec9459424249c2eaad92, type: 3}
+  - {fileID: -7900076082893634502, guid: 7684e2a340f9ec9459424249c2eaad92, type: 3}
+  lanzamiento: {fileID: 8300000, guid: 30c81967e84691541a626d06e1b560da, type: 3}
+  traslado: {fileID: 8300000, guid: a57e3beeb0dcb784cb3edafd193afdd5, type: 3}
+  golpeMoco: {fileID: 8300000, guid: c9c0e8a42663c6f43b31c7f46ac27e25, type: 3}
+  golpeMano: {fileID: 8300000, guid: 53761390f3899f341b0943c2119a314d, type: 3}
+  transformacion: {fileID: 8300000, guid: 6cd991db1e921df49bcacc578287d65e, type: 3}
+  derrota: {fileID: 8300000, guid: c26b5ea9f37d2f54dad12c125a36a2bb, type: 3}
+  parryNormal: {fileID: 8300000, guid: 3913c5576f4c6354695d96da3a88f9e6, type: 3}
+  parryPerfecto: {fileID: 8300000, guid: 1b68b53170e935f48b800b6fa300d082, type: 3}
+  ambiente: {fileID: 8300000, guid: 7f61c9435455abd44b1f1b50d99c0a6c, type: 3}
+  musica: {fileID: 8300000, guid: 62e9e96c217e9a540bc3f7aff05f3b48, type: 3}

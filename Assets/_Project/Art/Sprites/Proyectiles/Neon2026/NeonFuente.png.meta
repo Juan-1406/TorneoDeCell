@@ -1,0 +1,1577 @@
+fileFormatVersion: 2
+guid: b2c0b02c291da5644b80fd1922e1c044
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5228432301813250070
+    second: NeonFuente_0
+  - first:
+      213: 2501384081547626008
+    second: Azul0
+  - first:
+      213: 7458113608565378501
+    second: Azul1
+  - first:
+      213: 6957002827209839879
+    second: Azul2
+  - first:
+      213: 2990639473327867545
+    second: Azul3
+  - first:
+      213: -1845426635496770812
+    second: Azul4
+  - first:
+      213: -1672556583998852625
+    second: Azul5
+  - first:
+      213: 3777890917049495835
+    second: Azul6
+  - first:
+      213: 8619765918580941371
+    second: Azul7
+  - first:
+      213: -1454039793214464447
+    second: ImpactoAzul0
+  - first:
+      213: -8652908731296927173
+    second: ImpactoAzul1
+  - first:
+      213: 6717663396678760504
+    second: ImpactoAzul2
+  - first:
+      213: -3089736607543359434
+    second: ImpactoAzul3
+  - first:
+      213: 8114100547750693252
+    second: ImpactoAzul4
+  - first:
+      213: 1990686235076912090
+    second: ImpactoAzul5
+  - first:
+      213: -3130593755795547944
+    second: ImpactoAzul6
+  - first:
+      213: 464891693152047451
+    second: ImpactoAzul7
+  - first:
+      213: 1124177302410727152
+    second: Moco0
+  - first:
+      213: 7743447638919551631
+    second: Moco1
+  - first:
+      213: -8804413769429069405
+    second: Moco2
+  - first:
+      213: -5419902106266859694
+    second: Moco3
+  - first:
+      213: -3372418729932432539
+    second: Moco4
+  - first:
+      213: 2975928720279376917
+    second: Moco5
+  - first:
+      213: 5417101876159868091
+    second: Moco6
+  - first:
+      213: -2546489371967880349
+    second: Moco7
+  - first:
+      213: 4727491763177514233
+    second: ImpactoMoco0
+  - first:
+      213: -3412620644369635306
+    second: ImpactoMoco1
+  - first:
+      213: 2851680627201515799
+    second: ImpactoMoco2
+  - first:
+      213: 7229343385441950573
+    second: ImpactoMoco3
+  - first:
+      213: -7697654826893638880
+    second: ImpactoMoco4
+  - first:
+      213: 5637143291951445891
+    second: ImpactoMoco5
+  - first:
+      213: 3986151018412605616
+    second: ImpactoMoco6
+  - first:
+      213: 8229138757074872742
+    second: ImpactoMoco7
+  - first:
+      213: 1911788181340240591
+    second: Gigante0
+  - first:
+      213: -1624106999217417722
+    second: Gigante1
+  - first:
+      213: -2783133323883991282
+    second: Gigante2
+  - first:
+      213: 3997618397265612245
+    second: Gigante3
+  - first:
+      213: -4360346714386631515
+    second: Gigante4
+  - first:
+      213: 7486122882037833782
+    second: ImpactoGigante0
+  - first:
+      213: -7014131291856961833
+    second: ImpactoGigante1
+  - first:
+      213: -9166552443833421714
+    second: ImpactoGigante2
+  - first:
+      213: -1443118680915929470
+    second: ImpactoGigante3
+  - first:
+      213: 1871816919880049056
+    second: ImpactoGigante4
+  - first:
+      213: 7173252797492238188
+    second: ImpactoGigante5
+  - first:
+      213: -5435349583304720627
+    second: ImpactoGigante6
+  - first:
+      213: 3489930123042749621
+    second: Morado0
+  - first:
+      213: 9170755596096066415
+    second: Morado1
+  - first:
+      213: -3785136608659600300
+    second: Morado2
+  - first:
+      213: -1923342836732229801
+    second: Morado3
+  - first:
+      213: -7982881161000225081
+    second: Morado4
+  - first:
+      213: -4225367011938273235
+    second: Morado5
+  - first:
+      213: -3560636185893549030
+    second: ImpactoMorado0
+  - first:
+      213: -6944996503584268843
+    second: ImpactoMorado1
+  - first:
+      213: -8032037399588672938
+    second: ImpactoMorado2
+  - first:
+      213: 6566661799582787532
+    second: ImpactoMorado3
+  - first:
+      213: 8162428907153774177
+    second: ImpactoMorado4
+  - first:
+      213: -9156300121625634076
+    second: ImpactoMorado5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Azul0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 787
+        width: 129
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 816867bb193b6b220800000000000000
+      internalID: 2501384081547626008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Azul1
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 787
+        width: 139
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cdcb0defca808760800000000000000
+      internalID: 7458113608565378501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Azul2
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 787
+        width: 169
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7051b39263d3c8060800000000000000
+      internalID: 6957002827209839879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Azul3
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 787
+        width: 189
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99608f281c2e08920800000000000000
+      internalID: 2990639473327867545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Azul4
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 787
+        width: 209
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403bb24a04ab366e0800000000000000
+      internalID: -1845426635496770812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Azul5
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 787
+        width: 209
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1f10006a2e9c8e0800000000000000
+      internalID: -1672556583998852625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Azul6
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 787
+        width: 219
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11f8eed5c3cd6430800000000000000
+      internalID: 3777890917049495835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Azul7
+      rect:
+        serializedVersion: 2
+        x: 1533
+        y: 787
+        width: 238
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b322908fe6f8f9770800000000000000
+      internalID: 8619765918580941371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoAzul0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 665
+        width: 129
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e5b2c038632dbe0800000000000000
+      internalID: -1454039793214464447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoAzul1
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 665
+        width: 139
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32bb2d9a51bae780800000000000000
+      internalID: -8652908731296927173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoAzul2
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 665
+        width: 169
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8387eaf744fe93d50800000000000000
+      internalID: 6717663396678760504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoAzul3
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 665
+        width: 189
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6388bd1fcec0f15d0800000000000000
+      internalID: -3089736607543359434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoAzul4
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 665
+        width: 209
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4898b7435731b9070800000000000000
+      internalID: 8114100547750693252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoAzul5
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 665
+        width: 209
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad3e40d659650ab10800000000000000
+      internalID: 1990686235076912090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoAzul6
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 665
+        width: 219
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d810c1d095ed84d0800000000000000
+      internalID: -3130593755795547944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoAzul7
+      rect:
+        serializedVersion: 2
+        x: 1533
+        y: 665
+        width: 238
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b519b552880a37600800000000000000
+      internalID: 464891693152047451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moco0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 566
+        width: 129
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe8fb6ec41e99f00800000000000000
+      internalID: 1124177302410727152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moco1
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 566
+        width: 139
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a13aed990467b60800000000000000
+      internalID: 7743447638919551631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moco2
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 566
+        width: 169
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a15f91135070d580800000000000000
+      internalID: -8804413769429069405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moco3
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 566
+        width: 189
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257829e00c3a8c4b0800000000000000
+      internalID: -5419902106266859694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moco4
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 566
+        width: 209
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56bd0807803c231d0800000000000000
+      internalID: -3372418729932432539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moco5
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 566
+        width: 209
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5149229676f9c4920800000000000000
+      internalID: 2975928720279376917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moco6
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 566
+        width: 219
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc6c9094796d2b40800000000000000
+      internalID: 5417101876159868091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moco7
+      rect:
+        serializedVersion: 2
+        x: 1533
+        y: 566
+        width: 238
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3630c87786d09acd0800000000000000
+      internalID: -2546489371967880349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMoco0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 455
+        width: 129
+        height: 87
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f4e7c616bc6b9140800000000000000
+      internalID: 4727491763177514233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMoco1
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 455
+        width: 139
+        height: 87
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618ee23da9fe3a0d0800000000000000
+      internalID: -3412620644369635306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMoco2
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 455
+        width: 169
+        height: 87
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 711a53deb64339720800000000000000
+      internalID: 2851680627201515799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMoco3
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 455
+        width: 189
+        height: 87
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6b5690a189c35460800000000000000
+      internalID: 7229343385441950573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMoco4
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 455
+        width: 209
+        height: 87
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0230f6708bf6c2590800000000000000
+      internalID: -7697654826893638880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMoco5
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 455
+        width: 209
+        height: 87
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 387fdb805f72b3e40800000000000000
+      internalID: 5637143291951445891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMoco6
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 455
+        width: 219
+        height: 87
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b08b815b37a15730800000000000000
+      internalID: 3986151018412605616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMoco7
+      rect:
+        serializedVersion: 2
+        x: 1533
+        y: 455
+        width: 238
+        height: 87
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9e8d68916c33270800000000000000
+      internalID: 8229138757074872742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gigante0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 314
+        width: 299
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca339ac839088a10800000000000000
+      internalID: 1911788181340240591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gigante1
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 314
+        width: 299
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6029b620a430679e0800000000000000
+      internalID: -1624106999217417722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gigante2
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 314
+        width: 299
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0fa753dcf25069d0800000000000000
+      internalID: -2783133323883991282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gigante3
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 314
+        width: 304
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd459480c46a7730800000000000000
+      internalID: 3997618397265612245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gigante4
+      rect:
+        serializedVersion: 2
+        x: 1453
+        y: 314
+        width: 318
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4717fe3cfec73c0800000000000000
+      internalID: -4360346714386631515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoGigante0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 172
+        width: 179
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 630e9c8191d04e760800000000000000
+      internalID: 7486122882037833782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoGigante1
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 172
+        width: 214
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7def9e4a0ccc8ae90800000000000000
+      internalID: -7014131291856961833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoGigante2
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 172
+        width: 244
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60f15a6e1dd9c080800000000000000
+      internalID: -9166552443833421714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoGigante3
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 172
+        width: 234
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2869647a43309fbe0800000000000000
+      internalID: -1443118680915929470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoGigante4
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 172
+        width: 224
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1240242970af910800000000000000
+      internalID: 1871816919880049056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoGigante5
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 172
+        width: 204
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c671a9ee9638c8360800000000000000
+      internalID: 7173252797492238188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoGigante6
+      rect:
+        serializedVersion: 2
+        x: 1563
+        y: 172
+        width: 208
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ffd090a52c194b0800000000000000
+      internalID: -5435349583304720627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morado0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 33
+        width: 69
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bcf5ead4f8be6030800000000000000
+      internalID: 3489930123042749621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morado1
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 33
+        width: 84
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f635b3b30a1154f70800000000000000
+      internalID: 9170755596096066415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morado2
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 33
+        width: 94
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c84861f4e787bc0800000000000000
+      internalID: -3785136608659600300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morado3
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 33
+        width: 94
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757884b51e9ee45e0800000000000000
+      internalID: -1923342836732229801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morado4
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 33
+        width: 114
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c67c6211eb173190800000000000000
+      internalID: -7982881161000225081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morado5
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 33
+        width: 152
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28f3cfe61b7c55c0800000000000000
+      internalID: -4225367011938273235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMorado0
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 33
+        width: 74
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1cc9650144169ec0800000000000000
+      internalID: -3560636185893549030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMorado1
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 33
+        width: 94
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd9785e97a6e9f90800000000000000
+      internalID: -6944996503584268843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMorado2
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 33
+        width: 114
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a6dd66a88788090800000000000000
+      internalID: -8032037399588672938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMorado3
+      rect:
+        serializedVersion: 2
+        x: 1403
+        y: 33
+        width: 104
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc762447d18712b50800000000000000
+      internalID: 6566661799582787532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMorado4
+      rect:
+        serializedVersion: 2
+        x: 1513
+        y: 33
+        width: 114
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 166d74b38d5c64170800000000000000
+      internalID: 8162428907153774177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImpactoMorado5
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 33
+        width: 138
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea53a13d894ee080800000000000000
+      internalID: -9156300121625634076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Azul0: 2501384081547626008
+      Azul1: 7458113608565378501
+      Azul2: 6957002827209839879
+      Azul3: 2990639473327867545
+      Azul4: -1845426635496770812
+      Azul5: -1672556583998852625
+      Azul6: 3777890917049495835
+      Azul7: 8619765918580941371
+      Gigante0: 1911788181340240591
+      Gigante1: -1624106999217417722
+      Gigante2: -2783133323883991282
+      Gigante3: 3997618397265612245
+      Gigante4: -4360346714386631515
+      ImpactoAzul0: -1454039793214464447
+      ImpactoAzul1: -8652908731296927173
+      ImpactoAzul2: 6717663396678760504
+      ImpactoAzul3: -3089736607543359434
+      ImpactoAzul4: 8114100547750693252
+      ImpactoAzul5: 1990686235076912090
+      ImpactoAzul6: -3130593755795547944
+      ImpactoAzul7: 464891693152047451
+      ImpactoGigante0: 7486122882037833782
+      ImpactoGigante1: -7014131291856961833
+      ImpactoGigante2: -9166552443833421714
+      ImpactoGigante3: -1443118680915929470
+      ImpactoGigante4: 1871816919880049056
+      ImpactoGigante5: 7173252797492238188
+      ImpactoGigante6: -5435349583304720627
+      ImpactoMoco0: 4727491763177514233
+      ImpactoMoco1: -3412620644369635306
+      ImpactoMoco2: 2851680627201515799
+      ImpactoMoco3: 7229343385441950573
+      ImpactoMoco4: -7697654826893638880
+      ImpactoMoco5: 5637143291951445891
+      ImpactoMoco6: 3986151018412605616
+      ImpactoMoco7: 8229138757074872742
+      ImpactoMorado0: -3560636185893549030
+      ImpactoMorado1: -6944996503584268843
+      ImpactoMorado2: -8032037399588672938
+      ImpactoMorado3: 6566661799582787532
+      ImpactoMorado4: 8162428907153774177
+      ImpactoMorado5: -9156300121625634076
+      Moco0: 1124177302410727152
+      Moco1: 7743447638919551631
+      Moco2: -8804413769429069405
+      Moco3: -5419902106266859694
+      Moco4: -3372418729932432539
+      Moco5: 2975928720279376917
+      Moco6: 5417101876159868091
+      Moco7: -2546489371967880349
+      Morado0: 3489930123042749621
+      Morado1: 9170755596096066415
+      Morado2: -3785136608659600300
+      Morado3: -1923342836732229801
+      Morado4: -7982881161000225081
+      Morado5: -4225367011938273235
+      NeonFuente_0: -5228432301813250070
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

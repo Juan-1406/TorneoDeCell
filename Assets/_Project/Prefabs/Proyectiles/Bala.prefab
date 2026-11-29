@@ -169,7 +169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 026650df46d819f4c9dfad6558508aeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  velocidad: 15
+  velocidad: 24
   tiempoVida: 3
   danio: 10
   orientacionSpriteGrados: 0

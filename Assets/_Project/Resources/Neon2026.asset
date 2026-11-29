@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f56a0beec8abad4ca0177290c89c829, type: 3}
+  m_Name: Neon2026
+  m_EditorClassIdentifier: Assembly-CSharp::RecursosNeon
+  controladores:
+  - {fileID: 9100000, guid: 635021f73197d2d4fa60c517d4464943, type: 2}
+  - {fileID: 9100000, guid: 56aa6b65ffb3ceb4fa7ca4367d0c1671, type: 2}
+  - {fileID: 9100000, guid: f861178c20e2c3c429375996eadb731c, type: 2}
+  - {fileID: 9100000, guid: 8f84174db97c8a04fa80acd4a4ce507f, type: 2}
+  iniciales:
+  - {fileID: 2501384081547626008, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: 1124177302410727152, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: 3489930123042749621, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: 1911788181340240591, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  gigantes:
+  - {fileID: 1911788181340240591, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: -1624106999217417722, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: -2783133323883991282, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: 3997618397265612245, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: -4360346714386631515, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  impactoGigante:
+  - {fileID: 7486122882037833782, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: -7014131291856961833, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: -9166552443833421714, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: -1443118680915929470, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: 1871816919880049056, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: 7173252797492238188, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
+  - {fileID: -5435349583304720627, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}

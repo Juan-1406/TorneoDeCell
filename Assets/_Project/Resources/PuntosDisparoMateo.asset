@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52c756b3f4e870344bb59127e0640b4f, type: 3}
+  m_Name: PuntosDisparoMateo
+  m_EditorClassIdentifier: Assembly-CSharp::PuntosDisparoMateo
+  cuadros:
+  - sprite: {fileID: 1571254958196571284, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 1.0428884, y: -0.108851604}
+  - sprite: {fileID: -354006295970806206, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 1.0714048, y: -0.11251512}
+  - sprite: {fileID: 5556755923642348999, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 1.124364, y: -0.16896152}
+  - sprite: {fileID: -1490729528761270684, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 1.0184456, y: -0.18582581}
+  - sprite: {fileID: -9020985147123240350, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.97363406, y: -0.09114429}
+  - sprite: {fileID: -5623998979356531390, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.9125273, y: -0.12576424}
+  - sprite: {fileID: -2126284184709868613, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.96956027, y: 0.015705347}
+  - sprite: {fileID: -3513424988664272183, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.9410438, y: 0.036571797}
+  - sprite: {fileID: -5628805986476376892, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.92882246, y: -0.11758982}
+  - sprite: {fileID: 1456217194082501461, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.9043797, y: -0.17411356}
+  - sprite: {fileID: 6848200540133193552, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.92474866, y: -0.11029112}
+  - sprite: {fileID: -8922161371418791203, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.9043797, y: -0.0899743}
+  - sprite: {fileID: -2723561156609240690, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 1.181397, y: -0.2694771}
+  - sprite: {fileID: 4504557513149941837, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 1.2017659, y: -0.16092734}
+  - sprite: {fileID: 1223867430084799595, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.99400294, y: -0.03519754}
+  - sprite: {fileID: -6262085140313904336, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.8636419, y: 0.031903505}
+  - sprite: {fileID: -3695338086555078511, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.7699449, y: 0.03291611}
+  - sprite: {fileID: -7541041713452395601, guid: b6f7397520217914890c77515c15bcc2, type: 3}
+    boca: {x: 0.6355101, y: 0.03033941}
+  - sprite: {fileID: -7232577259942997965, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.77991635, y: 0.0662017}
+  - sprite: {fileID: 1515036759058221295, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.80507493, y: -0.0046734726}
+  - sprite: {fileID: -9021698880077302330, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8134611, y: -0.11965015}
+  - sprite: {fileID: -2361635737171158656, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.78830254, y: -0.23415035}
+  - sprite: {fileID: 1794486823670633522, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.78830254, y: -0.33695745}
+  - sprite: {fileID: -5652411535112947030, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.80507493, y: -0.39412338}
+  - sprite: {fileID: 4482699360992885982, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8302335, y: -0.26553512}
+  - sprite: {fileID: -7942247998448739084, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8470059, y: -0.23194209}
+  - sprite: {fileID: -8139684123874861282, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8721645, y: -0.21549746}
+  - sprite: {fileID: -5465748945053838226, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8721645, y: -0.04250215}
+  - sprite: {fileID: -2622541230049220381, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8889369, y: -0.2708264}
+  - sprite: {fileID: 3250841013527128342, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8805507, y: -0.25818196}
+  - sprite: {fileID: 8112161704006537071, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8973231, y: -0.0054358775}
+  - sprite: {fileID: 3871779278858050033, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8721645, y: 0.17302002}
+  - sprite: {fileID: 1633837228166000273, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.80507493, y: 0.3026836}
+  - sprite: {fileID: -8754686557933079354, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8218473, y: 0.3508505}
+  - sprite: {fileID: 6513806971032873051, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8470059, y: 0.18172881}
+  - sprite: {fileID: 567792967298768691, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8218473, y: 0.01643246}
+  - sprite: {fileID: -8854819010806683797, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8302335, y: 0.021792071}
+  - sprite: {fileID: -75098999133630822, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8553921, y: 0.07574469}
+  - sprite: {fileID: 2648849741241764323, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8721645, y: 0.08621937}
+  - sprite: {fileID: 8841945581995789784, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8805507, y: -0.016145503}
+  - sprite: {fileID: 6521212004294546419, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.8637783, y: 0.022990063}
+  - sprite: {fileID: -7560610922159244046, guid: b325c8fed08482c44ad2cb211c6b06f7, type: 3}
+    boca: {x: 0.79668874, y: 0.026584165}

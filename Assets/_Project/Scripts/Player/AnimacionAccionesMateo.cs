@@ -11,6 +11,12 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
     private float defensaHasta, dobleHasta, posturaDesde = float.NegativeInfinity, dobleVisto = float.NegativeInfinity;
     private string defensa;
     private bool agachadoAnterior;
+    private bool dashAnterior;
+    private float salidaDashHasta;
+    private ParticleSystem fragmentosImpulso;
+    private TrailRenderer estelaImpulso;
+    private Material materialImpulso;
+    private float impulsoHasta;
     public string EstadoActual => estado;
     public SpriteRenderer Imagen => dibujo;
     public bool Activa => dibujo != null && dibujo.enabled;
@@ -33,6 +39,34 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
         animador.runtimeAnimatorController = recursos.mateo;
         animador.applyRootMotion = false;
         animador.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        materialImpulso = new Material(Shader.Find("Sprites/Default"));
+        var impulso = new GameObject("Impulso del segundo salto");
+        impulso.transform.SetParent(transform, false);
+        fragmentosImpulso = impulso.AddComponent<ParticleSystem>();
+        fragmentosImpulso.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var principal = fragmentosImpulso.main;
+        principal.loop = false;
+        principal.playOnAwake = false;
+        principal.maxParticles = 24;
+        principal.simulationSpace = ParticleSystemSimulationSpace.World;
+        var emision = fragmentosImpulso.emission; emision.enabled = false;
+        var forma = fragmentosImpulso.shape; forma.enabled = false;
+        var renderer = fragmentosImpulso.GetComponent<ParticleSystemRenderer>();
+        renderer.sharedMaterial = materialImpulso;
+        renderer.sortingLayerID = original.sortingLayerID;
+        renderer.sortingOrder = original.sortingOrder + 1;
+        estelaImpulso = new GameObject("Estela del segundo salto").AddComponent<TrailRenderer>();
+        estelaImpulso.transform.SetParent(transform, false);
+        estelaImpulso.sharedMaterial = materialImpulso;
+        estelaImpulso.sortingLayerID = original.sortingLayerID;
+        estelaImpulso.sortingOrder = original.sortingOrder - 1;
+        estelaImpulso.time = .1f;
+        estelaImpulso.minVertexDistance = .035f;
+        estelaImpulso.startWidth = .09f;
+        estelaImpulso.endWidth = 0f;
+        estelaImpulso.startColor = new Color(.25f, .8f, 1f, .5f);
+        estelaImpulso.endColor = Color.clear;
+        estelaImpulso.emitting = false;
     }
 
     internal void Intentar(float duracion)
@@ -66,20 +100,41 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
         if (movimiento.InstanteDobleSalto != dobleVisto)
         {
             dobleVisto = movimiento.InstanteDobleSalto;
-            if (!float.IsNegativeInfinity(dobleVisto)) dobleHasta = Time.time + .38f;
+            if (!float.IsNegativeInfinity(dobleVisto))
+            {
+                dobleHasta = Time.time + .38f;
+                impulsoHasta = Time.time + .24f;
+                Vector2 pies = new Vector2(cuerpo.position.x, GetComponent<Collider2D>().bounds.min.y + .08f);
+                fragmentosImpulso.Play();
+                for (int i = 0; i < 8; i++)
+                    fragmentosImpulso.Emit(new ParticleSystem.EmitParams { position = pies,
+                        velocity = new Vector2((i - 3.5f) * .12f, -1f - (i % 3) * .3f),
+                        startColor = new Color(.25f, .75f, 1f), startSize = .035f + (i % 2) * .02f,
+                        startLifetime = .24f + (i % 2) * .04f }, 1);
+                estelaImpulso.transform.position = pies;
+                estelaImpulso.Clear();
+            }
         }
+        estelaImpulso.transform.position = new Vector3(cuerpo.position.x, GetComponent<Collider2D>().bounds.min.y + .08f);
+        estelaImpulso.emitting = Time.time < impulsoHasta;
         if (agachadoAnterior != movimiento.Agachado)
         {
             agachadoAnterior = movimiento.Agachado;
             posturaDesde = Time.time;
         }
         string siguiente = null;
+        if (movimiento.HaciendoDash) dobleHasta = 0f;
+        if (dashAnterior && !movimiento.HaciendoDash) salidaDashHasta = Time.time + .08f;
+        dashAnterior = movimiento.HaciendoDash;
         if (Time.time < defensaHasta) siguiente = defensa;
+        else if (movimiento.HaciendoDash) siguiente = movimiento.SentidoDash * lado >= 0f ? "DashFrontal" : "DashRetroceso";
         else if (Time.time < dobleHasta && !movimiento.EnSueloVisual) siguiente = "DobleSalto";
+        else if (Time.time < salidaDashHasta && movimiento.EnSueloVisual) siguiente = "DashSalida";
         else if (movimiento.Agachado)
             siguiente = Time.time - posturaDesde < .15f ? "Agacharse" :
                 Mathf.Abs(cuerpo.linearVelocity.x) > .1f ? "CaminarAgachado" : "AgachadoReposo";
         else if (Time.time - posturaDesde < .12f && movimiento.EnSueloVisual) siguiente = "Levantarse";
+        if (siguiente == null && movimiento.EnSueloVisual && cuerpo.linearVelocity.x * lado < -.1f) siguiente="CaminarAtras";
         if (siguiente == null)
         {
             dibujo.enabled = false;
@@ -87,7 +142,7 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
             return false;
         }
         if (siguiente != estado)
-            Reproducir(siguiente, siguiente == "Agacharse" ? .15f : siguiente == "Levantarse" ? .12f : 0f);
+            Reproducir(siguiente, siguiente.StartsWith("Dash") ? (siguiente == "DashSalida" ? .08f : movimiento.DuracionDash) : siguiente == "Agacharse" ? .15f : siguiente == "Levantarse" ? .12f : 0f);
         dibujo.enabled = original.enabled;
         dibujo.color = original.color;
         dibujo.flipX = lado < 0f;
@@ -119,8 +174,13 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
     private void OnDisable()
     {
         defensaHasta = dobleHasta = 0f;
+        salidaDashHasta = 0f;
+        dashAnterior = false;
         estado = null;
         if (dibujo != null) dibujo.enabled = false;
         if (original != null) original.forceRenderingOff = false;
+        if (fragmentosImpulso != null) fragmentosImpulso.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (estelaImpulso != null) { estelaImpulso.emitting = false; estelaImpulso.Clear(); }
     }
+    private void OnDestroy() { if (materialImpulso != null) Destroy(materialImpulso); }
 }

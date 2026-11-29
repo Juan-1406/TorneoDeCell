@@ -18,6 +18,11 @@ public class AtaqueExterno : BossAttack
     [SerializeField, Min(.1f)] private float preparacionTraslado = .25f;
     [SerializeField, Min(4f)] private float velocidadTraslado = 22f;
     [SerializeField, Min(.2f)] private float avisoLanzamiento = .35f;
+    [Header("Ráfaga después de cada traslado")]
+    [SerializeField, Min(1)] private int mocosPorLlegada = 3;
+    [SerializeField, Min(.22f)] private float intervaloRafaga = .3f;
+    [SerializeField, Range(0f, 24f)] private float abanicoSegundaFase = 14f;
+    [SerializeField, Min(.3f)] private float descansoPorLlegada = .45f;
     private SeguirCamaraX movimiento;
 
     public override IEnumerator Ejecutar(Transform objetivo)
@@ -42,13 +47,26 @@ public class AtaqueExterno : BossAttack
                 // Dirección fijada durante la advertencia, nunca persigue a Mateo en el último instante.
                 Vector2 blanco = objetivo.position;
                 yield return new WaitForSeconds(avisoLanzamiento);
-                Presentacion.IniciarAtaque(this);
-                yield return null;
-                Presentacion.SincronizarPuntoDisparo();
-                Vector2 nariz = OrigenDisparo;
-                Vector2 rumbo = (blanco - nariz).normalized;
-                DispararDesde(nariz, rumbo);
-                Presentacion.GetComponent<VisualTrasladoRenato>()?.Lanzar(nariz, rumbo);
+                bool avanzada = GetComponentInParent<SegundaFaseRenato>()?.CombateTransformado == true;
+                for (int tiro = 0; tiro < Mathf.Max(1, mocosPorLlegada); tiro++)
+                {
+                    if (objetivo == null) yield break;
+                    Presentacion.IniciarAtaque(this);
+                    yield return new WaitForSeconds(.12f);
+                    Presentacion.SincronizarPuntoDisparo();
+                    Vector2 nariz = OrigenDisparo;
+                    Vector2 rumbo = (blanco - nariz).normalized;
+                    if (avanzada)
+                    {
+                        float angulo = mocosPorLlegada > 1 ? Mathf.Lerp(-abanicoSegundaFase * .5f, abanicoSegundaFase * .5f, tiro / (float)(mocosPorLlegada - 1)) : 0f;
+                        rumbo = Quaternion.Euler(0, 0, angulo) * rumbo;
+                    }
+                    DispararDesde(nariz, rumbo);
+                    Presentacion.GetComponent<VisualTrasladoRenato>()?.Lanzar(nariz, rumbo);
+                    if (tiro + 1 < mocosPorLlegada) yield return new WaitForSeconds(Mathf.Max(.1f, intervaloRafaga - .12f));
+                }
+                Presentacion.Recuperar();
+                yield return new WaitForSeconds(descansoPorLlegada);
                 if (i < cantidad - 1) yield return new WaitForSeconds(Mathf.Max(.1f, intervalo));
             }
             if (recuperacion > 0f) yield return new WaitForSeconds(recuperacion);

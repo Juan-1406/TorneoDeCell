@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
 public sealed class MateoSpriteAnimator : MonoBehaviour
@@ -44,6 +45,8 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
     private float ladoDisparo;
     private bool disparoAgachado;
     private AnimacionAccionesMateo acciones;
+    private PuntosDisparoMateo puntosDisparo;
+    [SerializeField] private Transform firePoint;
 
     internal void ConfirmarParry(bool perfecto)
     {
@@ -60,6 +63,13 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
         parry = GetComponent<PlayerParry>();
         acciones = GetComponent<AnimacionAccionesMateo>();
         if (acciones == null) acciones = gameObject.AddComponent<AnimacionAccionesMateo>();
+        puntosDisparo = Resources.Load<PuntosDisparoMateo>("PuntosDisparoMateo");
+        if (firePoint == null)
+        {
+            firePoint = new GameObject("Punto de disparo Mateo").transform;
+            firePoint.SetParent(transform, false);
+        }
+        if (GetComponent<VisualDashMateo>() == null) gameObject.AddComponent<VisualDashMateo>();
     }
 
     private static int IndicePose(Vector2 direccion)
@@ -129,7 +139,16 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
 
     internal Vector3 PuntaCanon(Vector2 direccion, float lado)
     {
-        if (acciones != null && acciones.Activa) return acciones.PuntaCanon(lado);
+        if (acciones != null && acciones.Activa)
+        {
+            var imagen = acciones.Imagen;
+            if (puntosDisparo != null && puntosDisparo.Intentar(imagen.sprite, out Vector2 boca))
+            {
+                if (imagen.flipX) boca.x = -boca.x;
+                return imagen.transform.TransformPoint(boca);
+            }
+            return acciones.PuntaCanon(lado);
+        }
         Sprite pose = SeleccionarPose(direccion, out Vector2 punta);
         if (pose == null) return transform.position;
         punta /= pose.pixelsPerUnit;
@@ -139,13 +158,29 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
         return transform.TransformPoint(punta);
     }
 
+    internal void PrepararDisparo(Vector2 direccion, float lado)
+    {
+        if (acciones == null || !acciones.Activa)
+        {
+            Sprite pose = SeleccionarPose(direccion, out _);
+            if (pose != null && (movimiento == null || !movimiento.Agachado))
+            {
+                MostrarPoseAnclada(null, 1f, 0f);
+                spriteRenderer.sprite = pose;
+                spriteRenderer.flipX = lado < 0f;
+            }
+        }
+        firePoint.position = PuntaCanon(direccion, lado);
+    }
+
     internal void MostrarDisparo(Vector3 origen, Vector2 direccion, float lado)
     {
         if (spriteRenderer == null || destellos == null || destellos.Length == 0) return;
         if (destello == null)
         {
             destello = new GameObject("Destello de Mateo").AddComponent<SpriteRenderer>();
-            destello.transform.SetParent(transform, false);
+            // Es un evento en el mundo: el dash posterior no debe arrastrarlo.
+            SceneManager.MoveGameObjectToScene(destello.gameObject, gameObject.scene);
             destello.transform.localScale = Vector3.one * 0.45f;
             destello.sortingLayerID = spriteRenderer.sortingLayerID;
             destello.sortingOrder = spriteRenderer.sortingOrder + 1;
@@ -170,6 +205,12 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
     private void LateUpdate()
     {
         if (spriteRenderer == null || frames == null || frames.Length == 0) return;
+        if (destello != null && destello.enabled)
+        {
+            int indice = Mathf.FloorToInt((Time.time - inicioDestello) * CuadrosDestelloPorSegundo);
+            destello.enabled = indice < destellos.Length;
+            if (destello.enabled) destello.sprite = destellos[indice];
+        }
 
         float horizontalSpeed = body != null ? body.linearVelocity.x : 0f;
         float verticalSpeed = body != null ? body.linearVelocity.y : 0f;
@@ -181,6 +222,7 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
             MostrarPoseAnclada(null, 1f, 0f);
             spriteRenderer.forceRenderingOff = true;
             spriteRenderer.flipX = lado < 0f;
+            firePoint.position = PuntaCanon(direccion, lado);
             return;
         }
         bool dash = Mathf.Abs(horizontalSpeed) >= dashThreshold || (movimiento != null && movimiento.HaciendoDash);
@@ -216,19 +258,13 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
         bool mostrarPose = !dash && !PrioridadDefensiva && !impulso && !aterrizando &&
             (direccion.y != 0f || (movimiento != null && movimiento.ApuntadoFijo));
         if (mostrarPose) cuadro = SeleccionarPose(direccion, out _) ?? cuadro;
-        if (destello != null && destello.enabled)
+        if (destello != null && destello.enabled && disparoAgachado == agachado)
         {
-            int cuadroDestello = Mathf.FloorToInt((Time.time - inicioDestello) * CuadrosDestelloPorSegundo);
-            destello.enabled = cuadroDestello < destellos.Length && disparoAgachado == agachado;
-            if (destello.enabled)
+            if (!dash && !PrioridadDefensiva && !impulso && !aterrizando && poseDisparo != null)
             {
-                destello.sprite = destellos[cuadroDestello];
-                if (!dash && !PrioridadDefensiva && !impulso && !aterrizando && poseDisparo != null)
-                {
-                    cuadro = poseDisparo;
-                    lado = ladoDisparo;
-                    mostrarPose = true;
-                }
+                cuadro = poseDisparo;
+                lado = ladoDisparo;
+                mostrarPose = true;
             }
         }
 
@@ -243,6 +279,12 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
             MostrarPoseAnclada(reposo, 1f, 0f);
         }
         else MostrarPoseAnclada(null, 1f, 0f);
+        firePoint.position = PuntaCanon(direccion, lado);
+    }
+
+    private void OnDestroy()
+    {
+        if (destello != null) Destroy(destello.gameObject);
     }
 
     private float DesplazamientoAgachado(Sprite pose)

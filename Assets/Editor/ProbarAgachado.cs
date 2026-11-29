@@ -33,30 +33,31 @@ public static class ProbarAgachado
         var cuerpo = mateo.GetComponent<BoxCollider2D>();
         var movimiento = mateo.GetComponent<PlayerMovement>();
         var vida = mateo.GetComponent<Health>();
-        var pose = mateo.transform.Find("Pose anclada de Mateo").GetComponent<SpriteRenderer>();
+        var acciones = mateo.GetComponent<AnimacionAccionesMateo>();
+        var pose = acciones.Imagen;
         var dePie = cuerpo.bounds;
-        float piesPose = pose.bounds.min.y;
         float alturaDePie = cuerpo.size.y;
 
         MantenerTeclas(Key.S);
-        yield return new WaitForSeconds(.12f);
+        yield return new WaitForSeconds(.2f);
         Check(cuerpo.size.y < alturaDePie && Mathf.Abs(cuerpo.bounds.min.y - dePie.min.y) < .025f &&
-            pose.enabled && pose.sprite.name == "Mateo_Aterrizaje" && Mathf.Abs(pose.bounds.min.y - piesPose) < .025f,
-            $"{escena} mantiene los pies y reduce la altura de la pose y la colisión al mantener S.");
+            pose.enabled && acciones.EstadoActual == "AgachadoReposo" &&
+            pose.sprite.texture.name == "Mateo_Acciones2026" && pose.transform.localScale == Vector3.one,
+            $"{escena} conserva los pies y usa fotogramas agachados con la colisión reducida al mantener S.");
         float alturaBaja = cuerpo.size.y;
         MantenerTeclas();
         yield return null;
         yield return null;
         Check(cuerpo.size.y == alturaDePie, $"{escena} recupera la colisión de pie al soltar S.");
 
-        // Usa la misma rutina de salto que llama Espacio, con S mantenida por Input System.
+        // Usa la misma rutina de salto que llaman W y flecha arriba, con S mantenida.
         MantenerTeclas(Key.S);
         yield return null;
         yield return null;
         movimiento.SendMessage("Saltar");
         yield return new WaitForSeconds(.13f);
         Check(cuerpo.size.y == alturaDePie && cuerpo.bounds.min.y > dePie.min.y + .25f,
-            $"{escena} permite saltar desde el agachado y se estira en el aire.");
+            $"{escena} permite saltar desde agachado y restaura la colisión de pie en el aire.");
         yield return new WaitUntil(() => cuerpo.size.y == alturaBaja);
         Check(Mathf.Abs(cuerpo.bounds.min.y - dePie.min.y) < .025f, $"{escena} vuelve a agacharse al aterrizar con S.");
 

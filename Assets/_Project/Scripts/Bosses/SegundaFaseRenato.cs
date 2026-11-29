@@ -6,7 +6,7 @@ using UnityEngine;
 public sealed class SegundaFaseRenato : MonoBehaviour
 {
     private enum Etapa { Primera, Transformacion, Segunda, Despedida, Victoria, Interrumpida }
-    internal const string InstruccionFaseDorada = "Devuelve los proyectiles dorados.";
+    internal const string InstruccionFaseDorada = "Devuelve los mocos gigantes con parry.";
 
     private static readonly string[] Despedida =
     {
@@ -29,6 +29,20 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     [SerializeField, Min(0.25f)] private float radioExplosion = 2.2f;
     [SerializeField, Min(0)] private int maximoRefuerzos = 2;
     [SerializeField, Min(0.2f)] private float intervaloRefuerzos = 5f;
+    [Header("Patrones de la segunda barra")]
+    [SerializeField, Min(.5f)] private float descansoEntrePatrones = 1f;
+    [SerializeField, Min(1f)] private float rapidezRafaga = 8f;
+    [SerializeField, Min(1)] private int danioDevueltoRafaga = 25;
+    [SerializeField, Range(12f, 40f)] private float aperturaTriple = 26f;
+    [SerializeField, Min(.22f)] private float intervaloTriple = .28f;
+    [SerializeField, Range(1.5f,3f)] private float intervaloGigantes=1.8f;
+    [SerializeField, Range(.15f,.6f)] private float duracionTraslado=.25f;
+    [SerializeField, Range(.35f,1f)] private float avisoGigante=.5f;
+    private AtaqueMocoGiganteRenato gigante;
+    private EfectosRenatoFinal efectos;
+    private AtaqueExterno trasladoRafaga;
+    public string PatronActual { get; private set; }
+    public int PatronesCompletados { get; private set; }
 
     private Etapa etapa;
     private DirectorOleadas director;
@@ -68,6 +82,9 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         Vida = GetComponent<Health>();
         controlador = GetComponent<BossController>();
         presentacion = GetComponent<PresentacionRenato>();
+        gigante = GetComponent<AtaqueMocoGiganteRenato>();
+        efectos = GetComponent<EfectosRenatoFinal>();
+        trasladoRafaga = GetComponentInChildren<AtaqueExterno>();
         hitbox = GetComponent<Collider2D>();
         disparo = jugador.GetComponent<PlayerShooting>();
         parry = jugador.GetComponent<PlayerParry>();
@@ -82,6 +99,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         if (Vida != null && Vida.AplazarMuerte == AplazarDerrota) Vida.AplazarMuerte = null;
         if (jugador != null) jugador.OnMuerte -= Interrumpir;
         StopAllCoroutines();
+        CancelarAtaques();
         dialogo?.Destruir();
     }
 
@@ -100,6 +118,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         {
             etapa = Etapa.Despedida;
             StopAllCoroutines();
+            CancelarAtaques();
             director.CerrarCombateRenato();
             hitbox.enabled = false;
             BloquearJugador();
@@ -114,6 +133,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         director.OcultarObjetivo();
         dialogo.Abrir(retratoDorado, false, "¡La pelea sigue!", InstruccionFaseDorada);
         presentacion.Transformarse(duracionTransformacion);
+        efectos?.Transicion();
         float lectura = Mathf.Min(3.4f, duracionTransformacion);
         yield return new WaitForSeconds(lectura);
         dialogo.Cerrar();
@@ -124,6 +144,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         Vida.Invulnerable = true;
         hitbox.enabled = true;
         presentacion.ReposoDorado();
+        efectos?.SegundaFase();
         DevolverControl();
         director.IniciarRefuerzosRenato(maximoRefuerzos, intervaloRefuerzos);
         yield return CombatirTransformado();
@@ -131,27 +152,51 @@ public sealed class SegundaFaseRenato : MonoBehaviour
 
     private IEnumerator CombatirTransformado()
     {
-        yield return new WaitForSeconds(0.85f);
-        while (etapa == Etapa.Segunda && jugador != null && jugador.VidaActual > 0)
-        {
+        yield return new WaitForSeconds(.85f);
+        var mover=GetComponent<SeguirCamaraX>();
+        while(CombateTransformado && jugador!=null && jugador.VidaActual>0) {
+            PatronActual="Traslado y gigante de parry";
+            float inicio=Time.time;
+            Vector2 destino=mover.AcotarZonaArco(new Vector2(transform.position.x>=0?-8f:8f,mover.PlanoPosteriorY));
+            yield return mover.TrasladoRapido(destino,Vector2.Distance(transform.position,destino)/duracionTraslado);
             presentacion.PrepararDisparoDorado(jugador.transform.position.x);
-            yield return new WaitForSeconds(PresentacionRenato.InstanteDisparoDorado);
-            // El Animator aplica primero la pose de lanzamiento y su punto de salida.
-            yield return null;
-            Vector2 origen = presentacion.OrigenDisparo;
-            Vector2 direccion = (Vector2)jugador.transform.position - origen;
-            if (direccion.sqrMagnitude < 0.001f) direccion = Vector2.left * presentacion.Orientacion;
-            Bullet bala = Instantiate(proyectil, origen, Quaternion.identity);
-            bala.DispararEnergia(this, direccion, rapidezProyectil, danioDevuelto, danioEnemigos, radioExplosion);
-            yield return new WaitForSeconds(0.8f - PresentacionRenato.InstanteDisparoDorado);
-            presentacion.ReposoDorado();
-            yield return new WaitForSeconds(Mathf.Max(0.05f, intervaloDisparo - 0.8f));
+            yield return new WaitForSeconds(avisoGigante);
+            if(!CombateTransformado || jugador.VidaActual<=0)yield break;
+            presentacion.SincronizarPuntoDisparo();
+            var bala=Instantiate(proyectil,presentacion.OrigenDisparo,Quaternion.identity);
+            bala.DispararEnergia(this,(Vector2)jugador.GetComponent<Collider2D>().bounds.center-presentacion.OrigenDisparo,rapidezProyectil,danioDevuelto,danioEnemigos,0f);
+            bala.GetComponent<ProyectilRenato>().ConfigurarGigante();
+            efectos?.Lanzar(presentacion.OrigenDisparo,jugador.transform.position-presentacion.transform.position);
+            PatronesCompletados++;presentacion.ReposoDorado();
+            yield return new WaitForSeconds(Mathf.Max(.25f,intervaloGigantes-(Time.time-inicio)));
         }
+    }
+
+    private IEnumerator EsperarProyectiles()
+    {
+        float limite = Time.time + 6.2f;
+        while (Time.time < limite && CombateTransformado && HayMocosEnVuelo()) yield return null;
+    }
+    private bool HayMocosEnVuelo()
+    {
+        foreach (var bala in Bullet.Activas)
+            if (bala != null && bala.gameObject.scene == gameObject.scene && bala.EsProyectilRenato) return true;
+        return false;
+    }
+    internal void ConfigurarMocoRafaga(Bullet bala, Vector2 rumbo) =>
+        bala.DispararEnergia(this, rumbo, rapidezRafaga, danioDevueltoRafaga, danioEnemigos, radioExplosion * .5f);
+    private void CancelarAtaques()
+    {
+        gigante?.Cancelar(); trasladoRafaga?.Cancelar();
+        controlador?.DetenerCombate();
+        GetComponent<SeguirCamaraX>()?.CancelarTrasladoRapido();
+        PatronActual = null;
     }
 
     private IEnumerator Despedirse()
     {
         presentacion.MostrarAbatido();
+        efectos?.Victoria();
         dialogo ??= new DialogoRenato(this, fuente);
         dialogo.Abrir(retratoAbatido, true, Despedida[0], "Haz clic o confirma  ·  1/3");
         yield return new WaitForSecondsRealtime(1.2f);
@@ -185,6 +230,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         if (!FueraDePrimeraFase) return;
         etapa = Etapa.Interrumpida;
         StopAllCoroutines();
+        CancelarAtaques();
         director.CerrarCombateRenato();
         dialogo?.Cerrar();
         presentacion.ApagarAuraDorada();

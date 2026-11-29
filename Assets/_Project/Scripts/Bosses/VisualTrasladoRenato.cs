@@ -23,7 +23,7 @@ public sealed class VisualTrasladoRenato : MonoBehaviour
         estela = objeto.AddComponent<TrailRenderer>();
         estela.sharedMaterial = material; estela.time = .16f;
         estela.startWidth = .2f; estela.endWidth = 0f; estela.minVertexDistance = .1f;
-        estela.startColor = new Color(.45f, 1f, .5f, .28f); estela.endColor = Color.clear;
+        estela.startColor = new Color(.45f, 1f, .5f, .4f); estela.endColor = Color.clear;
         estela.sortingOrder = cuerpo.sortingOrder - 1; estela.emitting = false;
         for (int i = 0; i < ecos.Length; i++)
         {
@@ -76,9 +76,9 @@ public sealed class VisualTrasladoRenato : MonoBehaviour
         for (int i = 0; i < ecos.Length; i++)
         {
             if (!ecos[i].enabled) continue;
-            float t = (Time.time - nacimientos[i]) / .18f;
+            float t = (Time.time - nacimientos[i]) / .22f;
             ecos[i].transform.SetPositionAndRotation(anclas[i], rotaciones[i]);
-            ecos[i].color = new Color(.55f, .9f, .65f, .23f * (1f - Mathf.Clamp01(t)));
+            ecos[i].color = new Color(.55f, .9f, .65f, .32f * (1f - Mathf.Clamp01(t)));
             if (t >= 1f) ecos[i].enabled = false;
         }
     }

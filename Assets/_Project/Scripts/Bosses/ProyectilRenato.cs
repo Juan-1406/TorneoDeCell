@@ -17,6 +17,13 @@ public sealed class ProyectilRenato : MonoBehaviour
     private float vence, radio;
     private int danio, danioDevuelto, danioEnemigos;
     private bool devuelto, resuelto;
+    private RecursosRenatoFinal recursos;
+    private SpriteRenderer borde;
+    private TrailRenderer estela;
+    private EfectosRenatoFinal efectos;
+    private float nacimiento, siguienteGota;
+    private bool giganteNuevo;
+    internal void ConfigurarGigante(){giganteNuevo=true; transform.localScale=Vector3.one*1.8f;}
 
     internal void Configurar(SegundaFaseRenato jefe, Rigidbody2D rb, SpriteRenderer sprite,
         Vector2 direccion, float rapidez, int danioBase, int retorno, int aEnemigos, float radioExplosion)
@@ -24,8 +31,22 @@ public sealed class ProyectilRenato : MonoBehaviour
         origen = jefe;
         imagen = sprite;
         rb.simulated = false;
-        imagen.sprite = FeedbackCombate.Aro;
-        imagen.color = GetComponent<Bullet>().EsReflejable ? RosadoParry : Oro;
+        recursos = RecursosRenatoFinal.Cargar(); efectos = jefe.GetComponent<EfectosRenatoFinal>();
+        nacimiento = Time.time;
+        if (recursos != null && recursos.moco != null && recursos.moco.Length > 0) imagen.sprite = recursos.moco[0];
+        imagen.color = Color.white;
+        transform.localScale = Vector3.one * .65f;
+        borde = new GameObject("Contorno de parry del moco").AddComponent<SpriteRenderer>();
+        borde.transform.SetParent(transform, false); borde.transform.localScale = Vector3.one * 1.16f;
+        borde.sharedMaterial = imagen.sharedMaterial; borde.sortingLayerID = imagen.sortingLayerID;
+        borde.sortingOrder = imagen.sortingOrder - 1; borde.sprite = imagen.sprite;
+        borde.color = GetComponent<Bullet>().EsReflejable ? RosadoParry : Oro;
+        estela = new GameObject("Estela del moco de Renato").AddComponent<TrailRenderer>();
+        estela.transform.SetParent(transform, false); estela.time = .12f; estela.minVertexDistance = .05f;
+        estela.startWidth = .13f; estela.endWidth = 0f;
+        estela.sharedMaterial = efectos != null ? efectos.MaterialParticulas : imagen.sharedMaterial;
+        estela.startColor = borde.color * new Color(1,1,1,.45f); estela.endColor = Color.clear;
+        estela.sortingOrder = imagen.sortingOrder - 2;
         filtro.SetLayerMask(LayerMask.GetMask("Player", "Enemy", "Ground"));
         filtro.useTriggers = true;
         velocidad = direccion.normalized * rapidez;
@@ -33,7 +54,7 @@ public sealed class ProyectilRenato : MonoBehaviour
         danioDevuelto = retorno;
         danioEnemigos = aEnemigos;
         radio = radioExplosion;
-        vence = Time.time + 6f;
+        vence = Time.time + 12f;
     }
 
     internal void Devolver(Vector2 direccion)
@@ -41,9 +62,10 @@ public sealed class ProyectilRenato : MonoBehaviour
         devuelto = true;
         if (direccion.sqrMagnitude < 0.001f) direccion = -velocidad;
         velocidad = direccion.normalized * velocidad.magnitude * 1.45f;
-        imagen.color = Devuelto;
-        vence = Time.time + 6f;
-        FeedbackCombate.Emitir(this, Devuelto, 10, 3f);
+        if (borde != null) borde.color = Devuelto;
+        if (estela != null) estela.startColor = new Color(.25f, 1f, 1f, .6f);
+        vence = Time.time + 12f;
+        // El efecto de parry confirmado lo reproduce Mateo una sola vez.
     }
 
     private void FixedUpdate()
@@ -62,7 +84,7 @@ public sealed class ProyectilRenato : MonoBehaviour
             return;
         }
         Vector2 avance = velocidad * Time.fixedDeltaTime;
-        Physics2D.CircleCast(salida, 0.26f, avance.normalized, filtro, impactos, avance.magnitude);
+        Physics2D.CircleCast(salida, (giganteNuevo?.55f:.26f), avance.normalized, filtro, impactos, avance.magnitude);
         foreach (RaycastHit2D impacto in impactos)
         {
             Collider2D colision = impacto.collider;
@@ -87,12 +109,23 @@ public sealed class ProyectilRenato : MonoBehaviour
         transform.position = salida + avance;
     }
 
+    private void LateUpdate()
+    {
+        if (resuelto || imagen == null || recursos == null || recursos.moco == null || recursos.moco.Length == 0) return;
+        var nuevos=RecursosNeon.Cargar();
+        var cuadros=giganteNuevo && nuevos!=null?nuevos.gigantes:recursos.moco;
+        imagen.sprite = cuadros[Mathf.FloorToInt((Time.time - nacimiento) * 14f) % cuadros.Length];
+        if (borde != null) borde.sprite = imagen.sprite;
+        transform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.left, velocidad));
+        if (Time.time >= siguienteGota && !SesionJuego.EnPausa) { efectos?.Gota(transform.position); siguienteGota = Time.time + .12f; }
+    }
+
     private void Explotar(Vector2 punto, Health directo)
     {
         resuelto = true;
+        Residuo(punto,true);
         transform.position = punto;
-        if (directo == null || directo.CompareTag("Player"))
-            FeedbackCombate.Emitir(this, devuelto ? Devuelto : Oro, 16, 5f, 0.08f);
+        efectos?.Impactar(punto, false, devuelto ? .035f : .015f);
         if (directo != null)
         {
             alcanzados.Add(directo);
@@ -108,15 +141,24 @@ public sealed class ProyectilRenato : MonoBehaviour
                 Health vida = colision.GetComponentInParent<Health>();
                 if (vida == null || vida == origen.Vida || !alcanzados.Add(vida)) continue;
                 if (vida.TryGetComponent<EnemigoMenor>(out _)) vida.RecibirDanio(danioEnemigos);
-                else if (!devuelto && vida.CompareTag("Player")) vida.RecibirDanio(danio);
+                // Mateo solo recibe el contacto directo de un moco pequeño.
+                // El daño de área al jugador pertenece al gigante previamente anunciado.
                 if (!origen.CombateTransformado) break;
             }
         }
         Retirar();
     }
 
+    private void Residuo(Vector2 punto,bool impacto) {
+        var d=RecursosNeon.Cargar();if(d==null)return;
+        var go=new GameObject("Residuo sin daño");go.transform.position=punto;
+        var r=go.AddComponent<SpriteRenderer>();r.sharedMaterial=imagen.sharedMaterial;r.sortingOrder=imagen.sortingOrder;r.sortingLayerID=imagen.sortingLayerID;
+        go.transform.localScale=Vector3.one*(giganteNuevo?2.4f:1f);
+        var a=go.AddComponent<Animator>();a.runtimeAnimatorController=d.controladores[giganteNuevo?3:1];a.Play(impacto?"Impacto":"Disipacion",0,0);Destroy(go,.42f);
+    }
     private void Retirar()
     {
+        if(!resuelto)Residuo(transform.position,false);
         resuelto = true;
         gameObject.SetActive(false);
         Destroy(gameObject);

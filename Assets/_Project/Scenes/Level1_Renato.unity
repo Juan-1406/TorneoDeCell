@@ -1098,27 +1098,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &312506539
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 312506534}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae319c1085444262b94475416515835c, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::HudCombate
-  barraJugador: {fileID: 721965789}
-  barraJefe: {fileID: 299444463}
-  vidas: {fileID: 1610558260}
-  oleadas: {fileID: 147099294}
-  recompensas: {fileID: 531744811}
-  nombreJefe: Renato Puente
-  retratoJugador: {fileID: 725320001, guid: 6d832e9b28aa43a6ad6325c2974bf509, type: 3}
-  retratoJefe: {fileID: -1162088669, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
-  muroAfiche: {fileID: 2800000, guid: 49bc64b76dea0ee4ebef20756920f7b3, type: 3}
 --- !u!224 &312506535
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1208,6 +1187,27 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &312506539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 312506534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae319c1085444262b94475416515835c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::HudCombate
+  barraJugador: {fileID: 721965789}
+  barraJefe: {fileID: 299444463}
+  vidas: {fileID: 1610558260}
+  oleadas: {fileID: 147099294}
+  recompensas: {fileID: 531744811}
+  nombreJefe: Renato Puente
+  retratoJugador: {fileID: 725320001, guid: 6d832e9b28aa43a6ad6325c2974bf509, type: 3}
+  retratoJefe: {fileID: -1162088669, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
+  muroAfiche: {fileID: 2800000, guid: 49bc64b76dea0ee4ebef20756920f7b3, type: 3}
 --- !u!1 &379989374
 GameObject:
   m_ObjectHideFlags: 0
@@ -2552,6 +2552,7 @@ GameObject:
   - component: {fileID: 792347655}
   - component: {fileID: 792347654}
   - component: {fileID: 792347656}
+  - component: {fileID: 792347657}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -2721,15 +2722,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   velocidad: 8
+  velocidadAgachado: 0.45
   fuerzaSalto: 10
+  saltosAereos: 1
+  multiplicadorSaltoAereo: 0.9
   groundCheck: {fileID: 1131869226}
   radioSuelo: 0.2
   capaSuelo:
     serializedVersion: 2
     m_Bits: 1024
+  zonaMuertaMouse: 0.35
   velocidadDash: 18
   duracionDash: 0.15
-  recargaDash: 1
+  recargaDash: 0.5
+  limitesDash: {fileID: 0}
+  separacionDash: 0.015
 --- !u!114 &792347650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2789,7 +2796,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerParry
   escudo: {fileID: 304102749}
   ventanaParry: 0.2
-  recargaParry: 0.6
+  recargaParry: 0.65
   ventanaPerfecta: 0.1
 --- !u!114 &792347654
 MonoBehaviour:
@@ -2904,6 +2911,19 @@ MonoBehaviour:
   runFramesPerSecond: 8
   moveThreshold: 0.1
   dashThreshold: 12
+  firePoint: {fileID: 0}
+--- !u!114 &792347657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792347644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 497f425e82d60974887caebbb0d18d4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DerrotaMateoRenato
 --- !u!1 &827878454
 GameObject:
   m_ObjectHideFlags: 0
@@ -3372,7 +3392,7 @@ MonoBehaviour:
   enemigoPrefab: {fileID: 2827110738937465021, guid: 0248385f11d120443974155e342e91d3, type: 3}
   recompensas: {fileID: 1166766181}
   oleadas:
-  - nombre: Prepárate para esquivar
+  - nombre: "Prep\xE1rate para esquivar"
     enemigos: 3
     secuencia:
     - prefab: {fileID: 2827110738937465021, guid: 0248385f11d120443974155e342e91d3, type: 3}
@@ -3461,6 +3481,8 @@ MonoBehaviour:
   sueloArena: {fileID: 215913179}
   distanciaAparicion: 10.8
   alturaAparicion: -2.7
+  alturaVoladores: 4.5
+  techoVuelo: 4.5
   barraJefe: {fileID: 299444460}
   textoOleadas: {fileID: 147099294}
 --- !u!114 &1166766181

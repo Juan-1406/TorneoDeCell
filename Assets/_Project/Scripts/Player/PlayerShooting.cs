@@ -1,11 +1,13 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
+[DefaultExecutionOrder(100)]
 public class PlayerShooting : MonoBehaviour
 {
     [SerializeField] private GameObject balaPrefab;
     [SerializeField] private float cadencia = 0.2f;
 
-    internal static bool EntradaDisparoActiva => Input.GetMouseButton(0) || Input.GetButton("Fire1");
+    internal static bool EntradaDisparoActiva => (Mouse.current != null && Mouse.current.leftButton.isPressed) || Input.GetMouseButton(0) || Input.GetButton("Fire1");
 
     private PlayerMovement movimiento;
     private MateoSpriteAnimator visual;
@@ -15,6 +17,8 @@ public class PlayerShooting : MonoBehaviour
     public bool SuspenderMejora { get; set; }
     internal bool BloqueadoPorDialogo { get; set; }
     public event System.Action CambioDuracionMejora;
+    internal event System.Action<Bullet, Vector3> DisparoCreado;
+    private bool entradaPermitida;
 
     private void ActualizarDuracion(float segundos)
     {
@@ -32,7 +36,11 @@ public class PlayerShooting : MonoBehaviour
         multiplicadorCadencia = 1f;
     }
 
-    private void OnDisable() => LimpiarMejora();
+    private void OnDisable()
+    {
+        entradaPermitida = false;
+        LimpiarMejora();
+    }
 
     public void MejorarCadenciaTemporal(float multiplicador, float duracion)
     {
@@ -52,6 +60,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void Update()
     {
+        entradaPermitida = false;
         if (SesionJuego.EnPausa || Time.timeScale == 0f || BloqueadoPorDialogo || DialogoRenato.ConsumioClic) return;
         if (SesionJuego.SoltarEntradaDeMenu)
         {
@@ -60,6 +69,14 @@ public class PlayerShooting : MonoBehaviour
             return;
         }
         if (!SuspenderMejora && mejoraRestante > 0f) ActualizarDuracion(Mathf.Max(0f, mejoraRestante - Time.deltaTime));
+        entradaPermitida = true;
+    }
+
+    // La pose y la boca del arma se resuelven primero. Un solo disparo por plazo,
+    // sin recuperar disparos atrasados al terminar un dash o una pausa.
+    private void LateUpdate()
+    {
+        if (!entradaPermitida || SesionJuego.EnPausa || Time.timeScale == 0f || BloqueadoPorDialogo || DialogoRenato.ConsumioClic) return;
         if (EntradaDisparoActiva && Time.time >= siguienteDisparo)
         {
             Disparar();
@@ -72,9 +89,14 @@ public class PlayerShooting : MonoBehaviour
         Vector2 direccion = movimiento != null ? movimiento.DireccionDisparo : Vector2.right;
 
         float lado = movimiento != null ? movimiento.DireccionMirada : 1f;
+        if (visual != null) visual.PrepararDisparo(direccion, lado);
         Vector3 origen = visual != null ? visual.PuntaCanon(direccion, lado) : transform.position;
         GameObject bala = Instantiate(balaPrefab, origen, Quaternion.identity);
-        bala.GetComponent<Bullet>().Disparar(direccion);
+        Bullet proyectil = bala.GetComponent<Bullet>();
+        proyectil.Disparar(direccion);
         if (visual != null) visual.MostrarDisparo(origen, direccion, lado);
+        if(gameObject.scene.name=="Level1_Renato")VisualProyectilNeon.Destello(origen,0,.25f);
+        if(gameObject.scene.name=="Level1_Renato")VisualProyectilNeon.Destello(origen,0,.25f);
+        DisparoCreado?.Invoke(proyectil, origen);
     }
 }

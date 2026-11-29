@@ -34,6 +34,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float velocidadDash = 18f;
     [SerializeField] private float duracionDash = 0.15f;
     [SerializeField] private float recargaDash = 1f;
+    [SerializeField, Tooltip("Se resuelve con el suelo Ground si no se asigna. Limita el dash al área jugable.")]
+    private Collider2D limitesDash;
+    [SerializeField, Range(.005f, .05f)] private float separacionDash = .015f;
 
     internal const float AlturaAgachado = .72f;
 
@@ -63,6 +66,14 @@ public class PlayerMovement : MonoBehaviour
     internal float InstanteSalto { get; private set; } = float.NegativeInfinity;
     internal float InstanteDobleSalto { get; private set; } = float.NegativeInfinity;
     public Vector2 DireccionDisparo { get; private set; } = Vector2.right;
+    internal float SentidoDash => direccionDash;
+    internal float DuracionDash => duracionDash;
+    internal float InicioDash { get; private set; } = float.NegativeInfinity;
+    private float gravedadAntesDash;
+    private bool invulnerableAntesDash;
+    private CollisionDetectionMode2D deteccionAntesDash;
+    private ContactFilter2D filtroDash;
+    private readonly RaycastHit2D[] contactosDash = new RaycastHit2D[16];
 
     private void Awake()
     {
@@ -76,6 +87,14 @@ public class PlayerMovement : MonoBehaviour
         vida = GetComponent<Health>();
         sprite = GetComponent<SpriteRenderer>();
         saltosAereosRestantes = saltosAereos;
+        filtroDash.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+        filtroDash.useTriggers = false;
+    }
+
+    private void Start()
+    {
+        if (limitesDash == null && GameObject.Find("Ground") is GameObject suelo)
+            limitesDash = suelo.GetComponent<Collider2D>();
     }
 
     private void Update()
@@ -103,7 +122,8 @@ public class PlayerMovement : MonoBehaviour
             (Keyboard.current != null && (Keyboard.current.wKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame))) Saltar();
 
         // Espacio inicia el dash. Se ignora justo después de pulsar un botón del menú de pausa.
-        if (!SesionJuego.SoltarEntradaDeMenu && Input.GetKeyDown(KeyCode.Space) && dashDisponible)
+        if (!SesionJuego.SoltarEntradaDeMenu && (Input.GetKeyDown(KeyCode.Space) ||
+            (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)) && dashDisponible)
         {
             // El dash sigue la tecla de movimiento pulsada; sin tecla, va hacia donde mira el personaje.
             direccionDash = horizontal != 0f ? Mathf.Sign(horizontal) : direccionMirada;
@@ -144,7 +164,7 @@ public class PlayerMovement : MonoBehaviour
         {
             saltosAereosRestantes--;
             fuerza = fuerzaSalto * multiplicadorSaltoAereo;
-            InstanteDobleSalto = Time.time;
+            if (saltosAereosRestantes == saltosAereos - 1) InstanteDobleSalto = Time.time;
         }
         else return;
 
@@ -165,7 +185,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (haciendoDash)
         {
-            rb.linearVelocity = new Vector2(direccionDash * velocidadDash, 0f);
+            AplicarPasoDash();
             return;
         }
 
@@ -189,24 +209,58 @@ public class PlayerMovement : MonoBehaviour
 
     private IEnumerator Dash()
     {
+        if (!isActiveAndEnabled || haciendoDash || !dashDisponible) yield break;
         dashDisponible = false;
         haciendoDash = true;
+        if (Mathf.Abs(direccionDash) < .1f) direccionDash = direccionMirada;
+        InicioDash = Time.time;
         CambiarPostura(false);
 
-        float gravedadOriginal = rb.gravityScale;
+        gravedadAntesDash = rb.gravityScale;
+        invulnerableAntesDash = vida.Invulnerable;
+        deteccionAntesDash = rb.collisionDetectionMode;
         rb.gravityScale = 0f;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         vida.Invulnerable = true;
-        sprite.color = new Color(sprite.color.r, sprite.color.g, sprite.color.b, 0.5f);
 
         yield return new WaitForSeconds(duracionDash);
 
-        rb.gravityScale = gravedadOriginal;
-        vida.Invulnerable = false;
-        sprite.color = new Color(sprite.color.r, sprite.color.g, sprite.color.b, 1f);
-        haciendoDash = false;
+        TerminarDash();
 
         yield return new WaitForSeconds(recargaDash);
         dashDisponible = true;
+    }
+
+    private void AplicarPasoDash()
+    {
+        Vector2 rumbo = Vector2.right * direccionDash;
+        float distancia = velocidadDash * Time.fixedDeltaTime;
+        int cantidad = cuerpo.Cast(rumbo, filtroDash, contactosDash, distancia + separacionDash);
+        for (int i = 0; i < cantidad; i++)
+        {
+            var contacto = contactosDash[i];
+            if (Vector2.Dot(contacto.normal, rumbo) >= -.1f) continue;
+            // Las plataformas de un sentido conservan su paso lateral y desde abajo.
+            if (contacto.collider.usedByEffector && contacto.collider.TryGetComponent(out PlatformEffector2D plataforma) && plataforma.useOneWay) continue;
+            distancia = Mathf.Min(distancia, Mathf.Max(0f, contacto.distance - separacionDash));
+        }
+        if (limitesDash != null)
+        {
+            Bounds terreno = limitesDash.bounds, caja = cuerpo.bounds;
+            float disponible = direccionDash > 0f ? terreno.max.x - caja.max.x : caja.min.x - terreno.min.x;
+            distancia = Mathf.Min(distancia, Mathf.Max(0f, disponible - separacionDash));
+        }
+        rb.linearVelocity = rumbo * (distancia / Time.fixedDeltaTime);
+    }
+
+    private void TerminarDash()
+    {
+        if (!haciendoDash) return;
+        haciendoDash = false;
+        rb.gravityScale = gravedadAntesDash;
+        rb.collisionDetectionMode = deteccionAntesDash;
+        vida.Invulnerable = invulnerableAntesDash;
+        rb.linearVelocity = new Vector2(inputHorizontal * velocidad, 0f);
     }
 
     private void CambiarPostura(bool agachado)
@@ -220,7 +274,13 @@ public class PlayerMovement : MonoBehaviour
         cuerpo.offset = centroDePie + Vector2.up * ((altura - tamanoDePie.y) * .5f);
     }
 
-    private void OnDisable() => CambiarPostura(false);
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        TerminarDash();
+        dashDisponible = true;
+        CambiarPostura(false);
+    }
 
     private void OnDrawGizmosSelected()
     {

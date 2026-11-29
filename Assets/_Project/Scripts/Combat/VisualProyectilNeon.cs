@@ -1,0 +1,35 @@
+using UnityEngine;
+[DisallowMultipleComponent]
+public sealed class VisualProyectilNeon : MonoBehaviour {
+ private SpriteRenderer original, imagen; private Animator animator; private TrailRenderer trail;
+ private RecursosNeon datos; private int tipo; private bool final; private ParticleSystem gotas;
+ public bool Finalizado=>final;
+ public static VisualProyectilNeon Instalar(Bullet bala,int categoria) {
+  if(bala.gameObject.scene.name!="Level1_Renato")return null;
+  var v=bala.GetComponent<VisualProyectilNeon>();if(v==null)v=bala.gameObject.AddComponent<VisualProyectilNeon>();
+  v.Configurar(categoria);return v;
+ }
+ private void Configurar(int categoria) {
+  datos=RecursosNeon.Cargar();if(datos==null)return;tipo=categoria;
+  if(imagen==null){original=GetComponent<SpriteRenderer>();var go=new GameObject("Proyectil por fotogramas");go.transform.SetParent(transform,false);
+   imagen=go.AddComponent<SpriteRenderer>();imagen.sharedMaterial=original.sharedMaterial;imagen.sortingLayerID=original.sortingLayerID;imagen.sortingOrder=original.sortingOrder;
+   animator=go.AddComponent<Animator>();animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+   trail=go.AddComponent<TrailRenderer>();trail.sharedMaterial=original.sharedMaterial;trail.time=.13f;trail.startWidth=.09f;trail.endWidth=0;trail.minVertexDistance=.06f;trail.sortingOrder=imagen.sortingOrder-1;
+  }
+  imagen.transform.localRotation=Quaternion.Euler(0,0,tipo==1?180:0);
+  original.forceRenderingOff=true;animator.runtimeAnimatorController=datos.controladores[tipo];animator.Play("Vuelo",0,0);animator.Update(0);
+  // Las animaciones nunca alteran escala o collider de la bala.
+  imagen.transform.localScale=Vector3.one*(tipo==2?1.35f:2f)/Mathf.Max(.01f,Mathf.Abs(transform.lossyScale.x));
+  Color color=tipo==0?Color.cyan:tipo==1?new Color(.6f,1,.1f):new Color(.8f,.3f,1);trail.startColor=color*.6f;trail.endColor=Color.clear;
+  if(gotas==null){gotas=imagen.gameObject.AddComponent<ParticleSystem>();gotas.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);var main=gotas.main;main.maxParticles=12;main.startLifetime=.2f;main.startSize=.035f;main.startSpeed=.25f;main.simulationSpace=ParticleSystemSimulationSpace.World;var e=gotas.emission;e.rateOverTime=8;var r=gotas.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=original.sharedMaterial;r.sortingOrder=imagen.sortingOrder-1;}var m=gotas.main;m.startColor=color;gotas.Play();
+ }
+ public void Reflejar(){if(imagen!=null){imagen.color=new Color(.45f,1,1);trail.startColor=Color.cyan;}}
+ public void Terminar(bool impacto) {
+  if(final)return;final=true;if(imagen==null)return;
+  var go=imagen.gameObject;go.transform.SetParent(null,true);trail.emitting=false;
+  if(gotas!=null)gotas.Stop();
+  animator.Play(impacto?"Impacto":"Disipacion",0,0);animator.Update(0);Destroy(go,.42f);
+ }
+ public static void Destello(Vector3 p,int tipo,float escala=.3f){var d=RecursosNeon.Cargar();if(d==null)return;var g=new GameObject("Carga o salida de energia");g.transform.position=p;g.transform.localScale=Vector3.one*escala;var r=g.AddComponent<SpriteRenderer>();r.sortingOrder=30;var a=g.AddComponent<Animator>();a.runtimeAnimatorController=d.controladores[tipo];a.Play("Impacto",0,0);Destroy(g,.32f);}
+ private void OnDisable(){if(imagen!=null&&!final)Destroy(imagen.gameObject);}
+}
