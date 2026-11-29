@@ -1,6 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+<<<<<<< HEAD
 --- !u!1102 &-6648816504365303644
+=======
+--- !u!1102 &-6884099560309304604
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FinalizarVuelo
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 0
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 7400000, guid: f2378ab9264ffb141862973dcdc565e3, type: 2}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1102 &-6770876834035217905
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
 AnimatorState:
   serializedVersion: 6
   m_ObjectHideFlags: 1
@@ -20,12 +50,21 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
+<<<<<<< HEAD
   m_Motion: {fileID: 7400000, guid: 4d23517751625c341895cd7706ca28e9, type: 2}
   m_Tag:
   m_SpeedParameter:
   m_MirrorParameter:
   m_CycleOffsetParameter:
   m_TimeParameter:
+=======
+  m_Motion: {fileID: 7400000, guid: 394548a786307164c981874b1e11ac6a, type: 2}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
 --- !u!1102 &-5826863649710539648
 AnimatorState:
   serializedVersion: 6
@@ -105,10 +144,17 @@ AnimatorStateMachine:
     m_State: {fileID: -5826863649710539648}
     m_Position: {x: 410, y: 390, z: 0}
   - serializedVersion: 1
+<<<<<<< HEAD
     m_State: {fileID: -6648816504365303644}
     m_Position: {x: 445, y: 455, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 4111036275659950669}
+=======
+    m_State: {fileID: -6770876834035217905}
+    m_Position: {x: 445, y: 455, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: -6884099560309304604}
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
     m_Position: {x: 480, y: 520, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []

@@ -246,7 +246,7 @@ public class PresentacionRenato : MonoBehaviour
     }
     private void LateUpdate()
     {
-        bool visible = muriendo || (segundaFase != null && segundaFase.DurantePresentacion) ||
+        bool visible = muriendo || (segundaFase != null && (segundaFase.DurantePresentacion || segundaFase.CombateTransformado)) ||
             (controlador != null && controlador.enabled && vida.VidaActual > 0);
         cuerpo.enabled = visible;
         sombra.enabled = visible;
@@ -307,6 +307,12 @@ public class PresentacionRenato : MonoBehaviour
 
     internal void ReposoDorado()
     {
+        if (auraDorada == null)
+        {
+            CrearAuraDorada();
+            inicioAura = Time.time - 1.4f;
+        }
+        auraDorada.enabled = true;
         animador.speed = 1f;
         Animar("RenatoDoradoReposo", EstadoVisual.Reposo);
     }

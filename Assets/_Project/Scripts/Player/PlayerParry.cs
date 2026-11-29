@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [DefaultExecutionOrder(-5)]
 public class PlayerParry : MonoBehaviour
@@ -22,28 +21,9 @@ public class PlayerParry : MonoBehaviour
     private VisualParryMateo visual;
     private bool esperandoSoltarMenu;
 
-    private static bool BotonDerechoMantenido
-    {
-        get
-        {
-            bool pulsado = Mouse.current != null && Mouse.current.rightButton.isPressed;
-#if ENABLE_LEGACY_INPUT_MANAGER
-            pulsado |= Input.GetMouseButton(1);
-#endif
-            return pulsado;
-        }
-    }
+    private static bool BotonParryMantenido => EntradaJugador.Mantenida("Parry");
 
-    private void OnEnable() => esperandoSoltarMenu = BotonDerechoMantenido;
-
-    private static bool EntradaParry()
-    {
-        bool pulsado = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
-#if ENABLE_LEGACY_INPUT_MANAGER
-        pulsado |= Input.GetButtonDown("Fire2");
-#endif
-        return pulsado;
-    }
+    private void OnEnable() => esperandoSoltarMenu = BotonParryMantenido;
 
     internal void IgnorarClicDeMenu() => esperandoSoltarMenu = true;
 
@@ -72,11 +52,11 @@ public class PlayerParry : MonoBehaviour
         }
         if (esperandoSoltarMenu)
         {
-            esperandoSoltarMenu = BotonDerechoMantenido;
+            esperandoSoltarMenu = BotonParryMantenido;
             if (esperandoSoltarMenu) return;
         }
-        // El parry usa el clic derecho: se ignora el clic con el que se cerró el menú de pausa.
-        if (EntradaParry() && Time.time >= siguienteParry)
+        // Ignora las entradas que cerraron el menú, tanto con ratón como con mando.
+        if (EntradaJugador.Pulsada("Parry") && Time.time >= siguienteParry)
         {
             StartCoroutine(Parry());
         }
@@ -107,9 +87,15 @@ public class PlayerParry : MonoBehaviour
             bala == null || !bala.EsReflejable) return false;
 
         Vector2 direccion = Vector2.zero;
-        if (bala.EsProyectilRenato && Camera.main != null && Mouse.current != null)
-            direccion = (Vector2)Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - (Vector2)bala.transform.position;
-        Vector2 contacto = bala.transform.position;
+        if (bala.EsProyectilRenato)
+        {
+            if (EntradaJugador.UsaMando && TryGetComponent(out PlayerMovement movimiento))
+                direccion = movimiento.DireccionParry;
+            else if (Camera.main != null)
+                direccion = (Vector2)Camera.main.ScreenToWorldPoint(EntradaJugador.Puntero) - (Vector2)bala.transform.position;
+        }
+        Vector2 contacto = bala.TryGetComponent(out Collider2D colision)
+            ? colision.ClosestPoint(transform.position) : (Vector2)bala.transform.position;
         bool perfecto = Time.time - inicioParry <= Mathf.Min(ventanaPerfecta, ventanaParry);
         bala.Reflejar(direccion);
         BloqueoConfirmado?.Invoke(contacto, perfecto);

@@ -18,9 +18,9 @@ public abstract class BossAttack : MonoBehaviour
         DispararDesde(OrigenDisparo, direccion);
     }
 
-    protected void DispararDesde(Vector2 origen, Vector2 direccion)
+    protected Bullet DispararDesde(Vector2 origen, Vector2 direccion)
     {
-        if (balaPrefab == null || direccion.sqrMagnitude < 0.001f) return;
+        if (balaPrefab == null || direccion.sqrMagnitude < 0.001f) return null;
 
         if (Presentacion != null)
         {
@@ -36,5 +36,6 @@ public abstract class BossAttack : MonoBehaviour
         else {proyectil.Disparar(direccion);proyectil.VisualMoco();}
         GetComponentInParent<EfectosRenatoFinal>()?.Lanzar(origen, direccion);
         ProyectilEmitido?.Invoke(proyectil);
+        return proyectil;
     }
 }

@@ -12,6 +12,7 @@ public sealed class HudCombate : MonoBehaviour
     [SerializeField] private Sprite retratoJugador;
     [SerializeField] private Sprite retratoJefe;
     [SerializeField] private Texture muroAfiche;
+    private PadrePasta padre;
 
     internal Sprite RetratoJugador => retratoJugador;
     internal Sprite RetratoJefe => barraJefe.RetratoActual != null ? barraJefe.RetratoActual : retratoJefe;
@@ -24,11 +25,29 @@ public sealed class HudCombate : MonoBehaviour
         TMP_FontAsset fuente = vidas.font;
         barraJugador.Componer(area.Contenido, "Mateo", retratoJugador, fuente, vidas);
         barraJefe.Componer(area.Contenido, nombreJefe, retratoJefe, fuente, null);
+        if (oleadas == null)
+        {
+            padre = FindFirstObjectByType<PadrePasta>();
+            if (padre != null)
+            {
+                oleadas = EstiloTorneo.Texto(area.Contenido, "Aviso de Padre Pasta", fuente, 28, 0, 0, 1, 1, EstiloTorneo.Papel);
+                padre.AvisoPatron += MostrarPatron;
+            }
+        }
         PrepararAviso(oleadas, area.Contenido);
         PrepararAviso(recompensas, area.Contenido);
+        var controles = EstiloTorneo.Texto(area.Contenido, "Controles de combate", fuente, 26, .02f, .01f, .96f, .06f, EstiloTorneo.Papel);
+        controles.outlineWidth = .25f;
+        controles.outlineColor = EstiloTorneo.Tinta;
+        controles.gameObject.AddComponent<IndicacionesControl>().Configurar(
+            "A/D: mover · W: salto · S: agacharse · Espacio: dash\nClic: disparar · Clic derecho/Q: parry · Esc: pausa",
+            "Stick izq.: mover · {Aceptar}: salto · {Volver}: agacharse · {Dash}: dash\n{Ataque}: disparar · {Parry}: parry · Stick der.: apuntar · {Pausa}: pausa");
         area.CambioDeTamano += Distribuir;
         Distribuir(area.Contenido.rect.size);
     }
+
+    private void MostrarPatron(string mensaje) => MostrarIndicador(oleadas, mensaje);
+    private void OnDestroy() { if (padre != null) padre.AvisoPatron -= MostrarPatron; }
 
     private void PrepararAviso(TMP_Text aviso, RectTransform padre)
     {

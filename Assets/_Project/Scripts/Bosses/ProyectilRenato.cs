@@ -62,10 +62,16 @@ public sealed class ProyectilRenato : MonoBehaviour
         devuelto = true;
         if (direccion.sqrMagnitude < 0.001f) direccion = -velocidad;
         velocidad = direccion.normalized * velocidad.magnitude * 1.45f;
+<<<<<<< HEAD
         if (borde != null) borde.color = Devuelto;
         if (estela != null) estela.startColor = new Color(.25f, 1f, 1f, .6f);
         vence = Time.time + 12f;
         // El efecto de parry confirmado lo reproduce Mateo una sola vez.
+=======
+        imagen.color = Devuelto;
+        vence = Time.time + 6f;
+        // PlayerParry emite el pulso en el contacto; evita duplicar anillos y chispas.
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
     }
 
     private void FixedUpdate()

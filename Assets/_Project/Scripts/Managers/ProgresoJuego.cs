@@ -46,9 +46,14 @@ public static class ProgresoJuego
 
     public static bool PuedeJugarNivel(int id)
     {
+<<<<<<< HEAD
         // Padre Pasta es jugable y repetible sin exigir victorias previas ni un asset de pruebas.
         return id >= 0 && id < TotalJefes && (id == 1 ||
             (NivelDesbloqueado(id) && !NivelCompletado(id)));
+=======
+        if (RegistroMandoFisico.Activo) return id == 0 || id == 1;
+        return id >= 0 && id < TotalJefes && NivelDesbloqueado(id) && !NivelCompletado(id);
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
     }
 
     public static bool PuedeCargarEscena(string escena)
@@ -66,7 +71,12 @@ public static class ProgresoJuego
 
     public static bool NivelDesbloqueado(int id)
     {
+<<<<<<< HEAD
         if (id == 1) return true;
+=======
+        if (RegistroMandoFisico.Activo && (id == 0 || id == 1)) return true;
+        if (id == 1) return JefeDerrotado(0);
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
         if (id < TotalJefes - 1) return true;
 
         for (int i = 0; i < TotalJefes - 1; i++)

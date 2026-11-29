@@ -66,6 +66,7 @@ public class PlayerMovement : MonoBehaviour
     internal float InstanteSalto { get; private set; } = float.NegativeInfinity;
     internal float InstanteDobleSalto { get; private set; } = float.NegativeInfinity;
     public Vector2 DireccionDisparo { get; private set; } = Vector2.right;
+<<<<<<< HEAD
     internal float SentidoDash => direccionDash;
     internal float DuracionDash => duracionDash;
     internal float InicioDash { get; private set; } = float.NegativeInfinity;
@@ -74,6 +75,9 @@ public class PlayerMovement : MonoBehaviour
     private CollisionDetectionMode2D deteccionAntesDash;
     private ContactFilter2D filtroDash;
     private readonly RaycastHit2D[] contactosDash = new RaycastHit2D[16];
+=======
+    internal Vector2 DireccionParry => apuntado;
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
 
     private void Awake()
     {
@@ -101,29 +105,25 @@ public class PlayerMovement : MonoBehaviour
     {
         if (SesionJuego.EnPausa || Time.timeScale == 0f) return;
         bool ocupado = haciendoDash || Time.time < empujeHasta;
-        bool abajo = Keyboard.current != null &&
-            (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed);
+        bool abajo = !SesionJuego.SoltarEntradaDeMenu && EntradaJugador.Mantenida("Crouch");
         CambiarPostura(!ocupado && EnSueloVisual && abajo);
-        float horizontal = Input.GetAxisRaw("Horizontal");
-        if (Keyboard.current != null)
-        {
-            bool izquierda = Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed;
-            bool derecha = Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed;
-            if (izquierda || derecha) horizontal = (derecha ? 1f : 0f) - (izquierda ? 1f : 0f);
-        }
-        ApuntadoFijo = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        float horizontal = EntradaJugador.Movimiento.x;
+        ApuntadoFijo = EntradaJugador.Mantenida("AimLock");
         inputHorizontal = ApuntadoFijo ? 0f : horizontal;
 
         ActualizarApuntado();
 
         if (ocupado) return;
 
-        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) ||
-            (Keyboard.current != null && (Keyboard.current.wKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame))) Saltar();
+        if (!SesionJuego.SoltarEntradaDeMenu && EntradaJugador.Pulsada("Jump")) Saltar();
 
         // Espacio inicia el dash. Se ignora justo después de pulsar un botón del menú de pausa.
+<<<<<<< HEAD
         if (!SesionJuego.SoltarEntradaDeMenu && (Input.GetKeyDown(KeyCode.Space) ||
             (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)) && dashDisponible)
+=======
+        if (!SesionJuego.SoltarEntradaDeMenu && EntradaJugador.Pulsada("Dash") && dashDisponible)
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
         {
             // El dash sigue la tecla de movimiento pulsada; sin tecla, va hacia donde mira el personaje.
             direccionDash = horizontal != 0f ? Mathf.Sign(horizontal) : direccionMirada;
@@ -134,18 +134,23 @@ public class PlayerMovement : MonoBehaviour
     // Convierte la posición del mouse en una de las 8 direcciones (cada 45 grados).
     private void ActualizarApuntado()
     {
-        if (camara == null) camara = Camera.main;
-        if (camara != null)
+        if (EntradaJugador.UsaMando)
         {
-            Vector2 mouse = camara.ScreenToWorldPoint(Mouse.current != null ?
-                (Vector3)Mouse.current.position.ReadValue() : Input.mousePosition);
+            Vector2 mirada = EntradaJugador.Mirada;
+            if (mirada.sqrMagnitude >= .04f) apuntado = AjustarDireccion(mirada);
+            else if (!ApuntadoFijo && Mathf.Abs(inputHorizontal) > .15f)
+                apuntado = Vector2.right * Mathf.Sign(inputHorizontal);
+        }
+        else
+        {
+            if (camara == null) camara = Camera.main;
+            if (camara == null) return;
+            Vector2 mouse = camara.ScreenToWorldPoint(EntradaJugador.Puntero);
             Vector2 centro = sprite != null ? (Vector2)sprite.bounds.center : (Vector2)transform.position;
             Vector2 delta = mouse - centro;
             if (delta.sqrMagnitude >= zonaMuertaMouse * zonaMuertaMouse)
             {
-                float angulo = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
-                float ajustado = Mathf.Round(angulo / 45f) * 45f * Mathf.Deg2Rad;
-                apuntado = new Vector2(Mathf.Round(Mathf.Cos(ajustado)), Mathf.Round(Mathf.Sin(ajustado)));
+                apuntado = AjustarDireccion(delta);
             }
         }
 
@@ -155,6 +160,16 @@ public class PlayerMovement : MonoBehaviour
         // Agachado solo dispara de frente.
         DireccionDisparo = Agachado ? new Vector2(direccionMirada, 0f) : apuntado;
     }
+
+    private static Vector2 AjustarDireccion(Vector2 direccion)
+    {
+        float angulo = Mathf.Round(Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg / 45f) * 45f * Mathf.Deg2Rad;
+        return new Vector2(Mathf.Round(Mathf.Cos(angulo)), Mathf.Round(Mathf.Sin(angulo)));
+    }
+
+    internal float AlturaVulnerableDePie => tamanoDePie.y * Mathf.Abs(transform.lossyScale.y);
+    internal float AlturaVulnerableAgachado => AlturaVulnerableDePie * AlturaAgachado;
+    internal float AlturaPies => cuerpo.bounds.min.y;
 
     private void Saltar()
     {

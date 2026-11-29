@@ -129,6 +129,7 @@ public class LevelManager : MonoBehaviour
         }
         else
         {
+            SesionJuego.LimpiarPuntoControlRenato();
             Invoke(nameof(MostrarGameOver), retardo);
         }
     }
@@ -143,6 +144,7 @@ public class LevelManager : MonoBehaviour
     {
         if (cambiandoEscena) return;
         SesionJuego.ReiniciarIntento();
+        SesionJuego.SoltarEntradaDeMenu = true;
         RecargarNivel();
     }
 
@@ -177,6 +179,7 @@ public class LevelManager : MonoBehaviour
         if (!FinalizarCombate()) return;
 
         victoria = true;
+        SesionJuego.LimpiarPuntoControlRenato();
         bool padrePasta = idJefe == 1 && jefe.TryGetComponent<PadrePasta>(out _);
         if (padrePasta)
         {

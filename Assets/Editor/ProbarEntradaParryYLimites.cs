@@ -164,9 +164,15 @@ public static class ProbarEntradaParryYLimites
             recupero |= enemigo.EstadoActual==EnemigoMenor.EstadoEnemigo.Recuperacion;
         }
         Check(seMantuvo && recupero,"Una picada a 180 unidades por segundo respeta el piso y entra en recuperación");
+<<<<<<< HEAD
         Check(enemigo.GetComponent<AnimacionVueloCellJunior>().UsaFotogramas &&
             enemigo.GetComponent<PresentacionEnemigoMenor>().Imagen.sprite.texture.name == "CellJunior_Vuelo2026",
             "Los límites conservan los fotogramas y el Animator de vuelo");
+=======
+        Check(enemigo.GetComponent<AnimacionVueloCellJunior>().enabled &&
+            enemigo.GetComponent<PresentacionEnemigoMenor>().Imagen.sprite.vertices.Length>0,
+            "Los límites conservan la animación de vuelo");
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
         var pared=new GameObject("Obstáculo sólido de prueba");
         pared.layer=LayerMask.NameToLayer("Ground");
         pared.transform.position=new Vector3(arena.center.x,arena.yMin+2.1f,0);

@@ -19,6 +19,7 @@ public class SceneLoader : MonoBehaviour
         Time.timeScale = 1f;
         if (SesionJuego.EscenaRepeticion == nombre) SesionJuego.ReiniciarIntento();
         else SesionJuego.Reiniciar();
+        SesionJuego.SoltarEntradaDeMenu = true;
         SceneManager.LoadScene(nombre);
         return true;
     }

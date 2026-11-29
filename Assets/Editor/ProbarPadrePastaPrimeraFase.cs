@@ -190,9 +190,10 @@ public static class ProbarPadrePastaPrimeraFase
         yield return null;
         var avisoBorde = padre.transform.Find("Ataques de Padre Pasta/Trayectoria del borde").GetComponentInChildren<LineRenderer>();
         Vector2 origenBorde = avisoBorde.GetPosition(0);
+        Vector2 rumboBorde = ((Vector2)avisoBorde.GetPosition(1) - origenBorde).normalized;
         yield return Esperar(() => Object.FindObjectsByType<Bullet>(FindObjectsSortMode.None).Length > 0, "El borde vuelve a emitir su nota");
         var borde = Object.FindFirstObjectByType<Bullet>();
-        Check(!borde.EsReflejable && Mathf.Abs(borde.GetComponent<Rigidbody2D>().linearVelocity.x - 8f) < .01f &&
+        Check(!borde.EsReflejable && Vector2.Distance(borde.GetComponent<Rigidbody2D>().linearVelocity, rumboBorde * 8f) < .01f &&
             Mathf.Abs(borde.transform.position.y - origenBorde.y) < .01f,
             "El borde conserva su velocidad, su trayectoria anunciada y su condición de esquiva");
         yield return null;

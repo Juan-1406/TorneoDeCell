@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class LevelSelectUI : MonoBehaviour
@@ -50,6 +51,11 @@ public class LevelSelectUI : MonoBehaviour
             EventSystem.current.TryGetComponent(out InputSystemUIInputModule entrada))
             entrada.deselectOnBackgroundClick = false;
         Actualizar();
+    }
+
+    private void Update()
+    {
+        if (InputSystem.actions.FindAction("UI/Cancel", true).WasPressedThisFrame()) botonVolver.onClick.Invoke();
     }
 
     private void Componer()
@@ -104,6 +110,10 @@ public class LevelSelectUI : MonoBehaviour
 
         ComponerAccion(botonVolver, afiche, .065f);
         ComponerAccion(botonProgreso, afiche, .735f);
+        var ayuda = EstiloTorneo.Texto(afiche, "Controles del selector", fuenteTexto != null ? fuenteTexto : titulo.font,
+            30, .15f, .015f, .70f, .045f, EstiloTorneo.Papel);
+        ayuda.gameObject.AddComponent<IndicacionesControl>().Configurar("Flechas: elegir  ·  Enter: jugar",
+            "Stick / cruceta: elegir  ·  {Aceptar}: jugar  ·  {Volver}: volver");
     }
 
     private void ComponerNivel(NivelEntrada nivel, RectTransform afiche, float x)

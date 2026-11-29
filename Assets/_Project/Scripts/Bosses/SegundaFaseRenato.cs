@@ -59,6 +59,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     private PauseManager pausa;
     private bool bloqueado, parryPrevio, movimientoPrevio, simulacionPrevia, pausaPrevia, disparoPrevio;
     private bool rearmarDisparo;
+    private Vector3 inicioJugador, inicioRenato;
 
     internal Health Vida { get; private set; }
     internal bool FueraDePrimeraFase => etapa != Etapa.Primera;
@@ -90,6 +91,8 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         parry = jugador.GetComponent<PlayerParry>();
         movimiento = jugador.GetComponent<PlayerMovement>();
         cuerpoJugador = jugador.GetComponent<Rigidbody2D>();
+        inicioJugador = jugador.transform.position;
+        inicioRenato = transform.position;
         Vida.AplazarMuerte = AplazarDerrota;
         jugador.OnMuerte += Interrumpir;
     }
@@ -107,6 +110,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     {
         if (etapa == Etapa.Primera)
         {
+            SesionJuego.ActivarPuntoControlRenato(gameObject.scene.name);
             etapa = Etapa.Transformacion;
             controlador.DetenerCombate();
             director.LimpiarProyectiles();
@@ -138,16 +142,45 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         yield return new WaitForSeconds(lectura);
         dialogo.Cerrar();
         yield return new WaitForSeconds(duracionTransformacion - lectura);
+        IniciarSegundaFase();
+        DevolverControl();
+        yield return CombatirTransformado();
+    }
+
+    internal bool RestaurarPuntoControl()
+    {
+        if (director == null || !SesionJuego.TienePuntoControlRenato(gameObject.scene.name)) return false;
+        IniciarSegundaFase();
+        StartCoroutine(CombatirTransformado());
+        return true;
+    }
+
+    private void IniciarSegundaFase()
+    {
         etapa = Etapa.Segunda;
+        controlador.DetenerCombate();
+        // La recarga elimina enemigos, proyectiles, recogibles y efectos del intento anterior.
+        // La primera entrada usa las mismas posiciones de escena que los reintentos.
+        director.LimpiarProyectiles();
+        transform.position = inicioRenato;
+        jugador.transform.position = inicioJugador;
+        if (cuerpoJugador != null)
+        {
+            cuerpoJugador.position = inicioJugador;
+            cuerpoJugador.linearVelocity = Vector2.zero;
+            cuerpoJugador.angularVelocity = 0f;
+        }
         Vida.IniciarEtapa(vidaTransformado);
-        director.ObjetivoFaseDorada();
         Vida.Invulnerable = true;
         hitbox.enabled = true;
+        director.ObjetivoFaseDorada();
         presentacion.ReposoDorado();
+<<<<<<< HEAD
         efectos?.SegundaFase();
         DevolverControl();
+=======
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
         director.IniciarRefuerzosRenato(maximoRefuerzos, intervaloRefuerzos);
-        yield return CombatirTransformado();
     }
 
     private IEnumerator CombatirTransformado()

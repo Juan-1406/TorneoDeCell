@@ -14,9 +14,10 @@ public class FeedbackCombate : MonoBehaviour
         public float restante, total, escala;
         public Color color;
         public bool anillo;
+        public bool prioritaria;
     }
     private static FeedbackCombate actual;
-    private static Sprite punto, aro;
+    private static Sprite punto, aro, burbujaParry;
     private readonly List<Chispa> particulas = new List<Chispa>();
     private CinemachineImpulseSource impulso;
     private float siguienteShake;
@@ -39,6 +40,63 @@ public class FeedbackCombate : MonoBehaviour
             }
             tex.SetPixels(pixels); tex.Apply();
             return aro = Sprite.Create(tex, new Rect(0, 0, 64, 64), Vector2.one * 0.5f, 64f);
+        }
+    }
+
+    // Contorno facetado, doble arco y cuatro remaches; el centro queda transparente.
+    internal static Sprite BurbujaParry
+    {
+        get
+        {
+            if (burbujaParry != null) return burbujaParry;
+            const int lado = 128;
+            var tex = new Texture2D(lado, lado, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };
+            var pixels = new Color[lado * lado];
+            for (int y = 0; y < lado; y++) for (int x = 0; x < lado; x++)
+            {
+                Vector2 p = (new Vector2(x, y) + Vector2.one * .5f - Vector2.one * 64f) / 64f;
+                float angulo = Mathf.Atan2(p.y, p.x);
+                float radio = .86f + .035f * Mathf.Cos(8f * angulo);
+                float distancia = Mathf.Abs(p.magnitude - radio);
+                float borde = 1f - Suavizar(.012f, .045f, distancia);
+                float sombra = (1f - Suavizar(.035f, .07f, distancia)) * .5f;
+                float arco = Mathf.Cos(2f * angulo) > .25f
+                    ? (1f - Suavizar(.008f, .025f, Mathf.Abs(p.magnitude - .73f))) * .65f : 0f;
+                bool remache = Mathf.Abs(Mathf.Sin(2f * angulo)) < .075f && p.magnitude > .82f && p.magnitude < .96f;
+                Color c = remache ? EstiloTorneo.Oro : Color.Lerp(EstiloTorneo.Azul, EstiloTorneo.Energia, borde);
+                if (arco > borde) c = EstiloTorneo.Foco;
+                c.a = remache ? .95f : Mathf.Max(borde * .88f, Mathf.Max(sombra, arco));
+                pixels[y * lado + x] = c;
+            }
+            tex.SetPixels(pixels); tex.Apply();
+            burbujaParry = Sprite.Create(tex, new Rect(0, 0, lado, lado), Vector2.one * .5f, lado);
+            burbujaParry.name = "Burbuja parry facetada";
+            return burbujaParry;
+        }
+    }
+
+    private static float Suavizar(float desde, float hasta, float valor) =>
+        Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(desde, hasta, valor));
+
+    internal static void ParryExitoso(Component jugador, Vector2 contacto, bool perfecto)
+    {
+        var host = Obtener(jugador.gameObject.scene);
+        Color color = perfecto ? EstiloTorneo.Oro : EstiloTorneo.Energia;
+        Chispa anillo = host.Crear(contacto, color, 0f, true, true);
+        if (anillo != null)
+        {
+            anillo.total = anillo.restante = .22f;
+            anillo.escala = .25f;
+            anillo.imagen.transform.localScale = Vector3.one * anillo.escala;
+            anillo.imagen.gameObject.name = "Anillo parry exitoso";
+        }
+        for (int i = 0; i < 5; i++)
+        {
+            Chispa chispa = host.Crear(contacto, i % 2 == 0 ? EstiloTorneo.Papel : color, 3.5f, false, true);
+            if (chispa == null) continue;
+            float angulo = (i * 72f + 18f) * Mathf.Deg2Rad;
+            chispa.velocidad = new Vector2(Mathf.Cos(angulo), Mathf.Sin(angulo)) * 3.5f;
+            chispa.total = chispa.restante = .18f;
         }
     }
     public static FeedbackCombate Obtener(Scene escena)
@@ -67,12 +125,17 @@ public class FeedbackCombate : MonoBehaviour
         if (activa) Obtener(escena).climax = true;
         else if (actual != null && actual.gameObject.scene == escena) actual.climax = false;
     }
-    private void Crear(Vector3 posicion, Color color, float fuerza, bool anillo)
+    private Chispa Crear(Vector3 posicion, Color color, float fuerza, bool anillo, bool prioridad = false)
     {
         Chispa p = particulas.Find(x => x.restante <= 0f);
+        if (p == null && particulas.Count >= 120 && prioridad)
+        {
+            foreach (Chispa candidata in particulas)
+                if (!candidata.prioritaria && (p == null || candidata.restante < p.restante)) p = candidata;
+        }
         if (p == null)
         {
-            if (particulas.Count >= 120) return;
+            if (particulas.Count >= 120) return null;
             var go = new GameObject("Chispa");
             go.transform.SetParent(transform);
             p = new Chispa { imagen = go.AddComponent<SpriteRenderer>() };
@@ -80,6 +143,8 @@ public class FeedbackCombate : MonoBehaviour
             particulas.Add(p);
         }
         p.imagen.gameObject.SetActive(true);
+        p.prioritaria = prioridad;
+        p.imagen.gameObject.name = anillo ? "Anillo" : "Chispa";
         p.imagen.sprite = anillo ? Aro : Punto;
         p.imagen.transform.position = posicion;
         p.velocidad = Random.insideUnitCircle.normalized * fuerza * Random.Range(0.5f, 1f);
@@ -88,6 +153,7 @@ public class FeedbackCombate : MonoBehaviour
         p.color = color; p.anillo = anillo;
         p.imagen.color = color;
         p.imagen.transform.localScale = Vector3.one * p.escala;
+        return p;
     }
     private void Update()
     {

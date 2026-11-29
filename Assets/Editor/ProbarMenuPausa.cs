@@ -129,9 +129,9 @@ public static class ProbarMenuPausa
         UnityEngine.Object.Destroy(controlPrevio.gameObject);
         yield return null;
 
-        yield return EstadoMando(new GamepadState().WithButton(GamepadButton.East));
+        yield return EstadoMando(new GamepadState().WithButton(GamepadButton.Start));
         botones = BotonesDePausa();
-        ComprobarFoco(botones[0], "El botón este abre la pausa y vuelve a enfocar Continuar.");
+        ComprobarFoco(botones[0], "Options/Start abre la pausa y vuelve a enfocar Continuar.");
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.East));
         Check(!SesionJuego.EnPausa && Time.timeScale == 1f, "El botón este también reanuda.");
         yield return Tecla(Key.Escape);
@@ -160,7 +160,7 @@ public static class ProbarMenuPausa
         SceneManager.LoadScene("Level2_PadrePasta");
         yield return null;
         yield return null;
-        yield return EstadoMando(new GamepadState().WithButton(GamepadButton.East));
+        yield return EstadoMando(new GamepadState().WithButton(GamepadButton.Start));
         botones = BotonesDePausa();
         ComprobarFoco(botones[0], "Padre Pasta abre con Continuar seleccionado.");
         pausa = UnityEngine.Object.FindFirstObjectByType<PauseManager>();
@@ -168,7 +168,7 @@ public static class ProbarMenuPausa
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.South));
         Check(pausa == null && SceneManager.GetActiveScene().name == "Level2_PadrePasta" && Time.timeScale == 1f,
             "Reintentar desde el mando vuelve a cargar Padre Pasta.");
-        yield return EstadoMando(new GamepadState().WithButton(GamepadButton.East));
+        yield return EstadoMando(new GamepadState().WithButton(GamepadButton.Start));
         botones = BotonesDePausa();
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.DpadDown));
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.DpadDown));

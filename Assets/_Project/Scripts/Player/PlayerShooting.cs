@@ -7,7 +7,11 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private GameObject balaPrefab;
     [SerializeField] private float cadencia = 0.2f;
 
+<<<<<<< HEAD
     internal static bool EntradaDisparoActiva => (Mouse.current != null && Mouse.current.leftButton.isPressed) || Input.GetMouseButton(0) || Input.GetButton("Fire1");
+=======
+    internal static bool EntradaDisparoActiva => EntradaJugador.Mantenida("Attack");
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
 
     private PlayerMovement movimiento;
     private MateoSpriteAnimator visual;
@@ -64,7 +68,7 @@ public class PlayerShooting : MonoBehaviour
         if (SesionJuego.EnPausa || Time.timeScale == 0f || BloqueadoPorDialogo || DialogoRenato.ConsumioClic) return;
         if (SesionJuego.SoltarEntradaDeMenu)
         {
-            if (EntradaDisparoActiva || Input.GetMouseButton(1)) return;
+            if (EntradaJugador.BotonCombateMantenido) return;
             SesionJuego.SoltarEntradaDeMenu = false;
             return;
         }

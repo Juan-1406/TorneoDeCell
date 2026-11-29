@@ -1,4 +1,5 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: 4d23517751625c341895cd7706ca28e9
 NativeFormatImporter:
   externalObjects: {}
@@ -6,3 +7,12 @@ NativeFormatImporter:
   userData:
   assetBundleName:
   assetBundleVariant:
+=======
+guid: 394548a786307164c981874b1e11ac6a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+>>>>>>> 708642cf1bcf7661c7d7159c92a54bd3da63eeb1
