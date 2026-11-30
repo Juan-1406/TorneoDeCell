@@ -137,7 +137,7 @@ public static class PrepararRenatoFinal
         ti.SaveAndReimport();ti.isReadable=false;ti.SaveAndReimport();
         return AssetDatabase.LoadAllAssetsAtPath(ruta).OfType<Sprite>().Where(s=>s.name.StartsWith(nombre+"_")).OrderBy(s=>s.name).ToArray();
     }
-    private static AnimationClip CrearClip(string ruta,string nombre,Sprite[] sprites,float duracion,bool loop,string path,float[] tiempos=null)
+    internal static AnimationClip CrearClip(string ruta,string nombre,Sprite[] sprites,float duracion,bool loop,string path,float[] tiempos=null)
     {
         var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>(ruta);
         if(clip==null){clip=new AnimationClip();AssetDatabase.CreateAsset(clip,ruta);}
@@ -152,7 +152,7 @@ public static class PrepararRenatoFinal
         var a=AnimationUtility.GetAnimationClipSettings(clip);a.loopTime=loop;AnimationUtility.SetAnimationClipSettings(clip,a);
         EditorUtility.SetDirty(clip);return clip;
     }
-    private static void Conectar(AnimatorController controller,AnimationClip clip)
+    internal static void Conectar(AnimatorController controller,AnimationClip clip)
     {
         var maquina=controller.layers[0].stateMachine;
         var estado=maquina.states.FirstOrDefault(s=>s.state.name==clip.name).state;

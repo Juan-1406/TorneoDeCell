@@ -8,12 +8,21 @@ public class AtaqueRafaga : BossAttack
 
     public override IEnumerator Ejecutar(Transform objetivo)
     {
+        if (objetivo == null) yield break;
+        Vector2 destino = objetivo.position;
+        float paso = Random.Range(-8f, 8f);
         for (int i = 0; i < cantidad; i++)
         {
             if (objetivo == null) yield break;
 
-            Disparar((Vector2)objetivo.position - OrigenDisparo);
-            yield return new WaitForSeconds(intervalo);
+            if (Presentacion != null)
+            {
+                Presentacion.IniciarAtaque(this);
+                yield return new WaitForSeconds(.09f);
+                Presentacion.SincronizarPuntoDisparo();
+            }
+            Disparar(Quaternion.Euler(0f, 0f, (i - (cantidad-1)*.5f)*paso) * (destino - OrigenDisparo));
+            yield return new WaitForSeconds(Mathf.Max(.1f, intervalo-.09f));
         }
     }
 }

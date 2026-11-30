@@ -288,8 +288,9 @@ public class PresentacionRenato : MonoBehaviour
         }
         escala = Mathf.MoveTowards(escala, deseada, Time.deltaTime * 1.1f);
         orientacion.localScale = new Vector3(signo * escala, escala, 1f);
+        float pose = inclinacion + (estado == EstadoVisual.Reposo ? Mathf.Sin(Time.time * 3.2f)*1.15f : 0f);
         reaccion.localRotation = Quaternion.RotateTowards(reaccion.localRotation,
-            Quaternion.Euler(0, 0, inclinacion), Time.deltaTime * 95f);
+            Quaternion.Euler(0, 0, pose), Time.deltaTime * 95f);
         reaccion.localPosition = Vector3.Lerp(reaccion.localPosition, Vector3.zero, 15f * Time.deltaTime);
         Color tono = Color.Lerp(Color.white, new Color(1f, 0.8f, 0.72f), fase * 0.2f);
         cuerpo.color = tono;
@@ -348,13 +349,25 @@ public class PresentacionRenato : MonoBehaviour
         Animar("RenatoDoradoDisparo", EstadoVisual.Ataque);
     }
 
-    internal IEnumerator EsperarSalidaDorada()
+    internal void GestoNasal(string clip, float blancoX)
+    {
+        signo = blancoX > transform.position.x ? -1 : 1;
+        Animar(clip, EstadoVisual.Preparacion);
+        animador.Update(0f);
+    }
+
+    internal IEnumerator EsperarSalida(string clip, float contacto, EfectosRenatoFinal presion)
     {
         animador.Update(0f);
         var estadoDorado = animador.GetCurrentAnimatorStateInfo(0);
-        while (estadoDorado.IsName("RenatoDoradoDisparo") &&
-            estadoDorado.normalizedTime * estadoDorado.length < InstanteDisparoDorado)
+        float siguienteGota = 0f;
+        while (estadoDorado.IsName(clip) && estadoDorado.normalizedTime * estadoDorado.length < contacto)
         {
+            if (presion != null && Time.time >= siguienteGota)
+            {
+                presion.Gota(OrigenDisparo);
+                siguienteGota = Time.time + .13f;
+            }
             yield return null;
             estadoDorado = animador.GetCurrentAnimatorStateInfo(0);
         }

@@ -175,10 +175,12 @@ public class BossController : MonoBehaviour
                 if (movimiento != null) yield return movimiento.ColocarParaAtaque(ataque, objetivo);
                 if (PuedeDarManotazo()) yield return DarManotazo();
                 if (objetivo == null) continue;
-                yield return new WaitForSeconds(presentacion.Preparar(ataque));
-                presentacion.IniciarAtaque(ataque);
-                // Permite al Animator aplicar la pose y alinear nariz e hitbox antes de disparar.
-                yield return null;
+                if (!(ataque is AtaqueNasalRenato))
+                {
+                    yield return new WaitForSeconds(presentacion.Preparar(ataque));
+                    presentacion.IniciarAtaque(ataque);
+                    yield return null;
+                }
             }
             ataqueActual = ataque;
             yield return StartCoroutine(ataque.Ejecutar(objetivo));

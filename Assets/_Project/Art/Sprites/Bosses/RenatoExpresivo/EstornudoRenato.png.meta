@@ -1,0 +1,453 @@
+fileFormatVersion: 2
+guid: ad478ea79174a8948a627e55ccc728ab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8210536797693944222
+    second: EstornudoRenato_0
+  - first:
+      213: 8001946124755732065
+    second: EstornudoRenato_1
+  - first:
+      213: 7966368735419105838
+    second: EstornudoRenato_2
+  - first:
+      213: 1553210226862154728
+    second: EstornudoRenato_3
+  - first:
+      213: 6235771259405804007
+    second: EstornudoRenato_4
+  - first:
+      213: -7113486406150995859
+    second: EstornudoRenato_5
+  - first:
+      213: -6279584771749752810
+    second: EstornudoRenato_6
+  - first:
+      213: 2832995363165259258
+    second: EstornudoRenato_7
+  - first:
+      213: -3229985783784734247
+    second: EstornudoRenato_8
+  - first:
+      213: -6685880116255491399
+    second: EstornudoRenato_9
+  - first:
+      213: 3223974500192198159
+    second: EstornudoRenato_10
+  - first:
+      213: -1424350709078331088
+    second: EstornudoRenato_11
+  - first:
+      213: 2615562081251806191
+    second: EstornudoRenato_12
+  - first:
+      213: 1317848267847910492
+    second: EstornudoRenato_13
+  - first:
+      213: -6297163329101813676
+    second: EstornudoRenato_14
+  - first:
+      213: -3097007290092100815
+    second: EstornudoRenato_15
+  - first:
+      213: -6816431140044799325
+    second: EstornudoRenato_16
+  - first:
+      213: -8000298834167061959
+    second: EstornudoRenato_17
+  - first:
+      213: 8139604749766808896
+    second: EstornudoRenato_18
+  - first:
+      213: -47676263185772913
+    second: EstornudoRenato_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 86
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EstornudoRenato00
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 754
+        width: 324
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4246686ea4ab344c8f0a144e4152fe3
+      internalID: -2057530139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato01
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 754
+        width: 342
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d071fbebc1398f47bd0710c9a990b18
+      internalID: -923069176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato02
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 754
+        width: 349
+        height: 286
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da3370aee8cd8b42ae9a01556d53517
+      internalID: 123271355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato03
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 754
+        width: 328
+        height: 285
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2acbefe6e890e3c4081a9b983465c7b5
+      internalID: -734352361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato04
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 397
+        width: 319
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7193ed49f4f09904586b4be705a38a9b
+      internalID: 578594317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato05
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 396
+        width: 359
+        height: 297
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74508447117ec6748b32e57f1709bf13
+      internalID: -1747923581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato06
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 396
+        width: 362
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de483d1b2766ab44bb9ef05cc1464ce8
+      internalID: -2127000664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato07
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 390
+        width: 352
+        height: 310
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f968526d6c9ced8469ca630c3c85579d
+      internalID: -76007720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato08
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 46
+        width: 348
+        height: 290
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 134a204f623b6ce42a24ce5c2f66db9f
+      internalID: 1044652395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato09
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 50
+        width: 321
+        height: 286
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90577fc89c969ae4fb919510f0ef015f
+      internalID: -1221882728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato10
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 50
+        width: 333
+        height: 282
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d78eec07b60804444b3c2a4ff3ce65ec
+      internalID: 1750303897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EstornudoRenato11
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 50
+        width: 335
+        height: 285
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8bd9fc22e940234ab8a39a5313b63ce
+      internalID: 709576309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 98b5eda6d2e17e7438dbab5b80d4394b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      EstornudoRenato00: -2057530139
+      EstornudoRenato01: -923069176
+      EstornudoRenato02: 123271355
+      EstornudoRenato03: -734352361
+      EstornudoRenato04: 578594317
+      EstornudoRenato05: -1747923581
+      EstornudoRenato06: -2127000664
+      EstornudoRenato07: -76007720
+      EstornudoRenato08: 1044652395
+      EstornudoRenato09: -1221882728
+      EstornudoRenato10: 1750303897
+      EstornudoRenato11: 709576309
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

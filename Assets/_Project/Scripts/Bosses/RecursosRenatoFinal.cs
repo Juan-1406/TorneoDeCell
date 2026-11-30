@@ -4,6 +4,7 @@ using UnityEngine;
 public sealed class RecursosRenatoFinal : ScriptableObject
 {
     public Sprite[] moco, impacto, residuo, derrotaMateo;
+    public Sprite[] gota, curva, nube, charco, salpicar, cellRojo, cellMorado;
     public AudioClip lanzamiento, traslado, golpeMoco, golpeMano, transformacion, derrota,
         parryNormal, parryPerfecto, ambiente, musica, recogida;
     internal static RecursosRenatoFinal Cargar() => Resources.Load<RecursosRenatoFinal>("RenatoFinal");

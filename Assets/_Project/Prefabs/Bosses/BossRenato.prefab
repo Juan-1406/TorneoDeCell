@@ -76,9 +76,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3a5c744d7bb4ab8b55d856fe333beca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtaqueExterno
+  balaPrefab: {fileID: 4816885740969020303, guid: c03e294e94c4919498f03a74fd4296ce, type: 3}
   peso: 1
   recarga: 4.2
-  balaPrefab: {fileID: 4816885740969020303, guid: c03e294e94c4919498f03a74fd4296ce, type: 3}
   patron: 0
   tiempoAviso: 0.9
   cantidad: 2
@@ -139,9 +139,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3a5c744d7bb4ab8b55d856fe333beca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtaqueExterno
+  balaPrefab: {fileID: 4816885740969020303, guid: b46664492515079448122e394c4f298c, type: 3}
   peso: 1
   recarga: 4.6
-  balaPrefab: {fileID: 4816885740969020303, guid: b46664492515079448122e394c4f298c, type: 3}
   patron: 1
   tiempoAviso: 1.05
   cantidad: 2
@@ -202,12 +202,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ae005ee5335389449654f9845a3ab65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtaqueAbanico
+  balaPrefab: {fileID: 4816885740969020303, guid: 2a6aaff5eccd24c4b83476b6a2a1edd1, type: 3}
   peso: 0.85
   recarga: 3
-  balaPrefab: {fileID: 4816885740969020303, guid: 2a6aaff5eccd24c4b83476b6a2a1edd1, type: 3}
   cantidad: 5
   anguloTotal: 50
   tiempoRecuperacion: 0.4
+--- !u!1 &896541379199817086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4556988432965205151}
+  - component: {fileID: 9024395636907519480}
+  m_Layer: 0
+  m_Name: Saltarin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4556988432965205151
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896541379199817086}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 585945161401206353}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9024395636907519480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896541379199817086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6176cd3496e189941961253419470789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtaqueNasalRenato
+  balaPrefab: {fileID: 4816885740969020303, guid: 17ab46996b224f54c82bef6913c4e09b, type: 3}
+  peso: 1
+  recarga: 4.6
+  tipo: 1
+  aviso: 0.72
+  recuperacion: 0.4
+  rebotes: 2
+  alturaLluvia: 2.2
+  rapidez: 6
 --- !u!1 &2292877112417826052
 GameObject:
   m_ObjectHideFlags: 0
@@ -273,6 +326,11 @@ Transform:
   - {fileID: 6721077909230966467}
   - {fileID: 310000000000000002}
   - {fileID: 310000000000000005}
+  - {fileID: 1921871480340386697}
+  - {fileID: 4556988432965205151}
+  - {fileID: 2801167745685015799}
+  - {fileID: 179181770805215326}
+  - {fileID: 1270552822803022397}
   m_Father: {fileID: 7252842500378919609}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5036944087285480769
@@ -319,9 +377,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 439a6d02ba5814848b6029de71740106, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtaqueRafaga
+  balaPrefab: {fileID: 4816885740969020303, guid: 17ab46996b224f54c82bef6913c4e09b, type: 3}
   peso: 1.35
   recarga: 1.7
-  balaPrefab: {fileID: 4816885740969020303, guid: 17ab46996b224f54c82bef6913c4e09b, type: 3}
   cantidad: 3
   intervalo: 0.3
 --- !u!1 &5302557545629093987
@@ -482,9 +540,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 439a6d02ba5814848b6029de71740106, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtaqueRafaga
+  balaPrefab: {fileID: 4816885740969020303, guid: 891954f786b2df841b1bdf9ec877cf19, type: 3}
   peso: 1.05
   recarga: 3.2
-  balaPrefab: {fileID: 4816885740969020303, guid: 891954f786b2df841b1bdf9ec877cf19, type: 3}
   cantidad: 5
   intervalo: 0.32
 --- !u!1 &5711825722916544976
@@ -578,6 +636,59 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+--- !u!1 &6082179444002248665
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1270552822803022397}
+  - component: {fileID: 1304136081154073694}
+  m_Layer: 0
+  m_Name: Burbuja
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1270552822803022397
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6082179444002248665}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 585945161401206353}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1304136081154073694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6082179444002248665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6176cd3496e189941961253419470789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtaqueNasalRenato
+  balaPrefab: {fileID: 4816885740969020303, guid: 17ab46996b224f54c82bef6913c4e09b, type: 3}
+  peso: 1
+  recarga: 7
+  tipo: 4
+  aviso: 1.05
+  recuperacion: 0.4
+  rebotes: 2
+  alturaLluvia: 2.2
+  rapidez: 6
 --- !u!1 &6828531926273484552
 GameObject:
   m_ObjectHideFlags: 0
@@ -794,6 +905,8 @@ MonoBehaviour:
     activaBajoVida: 1
     ataques:
     - {fileID: 7883978195043479868}
+    - {fileID: 9024395636907519480}
+    - {fileID: 3678370045103475987}
     pausaEntreAtaques: 1.8
     color: {r: 1, g: 1, b: 1, a: 0.99607843}
     amplitudHorizontal: 0.75
@@ -805,6 +918,11 @@ MonoBehaviour:
     - {fileID: 7883978195043479868}
     - {fileID: 1574200501678131757}
     - {fileID: 310000000000000003}
+    - {fileID: 7500422119600290292}
+    - {fileID: 9024395636907519480}
+    - {fileID: 4506625995391264673}
+    - {fileID: 3678370045103475987}
+    - {fileID: 1304136081154073694}
     pausaEntreAtaques: 1.4
     color: {r: 0.87169814, g: 0.6182794, b: 0.10361691, a: 1}
     amplitudHorizontal: 0.75
@@ -817,6 +935,11 @@ MonoBehaviour:
     - {fileID: 1574200501678131757}
     - {fileID: 310000000000000003}
     - {fileID: 310000000000000006}
+    - {fileID: 7500422119600290292}
+    - {fileID: 9024395636907519480}
+    - {fileID: 4506625995391264673}
+    - {fileID: 3678370045103475987}
+    - {fileID: 1304136081154073694}
     pausaEntreAtaques: 1
     color: {r: 0.5176471, g: 0.035848916, b: 1, a: 1}
     amplitudHorizontal: 1.1
@@ -837,6 +960,7 @@ MonoBehaviour:
   duracionEscudo: 2.5
   reduccionDanioEscudo: 0.65
   recargaEscudo: 5
+  variacionPausa: 0.12
 --- !u!114 &1997553605195989562
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1195,6 +1319,126 @@ MonoBehaviour:
     tamanoVulnerable: {x: 2.2, y: 2.5628376}
     brazoFrente: {fileID: 0}
     palmaEnSuelo: 0
+  - sprite: {fileID: -2057530139, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 1.9423255}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -923069176, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 1.9423255}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 123271355, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 1.9288371}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -734352361, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 1.9220929}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 578594317, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 1.9895349}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -1747923581, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 2.0030231}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -2127000664, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 1.9827906}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -76007720, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 2.0906975}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 1044652395, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.23, y: 1.9558139}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -1221882728, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 1.9288371}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 1750303897, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 1.9018604}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 709576309, guid: ad478ea79174a8948a627e55ccc728ab, type: 3}
+    origenNasal: {x: -0.12, y: 1.9220929}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -222343960, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+    origenNasal: {x: -0.46, y: 2.2120929}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -1414147117, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+    origenNasal: {x: -0.46, y: 2.2120929}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 84857390, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+    origenNasal: {x: -0.46, y: 2.218837}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 1480371754, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+    origenNasal: {x: -0.46, y: 2.2255812}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -235122283, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+    origenNasal: {x: -0.46, y: 2.286279}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 1424143663, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+    origenNasal: {x: -0.46, y: 2.2727907}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: 1007021612, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+    origenNasal: {x: -0.46, y: 2.2660465}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
+  - sprite: {fileID: -1716672335, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+    origenNasal: {x: -0.46, y: 2.2795348}
+    centroVulnerable: {x: 0.06, y: 1.55}
+    tamanoVulnerable: {x: 2.25, y: 2.8}
+    brazoFrente: {fileID: 0}
+    palmaEnSuelo: 0
   escalaBase: 2
   medioCuerpo: 1
   bordePrimerPlanoY: -2.376
@@ -1210,7 +1454,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b9ae66e0237248909a0be25c18cda74b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SegundaFaseRenato
   duracionTransformacion: 4.4
   retratoDorado: {fileID: 764901005, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
@@ -1235,19 +1479,69 @@ MonoBehaviour:
   repertorio:
   - trayectoria: 0
     peso: 1.2
-    recarga: 1.5
+    recarga: 2.8
+    preparacion: 0.52
+    recuperacion: 0.3
+    velocidad: 1
   - trayectoria: 1
     peso: 1
-    recarga: 2.5
+    recarga: 2.8
+    preparacion: 0.58
+    recuperacion: 0.3
+    velocidad: 1
   - trayectoria: 2
+    peso: 1
+    recarga: 2.8
+    preparacion: 0.7
+    recuperacion: 0.3
+    velocidad: 1
+  - trayectoria: 3
+    peso: 0.9
+    recarga: 2.8
+    preparacion: 0.66
+    recuperacion: 0.3
+    velocidad: 0.84
+  - trayectoria: 4
     peso: 0.85
-    recarga: 3.6
+    recarga: 2.8
+    preparacion: 0.62
+    recuperacion: 0.3
+    velocidad: 0.78
+  - trayectoria: 5
+    peso: 0.9
+    recarga: 2.8
+    preparacion: 0.65
+    recuperacion: 0.3
+    velocidad: 0.88
+  - trayectoria: 6
+    peso: 0.65
+    recarga: 6.5
+    preparacion: 1.08
+    recuperacion: 0.56
+    velocidad: 1.55
+  - trayectoria: 7
+    peso: 0.7
+    recarga: 6.5
+    preparacion: 0.78
+    recuperacion: 0.56
+    velocidad: 0.62
+  - trayectoria: 8
+    peso: 0.48
+    recarga: 14
+    preparacion: 1.14
+    recuperacion: 0.56
+    velocidad: 1
   alturaGlobo: 1.8
   vueloMinimo: 0.58
   variacionRitmo: 0.13
   escalaNucleo: 0.92
   margenParry: 0.28
   visualizarContactos: 0
+  seguimiento: 0.38
+  gradosGuiado: 75
+  amplitudPendulo: 0.54
+  periodoPendulo: 0.95
+  rebotesGigante: 2
 --- !u!114 &5804750967227267542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1258,7 +1552,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5919899db497d2e41ae1719b8117d269, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EfectosRenatoFinal
   volumenEfectos: 0.24
   volumenMusica: 0.12
@@ -1273,7 +1567,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e321d7954bf29854eb4d27cd8fb8a8e3, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtaqueMocoGiganteRenato
   advertencia: 0.85
   tiempoVuelo: 1.1
@@ -1283,3 +1577,162 @@ MonoBehaviour:
   recuperacion: 0.65
   sacudida: 0.075
   recarga: 7
+--- !u!1 &7565032967990901859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2801167745685015799}
+  - component: {fileID: 4506625995391264673}
+  m_Layer: 0
+  m_Name: Lluvia
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2801167745685015799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7565032967990901859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 585945161401206353}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4506625995391264673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7565032967990901859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6176cd3496e189941961253419470789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtaqueNasalRenato
+  balaPrefab: {fileID: 4816885740969020303, guid: 17ab46996b224f54c82bef6913c4e09b, type: 3}
+  peso: 0.76
+  recarga: 4.6
+  tipo: 2
+  aviso: 0.72
+  recuperacion: 0.4
+  rebotes: 2
+  alturaLluvia: 2.2
+  rapidez: 6
+--- !u!1 &7730810651672304018
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1921871480340386697}
+  - component: {fileID: 7500422119600290292}
+  m_Layer: 0
+  m_Name: Boomerang
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1921871480340386697
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7730810651672304018}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 585945161401206353}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7500422119600290292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7730810651672304018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6176cd3496e189941961253419470789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtaqueNasalRenato
+  balaPrefab: {fileID: 4816885740969020303, guid: 17ab46996b224f54c82bef6913c4e09b, type: 3}
+  peso: 1
+  recarga: 4.6
+  tipo: 0
+  aviso: 0.72
+  recuperacion: 0.4
+  rebotes: 2
+  alturaLluvia: 2.2
+  rapidez: 6
+--- !u!1 &7866434180104415379
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 179181770805215326}
+  - component: {fileID: 3678370045103475987}
+  m_Layer: 0
+  m_Name: Rastrero
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &179181770805215326
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7866434180104415379}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 585945161401206353}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3678370045103475987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7866434180104415379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6176cd3496e189941961253419470789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtaqueNasalRenato
+  balaPrefab: {fileID: 4816885740969020303, guid: 17ab46996b224f54c82bef6913c4e09b, type: 3}
+  peso: 1
+  recarga: 4.6
+  tipo: 3
+  aviso: 0.72
+  recuperacion: 0.4
+  rebotes: 2
+  alturaLluvia: 2.2
+  rapidez: 6

@@ -1,0 +1,825 @@
+fileFormatVersion: 2
+guid: 6f926b2b038d7454d98a49611ff27331
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3202894269681764225
+    second: MocosEspeciales_0
+  - first:
+      213: 1291960443148756362
+    second: MocosEspeciales_1
+  - first:
+      213: 245429041115163407
+    second: MocosEspeciales_2
+  - first:
+      213: -7989342450517529511
+    second: MocosEspeciales_3
+  - first:
+      213: 606158262159934421
+    second: MocosEspeciales_4
+  - first:
+      213: 3926437789658641783
+    second: MocosEspeciales_5
+  - first:
+      213: 9095770528366716097
+    second: MocosEspeciales_6
+  - first:
+      213: -6708098602166310668
+    second: MocosEspeciales_7
+  - first:
+      213: 8156382659291398221
+    second: MocosEspeciales_8
+  - first:
+      213: -550878515272910961
+    second: MocosEspeciales_9
+  - first:
+      213: -9118128568191668656
+    second: MocosEspeciales_10
+  - first:
+      213: 4630509571186213315
+    second: MocosEspeciales_11
+  - first:
+      213: -3749401127182119766
+    second: MocosEspeciales_12
+  - first:
+      213: -4056404383915427259
+    second: MocosEspeciales_13
+  - first:
+      213: -6807593879481208253
+    second: MocosEspeciales_14
+  - first:
+      213: -226686837618519378
+    second: MocosEspeciales_15
+  - first:
+      213: -7956923573070585497
+    second: MocosEspeciales_16
+  - first:
+      213: -6048974541875954124
+    second: MocosEspeciales_17
+  - first:
+      213: 5735404113337307879
+    second: MocosEspeciales_18
+  - first:
+      213: -3382888889940784061
+    second: MocosEspeciales_19
+  - first:
+      213: -7338432654476807526
+    second: MocosEspeciales_20
+  - first:
+      213: -6728245300419171653
+    second: MocosEspeciales_21
+  - first:
+      213: -3433077995109584702
+    second: MocosEspeciales_22
+  - first:
+      213: 6303590934938606968
+    second: MocosEspeciales_23
+  - first:
+      213: -8273347603363558986
+    second: MocosEspeciales_24
+  - first:
+      213: -3338964983997157709
+    second: MocosEspeciales_25
+  - first:
+      213: 6914303590564714824
+    second: MocosEspeciales_26
+  - first:
+      213: 5671116820897329727
+    second: MocosEspeciales_27
+  - first:
+      213: -4003199369465590129
+    second: MocosEspeciales_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 205
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gota0
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 614
+        width: 67
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f28599dd9f9878f4697a7dcb38ab28cb
+      internalID: -73770121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gota1
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 611
+        width: 107
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f366bea5f1f9ba48ae2465cf98ee347
+      internalID: 845552064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gota2
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 608
+        width: 150
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abacdccab8d64944a839f1f6c9eee8b3
+      internalID: -1881373697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gota3
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 603
+        width: 180
+        height: 93
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4da5db038a00cdb49b7cb433cff312b0
+      internalID: 712091773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gota4
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 596
+        width: 210
+        height: 110
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd3657188b789b5479a9f81da0a441bc
+      internalID: -193702056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gota5
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 596
+        width: 215
+        height: 110
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 925d93ee9690a90468b8368a00c2e6ee
+      internalID: 683777730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gota6
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 596
+        width: 198
+        height: 110
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5abccef5cc333d54a88e279b88b349fc
+      internalID: 1238982255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Curva0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 458
+        width: 60
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ef2f381ffc776a43ac337331dc1ff07
+      internalID: 1919585252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Curva1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 458
+        width: 147
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8355408c3c976f64492530807e158eaa
+      internalID: 674356392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Curva2
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 458
+        width: 230
+        height: 73
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96b03693efbbb234297fe1ca36638e2d
+      internalID: 1699693562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Curva3
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 445
+        width: 275
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ec5f0d02be894d41999424402c8dd6d
+      internalID: 448516307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Curva4
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 442
+        width: 282
+        height: 119
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5d617c14147dc74683a4eb518aca2cf
+      internalID: -1641343299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Curva5
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 442
+        width: 279
+        height: 125
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9162da999c9f5e44692924365fae7f40
+      internalID: 1088679543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nube0
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 311
+        width: 65
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eea9f12dfda00464bb0ce18af00ac167
+      internalID: -767987271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nube1
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 309
+        width: 107
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73dd5e9271254724aabc54815a9e7a3e
+      internalID: -844353557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nube2
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 306
+        width: 166
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb552b6824440ad479d31f27b243de80
+      internalID: 1900523916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nube3
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 284
+        width: 205
+        height: 135
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c399581fa77a57b449c8a244bfffbef9
+      internalID: 239410329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nube4
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 277
+        width: 275
+        height: 153
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58ef4ad29580cf14ebfed1972b578139
+      internalID: -229973892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nube5
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 278
+        width: 274
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3723d13fcc2356b41966d2b84608caec
+      internalID: 1529839378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nube6
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 284
+        width: 277
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7c0f7c9d4dfbf94ba3f580ea0aa38d4
+      internalID: -679945756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nube7
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 285
+        width: 237
+        height: 145
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bc4e3d00f5f13a4ab5eb970f2c56d9e
+      internalID: -610411090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nube8
+      rect:
+        serializedVersion: 2
+        x: 1867
+        y: 294
+        width: 215
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bebd99e462b7db4eb395c63fba7c612
+      internalID: -1913752651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Charco0
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 16
+        width: 80
+        height: 99
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d62d82661fbcc8f439b455ae24f84028
+      internalID: -1910970547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Charco1
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 16
+        width: 84
+        height: 99
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52c987d8df861d9478d2bbf7a5771b8e
+      internalID: -305903691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Charco2
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 16
+        width: 107
+        height: 99
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6151437a575b3de4c90b8afba64cedb7
+      internalID: 822762813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Charco3
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 16
+        width: 129
+        height: 99
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 259050e926e22f146979a81b9963b6b6
+      internalID: 2032191679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Charco4
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 16
+        width: 154
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69439a5d64572f3459d6ba5a7b482b03
+      internalID: 811183038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a1f6e0d2f62352343b134cdcc735c412
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Charco0: -1910970547
+      Charco1: -305903691
+      Charco2: 822762813
+      Charco3: 2032191679
+      Charco4: 811183038
+      Curva0: 1919585252
+      Curva1: 674356392
+      Curva2: 1699693562
+      Curva3: 448516307
+      Curva4: -1641343299
+      Curva5: 1088679543
+      Gota0: -73770121
+      Gota1: 845552064
+      Gota2: -1881373697
+      Gota3: 712091773
+      Gota4: -193702056
+      Gota5: 683777730
+      Gota6: 1238982255
+      Nube0: -767987271
+      Nube1: -844353557
+      Nube2: 1900523916
+      Nube3: 239410329
+      Nube4: -229973892
+      Nube5: 1529839378
+      Nube6: -679945756
+      Nube7: -610411090
+      Nube8: -1913752651
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

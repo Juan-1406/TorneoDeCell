@@ -28,18 +28,18 @@ public abstract class BossAttack : MonoBehaviour
     {
         if (balaPrefab == null || direccion.sqrMagnitude < 0.001f) return null;
 
+        var faseRenato = GetComponentInParent<SegundaFaseRenato>();
+        if (faseRenato != null && faseRenato.FueraDePrimeraFase) return null;
         if (Presentacion != null)
         {
-            if (!(this is AtaqueExterno)) Presentacion.PulsoDisparo(true);
+            Presentacion.PulsoDisparo(false);
             Presentacion.SincronizarPuntoDisparo();
             origen = OrigenDisparo;
         }
 
         GameObject bala = Instantiate(balaPrefab, origen, Quaternion.identity);
         var proyectil = bala.GetComponent<Bullet>();
-        var segunda = GetComponentInParent<SegundaFaseRenato>();
-        if (segunda != null && segunda.CombateTransformado) segunda.ConfigurarMocoRafaga(proyectil, direccion);
-        else proyectil.DispararMoco(direccion);
+        proyectil.DispararMoco(direccion);
         GetComponentInParent<EfectosRenatoFinal>()?.Lanzar(origen, direccion);
         ProyectilEmitido?.Invoke(proyectil);
         return proyectil;

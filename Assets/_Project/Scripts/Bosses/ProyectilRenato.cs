@@ -32,6 +32,41 @@ public sealed class ProyectilRenato : MonoBehaviour
     private float gravedad, radioDanio;
     private bool contactoPendiente;
     private int fotograma = -1;
+    private SegundaFaseRenato.Trayectoria patron;
+    private LineRenderer marca;
+    private Sprite[] dibujos, cell;
+    private SpriteRenderer pasajero;
+    private Vector2 avanceMedio;
+    private float edad;
+    private int rebotes;
+    public int RebotesRealizados { get; private set; }
+    public bool DireccionFijada => devuelto || patron != SegundaFaseRenato.Trayectoria.Guiado || edad >= origen.Guiado;
+
+    internal void ConfigurarVuelo(SegundaFaseRenato.Trayectoria tipo, float caida, LineRenderer aviso, bool morado)
+    {
+        patron = tipo;
+        gravedad = caida;
+        avanceMedio = velocidad;
+        rebotes = origen.RebotesGigante;
+        marca = aviso;
+        if (tipo == SegundaFaseRenato.Trayectoria.Nube) dibujos = recursos.nube;
+        if (tipo == SegundaFaseRenato.Trayectoria.Superestornudo || tipo == SegundaFaseRenato.Trayectoria.Saltarin)
+            dibujos = recursos.gota;
+        if (tipo == SegundaFaseRenato.Trayectoria.Emergencia)
+        {
+            cell = morado ? recursos.cellMorado : recursos.cellRojo;
+            pasajero = new GameObject("Cell expulsado entre mocos").AddComponent<SpriteRenderer>();
+            pasajero.transform.SetParent(transform, false);
+            pasajero.sharedMaterial = imagen.sharedMaterial;
+            pasajero.sortingOrder = imagen.sortingOrder + 1;
+            pasajero.sprite = cell[6];
+            pasajero.transform.localScale = Vector3.one * (.65f / pasajero.sprite.bounds.size.x);
+        }
+        fotograma = -1;
+        ActualizarDibujo();
+    }
+
+    private void OnDisable() { if (marca != null) Destroy(marca.gameObject); }
     private ContactFilter2D filtroJugador;
     private readonly List<RaycastHit2D> contactosJugador = new List<RaycastHit2D>(2);
     private float pausaImpactoHasta;
@@ -67,9 +102,10 @@ public sealed class ProyectilRenato : MonoBehaviour
     private void ActualizarDibujo()
     {
         transform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.left, velocidad));
-        var cuadros = giganteNuevo && neon != null ? neon.gigantes : recursos?.moco;
+        var cuadros = dibujos ?? (giganteNuevo && neon != null ? neon.gigantes : recursos?.moco);
         if (cuadros == null || cuadros.Length == 0) return;
         int indice = Mathf.FloorToInt((Time.time - nacimiento) * 14f) % cuadros.Length;
+        if (pasajero != null) pasajero.transform.rotation = Quaternion.Euler(0, 0, edad * 240f);
         if (indice == fotograma) return;
         fotograma = indice;
         imagen.sprite = borde.sprite = cuadros[indice];
@@ -82,7 +118,10 @@ public sealed class ProyectilRenato : MonoBehaviour
             foreach (var punto in puntos) silueta.Encapsulate((Vector3)punto);
         }
         float mitadAlto = silueta.extents.y;
-        var cabeza = new Vector2(silueta.min.x + mitadAlto, silueta.center.y);
+        bool nuevaGota = dibujos == recursos.gota;
+        bool nube = dibujos == recursos.nube && dibujos != null;
+        imagen.flipX = borde.flipX = nuevaGota;
+        var cabeza = new Vector2(nube ? silueta.center.x : nuevaGota ? -silueta.max.x + mitadAlto : silueta.min.x + mitadAlto, silueta.center.y);
         imagen.transform.localPosition = -cabeza;
         float radioLocal = mitadAlto * origen.EscalaDanioGigante;
         if (circulo != null) { circulo.offset = Vector2.zero; circulo.radius = radioLocal; }
@@ -128,6 +167,7 @@ public sealed class ProyectilRenato : MonoBehaviour
     {
         if (devuelto || resuelto) return;
         devuelto = true;
+        if (marca != null) Destroy(marca.gameObject);
         contactoPendiente = false;
         gravedad = 0f;
         if (giganteNuevo) direccion = origen.CentroVulnerable - (Vector2)transform.position;
@@ -157,7 +197,28 @@ public sealed class ProyectilRenato : MonoBehaviour
             return;
         }
         float dt = Time.fixedDeltaTime;
-        Vector2 avance = velocidad * dt + Vector2.down * (.5f * gravedad * dt * dt);
+        Vector2 avance;
+        if (!devuelto && patron == SegundaFaseRenato.Trayectoria.Pendulo)
+        {
+            float omega = 2f * Mathf.PI / origen.PeriodoPendulo;
+            Vector2 lateral = Vector2.Perpendicular(avanceMedio.normalized) * origen.AmplitudPendulo;
+            avance = avanceMedio * dt + lateral * (Mathf.Cos(omega*edad) - Mathf.Cos(omega*(edad+dt)));
+            velocidad = avance / dt;
+        }
+        else
+        {
+            if (!devuelto && patron == SegundaFaseRenato.Trayectoria.Guiado && edad < origen.Guiado)
+            {
+                Vector2 hacia = ((Vector2)cuerpoMateo.bounds.center - salida);
+                float maximo = origen.GiroGuiado * Mathf.Deg2Rad * Mathf.Min(dt, origen.Guiado-edad);
+                if (hacia.magnitude > velocidad.magnitude * .5f)
+                    velocidad = Vector3.RotateTowards(velocidad, hacia.normalized * velocidad.magnitude, maximo, 0f);
+            }
+            if (devuelto && giganteNuevo)
+                velocidad = Vector3.RotateTowards(velocidad, (origen.CentroVulnerable - salida).normalized * velocidad.magnitude, 5f*dt, 0f);
+            avance = velocidad * dt + Vector2.down * (.5f * gravedad * dt * dt);
+        }
+        edad += dt;
         velocidad.y -= gravedad * dt;
         ActualizarDibujo();
         bool tocaSuelo = ContactoSueloProyectil.Barrer(imagen, avance, out var suelo);
@@ -180,7 +241,22 @@ public sealed class ProyectilRenato : MonoBehaviour
             return;
         }
 
-        if (tocaSuelo) { Explotar(suelo.point, null); return; }
+        if (tocaSuelo)
+        {
+            if (!devuelto && patron == SegundaFaseRenato.Trayectoria.Saltarin && rebotes > 0 && suelo.normal.y > .65f && velocidad.y < 0f)
+            {
+                rebotes--;
+                RebotesRealizados++;
+                transform.position = salida + avance.normalized * suelo.distance + Vector2.up * .035f;
+                velocidad = new Vector2(velocidad.x * .85f, Mathf.Max(2.5f, -velocidad.y * .73f));
+                EfectoBaba.Huellas(suelo.point, 1.15f);
+                return;
+            }
+            if (!devuelto && cell != null)
+                EfectoBaba.Secuencia(suelo.point, 1.45f, new[] {cell[8],cell[9],cell[10],cell[11]}, 1.15f);
+            Explotar(suelo.point, null);
+            return;
+        }
         transform.position = salida + avance;
     }
 

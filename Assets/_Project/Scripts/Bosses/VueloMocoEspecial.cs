@@ -1,0 +1,78 @@
+using UnityEngine;
+
+public sealed class VueloMocoEspecial : MonoBehaviour
+{
+    private AtaqueNasalRenato.Tipo tipo;
+    private Rigidbody2D cuerpo;
+    private VisualProyectilNeon visual;
+    private Sprite[] cuadros;
+    private float tiempo, gravedad, piso, sentido;
+    private int rebotes;
+    private bool arrastrando;
+    private LineRenderer marca;
+    public int RebotesRealizados { get; private set; }
+
+    internal void Configurar(AtaqueNasalRenato.Tipo patron, Vector2 salida, float caida, int saltos,
+        float superficie, LineRenderer aviso)
+    {
+        tipo = patron;
+        cuerpo = GetComponent<Rigidbody2D>();
+        visual = GetComponent<VisualProyectilNeon>();
+        cuerpo.linearVelocity = salida;
+        sentido = Mathf.Sign(salida.x);
+        gravedad = caida;
+        piso = superficie;
+        rebotes = saltos;
+        marca = aviso;
+        var arte = RecursosRenatoFinal.Cargar();
+        cuadros = tipo == AtaqueNasalRenato.Tipo.Boomerang ? arte.curva : arte.gota;
+        GetComponent<Bullet>().Especial = this;
+        Dibujar();
+    }
+
+    internal void PrepararPaso()
+    {
+        tiempo += Time.fixedDeltaTime;
+        Vector2 v = cuerpo.linearVelocity;
+        if (tipo == AtaqueNasalRenato.Tipo.Boomerang)
+        {
+            float giro = Mathf.Clamp01((tiempo - .48f) / .94f);
+            float anterior = Mathf.Clamp01((tiempo - Time.fixedDeltaTime - .48f) / .94f);
+            v = Quaternion.Euler(0f, 0f, -sentido * 168f * (giro - anterior)) * v;
+        }
+        if (!arrastrando) v.y -= gravedad * Time.fixedDeltaTime;
+        cuerpo.linearVelocity = v;
+        Dibujar();
+    }
+
+    private void Dibujar()
+    {
+        transform.right = cuerpo.linearVelocity.normalized;
+        Sprite cuadro = cuadros[Mathf.FloorToInt(tiempo * 12f) % cuadros.Length];
+        visual.DibujarBaba(cuadro, arrastrando ? .9f : tipo == AtaqueNasalRenato.Tipo.Boomerang ? 1f : .82f, arrastrando);
+    }
+
+    internal bool Contacto(RaycastHit2D hit)
+    {
+        if (hit.normal.y < .65f || cuerpo.linearVelocity.y >= 0f) return false;
+        if (tipo == AtaqueNasalRenato.Tipo.Rastrero && !arrastrando)
+        {
+            arrastrando = true;
+            cuadros = RecursosRenatoFinal.Cargar().charco;
+            cuerpo.linearVelocity = new Vector2(sentido * 5.4f, 0f);
+            Dibujar();
+            cuerpo.position += Vector2.up * (piso + .02f - visual.Imagen.bounds.min.y);
+            return true;
+        }
+        if (tipo != AtaqueNasalRenato.Tipo.Saltarin || rebotes <= 0) return false;
+        rebotes--;
+        RebotesRealizados++;
+        Vector2 v = cuerpo.linearVelocity;
+        cuerpo.position += v.normalized * hit.distance + Vector2.up * .03f;
+        cuerpo.linearVelocity = new Vector2(v.x * .87f, Mathf.Abs(v.y) * .68f);
+        EfectoBaba.Huellas(hit.point, .65f);
+        return true;
+    }
+
+    private void OnDisable() { if (marca != null) Destroy(marca.gameObject); }
+}

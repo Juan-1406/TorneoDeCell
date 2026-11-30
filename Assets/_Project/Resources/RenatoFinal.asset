@@ -40,6 +40,57 @@ MonoBehaviour:
   - {fileID: 1045017666198121970, guid: 7684e2a340f9ec9459424249c2eaad92, type: 3}
   - {fileID: -7715718811406979863, guid: 7684e2a340f9ec9459424249c2eaad92, type: 3}
   - {fileID: -7900076082893634502, guid: 7684e2a340f9ec9459424249c2eaad92, type: 3}
+  gota:
+  - {fileID: 712091773, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: -193702056, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: 683777730, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: 1238982255, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  curva:
+  - {fileID: 1699693562, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: 448516307, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: -1641343299, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: 1088679543, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  nube:
+  - {fileID: 239410329, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: -229973892, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: 1529839378, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: -679945756, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  charco:
+  - {fileID: -679945756, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: -610411090, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: -1913752651, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  salpicar:
+  - {fileID: -1910970547, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: -305903691, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: 822762813, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: 2032191679, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: 811183038, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  cellRojo:
+  - {fileID: 2077652591, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: 1673533940, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: -222343960, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: -1414147117, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: 84857390, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: 1480371754, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: -1279123727, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: -1449529666, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: 1610584442, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: 2115289161, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: -1515289452, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  - {fileID: -390054775, guid: e042adab02e9bed438ca6de9d02eb4ff, type: 3}
+  cellMorado:
+  - {fileID: 1425120599, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: 1113957321, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: -235122283, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: 1424143663, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: 1007021612, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: -1716672335, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: -1774741150, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: -31726925, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: 1612546468, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: 1771329460, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: -1194217575, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
+  - {fileID: 618554103, guid: 167b097efb018ef4a850e158769fcd3b, type: 3}
   lanzamiento: {fileID: 8300000, guid: 30c81967e84691541a626d06e1b560da, type: 3}
   traslado: {fileID: 8300000, guid: a57e3beeb0dcb784cb3edafd193afdd5, type: 3}
   golpeMoco: {fileID: 8300000, guid: c9c0e8a42663c6f43b31c7f46ac27e25, type: 3}
@@ -49,5 +100,5 @@ MonoBehaviour:
   parryNormal: {fileID: 8300000, guid: 3913c5576f4c6354695d96da3a88f9e6, type: 3}
   parryPerfecto: {fileID: 8300000, guid: 1b68b53170e935f48b800b6fa300d082, type: 3}
   ambiente: {fileID: 8300000, guid: 7f61c9435455abd44b1f1b50d99c0a6c, type: 3}
-  recogida: {fileID: 8300000, guid: 5518c83a6bddbfb47abaca096a544dc0, type: 3}
   musica: {fileID: 8300000, guid: 62e9e96c217e9a540bc3f7aff05f3b48, type: 3}
+  recogida: {fileID: 8300000, guid: 5518c83a6bddbfb47abaca096a544dc0, type: 3}

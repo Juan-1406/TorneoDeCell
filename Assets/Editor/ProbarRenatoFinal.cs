@@ -28,6 +28,158 @@ public static class ProbarRenatoFinal
     public static void Justicia()=>Ejecutar("Logs/RenatoFinal/Justicia",RecorridoJusticia);
     private static string[] clavesRespaldo={"jefe_derrotado_0","record_nivel_Level1_Renato"};
     [Serializable] private sealed class CopiaPreferencias { public bool[] existen;public int[] valores; }
+    public static void Estornudos()
+    {
+        RespaldarPreferencias();
+        Directory.CreateDirectory("Logs/RenatoFinal");
+        Ejecutar("Logs/EstornudosRenato", ComprobarRepertorio);
+        typeof(ProbarMenuPausa).GetField("limite", BindingFlags.Static|BindingFlags.NonPublic)
+            .SetValue(null, EditorApplication.timeSinceStartup+850d);
+    }
+
+    private static IEnumerator ComprobarRepertorio()
+    {
+        yield return Cargar();
+        Time.timeScale = 1f;
+        var cuerpo = jugador.GetComponent<Rigidbody2D>();
+        float piso = GameObject.Find("Ground").GetComponent<Collider2D>().bounds.max.y;
+        var especiales = jefe.GetComponentsInChildren<AtaqueNasalRenato>();
+        Check(especiales.Length==5,"Los cinco patrones viscosos están en el prefab de combate");
+        foreach (var ataque in especiales)
+        {
+            var tiros = new List<Bullet>();
+            ataque.ProyectilEmitido += tiros.Add;
+            cuerpo.position = new Vector2(vista.OrigenDisparo.x>0?-5:5,piso+1.05f);
+            Physics2D.SyncTransforms();
+            bool fin=false;
+            IEnumerator Atacar(){yield return ataque.Ejecutar(jugador.transform); fin=true;}
+            sonda.StartCoroutine(Atacar());
+            yield return Esperar(()=>tiros.Count>0,"Sale el patrón "+ataque.name);
+            cuerpo.position = new Vector2(0,piso+8);
+            int rebotes=0; bool retorno=false, rasante=false;
+            var primera = tiros[0];
+            float signo = Mathf.Sign(primera.GetComponent<Rigidbody2D>().linearVelocity.x);
+            float limite = Time.time + 4.5f;
+            while(Time.time<limite && (!fin || tiros.Any(t=>t!=null)))
+            {
+                if (primera!=null)
+                {
+                    var vuelo = primera.GetComponent<VueloMocoEspecial>();
+                    if(vuelo!=null) rebotes=Mathf.Max(rebotes,vuelo.RebotesRealizados);
+                    var rb=primera.GetComponent<Rigidbody2D>();
+                    retorno |= rb.linearVelocity.x*signo < -1f;
+                    rasante |= Mathf.Abs(rb.linearVelocity.y)<.02f && Mathf.Abs(rb.position.y-piso)<.55f;
+                }
+                yield return null;
+            }
+            Check(fin && tiros.Count == (ataque.name=="Burbuja"?5:ataque.name=="Lluvia"?3:1),
+                ataque.name+" completa aviso, lanzamiento y recuperación");
+            if(ataque.name=="Boomerang")Check(retorno,"El boomerang cambia de calle y regresa");
+            if(ataque.name=="Saltarin")Check(rebotes>=2,"El moco pequeño rebota dos veces con pérdida de energía");
+            if(ataque.name=="Rastrero")Check(rasante,"El rastrero llega al suelo y continúa horizontalmente");
+            ataque.ProyectilEmitido -= tiros.Add;
+            foreach(var tiro in tiros) if(tiro!=null) Object.Destroy(tiro.gameObject);
+            yield return null;
+        }
+        yield return Dorado();
+        var perfiles = Leer<Array>(fase,"repertorio");
+        var cuerpoJugador=jugador.GetComponent<Collider2D>();
+        foreach(var perfil in perfiles)
+        {
+            foreach(var otro in perfiles)
+            {
+                otro.GetType().GetField("peso").SetValue(otro,otro==perfil?1f:0f);
+                otro.GetType().GetField("disponible").SetValue(otro,0f);
+            }
+            string nombre=perfil.GetType().GetField("trayectoria").GetValue(perfil).ToString();
+            cuerpo.position=new Vector2(0,piso+1.02f);
+            jugador.Invulnerable=true;
+            var inicio = fase.PatronesCompletados;
+            fase.StartCoroutine((IEnumerator)Invocar(fase,"CombatirTransformado"));
+            if(nombre=="Emergencia")
+            {
+                yield return Esperar(()=>vista.Cuerpo.sprite!=null && vista.Cuerpo.sprite.name.StartsWith("EstornudoCell"),
+                    "El Cell queda atascado y el Animator reproduce el dibujo combinado");
+                yield return Foto("Emergencia-atasco");
+            }
+            yield return Esperar(()=>fase.PatronesCompletados>inicio,"Lanzamiento real: "+nombre,10f);
+            fase.StopAllCoroutines();
+            var moco=Object.FindFirstObjectByType<ProyectilRenato>();
+            Check(moco!=null && moco.GetComponent<Bullet>().EsReflejable && Leer<bool>(moco,"giganteNuevo"),nombre+" ofrece un gigante reflejable");
+            cuerpo.position=new Vector2(0,piso+8f);
+            if(nombre=="Globo")
+            {
+                Check(GameObject.Find("Zona de caída de moco")!=null,"El meteoro anuncia el aterrizaje");
+                moco.GetComponent<Bullet>().Reflejar();
+                yield return null;yield return null;
+                Check(GameObject.Find("Zona de caída de moco")==null,"Devolver el meteoro retira inmediatamente su aviso");
+            }
+            if(nombre=="Guiado"){yield return new WaitForSeconds(.48f);Check(moco!=null && moco.DireccionFijada,"El guiado suelta el objetivo antes del impacto");}
+            if(nombre=="Saltarin")
+                yield return Esperar(()=>moco!=null && moco.RebotesRealizados>=1,"El gigante salpica y rebota en la superficie");
+            if(nombre=="Pendulo")
+            {
+                Vector2 v=Leer<Vector2>(moco,"velocidad");yield return new WaitForSeconds(.24f);
+                Check(moco!=null&&Vector2.Angle(v,Leer<Vector2>(moco,"velocidad"))>4f,"El péndulo cambia su tangente durante el vuelo");
+            }
+            if(nombre=="Nube"){Check(Leer<SpriteRenderer>(moco,"imagen").sprite.name.StartsWith("Nube"),"La nube es una sola masa animada");yield return Foto("Nube-viscosa");}
+            if(moco!=null)Object.Destroy(moco.gameObject);
+            Invocar(fase,"CancelarAtaques");
+            yield return null;
+        }
+        yield return VerificarContactoGigante(cuerpo,piso);
+        foreach(int semilla in new[]{37,824})
+        {
+            UnityEngine.Random.InitState(semilla);
+            Debug.Log("Combate con semilla "+semilla);
+            yield return RecorridoFlujo();
+        }
+    }
+
+    private static IEnumerator VerificarContactoGigante(Rigidbody2D rb,float piso)
+    {
+        var cuerpo = jugador.GetComponent<Collider2D>();
+        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Proyectiles/Renato Puente/BalaEnemigaAbanico.prefab");
+        rb.position=new Vector2(jefe.transform.position.x>0?-5:5,piso+3f);
+        Physics2D.SyncTransforms();
+        jugador.RestaurarVida(3);
+        Bullet Crear(float distancia,float rapidez,Vector2 direccion)
+        {
+            var p=new Vector2(cuerpo.bounds.max.x+distancia,cuerpo.bounds.center.y);
+            var b=Object.Instantiate(prefab,p,Quaternion.identity).GetComponent<Bullet>();
+            Invocar(b,"DispararEnergia",fase,direccion,rapidez,75,12,0f);
+            Invocar(b.GetComponent<ProyectilRenato>(),"ConfigurarGigante");return b;
+        }
+        int normales=0,perfectos=0;
+        jugador.GetComponent<PlayerParry>().BloqueoConfirmado+=(p,perfecto)=>{if(perfecto)perfectos++;else normales++;};
+        Mouse();yield return new WaitForSeconds(.7f);
+        Mouse(false,true);yield return null;yield return null;
+        Check(jugador.GetComponent<VisualParryMateo>().Estado==VisualParryMateo.EstadoParry.Intento&&normales+perfectos==0,
+            "El clic vacío muestra el intento azul sin puntuación");
+        var cola=Crear(1.12f,.08f,Vector2.right);
+        yield return new WaitForSeconds(.08f);
+        Check(cola!=null&&cola.EsReflejable&&jugador.VidaActual==3,"La cola superpuesta a Mateo no daña ni otorga parry");
+        Object.Destroy(cola.gameObject);Mouse();yield return new WaitForSeconds(.7f);
+        Mouse(false,true);yield return null;yield return null;yield return new WaitForSeconds(.108f);
+        var borde=Crear(.61f,.06f,Vector2.left);
+        yield return Esperar(()=>normales==1,"El margen de defensa concede un parry normal con Mateo vulnerable",1f);
+        Check(!borde.EsReflejable&&jugador.VidaActual==3&&perfectos==0,"El bloqueo normal transfiere el proyectil y conserva la vida");
+        Object.Destroy(borde.gameObject);Mouse();yield return new WaitForSeconds(.7f);
+        int salud=vida.VidaActual;
+        Mouse(false,true);yield return null;yield return null;
+        Crear(1.7f,115f,Vector2.left);
+        yield return Esperar(()=>perfectos==1,"Un parry perfecto intercepta el cruce de 2.3 unidades por paso de física");
+        yield return Esperar(()=>vida.VidaActual<salud,"El jefe recibe el proyectil devuelto");
+        Check(vida.VidaActual==salud-75&&jugador.VidaActual==3,"El retorno aplica daño una vez al jefe y conserva a Mateo ileso");
+        Mouse();yield return new WaitForSeconds(.7f);
+        Crear(1.7f,115f,Vector2.left);
+        yield return Esperar(()=>jugador.VidaActual==2,"El mismo cruce sin escudo sí causa daño");
+        Check(!jefe.RecibirDisparoRenato(100)&&vida.VidaActual==salud-75,"La segunda barra rechaza el disparo normal");
+        Check(vista.Animador.runtimeAnimatorController.animationClips.All(clip=> clip!=null &&
+            AnimationUtility.GetObjectReferenceCurveBindings(clip).All(b=>AnimationUtility.GetObjectReferenceCurve(clip,b).All(k=>k.value!=null))),
+            "Todos los dibujos de los clips del jefe resuelven en Unity");
+    }
+
     public static void Flujo()
     {
         RespaldarPreferencias();
@@ -292,6 +444,7 @@ public static class ProbarRenatoFinal
     }
     private static IEnumerator RecorridoFlujo()
     {
+        int recordAntes = PlayerPrefs.GetInt("record_nivel_Level1_Renato");
         SesionJuego.Reiniciar();SceneManager.LoadScene("Level1_Renato");yield return null;yield return null;
         jugador=GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
         jefe=Object.FindFirstObjectByType<BossController>();vida=jefe.GetComponent<Health>();fase=jefe.GetComponent<SegundaFaseRenato>();
@@ -346,7 +499,7 @@ public static class ProbarRenatoFinal
         Check(vioFase2,"Los disparos de Mateo agotan realmente la primera barra y activan la segunda");
         Check(vida.VidaActual==0&&bloqueos>0&&perfectos>0,"Los proyectiles devueltos por parry real agotan la segunda barra: bloqueos="+bloqueos+", perfectos="+perfectos);
         patrones.Remove("");
-        Check(patrones.Count >= 2 && patrones.All(p => p == "Directa" || p == "Diagonal" || p == "Globo"),
+        Check(patrones.Count >= 2,
             "Variantes observadas durante el combate: " + string.Join(", ", patrones));
         Check(!gigante.Activo&&!Bullet.Activas.Any(b=>b!=null&&b.gameObject.scene==jefe.gameObject.scene),"La derrota definitiva cancela áreas y limpia todos los proyectiles");
         Check((AudioClip)typeof(EfectosRenatoFinal).GetProperty("UltimoSonido",Privado).GetValue(jefe.GetComponent<EfectosRenatoFinal>())==Resources.Load<RecursosRenatoFinal>("RenatoFinal").derrota,
@@ -359,7 +512,8 @@ public static class ProbarRenatoFinal
         var formula=Leer<object>(gestor,"puntuacion");object puntos=formula.GetType().GetMethod("Calcular",Privado).Invoke(formula,new[]{datos});
         int total=new[]{"Parry","Danio","Tiempo"}.Sum(n=>(int)puntos.GetType().GetField(n,Privado).GetValue(puntos));
         int registrado=(int)puntos.GetType().GetProperty("Total",Privado).GetValue(puntos);
-        Check(total==registrado&&total>=0&&total<=10000&&PlayerPrefs.GetInt("record_nivel_Level1_Renato")==total,
+        int recordEsperado = Mathf.Max(recordAntes, total);
+        Check(total==registrado&&total>=0&&total<=10000&&PlayerPrefs.GetInt("record_nivel_Level1_Renato")==recordEsperado,
             "Resultados suma las categorías y conserva el récord de esta victoria: "+total);
         string rango=(string)formula.GetType().GetMethod("Clasificar",Privado).Invoke(formula,new object[]{total});
         Check(GameObject.Find("Resultados del combate").GetComponentsInChildren<TMP_Text>().Any(t=>t.text==rango),
@@ -373,7 +527,7 @@ public static class ProbarRenatoFinal
         yield return null;yield return null;
         gestor=Object.FindFirstObjectByType<LevelManager>();object nuevos=Leer<object>(gestor,"estadisticas");
         Check((int)nuevos.GetType().GetProperty("ParrysPerfectos",Privado).GetValue(nuevos)==0&&
-            (int)nuevos.GetType().GetProperty("DanioRecibido",Privado).GetValue(nuevos)==0&&PlayerPrefs.GetInt("record_nivel_Level1_Renato")==total,
+            (int)nuevos.GetType().GetProperty("DanioRecibido",Privado).GetValue(nuevos)==0&&PlayerPrefs.GetInt("record_nivel_Level1_Renato")==recordEsperado,
             "Revancha desde victoria reinicia las estadísticas y conserva el récord");
         Check(!Object.FindFirstObjectByType<BossController>().enabled&&Object.FindFirstObjectByType<AtaqueMocoGiganteRenato>().Impactos==0,
             "La revancha completa reinicia oleadas, patrones y fase inicial");

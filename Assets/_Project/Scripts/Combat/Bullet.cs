@@ -23,6 +23,7 @@ public class Bullet : MonoBehaviour
     private bool notaMusical;
     private VisualProyectilNeon neon;
     private bool terminado;
+    internal VueloMocoEspecial Especial { get; set; }
     private Collider2D terreno;
     internal bool EsProyectilRenato => proyectilRenato != null;
     internal float SegundosRestantes => Mathf.Max(0f, expira - Time.time);
@@ -73,7 +74,13 @@ public class Bullet : MonoBehaviour
 
     private void FixedUpdate(){
         if(terminado||neon==null||proyectilRenato!=null)return;
-        if(ContactoSueloProyectil.Barrer(neon.Imagen,rb.linearVelocity*Time.fixedDeltaTime,out var hit)){neon.FijarContacto(hit.point);Terminar(true);}
+        Especial?.PrepararPaso();
+        if (ContactoSueloProyectil.Barrer(neon.Imagen, rb.linearVelocity * Time.fixedDeltaTime, out var hit))
+        {
+            if (Especial != null && Especial.Contacto(hit)) return;
+            neon.FijarContacto(hit.point);
+            Terminar(true);
+        }
     }
 
     private void Update()
@@ -90,6 +97,7 @@ public class Bullet : MonoBehaviour
     internal void Reflejar(Vector2 direccionJugador)
     {
         if (!EsReflejable || terminado) return;
+        if (Especial != null) { Especial.enabled = false; Especial = null; }
         neon?.Reflejar();
         if (proyectilRenato != null)
         {
