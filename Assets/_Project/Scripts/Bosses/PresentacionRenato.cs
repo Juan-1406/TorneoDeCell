@@ -356,13 +356,14 @@ public class PresentacionRenato : MonoBehaviour
         animador.Update(0f);
     }
 
-    internal IEnumerator EsperarSalida(string clip, float contacto, EfectosRenatoFinal presion)
+    internal IEnumerator EsperarSalida(string clip, float contacto, EfectosRenatoFinal presion, System.Action<float> mostrarCarga = null)
     {
         animador.Update(0f);
         var estadoDorado = animador.GetCurrentAnimatorStateInfo(0);
         float siguienteGota = 0f;
         while (estadoDorado.IsName(clip) && estadoDorado.normalizedTime * estadoDorado.length < contacto)
         {
+            mostrarCarga?.Invoke(Mathf.Clamp01(estadoDorado.normalizedTime * estadoDorado.length / contacto));
             if (presion != null && Time.time >= siguienteGota)
             {
                 presion.Gota(OrigenDisparo);

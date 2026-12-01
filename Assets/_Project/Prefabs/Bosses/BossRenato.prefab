@@ -1461,18 +1461,11 @@ MonoBehaviour:
   retratoAbatido: {fileID: 764901006, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
   vidaTransformado: 375
   proyectil: {fileID: 2645662892533427466, guid: 2a6aaff5eccd24c4b83476b6a2a1edd1, type: 3}
-  intervaloDisparo: 1.8
   rapidezProyectil: 7
   danioDevuelto: 75
   danioEnemigos: 12
-  radioExplosion: 2.2
   maximoRefuerzos: 2
   intervaloRefuerzos: 10
-  descansoEntrePatrones: 1
-  rapidezRafaga: 8
-  danioDevueltoRafaga: 25
-  aperturaTriple: 26
-  intervaloTriple: 0.28
   intervaloGigantes: 1.8
   duracionTraslado: 0.25
   avisoGigante: 0.5

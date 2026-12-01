@@ -57,7 +57,7 @@ public class AtaqueExterno : BossAttack
                 {
                     if (objetivo == null) yield break;
                     Presentacion.IniciarAtaque(this);
-                    yield return new WaitForSeconds(.12f);
+                    yield return Presentacion.EsperarSalida("DisparoExterno", .12f, null);
                     Presentacion.SincronizarPuntoDisparo();
                     Vector2 nariz = OrigenDisparo;
                     Vector2 rumbo = (blanco - nariz).normalized;

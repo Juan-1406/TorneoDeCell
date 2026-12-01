@@ -33,10 +33,24 @@ public sealed class VisualProyectilNeon : MonoBehaviour {
      else imagen.transform.localRotation = Quaternion.identity;
  }
  public void FijarContacto(Vector2 punto){if(imagen!=null)imagen.transform.position=punto;}
- public void Reflejar(){if(imagen!=null){imagen.color=new Color(.45f,1,1);trail.startColor=Color.cyan;}}
+ public void Reflejar()
+ {
+     if (imagen == null) return;
+     if (!animator.enabled)
+     {
+         animator.enabled = true;
+         imagen.transform.localRotation = Quaternion.identity;
+         imagen.transform.localScale = Vector3.one * (2f / Mathf.Abs(transform.lossyScale.x));
+         animator.Play("Vuelo", 0, 0f);
+         animator.Update(0f);
+     }
+     imagen.color = new Color(.45f, 1, 1);
+     trail.startColor = Color.cyan;
+ }
  public void Terminar(bool impacto) {
   if(final)return;final=true;if(imagen==null)return;
   var go=imagen.gameObject;go.transform.SetParent(null,true);go.transform.rotation=Quaternion.identity;trail.emitting=false;
+  if(!animator.enabled)go.transform.localScale=Vector3.one*2f;
   if(gotas!=null)gotas.Stop();
   animator.enabled=true;animator.Play(impacto?"Impacto":"Disipacion",0,0);animator.Update(0);Destroy(go,.42f);
  }

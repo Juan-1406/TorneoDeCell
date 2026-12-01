@@ -79,9 +79,13 @@ public static class PrepararEstornudosRenato
         Fila("Curva",148,282,false,26,121,296,546,850,1158,1457);
         Fila("Nube",294,451,false,67,168,313,519,748,1050,1331,1608,1857,2116);
         Fila("Charco",609,716,true,475,584,687,811,973,1145);
+        rects.Add(("Burbuja0",new RectInt(98,509,41,42),false));
+        rects.Add(("Burbuja1",new RectInt(219,463,69,70),false));
+        rects.Add(("Burbuja2",new RectInt(426,462,68,69),false));
         var baba = Importar(Mocos,205f,rects);
         Sprite[] Serie(string n,int inicio,int numero) => Enumerable.Range(inicio,numero).Select(i=>baba.First(s=>s.name==n+i)).ToArray();
         recurso.gota=Serie("Gota",3,4);
+        recurso.burbuja=Serie("Burbuja",0,3);
         recurso.curva=Serie("Curva",2,4);
         recurso.nube=Serie("Nube",3,4);
         recurso.charco=Serie("Nube",6,3);

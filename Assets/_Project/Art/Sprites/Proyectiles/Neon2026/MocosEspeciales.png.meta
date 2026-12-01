@@ -777,6 +777,72 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Burbuja0
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 177
+        width: 36
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62c46e7e8617b9a4c8f7bd03b2005a86
+      internalID: -1757325455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Burbuja1
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 192
+        width: 68
+        height: 66
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: addaa85d172b8004981fe3c8bef25788
+      internalID: -2049980579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Burbuja2
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 193
+        width: 68
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31c24ba7588712447983c23ee0d5c5ed
+      internalID: -827842633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -791,6 +857,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Burbuja0: -1757325455
+      Burbuja1: -2049980579
+      Burbuja2: -827842633
       Charco0: -1910970547
       Charco1: -305903691
       Charco2: 822762813

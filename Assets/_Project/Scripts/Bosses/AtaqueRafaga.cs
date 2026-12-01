@@ -18,7 +18,7 @@ public class AtaqueRafaga : BossAttack
             if (Presentacion != null)
             {
                 Presentacion.IniciarAtaque(this);
-                yield return new WaitForSeconds(.09f);
+                yield return Presentacion.EsperarSalida("DisparoRafaga", .09f, null);
                 Presentacion.SincronizarPuntoDisparo();
             }
             Disparar(Quaternion.Euler(0f, 0f, (i - (cantidad-1)*.5f)*paso) * (destino - OrigenDisparo));

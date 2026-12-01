@@ -6,6 +6,9 @@ public sealed class VueloMocoEspecial : MonoBehaviour
     private Rigidbody2D cuerpo;
     private VisualProyectilNeon visual;
     private Sprite[] cuadros;
+    private CircleCollider2D nucleo;
+    private Vector2 offsetOriginal;
+    private float radioOriginal;
     private float tiempo, gravedad, piso, sentido;
     private int rebotes;
     private bool arrastrando;
@@ -18,6 +21,9 @@ public sealed class VueloMocoEspecial : MonoBehaviour
         tipo = patron;
         cuerpo = GetComponent<Rigidbody2D>();
         visual = GetComponent<VisualProyectilNeon>();
+        nucleo = GetComponent<CircleCollider2D>();
+        offsetOriginal = nucleo.offset;
+        radioOriginal = nucleo.radius;
         cuerpo.linearVelocity = salida;
         sentido = Mathf.Sign(salida.x);
         gravedad = caida;
@@ -50,6 +56,12 @@ public sealed class VueloMocoEspecial : MonoBehaviour
         transform.right = cuerpo.linearVelocity.normalized;
         Sprite cuadro = cuadros[Mathf.FloorToInt(tiempo * 12f) % cuadros.Length];
         visual.DibujarBaba(cuadro, arrastrando ? .9f : tipo == AtaqueNasalRenato.Tipo.Boomerang ? 1f : .82f, arrastrando);
+        var imagen = visual.Imagen.transform;
+        Bounds b = cuadro.bounds;
+        Vector2 centro = b.center;
+        if (!arrastrando && tipo != AtaqueNasalRenato.Tipo.Boomerang) centro.x = b.max.x - b.extents.y;
+        nucleo.offset = transform.InverseTransformPoint(imagen.TransformPoint(centro));
+        nucleo.radius = Mathf.Min(b.extents.x, b.extents.y) * Mathf.Abs(imagen.localScale.x);
     }
 
     internal bool Contacto(RaycastHit2D hit)
@@ -74,5 +86,9 @@ public sealed class VueloMocoEspecial : MonoBehaviour
         return true;
     }
 
-    private void OnDisable() { if (marca != null) Destroy(marca.gameObject); }
+    private void OnDisable()
+    {
+        if (marca != null) Destroy(marca.gameObject);
+        if (nucleo != null) { nucleo.offset = offsetOriginal; nucleo.radius = radioOriginal; }
+    }
 }

@@ -22,19 +22,12 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     [Header("Fase 2")]
     [SerializeField, Min(1)] private int vidaTransformado = 375;
     [SerializeField] private Bullet proyectil;
-    [SerializeField, Min(0.85f)] private float intervaloDisparo = 2.6f;
     [SerializeField, Min(1f)] private float rapidezProyectil = 7f;
     [SerializeField, Min(1)] private int danioDevuelto = 75;
     [SerializeField, Min(1)] private int danioEnemigos = 12;
-    [SerializeField, Min(0.25f)] private float radioExplosion = 2.2f;
     [SerializeField, Min(0)] private int maximoRefuerzos = 2;
     [SerializeField, Min(0.2f)] private float intervaloRefuerzos = 5f;
     [Header("Patrones de la segunda barra")]
-    [SerializeField, Min(.5f)] private float descansoEntrePatrones = 1f;
-    [SerializeField, Min(1f)] private float rapidezRafaga = 8f;
-    [SerializeField, Min(1)] private int danioDevueltoRafaga = 25;
-    [SerializeField, Range(12f, 40f)] private float aperturaTriple = 26f;
-    [SerializeField, Min(.22f)] private float intervaloTriple = .28f;
     [SerializeField, Range(1.5f,3f)] private float intervaloGigantes=1.8f;
     [SerializeField, Range(.15f,.6f)] private float duracionTraslado=.25f;
     [SerializeField, Range(.35f,1f)] private float avisoGigante=.5f;
@@ -84,8 +77,9 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     internal int RebotesGigante => rebotesGigante;
     private PatronGigante ultimoPatron;
     private LineRenderer marcaPendiente;
-    private SpriteRenderer invitado;
-    private float sueloY;
+    private SpriteRenderer invitado, cargaGigante;
+    private Animator aleteo;
+    internal Bounds Cancha { get; private set; }
     private bool morado;
     private AtaqueMocoGiganteRenato gigante;
     private EfectosRenatoFinal efectos;
@@ -129,7 +123,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         director = directorOleadas;
         jugador = objetivo;
         CuerpoMateo = objetivo.GetComponent<Collider2D>();
-        sueloY = GameObject.Find("Ground").GetComponent<Collider2D>().bounds.max.y;
+        Cancha = GameObject.Find("Ground").GetComponent<Collider2D>().bounds;
         fuente = fuenteUI;
         Vida = GetComponent<Health>();
         controlador = GetComponent<BossController>();
@@ -253,8 +247,8 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             float aviso = Mathf.Max(.32f, patron.preparacion * avisoGigante / .5f * Random.Range(1f - variacionRitmo, 1f + variacionRitmo));
             if (tipo == Trayectoria.Globo)
             {
-                blanco.y = sueloY + .48f;
-                marcaPendiente = EfectoBaba.Advertir(new Vector2(blanco.x, sueloY + .035f), .85f, efectos.MaterialParticulas);
+                blanco.y = Cancha.max.y + .48f;
+                marcaPendiente = EfectoBaba.Advertir(new Vector2(blanco.x, Cancha.max.y + .035f), .85f, efectos.MaterialParticulas);
                 presentacion.PrepararMocoGigante(blanco.x);
                 yield return new WaitForSeconds(.18f);
             }
@@ -268,9 +262,13 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             if (!gesto) contacto = PresentacionRenato.InstanteDisparoDorado;
             presentacion.Animador.speed = contacto / aviso;
             efectos?.Preparar();
-            yield return presentacion.EsperarSalida(gesto ? clip : "RenatoDoradoDisparo", contacto, gesto ? efectos : null);
+            var arte = RecursosRenatoFinal.Cargar();
+            yield return presentacion.EsperarSalida(gesto ? clip : "RenatoDoradoDisparo", contacto, gesto ? efectos : null,
+                gesto ? null : (System.Action<float>)(t => MostrarCarga(tipo, arte, blanco, t)));
+            if (cargaGigante != null) cargaGigante.enabled = false;
             presentacion.SincronizarPuntoDisparo();
             Vector2 nariz = presentacion.OrigenDisparo;
+            if (tipo == Trayectoria.Guiado) blanco = CuerpoMateo.bounds.center;
             Vector2 delta = blanco - nariz;
             float vuelo = Mathf.Max(vueloMinimo, delta.magnitude / (rapidezProyectil * patron.velocidad));
             if (tipo == Trayectoria.Guiado) vuelo = Mathf.Max(vuelo, seguimiento + .55f);
@@ -299,6 +297,32 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         }
     }
 
+    private void MostrarCarga(Trayectoria tipo, RecursosRenatoFinal arte, Vector2 blanco, float t)
+    {
+        if (cargaGigante == null)
+        {
+            cargaGigante = new GameObject("Anticipo del moco gigante").AddComponent<SpriteRenderer>();
+            cargaGigante.transform.SetParent(transform, false);
+            cargaGigante.sortingOrder = 25;
+        }
+        var cuadros = tipo == Trayectoria.Nube ? arte.nube : tipo == Trayectoria.Pendulo ? arte.curva :
+            tipo == Trayectoria.Saltarin ? arte.burbuja : arte.gota;
+        cargaGigante.enabled = true;
+        cargaGigante.sprite = cuadros[Mathf.Min((int)(t * cuadros.Length), cuadros.Length - 1)];
+        presentacion.SincronizarPuntoDisparo();
+        Vector2 nariz = presentacion.OrigenDisparo;
+        Vector2 rumbo = (blanco - nariz).normalized;
+        float pulso = Mathf.Sin(t * Mathf.PI * 2f);
+        if (tipo == Trayectoria.Globo) rumbo.y = Mathf.Abs(rumbo.y);
+        if (tipo == Trayectoria.Guiado) rumbo = ((Vector2)CuerpoMateo.bounds.center - nariz).normalized;
+        Vector2 altura = tipo == Trayectoria.Pendulo ? Vector2.up * (.2f * pulso) :
+            tipo == Trayectoria.Saltarin ? Vector2.up * (.30f * Mathf.Abs(pulso)) : Vector2.zero;
+        cargaGigante.transform.position = nariz + rumbo * .18f + altura;
+        cargaGigante.transform.right = rumbo;
+        float ancho = Mathf.Lerp(.16f, tipo == Trayectoria.Nube ? 1.05f : .66f, t);
+        cargaGigante.transform.localScale = Vector3.one * (ancho / cargaGigante.sprite.bounds.size.x);
+    }
+
     private IEnumerator AproximarCell(float blancoX)
     {
         morado = Random.value < .5f;
@@ -311,14 +335,24 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             invitado = new GameObject("Cell Junior del estornudo").AddComponent<SpriteRenderer>();
             invitado.transform.SetParent(transform, false);
             invitado.sortingOrder = 25;
+            aleteo = invitado.gameObject.AddComponent<Animator>();
         }
+        var vuelo = RecursosAnimacionesCombate.Cargar();
+        aleteo.enabled = true;
+        aleteo.runtimeAnimatorController = morado ? vuelo.cellMorado : vuelo.cellRojo;
+        aleteo.Play("Desplazar", 0, 0f);
+        aleteo.Update(0f);
         invitado.enabled = true;
         float lado = blancoX < transform.position.x ? -1f : 1f;
         Vector2 inicio = presentacion.OrigenDisparo + Vector2.right * lado * 6.5f;
         for (float t = 0f; t < .72f; t += Time.deltaTime)
         {
             float u = Mathf.Clamp01(t / .72f);
-            invitado.sprite = celdas[u < .58f ? 0 : 1];
+            if (u >= .40f)
+            {
+                aleteo.enabled = false;
+                invitado.sprite = celdas[u < .57f ? 0 : 1];
+            }
             invitado.flipX = lado > 0f;
             invitado.transform.position = Vector2.Lerp(inicio, presentacion.OrigenDisparo,
                 Mathf.SmoothStep(0f, 1f, u)) + Vector2.up * (.09f * Mathf.Sin(u * 7f * Mathf.PI));
@@ -355,7 +389,8 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     {
         ReservandoLanzamiento = false;
         if (marcaPendiente != null) Destroy(marcaPendiente.gameObject);
-        if (invitado != null) invitado.enabled = false;
+        if (invitado != null) { invitado.enabled = false; aleteo.enabled = false; }
+        if (cargaGigante != null) cargaGigante.enabled = false;
         gigante?.Cancelar(); trasladoRafaga?.Cancelar();
         controlador?.DetenerCombate();
         GetComponent<SeguirCamaraX>()?.CancelarTrasladoRapido();

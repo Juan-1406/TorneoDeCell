@@ -39,12 +39,14 @@ public sealed class AtaqueNasalRenato : BossAttack
             carga.sortingOrder = 24;
         }
         carga.enabled = true;
-        var dibujos = tipo == Tipo.Boomerang ? arte.curva : tipo == Tipo.Rastrero ? arte.charco : arte.gota;
+        var dibujos = tipo == Tipo.Burbuja ? arte.burbuja : tipo == Tipo.Boomerang ? arte.curva : tipo == Tipo.Rastrero ? arte.charco : arte.gota;
         for (float t = 0f; t < aviso; t += Time.deltaTime)
         {
             float u = Mathf.Clamp01(t / aviso);
             carga.sprite = dibujos[Mathf.Min((int)(u * dibujos.Length), dibujos.Length-1)];
+            Presentacion.SincronizarPuntoDisparo();
             carga.transform.position = OrigenDisparo;
+            carga.flipX = blanco.x < OrigenDisparo.x;
             float ancho = Mathf.Lerp(.16f, tipo == Tipo.Burbuja ? 1.25f : .48f, u);
             carga.transform.localScale = Vector3.one * (ancho / carga.sprite.bounds.size.x);
             yield return null;
@@ -56,7 +58,7 @@ public sealed class AtaqueNasalRenato : BossAttack
             if (tipo != Tipo.Burbuja || i == 0)
             {
                 Presentacion.IniciarAtaque(this);
-                yield return new WaitForSeconds(.09f);
+                yield return Presentacion.EsperarSalida("DisparoExterno", .09f, null);
                 Presentacion.SincronizarPuntoDisparo();
             }
             Vector2 nariz = OrigenDisparo;
@@ -81,6 +83,7 @@ public sealed class AtaqueNasalRenato : BossAttack
             }
             var bala = DispararDesde(nariz, salida);
             if (bala == null) yield break;
+            if (tipo == Tipo.Burbuja && i == 0) efectos.Estornudar(nariz, salida);
             bala.gameObject.AddComponent<VueloMocoEspecial>().Configurar(tipo, salida, caida, rebotes, suelo.max.y,
                 tipo == Tipo.Lluvia ? marcas[i] : null);
             if (tipo == Tipo.Lluvia) marcas[i] = null; // El proyectil retira su aviso en impacto o parry.

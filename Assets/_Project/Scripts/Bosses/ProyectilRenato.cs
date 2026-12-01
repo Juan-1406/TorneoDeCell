@@ -49,7 +49,11 @@ public sealed class ProyectilRenato : MonoBehaviour
         avanceMedio = velocidad;
         rebotes = origen.RebotesGigante;
         marca = aviso;
-        if (tipo == SegundaFaseRenato.Trayectoria.Nube) dibujos = recursos.nube;
+        if (tipo == SegundaFaseRenato.Trayectoria.Nube)
+        {
+            dibujos = recursos.nube;
+            transform.localScale *= 1.25f;
+        }
         if (tipo == SegundaFaseRenato.Trayectoria.Superestornudo || tipo == SegundaFaseRenato.Trayectoria.Saltarin)
             dibujos = recursos.gota;
         if (tipo == SegundaFaseRenato.Trayectoria.Emergencia)
@@ -97,11 +101,13 @@ public sealed class ProyectilRenato : MonoBehaviour
         ActualizarDibujo();
     }
 
-    internal void AplicarCaida(float aceleracion) => gravedad = Mathf.Max(0f, aceleracion);
-
     private void ActualizarDibujo()
     {
-        transform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.left, velocidad));
+        // La nube flota con la base hacia abajo. Los demás mocos apuntan con la cabeza tangente al vuelo.
+        float angulo = patron == SegundaFaseRenato.Trayectoria.Nube ?
+            Mathf.Clamp(velocidad.y / Mathf.Max(.1f, velocidad.magnitude), -1f, 1f) * Mathf.Sign(velocidad.x) * 12f :
+            Vector2.SignedAngle(Vector2.left, velocidad);
+        transform.rotation = Quaternion.Euler(0, 0, angulo);
         var cuadros = dibujos ?? (giganteNuevo && neon != null ? neon.gigantes : recursos?.moco);
         if (cuadros == null || cuadros.Length == 0) return;
         int indice = Mathf.FloorToInt((Time.time - nacimiento) * 14f) % cuadros.Length;
@@ -252,8 +258,6 @@ public sealed class ProyectilRenato : MonoBehaviour
                 EfectoBaba.Huellas(suelo.point, 1.15f);
                 return;
             }
-            if (!devuelto && cell != null)
-                EfectoBaba.Secuencia(suelo.point, 1.45f, new[] {cell[8],cell[9],cell[10],cell[11]}, 1.15f);
             Explotar(suelo.point, null);
             return;
         }
@@ -330,6 +334,7 @@ public sealed class ProyectilRenato : MonoBehaviour
     private void Explotar(Vector2 punto, Health directo)
     {
         resuelto = true;
+        if (cell != null) EfectoBaba.SoltarCell(punto, velocidad, origen.Cancha, cell);
         Residuo(punto,true);
         transform.position = punto;
         efectos?.Impactar(punto, false, devuelto ? .035f : .015f);

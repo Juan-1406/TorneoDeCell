@@ -59,6 +59,10 @@ MonoBehaviour:
   - {fileID: -679945756, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
   - {fileID: -610411090, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
   - {fileID: -1913752651, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  burbuja:
+  - {fileID: -1757325455, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: -2049980579, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
+  - {fileID: -827842633, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
   salpicar:
   - {fileID: -1910970547, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
   - {fileID: -305903691, guid: 6f926b2b038d7454d98a49611ff27331, type: 3}
