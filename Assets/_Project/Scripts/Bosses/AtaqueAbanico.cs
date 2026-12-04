@@ -11,6 +11,13 @@ public class AtaqueAbanico : BossAttack
     {
         if (objetivo == null) yield break;
 
+        if (Presentacion != null)
+        {
+            Presentacion.IniciarAtaque(this);
+            yield return Presentacion.EsperarSalida("DisparoAbanico", .055f, null);
+            Presentacion.SincronizarPuntoDisparo();
+        }
+        if (objetivo == null) yield break;
         Vector2 direccionBase = (Vector2)objetivo.position - OrigenDisparo;
 
         for (int i = 0; i < cantidad; i++)

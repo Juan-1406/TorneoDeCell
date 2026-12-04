@@ -31,6 +31,8 @@ public class BossController : MonoBehaviour
     [SerializeField, Min(0f)] private float recargaEscudo = 5f;
 
     [SerializeField, Range(0f, .25f)] private float variacionPausa = .12f;
+    [SerializeField, Range(0f, 1f)] private float influenciaPosicion = .8f;
+    private float ultimaPosicionObjetivo = float.NaN;
     private Transform objetivo;
     private SeguirCamaraX movimiento;
     private int faseActual = -1;
@@ -51,6 +53,8 @@ public class BossController : MonoBehaviour
     private readonly EscudoPorDisparos escudo = new EscudoPorDisparos();
     public int FaseActual => faseActual;
     public bool EscudoActivo => escudo.Activo;
+    internal static Bounds ZonaManoEnSuelo(Vector2 centro, float radio) =>
+        new Bounds(centro + Vector2.up * .38f, new Vector3(radio * 2f, .85f, 2f));
 
     private void Awake()
     {
@@ -191,8 +195,12 @@ public class BossController : MonoBehaviour
             // La fase nueva se utiliza en la siguiente seleccion, sin solapar ataques.
             if (presentacion != null)
             {
-                presentacion.Recuperar();
-                yield return new WaitForSeconds(0.4f);
+                // Los patrones nasales ya esperan su propia recuperación configurable.
+                if (!(ataque is AtaqueNasalRenato))
+                {
+                    presentacion.Recuperar();
+                    yield return new WaitForSeconds(0.4f);
+                }
                 presentacion.Reposo();
             }
             float pausa = Mathf.Max(0f, fase.pausaEntreAtaques - (presentacion != null ? 0.4f : 0f));
@@ -248,7 +256,7 @@ public class BossController : MonoBehaviour
         GetComponent<EfectosRenatoFinal>()?.Impactar(centro, true, .065f);
         Vector2 distancia = (Vector2)objetivo.position - centro;
         var colision = objetivo.GetComponent<Collider2D>();
-        Bounds sueloGolpe = new Bounds(centro + Vector2.up * .38f, new Vector3(radioManotazo * 2f, .85f, 2f));
+        Bounds sueloGolpe = ZonaManoEnSuelo(centro, radioManotazo);
         if (colision == null || !(sueloGolpe.Intersects(colision.bounds) || golpeSuperior && zonaSuperiorAnunciada.Intersects(colision.bounds))) return;
         if (!objetivo.TryGetComponent(out Health vidaJugador) || !vidaJugador.RecibirDanio(danioManotazo)) return;
 
@@ -294,11 +302,20 @@ public class BossController : MonoBehaviour
 
         float total = 0f;
         BossAttack elegido = null;
+        bool leerCancha = objetivo != null && presentacion != null && movimiento != null;
+        float x = leerCancha ? objetivo.position.x : 0f;
+        bool permanece = leerCancha && Mathf.Abs(x - ultimaPosicionObjetivo) < 1.5f;
+        bool elevado = leerCancha && objetivo.TryGetComponent(out Collider2D cuerpo) &&
+            cuerpo.bounds.min.y > movimiento.SueloY + .4f;
         foreach (var candidato in candidatos)
         {
-            total += candidato.Peso;
-            if (Random.value * total <= candidato.Peso) elegido = candidato;
+            float peso = candidato.Peso;
+            if (leerCancha && candidato is AtaqueNasalRenato nasal)
+                peso *= Mathf.Lerp(1f, nasal.Afinidad(elevado, permanece, Mathf.Abs(x - transform.position.x)), influenciaPosicion);
+            total += peso;
+            if (Random.value * total <= peso) elegido = candidato;
         }
+        if (leerCancha && (elegido != null || puedeRepetir)) ultimaPosicionObjetivo = x;
         if (elegido != null) return elegido;
         return puedeRepetir ? ultimoAtaque : null;
     }

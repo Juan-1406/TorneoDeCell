@@ -25,6 +25,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private float radioSuelo = 0.2f;
     [SerializeField] private LayerMask capaSuelo;
+    [SerializeField, Range(0f, .15f)] private float margenSaltoEnBorde = .08f;
+    private float ultimoApoyo = float.NegativeInfinity;
 
     [Header("Apuntado con mouse")]
     [Tooltip("Distancia mínima del mouse al personaje para cambiar la dirección de apuntado.")]
@@ -166,7 +168,12 @@ public class PlayerMovement : MonoBehaviour
     private void Saltar()
     {
         float fuerza;
-        if (enSuelo) fuerza = fuerzaSalto;
+        if (enSuelo || Time.time - ultimoApoyo <= margenSaltoEnBorde)
+        {
+            fuerza = fuerzaSalto;
+            enSuelo = false;
+            ultimoApoyo = float.NegativeInfinity;
+        }
         else if (saltosAereosRestantes > 0)
         {
             saltosAereosRestantes--;
@@ -188,7 +195,12 @@ public class PlayerMovement : MonoBehaviour
             enSuelo = rb.linearVelocity.y <= 0.05f && groundCheck.position.y >= suelo.bounds.max.y - 0.05f;
 
         // Al tocar el suelo (sin estar subiendo) se recupera el doble salto.
-        if (enSuelo && rb.linearVelocity.y <= 0.05f) saltosAereosRestantes = saltosAereos;
+        enSuelo = enSuelo && rb.linearVelocity.y <= .05f;
+        if (enSuelo)
+        {
+            ultimoApoyo = Time.time;
+            saltosAereosRestantes = saltosAereos;
+        }
 
         if (haciendoDash)
         {
@@ -283,6 +295,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDisable()
     {
+        ultimoApoyo = float.NegativeInfinity;
+        enSuelo = false;
         StopAllCoroutines();
         TerminarDash();
         dashDisponible = true;

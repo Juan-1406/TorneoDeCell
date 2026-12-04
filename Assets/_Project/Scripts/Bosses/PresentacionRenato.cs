@@ -29,6 +29,7 @@ public class PresentacionRenato : MonoBehaviour
     [SerializeField, Min(0.5f)] private float escalaBase = 2f;
     [SerializeField] private bool medioCuerpo;
     [SerializeField] private float bordePrimerPlanoY = -2.376f;
+    [SerializeField, Range(.2f, 1f)] private float intensidadAura = .58f;
     [Header("Temporización del manotazo")]
     [SerializeField, Range(.45f, 1.25f)] private float avisoManotazo = .7f;
     [SerializeField, Range(.3f, 1f)] private float recuperacionManotazo = .48f;
@@ -224,12 +225,13 @@ public class PresentacionRenato : MonoBehaviour
 
     private void AjustarAreaManotazo(Vector3 posicion, float radio)
     {
-        areaManotazo.transform.position = posicion;
+        var zona = BossController.ZonaManoEnSuelo(posicion, radio);
+        areaManotazo.transform.position = new Vector3(zona.center.x, zona.center.y, posicion.z);
         // El borde queda a 30 píxeles del centro de la textura de 64.
-        float escala = radio * 64f / 30f;
         Vector3 escalaJefe = transform.lossyScale;
         areaManotazo.transform.localScale = new Vector3(
-            escala / Mathf.Abs(escalaJefe.x), escala / Mathf.Abs(escalaJefe.y), 1f);
+            zona.extents.x * 64f / (30f * Mathf.Abs(escalaJefe.x)),
+            zona.extents.y * 64f / (30f * Mathf.Abs(escalaJefe.y)), 1f);
     }
 
     public void OcultarAreaManotazo()
@@ -311,12 +313,12 @@ public class PresentacionRenato : MonoBehaviour
         if (auraDorada != null && auraDorada.enabled)
         {
             Bounds contorno = cuerpo.bounds;
-            float pulso = 1f + 0.05f * Mathf.Sin(Time.time * 19f);
+            float pulso = 1f + .025f * Mathf.Sin(Time.time * 6f);
             auraDorada.transform.position = contorno.center + Vector3.up * 0.16f;
             auraDorada.transform.localScale = new Vector3((contorno.size.x * 1.2f + 0.65f) * pulso / 0.75f,
                 (contorno.size.y * 1.15f + 0.7f) * pulso, 1f);
             auraDorada.color = new Color(1f, 1f, 1f,
-                Mathf.Lerp(0.2f, 0.88f, Mathf.Clamp01((Time.time - inicioAura) / 1.4f)));
+                Mathf.Lerp(0.2f, intensidadAura, Mathf.Clamp01((Time.time - inicioAura) / 1.4f)));
         }
     }
 

@@ -161,6 +161,21 @@ public static class ProbarRenatoFinal
                 yield return Foto("Emergencia-aterrizaje");
                 yield return Esperar(()=>actor!=null && actor.sprite.name.EndsWith("11"),"El Cell se reincorpora");
                 yield return Esperar(()=>actor==null,"La secuencia del Cell se retira completamente");
+                // Cubre la retirada por límite de arena, que no pasa por Explotar.
+                var cancha=GameObject.Find("Ground").GetComponent<Collider2D>().bounds;
+                var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Proyectiles/Renato Puente/BalaEnemigaAbanico.prefab");
+                var fuera=Object.Instantiate(prefab,new Vector2(cancha.max.x+3f,piso+3f),Quaternion.identity).GetComponent<Bullet>();
+                Invocar(fuera,"DispararEnergia",fase,Vector2.left,7f,75,12,0f);
+                var invitado=fuera.GetComponent<ProyectilRenato>();
+                Invocar(invitado,"ConfigurarGigante");
+                var tipoVuelo=invitado.GetType().GetMethod("ConfigurarVuelo",Privado).GetParameters()[0].ParameterType;
+                Invocar(invitado,"ConfigurarVuelo",Enum.Parse(tipoVuelo,"Emergencia"),0f,null,true);
+                yield return Esperar(()=>fuera==null,"El límite de arena retira el moco de emergencia");
+                actor=GameObject.Find("Caída del Cell Junior").GetComponent<SpriteRenderer>();
+                yield return Esperar(()=>actor!=null && actor.sprite.name.EndsWith("10"),"El Cell también aterriza tras retirar un moco fuera de la cancha");
+                Check(actor.bounds.min.x>=cancha.min.x && actor.bounds.max.x<=cancha.max.x && Mathf.Abs(actor.bounds.min.y-piso)<.03f,
+                    "La caída del Cell fuera de la arena termina dentro de los límites jugables");
+                yield return Esperar(()=>actor==null,"El invitado retirado tampoco deja efectos acumulados");
             }
             if(moco!=null)Object.Destroy(moco.gameObject);
             Invocar(fase,"CancelarAtaques");
@@ -214,6 +229,20 @@ public static class ProbarRenatoFinal
         Crear(1.7f,115f,Vector2.left);
         yield return Esperar(()=>jugador.VidaActual==2,"El mismo cruce sin escudo sí causa daño");
         Check(!jefe.RecibirDisparoRenato(100)&&vida.VidaActual==salud-75,"La segunda barra rechaza el disparo normal");
+        Mouse(); yield return new WaitForSeconds(.7f);
+        var nube = Crear(3f, .05f, Vector2.left);
+        var masa = nube.GetComponent<ProyectilRenato>();
+        var tipo = masa.GetType().GetMethod("ConfigurarVuelo", Privado).GetParameters()[0].ParameterType;
+        Invocar(masa, "ConfigurarVuelo", Enum.Parse(tipo, "Nube"), 0f, null, false);
+        float extension = Leer<float>(masa, "extensionNube");
+        float alcance = Leer<float>(masa, "radioDanio") + Leer<float>(fase, "margenParry");
+        Check(extension > .05f, "La nube tiene lóbulos fuera del núcleo de daño");
+        nube.transform.position = new Vector2(cuerpo.bounds.max.x + alcance + extension * .5f, cuerpo.bounds.center.y);
+        Mouse(false,true);
+        yield return Esperar(()=>!nube.EsReflejable,"El clic devuelve el costado visible de la nube fuera del alcance del núcleo");
+        Check(jugador.VidaActual==2,"El contacto lateral de la nube respeta la prioridad de la defensa");
+        Object.Destroy(nube.gameObject);
+        Mouse();
         Check(vista.Animador.runtimeAnimatorController.animationClips.All(clip=> clip!=null &&
             AnimationUtility.GetObjectReferenceCurveBindings(clip).All(b=>AnimationUtility.GetObjectReferenceCurve(clip,b).All(k=>k.value!=null))),
             "Todos los dibujos de los clips del jefe resuelven en Unity");
@@ -267,6 +296,8 @@ public static class ProbarRenatoFinal
         SesionJuego.Reiniciar();PermitirReintento("Level1_Renato");
         if(irAlJefe)SesionJuego.GuardarProgresoOleadas("Level1_Renato",3);
         SceneManager.LoadScene("Level1_Renato");yield return null;yield return null;
+        // El confinador debe simular con la misma proporción que la captura.
+        Camera.main.aspect = 16f / 9f;
         jugador=GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
         jefe=Object.FindFirstObjectByType<BossController>();vida=jefe.GetComponent<Health>();
         fase=jefe.GetComponent<SegundaFaseRenato>();gigante=jefe.GetComponent<AtaqueMocoGiganteRenato>();vista=jefe.GetComponent<PresentacionRenato>();
@@ -317,7 +348,8 @@ public static class ProbarRenatoFinal
         }
         vista.Animador.Play("Reposo");yield return null;Sprite reposo=vista.Cuerpo.sprite;
         yield return new WaitForSeconds(.2f);
-        Check(vista.Cuerpo.sprite!=reposo&&vista.Cuerpo.sprite.texture.name=="Renato_Final2026","El reposo cambia de dibujo durante el gameplay");
+        Check(vista.Cuerpo.sprite!=reposo && vista.Cuerpo.sprite.texture.name=="Renato_Busto" &&
+            vista.Cuerpo.sprite.rect.width >= 350f,"El reposo cambia de gesto con el busto original detallado durante el gameplay");
         yield return Foto("01-Reposo");
         bool oscuro=false;sonda.Observar=()=>oscuro|=vista.Cuerpo.color.r<.8f;
         vida.Invulnerable=false;vida.RecibirDanio(1);yield return null;yield return null;
@@ -351,6 +383,12 @@ public static class ProbarRenatoFinal
         Check(jugador.VidaActual==salud&&jefe.GetComponentsInChildren<LineRenderer>().Any(l=>l.name=="Aviso del manotazo superior"&&l.enabled),
             "El manotazo superior anuncia la zona y todavía no daña durante la preparación");
         yield return Foto("03-Brazo-levantado");
+        var fondo = GameObject.Find("FondoMapaRenato").GetComponent<SpriteRenderer>().bounds;
+        var camara = Camera.main;
+        float semiancho = camara.orthographicSize * camara.aspect;
+        Check(camara.transform.position.x - semiancho >= fondo.min.x &&
+              camara.transform.position.x + semiancho <= fondo.max.x,
+            "Durante el manotazo ambos bordes de cámara quedan dentro del fondo de la cancha");
         yield return Esperar(()=>terminoMano,"El brazo termina el golpe y vuelve a su postura");
         Check(jugador.VidaActual==salud-1&&jefe.ManotazosSuperiores==1,$"El manotazo aplica una sola hitbox al contacto de la palma: vida={jugador.VidaActual}, inicial={salud}, golpes={jefe.ManotazosSuperiores}");
         rb.position=new Vector2(cuerpo.center.x,cuerpo.min.y+cuerpo.size.y*.6f);rb.linearVelocity=Vector2.zero;Physics2D.SyncTransforms();
@@ -603,6 +641,24 @@ public static class ProbarRenatoFinal
         Directory.CreateDirectory("Logs/RenatoFinal");yield return Cargar();
         var rb=jugador.GetComponent<Rigidbody2D>();var mover=jugador.GetComponent<PlayerMovement>();
         mover.enabled=true;jugador.GetComponent<PlayerShooting>().enabled=true;
+        // Quitar sólo el apoyo de prueba reproduce el primer paso físico al salir del borde.
+        var apoyo = new GameObject("Apoyo temporal de prueba");
+        apoyo.layer = LayerMask.NameToLayer("Ground");
+        var plataforma = apoyo.AddComponent<BoxCollider2D>();
+        plataforma.size = new Vector2(2f,.2f);
+        apoyo.transform.position = new Vector2(0, GameObject.Find("Ground").GetComponent<Collider2D>().bounds.max.y + 3f);
+        rb.position = new Vector2(0, apoyo.transform.position.y + 1.11f);
+        rb.gravityScale = 3f;
+        Physics2D.SyncTransforms();
+        yield return new WaitForSeconds(.18f);
+        Check(Leer<bool>(mover,"enSuelo"),"Mateo se apoya en la plataforma de prueba");
+        plataforma.enabled = false;
+        yield return new WaitForFixedUpdate();
+        Teclas(Key.W);yield return null;yield return null;Teclas();
+        Check(rb.linearVelocity.y > 0 && Leer<int>(mover,"saltosAereosRestantes")==1,
+            "Saltar justo al perder el apoyo conserva la carga de doble salto");
+        Object.Destroy(apoyo);
+        rb.linearVelocity = Vector2.zero;
         rb.position=new Vector2(0,GameObject.Find("Ground").GetComponent<Collider2D>().bounds.max.y+1.01f);rb.gravityScale=3;
         Mouse();yield return new WaitForSeconds(.2f);
         Teclas(Key.W);yield return null;yield return null;Teclas();yield return new WaitForSeconds(.08f);

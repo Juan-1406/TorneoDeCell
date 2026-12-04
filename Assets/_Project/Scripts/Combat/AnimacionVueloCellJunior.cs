@@ -10,8 +10,9 @@ public sealed class AnimacionVueloCellJunior : MonoBehaviour
     private SpriteRenderer imagen;
     private Animator animador;
     private RuntimeAnimatorController anterior;
-    private Vector3 posicionInicial, posicionOriginal, ultimaPosicion;
-    private float fase;
+    private Vector3 posicionInicial, posicionOriginal;
+    private float desplazamientoCuerpo;
+    private RuntimeAnimatorController controladorVuelo;
     private bool retirado;
     private float transicionHasta;
     public bool UsaFotogramas => animador != null && !retirado;
@@ -30,11 +31,10 @@ public sealed class AnimacionVueloCellJunior : MonoBehaviour
         posicionOriginal = imagen.transform.localPosition;
         float centroAnterior = imagen.sprite != null ? imagen.sprite.bounds.center.y : .8f;
         posicionInicial = imagen.transform.localPosition + Vector3.up * centroAnterior;
-        animador.runtimeAnimatorController = camisetaMorada ? recursos.cellMorado : recursos.cellRojo;
+        controladorVuelo = camisetaMorada ? recursos.cellMorado : recursos.cellRojo;
+        animador.runtimeAnimatorController = controladorVuelo;
         animador.applyRootMotion = false;
         animador.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-        ultimaPosicion = transform.position;
-        fase = Mathf.Repeat(GetInstanceID() * .618f, Mathf.PI * 2f);
         Reproducir("Reposo");
     }
 
@@ -42,7 +42,8 @@ public sealed class AnimacionVueloCellJunior : MonoBehaviour
     {
         if (EstadoActual == nombre) return;
         EstadoActual = nombre;
-        animador.Play(nombre, 0, 0f);
+        bool ciclo = nombre == "Reposo" || nombre == "Desplazar";
+        animador.Play(nombre, 0, ciclo ? Mathf.Repeat(GetInstanceID() * .618f, 1f) : 0f);
         animador.Update(0f);
     }
 
@@ -50,8 +51,7 @@ public sealed class AnimacionVueloCellJunior : MonoBehaviour
     {
         if (!UsaFotogramas || enemigo == null || !enemigo.isActiveAndEnabled) return;
         // La física avanza a pasos fijos. Una trama de render sin paso físico no significa reposo.
-        float rapidez = enemigo.VelocidadVueloActual.magnitude;
-        ultimaPosicion = transform.position;
+        float rapidez = Mathf.Abs(enemigo.VelocidadVueloActual.x);
         string nombre;
         switch (enemigo.EstadoActual)
         {
@@ -71,8 +71,11 @@ public sealed class AnimacionVueloCellJunior : MonoBehaviour
         else transicionHasta = 0f;
         Reproducir(nombre);
         animador.speed = fotogramasPorSegundo / 12f;
-        fase += Time.deltaTime * fotogramasPorSegundo / 6f * Mathf.PI * 2f;
-        imagen.transform.localPosition = posicionInicial + Vector3.up * Mathf.Sin(fase) * oscilacionCuerpo;
+        float ciclo = animador.GetCurrentAnimatorStateInfo(0).normalizedTime;
+        float objetivo = nombre == "Reposo" || nombre == "Desplazar"
+            ? Mathf.Sin(ciclo * Mathf.PI * 2f) * oscilacionCuerpo : 0f;
+        desplazamientoCuerpo = Mathf.MoveTowards(desplazamientoCuerpo, objetivo, Time.deltaTime * oscilacionCuerpo * 18f);
+        imagen.transform.localPosition = posicionInicial + Vector3.up * desplazamientoCuerpo;
         imagen.forceRenderingOff = false;
     }
 
@@ -83,5 +86,14 @@ public sealed class AnimacionVueloCellJunior : MonoBehaviour
         if (animador != null && anterior != null) animador.runtimeAnimatorController = anterior;
     }
     private void OnDisable() => RestaurarSprite();
-    private void OnEnable() => retirado = false;
+    private void OnEnable()
+    {
+        retirado = false;
+        if (animador == null || controladorVuelo == null) return;
+        animador.runtimeAnimatorController = controladorVuelo;
+        EstadoActual = null;
+        desplazamientoCuerpo = 0f;
+        transicionHasta = 0f;
+        Reproducir("Reposo");
+    }
 }

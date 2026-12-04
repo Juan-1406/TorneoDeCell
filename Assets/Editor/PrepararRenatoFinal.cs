@@ -37,7 +37,12 @@ public static class PrepararRenatoFinal
             var controller = (AnimatorController)vista.Animador.runtimeAnimatorController;
             Sprite[] Fila(int n) => cuerpo.Skip(n*6).Take(6).ToArray();
             void Animar(string nombre, Sprite[] frames, float duracion, bool loop=false, float[] tiempos=null)
-                => Conectar(controller,CrearClip(Carpeta+nombre+".anim",nombre,frames,duracion,loop,path,tiempos));
+            {
+                string rutaClip = Carpeta + nombre + ".anim";
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(rutaClip);
+                if (clip == null) clip = CrearClip(rutaClip,nombre,frames,duracion,loop,path,tiempos);
+                Conectar(controller,clip);
+            }
             Animar("Reposo",Fila(0),.8f,true); Animar("Entrada",Fila(0),.85f);
             Animar("Giro",Fila(0),.28f); Animar("Traslado",Fila(4),.5f,true);
             Animar("PrepararRafaga",Fila(1),.65f); Animar("PrepararAbanico",Fila(1),.8f);
@@ -77,7 +82,7 @@ public static class PrepararRenatoFinal
                 }
                 antiguas.Add(pose);
             }
-            campo.SetValue(vista,antiguas.ToArray()); vista.Cuerpo.sprite=cuerpo[0];
+            campo.SetValue(vista,antiguas.ToArray()); vista.Cuerpo.sprite=referencia;
             if(prefab.GetComponent<EfectosRenatoFinal>()==null)prefab.AddComponent<EfectosRenatoFinal>();
             if(prefab.GetComponent<AtaqueMocoGiganteRenato>()==null)prefab.AddComponent<AtaqueMocoGiganteRenato>();
             var segunda = new SerializedObject(prefab.GetComponent<SegundaFaseRenato>());

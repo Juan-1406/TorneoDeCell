@@ -76,6 +76,8 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     internal float PeriodoPendulo => periodoPendulo;
     internal int RebotesGigante => rebotesGigante;
     private PatronGigante ultimoPatron;
+    private PatronGigante penultimoPatron;
+    [SerializeField, Range(0f, 1f)] private float influenciaContexto = .8f;
     private LineRenderer marcaPendiente;
     private SpriteRenderer invitado, cargaGigante;
     private Animator aleteo;
@@ -232,6 +234,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         {
             var patron = ElegirPatron();
             if (patron == null) { yield return null; continue; }
+            penultimoPatron = ultimoPatron;
             ultimoPatron = patron;
             PatronActual = patron.trayectoria.ToString();
             float inicio = Time.time;
@@ -264,17 +267,12 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             efectos?.Preparar();
             var arte = RecursosRenatoFinal.Cargar();
             yield return presentacion.EsperarSalida(gesto ? clip : "RenatoDoradoDisparo", contacto, gesto ? efectos : null,
-                gesto ? null : (System.Action<float>)(t => MostrarCarga(tipo, arte, blanco, t)));
+                gesto ? null : (System.Action<float>)(t => MostrarCarga(patron, arte, blanco, t)));
             if (cargaGigante != null) cargaGigante.enabled = false;
             presentacion.SincronizarPuntoDisparo();
             Vector2 nariz = presentacion.OrigenDisparo;
             if (tipo == Trayectoria.Guiado) blanco = CuerpoMateo.bounds.center;
-            Vector2 delta = blanco - nariz;
-            float vuelo = Mathf.Max(vueloMinimo, delta.magnitude / (rapidezProyectil * patron.velocidad));
-            if (tipo == Trayectoria.Guiado) vuelo = Mathf.Max(vuelo, seguimiento + .55f);
-            float caida = tipo == Trayectoria.Globo ? 8f * alturaGlobo / (vuelo * vuelo) : 0f;
-            Vector2 salida = delta / vuelo + Vector2.up * (.5f * caida * vuelo);
-            if (tipo == Trayectoria.Saltarin) { caida = 12f; salida.y = -1f; }
+            Vector2 salida = CalcularSalida(patron, blanco - nariz, out float vuelo, out float caida);
             var bala = Instantiate(proyectil, nariz, Quaternion.identity);
             bala.DispararEnergia(this, salida, salida.magnitude, danioDevuelto, danioEnemigos, 0f);
             var moco = bala.GetComponent<ProyectilRenato>();
@@ -287,18 +285,36 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             presentacion.Animador.speed = 1f;
             PatronesCompletados++;
             patron.disponible = Time.time + patron.recarga;
-            yield return new WaitForSeconds(patron.recuperacion);
+            float recuperacion = patron.recuperacion;
+            if (gesto)
+            {
+                var estado = presentacion.Animador.GetCurrentAnimatorStateInfo(0);
+                if (estado.IsName(clip))
+                    recuperacion = Mathf.Max(recuperacion, estado.length * (1f - Mathf.Clamp01(estado.normalizedTime)));
+            }
+            yield return new WaitForSeconds(recuperacion);
             presentacion.ReposoDorado();
             // Protege el cruce por Mateo y deja al lanzador en su sitio para la devolución.
-            yield return new WaitForSeconds(Mathf.Max(.05f, vuelo - patron.recuperacion + .12f));
+            yield return new WaitForSeconds(Mathf.Max(.05f, vuelo - recuperacion + .12f));
             ReservandoLanzamiento = false;
             float siguiente = inicio + intervaloGigantes * Random.Range(1f - variacionRitmo, 1f + variacionRitmo);
             while (Time.time < siguiente || moco != null && (moco.DevueltoAlJefe || tipo == Trayectoria.Saltarin)) yield return null;
         }
     }
 
-    private void MostrarCarga(Trayectoria tipo, RecursosRenatoFinal arte, Vector2 blanco, float t)
+    private Vector2 CalcularSalida(PatronGigante patron, Vector2 delta, out float vuelo, out float caida)
     {
+        vuelo = Mathf.Max(vueloMinimo, delta.magnitude / (rapidezProyectil * patron.velocidad));
+        if (patron.trayectoria == Trayectoria.Guiado) vuelo = Mathf.Max(vuelo, seguimiento + .55f);
+        caida = patron.trayectoria == Trayectoria.Globo ? 8f * alturaGlobo / (vuelo * vuelo) : 0f;
+        Vector2 salida = delta / vuelo + Vector2.up * (.5f * caida * vuelo);
+        if (patron.trayectoria == Trayectoria.Saltarin) { caida = 12f; salida.y = -1f; }
+        return salida;
+    }
+
+    private void MostrarCarga(PatronGigante patron, RecursosRenatoFinal arte, Vector2 blanco, float t)
+    {
+        var tipo = patron.trayectoria;
         if (cargaGigante == null)
         {
             cargaGigante = new GameObject("Anticipo del moco gigante").AddComponent<SpriteRenderer>();
@@ -311,10 +327,9 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         cargaGigante.sprite = cuadros[Mathf.Min((int)(t * cuadros.Length), cuadros.Length - 1)];
         presentacion.SincronizarPuntoDisparo();
         Vector2 nariz = presentacion.OrigenDisparo;
-        Vector2 rumbo = (blanco - nariz).normalized;
+        if (tipo == Trayectoria.Guiado) blanco = CuerpoMateo.bounds.center;
+        Vector2 rumbo = CalcularSalida(patron, blanco - nariz, out _, out _).normalized;
         float pulso = Mathf.Sin(t * Mathf.PI * 2f);
-        if (tipo == Trayectoria.Globo) rumbo.y = Mathf.Abs(rumbo.y);
-        if (tipo == Trayectoria.Guiado) rumbo = ((Vector2)CuerpoMateo.bounds.center - nariz).normalized;
         Vector2 altura = tipo == Trayectoria.Pendulo ? Vector2.up * (.2f * pulso) :
             tipo == Trayectoria.Saltarin ? Vector2.up * (.30f * Mathf.Abs(pulso)) : Vector2.zero;
         cargaGigante.transform.position = nariz + rumbo * .18f + altura;
@@ -368,12 +383,32 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         bool otraLista = System.Array.Exists(repertorio, p =>
             p != null && p != ultimoPatron && p.peso > 0f && p.disponible <= Time.time);
         float suma = 0f;
+        Vector2 posicion = CuerpoMateo.bounds.center;
+        bool elevado = CuerpoMateo.bounds.min.y > Cancha.max.y + .6f;
+        float distancia = Mathf.Abs(posicion.x - transform.position.x);
+        int amenazas = director.EnemigosActivos;
+        int capaHostil = LayerMask.NameToLayer("EnemyBullet");
+        foreach (var balaActiva in Bullet.Activas)
+            if (balaActiva.gameObject.layer == capaHostil &&
+                ((Vector2)balaActiva.transform.position - posicion).sqrMagnitude < 36f) amenazas++;
         PatronGigante elegido = null;
         foreach (var p in repertorio)
         {
             if (p == null || p.peso <= 0f || p.disponible > Time.time || otraLista && p == ultimoPatron) continue;
-            suma += p.peso;
-            if (Random.value * suma <= p.peso) elegido = p;
+            float contexto = 1f;
+            switch (p.trayectoria)
+            {
+                case Trayectoria.Directa: contexto = amenazas > 0 ? 1.8f : 1f; break;
+                case Trayectoria.Diagonal: contexto = elevado || distancia < 6f ? 1.5f : .85f; break;
+                case Trayectoria.Globo: contexto = elevado ? .65f : 1.35f; break;
+                case Trayectoria.Nube:
+                case Trayectoria.Guiado:
+                case Trayectoria.Saltarin: contexto = amenazas > 0 ? .45f : 1.15f; break;
+            }
+            float peso = p.peso * Mathf.Lerp(1f, contexto, influenciaContexto);
+            if (p == penultimoPatron) peso *= .6f;
+            suma += peso;
+            if (Random.value * suma <= peso) elegido = p;
         }
         return elegido;
     }

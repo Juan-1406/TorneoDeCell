@@ -21,7 +21,7 @@ public static class PrepararEstornudosRenato
         ti.spritePixelsPerUnit = ppu;
         ti.mipmapEnabled = false;
         ti.alphaIsTransparency = true;
-        ti.filterMode = FilterMode.Point;
+        ti.filterMode = ruta == Mocos ? FilterMode.Point : FilterMode.Bilinear;
         ti.textureCompression = TextureImporterCompression.Uncompressed;
         ti.npotScale = TextureImporterNPOTScale.None;
         ti.maxTextureSize = 4096;

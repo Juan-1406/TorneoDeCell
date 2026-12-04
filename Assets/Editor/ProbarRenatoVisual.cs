@@ -46,6 +46,7 @@ public static class ProbarRenatoVisual
     }
     static void Vincular()
     {
+        Camera.main.aspect = 16f / 9f;
         director=UnityEngine.Object.FindFirstObjectByType<DirectorOleadas>();
         player=GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
         boss=GameObject.FindGameObjectWithTag("Boss").GetComponent<Health>();
@@ -75,7 +76,7 @@ public static class ProbarRenatoVisual
         Check(vista.Visible && vista.Animador.enabled,"El jefe se muestra al habilitar su combate");
         float ratio=vista.Cuerpo.bounds.size.y/player.GetComponent<SpriteRenderer>().bounds.size.y;
         Check(ratio>3.1f && ratio<4.2f,"Presencia de busto imponente con escala acotada: "+ratio.ToString("F2"));
-        Check(vista.MedioCuerpo && vista.Cuerpo.sprite.texture.name=="Renato_Final2026","La presentación utiliza las nuevas poses de medio cuerpo");
+        Check(vista.MedioCuerpo && vista.Cuerpo.sprite.texture.name=="Renato_Busto","La presentación utiliza las nuevas poses de medio cuerpo");
         var plano=UnityEngine.Object.FindFirstObjectByType<PrimerPlanoArenaRenato>();
         Check(plano!=null&&plano.Franja!=null,"La cancha original tiene su capa de primer plano");
         Check(Mathf.Abs(plano.BordeY-vista.BordePrimerPlanoY)<0.025f,"La cintura y el recorte de hitbox comparten el borde de cancha");
@@ -93,35 +94,37 @@ public static class ProbarRenatoVisual
         yield return movimiento.ColocarParaAtaque(rafaga,player.transform);
         float preparacion=vista.Preparar(rafaga);
         yield return new WaitForSeconds(preparacion*0.6f);
-        Check(vista.Cuerpo.sprite.name.StartsWith("RenatoFinal_01_"),"La ráfaga reproduce los fotogramas de inhalación");
+        Check(vista.Cuerpo.sprite.name.Contains("Inhalacion"),"La ráfaga muestra la inhalación antes de emitir");
         Capturar("03-inhalacion");
         yield return new WaitForSeconds(preparacion*0.4f);
         vista.IniciarAtaque(rafaga);yield return null;yield return null;
-        LimpiarBalas();Vector2 nariz=vista.OrigenDisparo;
+        LimpiarBalas();Vector2 nariz=Vector2.zero, nacimiento=Vector2.zero;
         int emisionesRafaga=0;
-        Action<Bullet> contarRafaga=b=>emisionesRafaga++;
+        Action<Bullet> contarRafaga=b=>{
+            if(emisionesRafaga++==0){nariz=vista.OrigenDisparo;nacimiento=b.transform.position;}
+        };
         rafaga.ProyectilEmitido+=contarRafaga;
-        runner.StartCoroutine(rafaga.Ejecutar(player.transform));yield return null;
+        runner.StartCoroutine(rafaga.Ejecutar(player.transform));yield return new WaitUntil(()=>Balas().Any(x=>x.EsReflejable));
         var primera=Balas().FirstOrDefault(x=>x.EsReflejable);
         Check(primera!=null,"La ráfaga dispara normalmente");
-        Check(Vector2.Distance(primera.transform.position,nariz)<1.3f,"El disparo nace junto a la nariz animada");
+        Check(Vector2.Distance(nacimiento,nariz)<.02f,"El disparo nace junto a la nariz animada");
         Check(Vector2.Dot(primera.GetComponent<Rigidbody2D>().linearVelocity.normalized,((Vector2)player.transform.position-nariz).normalized)>0.96f,"El disparo sigue dirigido al jugador");
-        Check(vista.Cuerpo.sprite.name.StartsWith("RenatoFinal_02_"),"El estornudo coincide con la salida del proyectil");
+        Check(vista.Cuerpo.sprite.name.Contains("Estornudo"),"El estornudo coincide con la salida del proyectil");
         Capturar("04-rafaga");
         yield return new WaitForSeconds(0.95f);
         Check(emisionesRafaga==3,"La ráfaga base conserva sus tres proyectiles");
         rafaga.ProyectilEmitido-=contarRafaga;
         vista.Recuperar();yield return new WaitForSeconds(0.2f);
-        Check(vista.Cuerpo.sprite.name.StartsWith("RenatoFinal_01_"),"La recuperación reproduce la inhalación en orden inverso");
+        Check(vista.Cuerpo.sprite.texture.name=="Renato_Busto" && vista.Estado==PresentacionRenato.EstadoVisual.Recuperacion,"Renato recupera la guardia con los dibujos originales");
         Capturar("05-recuperacion");
         yield return new WaitForSeconds(0.25f);vista.Reposo();LimpiarBalas();
         etapa="abanico";
         yield return movimiento.ColocarParaAtaque(abanico,player.transform);
         yield return new WaitForSeconds(vista.Preparar(abanico));
         vista.IniciarAtaque(abanico);yield return null;yield return null;
-        runner.StartCoroutine(abanico.Ejecutar(player.transform));yield return null;
+        runner.StartCoroutine(abanico.Ejecutar(player.transform));yield return new WaitUntil(()=>Balas().Any(x=>x.EsReflejable));
         Check(Balas().Count(x=>x.EsReflejable)==5,"El abanico conserva sus cinco proyectiles simultáneos");
-        Check(vista.Cuerpo.sprite.name.StartsWith("RenatoFinal_02_"),"El abanico reproduce los fotogramas de lanzamiento");
+        Check(vista.Cuerpo.sprite.name.Contains("Abanico"),"El abanico reproduce los fotogramas de lanzamiento");
         float ratioFan=vista.Cuerpo.bounds.size.y/player.GetComponent<SpriteRenderer>().bounds.size.y;
         Check(ratioFan>3.1f && ratioFan<4.6f,"El gesto amplio sigue dentro de una escala jugable");
         Capturar("06-abanico-frontal");
@@ -136,8 +139,8 @@ public static class ProbarRenatoVisual
                 .Where(b=>b.type==typeof(SpriteRenderer)&&b.propertyName=="m_Sprite")
                 .SelectMany(b=>AnimationUtility.GetObjectReferenceCurve(clip,b))
                 .Select(k=>k.value).OfType<Sprite>().Distinct().ToArray();
-            Check(fotogramas.Length>=3&&fotogramas.All(s=>s.texture.name=="Renato_Final2026"),
-                "La pose usa varios fotogramas del nuevo spritesheet: "+estado);
+            Check(fotogramas.Length>=3&&fotogramas.All(s=>s.texture.name=="Renato_Busto" && s.rect.width>=300f),
+                "La pose alterna dibujos originales de al menos 300 píxeles: "+estado);
             vista.Animador.Play(estado,0,estado=="PrepararRafaga"?0.5f:0f);
             yield return null;yield return null;
             var bounds=vista.Cuerpo.bounds;bounds.Expand(0.25f);
@@ -158,7 +161,7 @@ public static class ProbarRenatoVisual
         vista.IniciarAtaque(rafaga);yield return null;yield return null;
         Check(vista.OrigenDisparo.x>boss.transform.position.x,"La nariz cambia de lado con la orientación");
         LimpiarBalas();
-        runner.StartCoroutine(rafaga.Ejecutar(player.transform));yield return null;
+        runner.StartCoroutine(rafaga.Ejecutar(player.transform));yield return new WaitUntil(()=>Balas().Any(x=>x.EsReflejable));
         Check(Balas().First(x=>x.EsReflejable).GetComponent<Rigidbody2D>().linearVelocity.x>0,"La ráfaga desde la izquierda viaja hacia el jugador");
         Capturar("09-rafaga-derecha");
         yield return new WaitForSeconds(1f);LimpiarBalas();
@@ -204,7 +207,6 @@ public static class ProbarRenatoVisual
         box=boss.GetComponent<BoxCollider2D>();
         int victorias = 0;
         boss.OnMuerte += () => victorias++;
-        Vector3 anclaDorada = boss.transform.position;
         boss.RestaurarVida(1);
         boss.RecibirDanio(1);
         yield return null;
@@ -217,8 +219,8 @@ public static class ProbarRenatoVisual
 
         etapa="energía devuelta";
         yield return new WaitUntil(() => Balas().Any(b => b.GetComponent<ProyectilRenato>() != null));
-        Check(Vector3.Distance(anclaDorada, boss.transform.position) < 0.01f, "Renato dispara desde la misma posición");
         var faseDorada = boss.GetComponent<SegundaFaseRenato>();
+        Check(faseDorada.PatronesCompletados>0 && !movimiento.Trasladando,"Renato termina el traslado antes de emitir el gigante");
         var energia = AssetDatabase.LoadAssetAtPath<Bullet>("Assets/_Project/Prefabs/Proyectiles/Renato Puente/BalaEnemigaAbanico.prefab");
         var disparar = typeof(Bullet).GetMethod("DispararEnergia", BindingFlags.Instance | BindingFlags.NonPublic);
         Vector2 lado = box.bounds.center.x > 0f ? Vector2.left : Vector2.right;

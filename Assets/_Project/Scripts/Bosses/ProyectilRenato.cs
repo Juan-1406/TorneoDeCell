@@ -30,6 +30,7 @@ public sealed class ProyectilRenato : MonoBehaviour
     private PlayerParry defensa;
     private Vector2 posicionAnteriorMateo, puntoContacto;
     private float gravedad, radioDanio;
+    private float extensionNube;
     private bool contactoPendiente;
     private int fotograma = -1;
     private SegundaFaseRenato.Trayectoria patron;
@@ -132,6 +133,7 @@ public sealed class ProyectilRenato : MonoBehaviour
         float radioLocal = mitadAlto * origen.EscalaDanioGigante;
         if (circulo != null) { circulo.offset = Vector2.zero; circulo.radius = radioLocal; }
         radioDanio = radioLocal * Mathf.Abs(transform.lossyScale.x);
+        extensionNube = nube ? Mathf.Max(0f, silueta.extents.x - mitadAlto) * Mathf.Abs(transform.lossyScale.x) : 0f;
     }
 
     internal void Configurar(SegundaFaseRenato jefe, Rigidbody2D rb, SpriteRenderer sprite,
@@ -271,10 +273,10 @@ public sealed class ProyectilRenato : MonoBehaviour
         posicionAnteriorMateo = centroActual;
         Vector2 relativo = avance - pasoMateo;
         Vector2 desde = salida + pasoMateo;
-        if (defensa.EscudoActivo && ContactoMateo(desde, relativo, limite, radioDanio + origen.MargenDefensa, out float tParry))
+        if (defensa.EscudoActivo && ContactoDefensa(desde, relativo, limite, out float tParry, out Vector2 contacto))
         {
             transform.position = salida + avance * tParry;
-            puntoContacto = cuerpoMateo.ClosestPoint(desde + relativo * tParry);
+            puntoContacto = contacto;
             if (defensa.IntentarParryEn(bala, puntoContacto)) return true;
         }
         if (!ContactoMateo(desde, relativo, limite, radioDanio, out float t)) return false;
@@ -298,6 +300,26 @@ public sealed class ProyectilRenato : MonoBehaviour
         return false;
     }
 
+    private bool ContactoDefensa(Vector2 desde, Vector2 paso, float limite, out float t, out Vector2 contacto)
+    {
+        float radio = radioDanio + origen.MargenDefensa;
+        bool encontrado = ContactoMateo(desde, paso, limite, radio, out t);
+        contacto = cuerpoMateo.ClosestPoint(desde + paso * t);
+        // Los lóbulos laterales de la nube son visibles y se pueden devolver.
+        // El daño sigue limitado al núcleo del proyectil.
+        if (extensionNube <= 0f) return encontrado;
+        Vector2 eje = transform.right;
+        for (int lado = -1; lado <= 1; lado += 2)
+        {
+            Vector2 lobulo = desde + eje * (lado * extensionNube);
+            if (!ContactoMateo(lobulo, paso, encontrado ? t : limite, radio, out float entrada)) continue;
+            encontrado = true;
+            t = entrada;
+            contacto = cuerpoMateo.ClosestPoint(lobulo + paso * t);
+        }
+        return encontrado;
+    }
+
     private void LateUpdate()
     {
         if (resuelto || origen == null || !origen.CombateTransformado || SesionJuego.EnPausa || Time.timeScale == 0f) return;
@@ -310,9 +332,8 @@ public sealed class ProyectilRenato : MonoBehaviour
         if (giganteNuevo && !devuelto && defensa.EscudoActivo)
         {
             Vector2 centro = transform.position;
-            puntoContacto = cuerpoMateo.ClosestPoint(centro);
-            float alcance = radioDanio + origen.MargenDefensa;
-            if ((centro - puntoContacto).sqrMagnitude <= alcance * alcance && defensa.IntentarParryEn(bala, puntoContacto)) return;
+            if (ContactoDefensa(centro, Vector2.zero, 0f, out _, out puntoContacto) &&
+                defensa.IntentarParryEn(bala, puntoContacto)) return;
         }
         if (Time.time >= siguienteGota) { efectos?.Gota(estela.transform.position); siguienteGota = Time.time + .12f; }
     }
@@ -370,7 +391,12 @@ public sealed class ProyectilRenato : MonoBehaviour
     }
     private void Retirar()
     {
-        if(!resuelto)Residuo(transform.position,false);
+        if (!resuelto)
+        {
+            if (cell != null && origen != null && origen.CombateTransformado)
+                EfectoBaba.SoltarCell(transform.position, velocidad, origen.Cancha, cell);
+            Residuo(transform.position,false);
+        }
         resuelto = true;
         gameObject.SetActive(false);
         Destroy(gameObject);

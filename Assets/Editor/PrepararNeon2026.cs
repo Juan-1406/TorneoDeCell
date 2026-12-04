@@ -36,20 +36,8 @@ public static class PrepararNeon2026 {
    datos.controladores[i]=c;datos.iniciales[i]=vuelos[0];
   }
   EditorUtility.SetDirty(datos);
-  // Recupera dibujos anteriores desde Git, conservando únicamente curvas de sprite y las duraciones actuales.
   var prefab=PrefabUtility.LoadPrefabContents("Assets/_Project/Prefabs/Bosses/BossRenato.prefab");
   try{
-   var vista=prefab.GetComponent<PresentacionRenato>();var controller=(AnimatorController)vista.Animador.runtimeAnimatorController;
-   foreach(var clip in controller.animationClips.Distinct()){
-    string path=AssetDatabase.GetAssetPath(clip);
-    var proceso=new System.Diagnostics.Process{StartInfo=new System.Diagnostics.ProcessStartInfo("git","show HEAD:"+path){UseShellExecute=false,RedirectStandardOutput=true,CreateNoWindow=true}};proceso.Start();string yaml=proceso.StandardOutput.ReadToEnd();proceso.WaitForExit();if(proceso.ExitCode!=0)continue;
-    var frames=System.Text.RegularExpressions.Regex.Matches(yaml,@"value: \{fileID: (-?\d+), guid: ([a-f0-9]+)").Cast<System.Text.RegularExpressions.Match>().Select(m=>AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GUIDToAssetPath(m.Groups[2].Value)).OfType<Sprite>().FirstOrDefault(s=>{AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s,out string g,out long id);return id.ToString()==m.Groups[1].Value;})).Where(s=>s!=null).ToArray();
-    if(frames.Length==0)continue;string bind=AnimationUtility.GetObjectReferenceCurveBindings(clip).First().path;
-    AnimationUtility.SetObjectReferenceCurve(clip,EditorCurveBinding.PPtrCurve(bind,typeof(SpriteRenderer),"m_Sprite"),frames.Select((s,i)=>new ObjectReferenceKeyframe{time=i*clip.length/Mathf.Max(1,frames.Length-1),value=s}).ToArray());EditorUtility.SetDirty(clip);
-   }
-   var originales=AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/Sprites/Bosses/RenatoExpresivo/Renato_Busto.png").OfType<Sprite>().ToArray();
-   vista.Cuerpo.sprite=originales.First(s=>s.name.Contains("00_Reposo"));
-   foreach(string n in new[]{"PrepararGigante","LanzarGigante"}){var clip=controller.animationClips.First(c=>c.name==n);string bind=AnimationUtility.GetObjectReferenceCurveBindings(clip).First().path;var fr=originales.Where(s=>s.name.Contains(n=="PrepararGigante"?"Inhalacion":"Estornudo")).ToArray();AnimationUtility.SetObjectReferenceCurve(clip,EditorCurveBinding.PPtrCurve(bind,typeof(SpriteRenderer),"m_Sprite"),new[]{new ObjectReferenceKeyframe{time=0,value=fr[0]}});EditorUtility.SetDirty(clip);}
    var fase=prefab.GetComponent<SegundaFaseRenato>();Valor(fase,"maximoRefuerzos",2);Valor(fase,"intervaloRefuerzos",10);Valor(fase,"intervaloGigantes",1.8f);
    PrefabUtility.SaveAsPrefabAsset(prefab,"Assets/_Project/Prefabs/Bosses/BossRenato.prefab");
   }finally{PrefabUtility.UnloadPrefabContents(prefab);}

@@ -1,0 +1,160 @@
+RENATO PUENTE — CIERRE DEL NIVEL 1
+
+Estado del trabajo
+Esta entrega describe el combate actual y sustituye las descripciones antiguas de patrones
+en RenatoFinal2026.txt. Se trabajó sobre main, con el repositorio actualizado al commit
+326f7b6 del equipo. Los cambios de esta entrega quedan locales para revisión.
+
+Primera barra
+Renato conserva 1000 de vida, recibe daño de la pistola y desbloquea patrones por tramos
+de salud. Se combinan el triple estornudo, el abanico, los traslados con tres disparos por
+llegada y el manotazo reactivo con cinco patrones viscosos.
+
+- Búmeran con giro gradual y regreso por otra altura.
+- Saltarín con dos rebotes, pérdida de energía y salpicaduras.
+- Lluvia de tres parábolas hacia zonas separadas y anunciadas.
+- Rastrero que llega al suelo y continúa horizontalmente.
+- Burbuja que crece en la nariz y estalla en cinco gotas en abanico.
+
+Cada patrón tiene preparación, lanzamiento y recuperación. La selección ponderada respeta
+las recargas individuales y evita repetir el último ataque cuando existe otra opción.
+La recuperación de un patrón nasal ahora se reproduce una vez. Antes también se ejecutaba
+la recuperación común del controlador, añadiendo una segunda pausa al mismo ataque.
+
+Segunda barra
+Al agotar la primera barra se conserva la transformación de 4,4 segundos. Renato muestra
+el torso con polera roja y reflejos dorados. La nueva barra tiene 375 de vida. Los disparos
+normales de Mateo se bloquean y cada gigante devuelto causa 75 de daño.
+
+El repertorio incluye gigantes directos, diagonales, meteoros parabólicos, guiados brevemente,
+saltarines, péndulos, superestornudos, nubes viscosas y el estornudo de emergencia. Se conserva
+el desplazamiento dentro del arco. Las cargas nasales ayudan a reconocer las trayectorias.
+La nube tiene una sola hitbox. El seguimiento del guiado termina tras 0,38 segundos.
+Devolver un meteoro retira inmediatamente el marcador de caída.
+
+El estornudo de emergencia usa las variantes roja y morada de las láminas adjuntas. El Cell
+se aproxima aleteando, intenta frenar, queda atascado y sale con el gigante. Al separarse
+del proyectil cae a la cancha, se aturde, se levanta y desaparece. Esa caída es decorativa.
+Se completa tras un impacto contra el suelo, Mateo o Renato. También se completa cuando
+el moco abandona el área de combate, sin dejar al personaje atrapado en una bala retirada.
+
+El texto del último adjunto termina en «El Cell Junior entra de cabeza». La continuación
+de la secuencia se interpretó a partir de los fotogramas adjuntos de expulsión, caída,
+aturdimiento y recuperación.
+
+Hitboxes, parry y contacto con el escenario
+Los gigantes usan un núcleo físico centrado en su cabeza y un margen defensivo adicional.
+Las colas y partículas son decorativas. Un barrido relativo entre el proyectil y Mateo
+comprueba cruces rápidos. La entrada de parry se evalúa antes del daño pendiente.
+La devolución cambia el propietario y dirige el gigante a Renato con un único impacto.
+Se conservan el intento azul, el éxito normal verde y el perfecto dorado, junto con el
+hit-stop breve del perfecto. Los Gizmos de contacto se activan desde el Inspector.
+
+Los mocos pequeños adaptan su collider al dibujo. Al devolver un patrón especial se cancela
+su comportamiento anterior y se reanuda el vuelo animado. Las colisiones de suelo usan
+la silueta visible y sitúan el efecto de impacto en la superficie de la cancha.
+
+Recursos y sincronización
+Se reutilizan los bustos originales de Renato. Los clips DisparoRafaga, DisparoExterno y
+DisparoAbanico incluyen poses de preparación, ejecución y recuperación. Los lanzamientos
+esperan el fotograma de salida y actualizan el punto nasal antes de crear el proyectil.
+La burbuja dispone de tres recortes redondos propios de MocosEspeciales.png. Las nuevas
+láminas del atasco, los clips SuperEstornudo, AlertaNasal, AtascoRojo y AtascoMorado y sus
+referencias ya forman parte de main. Se mantienen sonidos, gotas, estelas e impulsos de
+cámara del sistema de combate existente.
+
+Parámetros del Inspector
+En Assets/_Project/Prefabs/Bosses/BossRenato.prefab se pueden ajustar los siguientes valores.
+
+- BossController controla los tramos de salud, ataques disponibles, pausas y el manotazo.
+- Cada AtaqueNasalRenato controla peso, recarga, aviso, recuperación, rapidez, rebotes y
+  altura de la lluvia. La burbuja parte de 1,05 s de aviso y 7 s de recarga.
+- AtaqueExterno controla la velocidad de traslado, el aviso al llegar, los tiros por
+  llegada y sus intervalos. Actualmente salen tres tiros separados unos 0,30 s.
+- SegundaFaseRenato controla la vida de la segunda barra, el daño devuelto y el repertorio.
+  Cada entrada tiene peso, recarga, preparación, recuperación y multiplicador de rapidez.
+  Emergencia tiene peso 0,48 y recarga de 14 s. Superestornudo usa rapidez x1,55 y la nube x0,62.
+- El intervalo base de gigantes es 1,8 s, con variación de ritmo del 13 %. El vuelo mínimo
+  es 0,58 s. También se ajustan altura del meteoro, duración y giro del guiado, amplitud
+  y periodo del péndulo y número de rebotes.
+- El núcleo del gigante usa escala 0,92 y margen de parry de 0,28 unidades. Ambos se
+  configuran por separado. Visualizar Contactos activa sus Gizmos.
+- Los refuerzos tienen un máximo de dos y un intervalo de aparición de 10 s. Durante
+  el lanzamiento del gigante esperan antes de iniciar ataques nuevos.
+- EfectosRenatoFinal expone los volúmenes de efectos, música y ambiente.
+
+Archivos del cierre
+Los dos ajustes de ejecución de esta entrega están en los siguientes archivos.
+Assets/_Project/Scripts/Bosses/BossController.cs
+Assets/_Project/Scripts/Bosses/ProyectilRenato.cs
+
+También se corrigió el aislamiento de la prueba de impactos en ProbarIntegracionFinal.cs.
+La prueba de retroceso podía dejar a Mateo debajo de la bala morada. Esta golpeaba al
+jugador antes de llegar al suelo y se interpretaba como un impacto de suelo incorrecto.
+Ahora la prueba coloca a Mateo fuera de esa columna. ProbarRenatoFinal.cs añade la
+comprobación del Cell cuando un proyectil de emergencia abandona el área de combate.
+
+El conjunto ya integrado en main incluye los siguientes archivos y recursos del trabajo.
+Assets/_Project/Scripts/Bosses/AtaqueNasalRenato.cs
+Assets/_Project/Scripts/Bosses/AtaqueExterno.cs
+Assets/_Project/Scripts/Bosses/AtaqueRafaga.cs
+Assets/_Project/Scripts/Bosses/PresentacionRenato.cs
+Assets/_Project/Scripts/Bosses/SegundaFaseRenato.cs
+Assets/_Project/Scripts/Bosses/VueloMocoEspecial.cs
+Assets/_Project/Scripts/Bosses/EfectoBaba.cs
+Assets/_Project/Scripts/Bosses/RecursosRenatoFinal.cs
+Assets/_Project/Scripts/Combat/VisualProyectilNeon.cs
+Assets/_Project/Prefabs/Bosses/BossRenato.prefab
+Assets/_Project/Resources/RenatoFinal.asset
+Assets/_Project/Art/Animations/Renato/DisparoRafaga.anim
+Assets/_Project/Art/Animations/Renato/DisparoExterno.anim
+Assets/_Project/Art/Animations/Renato/DisparoAbanico.anim
+Assets/_Project/Art/Sprites/Proyectiles/Neon2026/MocosEspeciales.png.meta
+Assets/Editor/PrepararEstornudosRenato.cs
+Assets/Editor/PrepararNeon2026.cs
+Assets/Editor/ProbarRenatoFinal.cs
+
+Las animaciones de Mateo, Cell Juniors, recompensas, puntuación y revancha se integran
+mediante sus componentes existentes. La escena Level1_Renato usa el prefab del jefe.
+
+Pruebas finales del 4 de diciembre de 2026
+Unity 6000.3.26f1 ejecutó las pruebas en Play Mode con salida 0.
+
+- Integración general con 79 comprobaciones aprobadas. Incluye retroceso, los tres tipos
+  de proyectil contra el suelo, recompensas, salto, doble salto, disparo y parry durante
+  dash, muerte, puntos de control, victoria, derrota, puntuación, récord y revancha.
+  Registro de ejecución en Logs/RenatoCierreIntegracion3.log.
+  Resultados detallados en Logs/IntegracionFinal/Pruebas.txt.
+- Repertorio y combate con 101 comprobaciones aprobadas. Se prueban los cinco patrones
+  viscosos y los nueve perfiles de gigantes, el aterrizaje del meteoro dentro del aviso,
+  rebotes, fin del guiado, devolución, núcleo y cola decorativa, prioridad del parry y
+  contacto a 115 unidades por segundo. El Cell completa su caída al devolver el estornudo
+  contra Renato y también al retirar un moco fuera de la cancha.
+  Registro de ejecución en Logs/RenatoCierreFinal.log.
+  Resultados detallados en Logs/EstornudosRenato/Pruebas.txt.
+- Se completaron dos partidas desde las oleadas hasta resultados con semillas 37 y 824.
+  Los daños al jefe proceden de disparos y parrys realizados mediante entradas del juego.
+  La segunda barra de la segunda partida se completó a velocidad normal, con Mateo
+  vulnerable y los refuerzos activos. Conservó sus tres puntos de salud.
+- Ambas victorias registraron cinco parrys perfectos, 8500 puntos y clasificación A.
+  El reloj se detuvo en resultados. Revancha reinició estadísticas y fase inicial,
+  conservando el récord. Padre Pasta siguió disponible desde el selector.
+- Se revisaron las capturas de gameplay del atasco, aterrizaje y resultados. Los clips
+  del jefe resolvieron sus referencias en Unity y la escena recargada pasó la comprobación
+  de componentes faltantes. Las ejecuciones finales terminaron sin excepciones ni errores C#.
+- Se comprobaron los cambios locales y el formato mediante git diff --check. Las pruebas
+  restauraron las preferencias guardadas y no dejaron copias de respaldo pendientes.
+
+Alcance de la verificación
+Las partidas usaron entradas automáticas. Las oleadas y la primera barra tuvieron
+invulnerabilidad de prueba y tiempo x2 para recorrer todo el flujo. La primera partida
+conservó esa asistencia hasta vencer. La segunda desactivó esa asistencia al entrar en
+la barra dorada. Las pruebas aisladas fijan posiciones y perfiles para reproducir cada caso.
+
+Quedan pendientes la evaluación humana del equilibrio y de la mezcla sonora, las pruebas
+de rendimiento en otros equipos y el recorrido de esta versión en un ejecutable independiente.
+La compilación Windows descrita en RenatoFinal2026.txt corresponde a una versión anterior.
+El cierre actual se verificó en el Editor. Los registros de los dos primeros intentos de
+integración contienen el fallo de aislamiento de la prueba, ya corregido en el tercer intento.
+
+Los cambios permanecen en main para revisión. No se realizaron commits ni push.

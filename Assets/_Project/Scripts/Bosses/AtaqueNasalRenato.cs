@@ -14,6 +14,18 @@ public sealed class AtaqueNasalRenato : BossAttack
     private readonly Vector2[] destinos = new Vector2[3];
     private SpriteRenderer carga;
 
+    internal float Afinidad(bool elevado, bool permaneceEnZona, float distancia)
+    {
+        switch (tipo)
+        {
+            case Tipo.Lluvia: return permaneceEnZona ? 1.55f : .85f;
+            case Tipo.Rastrero: return elevado ? .55f : 1.25f;
+            case Tipo.Boomerang: return distancia > 7f ? 1.3f : .8f;
+            case Tipo.Burbuja: return distancia < 4f ? .6f : 1f;
+            default: return 1f;
+        }
+    }
+
     public override IEnumerator Ejecutar(Transform objetivo)
     {
         if (objetivo == null) yield break;

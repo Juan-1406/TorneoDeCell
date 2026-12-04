@@ -38,11 +38,17 @@ public static class ProbarIntegracionFinal {
   InputSystem.QueueStateEvent(Mouse.current,new MouseState{position=Camera.main.WorldToScreenPoint(new Vector3(7,piso+1,0))});InputSystem.QueueStateEvent(Keyboard.current,new KeyboardState(Key.A));yield return new WaitForSeconds(.3f);
   Check(jugador.GetComponent<AnimacionAccionesMateo>().EstadoActual=="CaminarAtras"&&Mathf.Abs(rb.position.y-(piso+1))<.04f,"Retroceder cambia el dibujo conservando la altura fisica");
   yield return Capturar("Retroceso-alineado",1280,720);InputSystem.QueueStateEvent(Keyboard.current,new KeyboardState());mover.enabled=false;rb.gravityScale=0;rb.linearVelocity=Vector2.zero;
+  // Aísla la columna de impacto del retroceso anterior. La bala enemiga podría
+  // golpear a Mateo antes de alcanzar el suelo si permanece bajo esa columna.
+  rb.position=new Vector2(0,piso+1.01f);Physics2D.SyncTransforms();
   var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Proyectiles/Bala.prefab");
   foreach(int tipo in new[]{0,1,2}){
    var b=Object.Instantiate(prefab,new Vector3(-6,piso+3,0),Quaternion.identity).GetComponent<Bullet>();if(tipo==2)b.gameObject.layer=LayerMask.NameToLayer("EnemyBullet");b.Disparar(Vector2.down);if(tipo==1)typeof(Bullet).GetMethod("VisualMoco",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(b,null);var r=b.GetComponent<VisualProyectilNeon>().Imagen;
    float fin=Time.realtimeSinceStartup+2;while(b!=null&&Time.realtimeSinceStartup<fin)yield return null;
-   Check(b==null&&r!=null&&Mathf.Abs(r.transform.position.y-piso)<.015f,"Proyectil "+tipo+": contacto real en el suelo y efecto situado sobre la superficie");yield return new WaitForSeconds(.5f);
+   Check(b==null&&r!=null&&Mathf.Abs(r.transform.position.y-piso)<.015f,
+    "Proyectil "+tipo+": contacto real en el suelo y efecto situado sobre la superficie. Bala retirada="+(b==null)+
+    ", efecto visible="+(r!=null)+", altura="+(r!=null?r.transform.position.y.ToString():"sin efecto")+", suelo="+piso);
+   yield return new WaitForSeconds(.5f);
   }
   var objetos=new System.Collections.Generic.List<RecogibleCombate>();
   foreach(string nombre in new[]{"Curacion","Cadencia"}){var pr=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Recompensas/Recompensa"+nombre+".prefab");var o=Object.Instantiate(pr,new Vector3(nombre=="Curacion"?-3:3,piso+.5f,0),Quaternion.identity).GetComponent<RecogibleCombate>();o.Configurar(jugador,null);objetos.Add(o);var r=o.GetComponent<SpriteRenderer>();Sprite inicial=r.sprite;bool cambio=false;float observar=Time.time+.65f;while(Time.time<observar){cambio|=r.sprite!=inicial;yield return null;}Check(cambio&&o.GetComponentsInChildren<ParticleSystem>().Length==1,nombre+": capsula animada y un solo sistema de destellos");}
