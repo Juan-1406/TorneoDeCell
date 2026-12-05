@@ -48,7 +48,7 @@ public static class ProgresoJuego
     {
         if (RegistroMandoFisico.Activo) return id == 0 || id == 1;
         // Padre Pasta es jugable y repetible sin exigir victorias previas ni un asset de pruebas.
-        return id >= 0 && id < TotalJefes && (id == 1 ||
+        return id >= 0 && id < TotalJefes && (id == 1 || id == 2 ||
             (NivelDesbloqueado(id) && !NivelCompletado(id)));
     }
 
@@ -59,7 +59,8 @@ public static class ProgresoJuego
         {
             case "Level1_Renato": return PuedeJugarNivel(0);
             case "Level2_PadrePasta": return PuedeJugarNivel(1);
-            case "Level3_JBL": return PuedeJugarNivel(2);
+            case "Level3_Diddy": return PuedeJugarNivel(2);
+            case "Level3_JBL": return PuedeJugarNivel(3);
             case "Level4_Diddy": return PuedeJugarNivel(3);
             default: return true;
         }

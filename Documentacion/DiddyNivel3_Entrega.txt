@@ -1,0 +1,274 @@
+DIDDY GONZÁLEZ — LA PREVIA EN LA CABAÑA
+
+Dirección
+El nivel 3 transcurre en el patio de una cabaña chilena de veraneo, junto a una
+piscina. Madera, parrilla, cooler, teléfono en trípode, quillay/eucaliptos y cerros
+dan contexto a una junta grabada para redes. El agua queda detrás del patio jugable.
+El personaje conserva la identidad gráfica establecida de Diddy, basado en el
+contexto de Diego González aportado por el usuario. Los diálogos son originales
+para esta versión del personaje.
+
+Referencia
+Dramatic Fanatic, combate de Sally Stageplay en Cuphead, orientó el diseño de
+actos, personalidad y peligros que utilizan la escenografía. La ola de piscina
+y el lanzamiento del flotador llevan ese criterio al contexto propio de la cabaña.
+https://cuphead.wiki.gg/wiki/Dramatic_Fanatic
+También se consultó la explicación de Studio MDHR sobre ajustar animación,
+hitboxes y timing mediante iteración.
+https://www.gamedeveloper.com/business/road-to-the-igf-studio-mdhr-s-i-cuphead-i-
+
+Mapa y presentación
+El fondo CabanaPiscina.png ocupa el escenario y la tarjeta de Diddy en el selector.
+La piscina tiene reflejos animados sutiles. El patio de madera es una superficie
+continua, con suelo y límites horizontales que conservan salto, doble salto y dash.
+LimitesPatioDiddy reduce la velocidad horizontal en el borde antes del paso físico
+y deja intacta la componente vertical.
+El primer plano de la madera cubre la cintura del busto. La cámara mantiene el
+encuadre de combate y el HUD del proyecto.
+
+Personalidad y animación
+Doce dibujos anteriores y ocho poses nuevas alimentan trece Animation Clips.
+Se añadieron selfie, preparación/lanzamiento de flotador, cubetazo, celebración,
+reacción mojada y derrota con teléfono roto.
+Se conserva gorra gris, barba, aro, chaqueta azul y cámara. Las animaciones
+cambian fotogramas reales y mantienen escala uniforme.
+Diddy presenta la junta con «Ya po, Mateo, saluda a la cámara», protesta al mojarse,
+pide que el último clip vaya a las redes y termina pidiendo cortar el video.
+Los gestos de lanzar preceden a la aparición del proyectil y la ola.
+La música y los efectos de Diddy se pausan con el combate.
+
+Tres actos sobre una barra
+La salud inicial es de 1.800 puntos para sostener un combate de tres actos.
+Acto I, La previa. Flashes, encuadres, plano bajo y flotadores permiten aprender
+a saltar, desplazarse y devolver los ataques rosas.
+Acto II, Se prendió la piscina. Al 65 % comienza una transición de 1,6 segundos.
+Se suman cubetazos que producen una ola móvil. Aumentan los tamaños de ráfaga
+y abanico y se acortan preparación y recuperación con multiplicador 1,25.
+Acto III, Último clip. Al 25 % hay una pausa de 1,2 segundos y una celebración.
+El acto abre con piscina y combina una ola con un flotador rosa.
+Las transiciones detienen ataques y protegen al jefe durante su presentación.
+El jugador conserva sus controles.
+
+Repertorio
+Pal feed. Ráfagas de 7 / 10 / 12 flashes rosas en los actos I / II / III.
+Cada grupo de tres fija nuevamente el objetivo, muestra la dirección durante
+0,24 segundos y dispara cada 0,17 segundos sin perseguir al jugador en vuelo.
+Foto de grupo. Abanicos de 7 / 9 / 11 tiros con 2 / 3 / 4 salvas, separados por
+0,4 segundos. Alternan el ángulo medio para desplazar sus huecos.
+Carrete sin corte. Salvas amplias sucesivas con un pasillo angular libre.
+Su abertura crece a corta distancia para que quepa el collider de Mateo.
+Lluvia de flashes. Once columnas y 3 / 4 / 5 filas desde arriba, con un corredor
+verde de 4,4 unidades fijado antes de disparar. El aviso permanece hasta que
+la última fila llega al suelo. No se emiten columnas dentro del refugio.
+Encuadre fijo. Marca rectangular que fija la zona antes de un impacto único.
+Plano bajo. Franja ámbar sobre el patio que se esquiva saltando.
+Flotador pal invitado. Aro rosa animado, lanzado con trayectoria parabólica.
+Se devuelve mediante el parry existente, cancela su gravedad y apunta al jefe.
+Cada devolución causa 35 puntos y un solo impacto.
+Al agua, po. Cubetazo con aviso cian de 1,05 segundos y ola azul visible que
+recorre el patio a 5,5 unidades por segundo. La altura visual inicial es 1,1.
+Su núcleo de daño es más reducido que la espuma y se anuncia el lado de salida.
+El azul se esquiva mediante salto o dash con su protección habitual.
+En el acto final se añade el flotador, que permite defenderse mientras se salta.
+
+Ritmo y claridad
+La selección evita repetir el último patrón y considera si Mateo está elevado.
+Con una ola activa solo se permiten ráfagas dirigidas y flotadores rosas.
+Se excluyen cortinas, carretes, abanicos, otra ola y zonas de impacto instantáneo.
+La combinación final utiliza una ola y un proyectil rosa que se puede devolver.
+Los personajes siguen visibles por delante del entorno.
+Los flashes, flotadores y olas llevan su propio ciclo visual, salida, impacto
+y retirada. La espuma, reflejos y partículas no añaden colliders de daño.
+Los efectos se limitan a sistemas breves de hasta doce partículas.
+La ola usa un barrido de caja para detectar el contacto en el paso físico
+y se retira después de resolverlo. El flotador usa el collider de su cuerpo
+y conserva el disparo independiente del movimiento de Diddy.
+
+Integración
+La escena es Level3_Diddy. Está en tercera posición y se puede jugar y repetir
+directamente. JBL queda como contenido futuro en la cuarta tarjeta.
+Se utilizan Health, Bullet, PlayerParry, LevelManager, HUD, pausa, resultados,
+récord persistente y Revancha del proyecto.
+La puntuación mantiene 40 % parry, 35 % daño y 25 % tiempo, máximo de 10.000.
+Doce perfectos completan parry. El objetivo de tiempo es 150 s y llega a cero a 300 s.
+Las derrotas y victorias detienen al jefe y retiran olas, proyectiles y marcas.
+Revancha reconstruye vida, primer acto y contadores, conservando el récord.
+
+Parámetros del Inspector
+DiddyGonzalez expone preparación, descanso, velocidad y separación de flashes,
+umbral de segunda toma y último clip, multiplicador de cadencia, ancho de encuadre,
+daño, volumen, sprites de flotador/ola, audio y referencias.
+Piscinazo expone rapidezOla, alturaOla y avisoOla.
+Presión expone tirosRafaga, tirosAbanico, salvasAbanico y salvasRueda como
+Vector3Int (actos I / II / III), aperturaAbanico, intervaloSalvas,
+maximoProyectiles y vidaFlash. Cortina expone columnasCortina, filasCortina,
+anchoRefugio, desplazamientoRefugio, intervaloCortina y rapidezCortina. Carrete expone huecoRueda.
+El descanso base es 0,4 s y la preparación 0,7 s. La velocidad base sigue en 8.
+El presupuesto es de 40 amenazas simultáneas y la vida máxima de flash 4,5 s.
+Los rosas admiten parry, los ámbar se esquivan y los devueltos son cian.
+Health expone vida máxima. LevelManager expone identificación y puntuación.
+Los clips se pueden editar en Assets/_Project/Art/Animations/Diddy/.
+
+Recursos añadidos para la cabaña
+Assets/_Project/Art/Sprites/Diddy/CabanaPiscina.png
+Assets/_Project/Art/Sprites/Diddy/DiddyPiscina.png
+Assets/_Project/Art/Sprites/Diddy/FlotadoresOlas.png
+Assets/_Project/Art/Sprites/Diddy/Piscinazo.wav
+Se utilizó el generador integrado de imágenes para los tres PNG y síntesis local
+para el ruido de agua. Las imágenes conservan su transparencia y recortes en Unity.
+La cabaña usa filtrado point. Personaje y props usan bilineal sin compresión ni mipmaps.
+Se conservan los recursos del trabajo anterior que alimentan los ataques de cámara.
+
+Prompts del generador
+Cabaña. Fondo panorámico pixel art de una cabaña chilena de madera con piscina
+turquesa, patio despejado abajo, parrilla, cooler, celular en trípode, cerros,
+vegetación y luz cálida de tarde, sin personas ni texto ni marcas deportivas.
+Personaje. Ocho poses en cuadrícula 4x2 conservando exactamente el personaje
+de referencia, para selfie, lanzar flotador rosa, celebrar, levantar y lanzar
+balde, reacción mojada y derrota con teléfono roto, sobre transparencia.
+Props. Cuadrícula 4x2 transparente con cuatro fotogramas de giro de un flotador
+rosa y cuatro fotogramas de una ola turquesa con espuma hacia la izquierda.
+
+Archivos del rediseño
+Assets/_Project/Scripts/Bosses/DiddyGonzalez.cs
+Assets/_Project/Scripts/Bosses/VisualFlashDiddy.cs
+Assets/_Project/Scripts/Bosses/OlaPiscinaDiddy.cs
+Assets/_Project/Scripts/Bosses/AmbienteCabanaDiddy.cs
+Assets/_Project/Scripts/Player/LimitesPatioDiddy.cs
+Assets/_Project/Prefabs/Bosses/DiddyGonzalez.prefab
+Assets/_Project/Scenes/Level3_Diddy.unity
+Assets/_Project/Scenes/LevelSelect.unity
+Assets/_Project/Art/Animations/Diddy/
+Assets/_Project/Art/Sprites/Diddy/
+Assets/Editor/PrepararCabanaDiddy.cs
+Assets/Editor/ProbarNivelDiddy.cs
+El trabajo completo del nivel también incluye CrearNivelDiddy.cs,
+DestelloDiddy.cs, FlashDiddy.prefab y su integración anterior con Bullet,
+LevelManager, ProgresoJuego y EditorBuildSettings. Todos los recursos incluyen .meta.
+
+Verificación anterior de la cabaña (previa al nuevo balance)
+Logs/CabanaDiddy-Pruebas2.log terminó con salida 0 y 39 comprobaciones en Play Mode.
+Detalle Logs/Diddy/Pruebas.txt. Se verificaron componentes y trece clips sin referencias
+faltantes, cabaña correcta, límites, ataques, aviso y daño único del plano bajo,
+esquiva aérea, daño único de la ola, salto sobre ella y pausa de su movimiento.
+Se comprobaron arco del flotador, devolución y daño único al jefe, intento azul
+de parry, clic derecho perfecto real y retorno de flash.
+Una partida con disparos reales de Mateo atravesó los tres actos hasta victoria.
+También pasaron nombre de resultados, guardado de victoria y récord, Revancha
+desde victoria y derrota, reinicio de vida/tiempo/contadores y limpieza de proyectiles.
+Las preferencias originales se restauran al terminar.
+
+La partida de recorrido usa invulnerabilidad de prueba para observar todo el flujo.
+Los contactos de ola, plano bajo y parry se verifican con Mateo vulnerable.
+El primer ensayo del flotador falló por consultar una bala que ya había impactado
+y se había retirado. Se corrigió la comprobación para aceptar el impacto temprano
+y exigir, en ambos casos, el daño único al jefe. El segundo ensayo completo pasó.
+
+Se revisaron capturas de la cabaña, las poses y el flotador en Logs/Diddy.
+La regresión de 81 comprobaciones del trabajo anterior conserva su registro
+Logs/Diddy-Regresion.log. El rediseño añade componentes específicos del nivel 3.
+
+Alcance
+Quedan pendientes la evaluación humana de dificultad, diversión y mezcla sonora,
+una partida completa con controles físicos en el ejecutable y rendimiento en otros
+equipos. Las comprobaciones automáticas describen el comportamiento funcional.
+El trabajo permanece local en main. No se han realizado commits ni push.
+
+Ejecutable final de la cabaña
+La compilación final terminó con salida 0, 463963698 bytes y 30,9 s.
+Registro Logs/CabanaDiddy-BuildFinal.log.
+Se abrió Builds/Mando/TorneoCellMando.exe, se recorrió el menú y el selector y
+se entró al nivel desde la tercera tarjeta con el nuevo fondo.
+Se verificó visualmente la presentación con selfie y el recorte limpio del personaje.
+El recorte se ajustó al componente principal de la figura para excluir fragmentos
+de celdas vecinas. La reconstrucción conservó las referencias de los clips.
+Esta apertura comprobó la presentación y entrada al combate en Windows.
+La partida completa y las 39 comprobaciones corresponden a Play Mode.
+El ejecutable usa un perfil de pruebas separado de los datos habituales.
+Se retiró únicamente el cambio de batching producido automáticamente por Unity.
+
+Actualización de presión del combate · 5 de diciembre de 2026
+Se mantienen el escenario, sprites y animaciones de cabaña existentes.
+Se priorizó el combate: ocho patrones, salvas consecutivas, cambio de objetivo
+por grupos, corredor de lluvia y pasillo angular del carrete.
+La selección ponderada favorece los ataques con proyectiles, evita repeticiones
+inmediatas y evita combinaciones de ola con patrones que cierren el salto.
+Las transiciones limpian amenazas y la muerte/desactivación también las retira.
+Los cambios de balance se guardan en el prefab real y en Level3_Diddy.
+AjustarCombateDiddy.cs permite aplicar ese balance sin importar de nuevo el arte.
+ProbarNivelDiddy.cs añade pruebas de presión, daño fuera del corredor,
+supervivencia vulnerable dentro del corredor y presupuesto de emisión.
+Verificación del combate intenso
+Logs/Diddy-Dificultad-PruebasFinal.log terminó con salida 0 y 55 comprobaciones.
+Detalle: Logs/Diddy/Pruebas.txt. Pico observado en patrones reales: 40 amenazas.
+Se ejecutaron las salvas de abanico y carrete; cada patrón produjo al menos
+25 tiros. El emisor rechazó solicitudes que excedían 40 amenazas simultáneas.
+Mateo vulnerable sobrevivió en el pasillo angular y en el corredor de la lluvia.
+Fuera del refugio recibió daño real. Los disparos ámbar rechazaron el parry.
+Se comprobó el parry perfecto con clic derecho y retorno por 35 puntos una vez.
+Una partida automatizada atravesó los tres actos con disparos reales hasta
+victoria. Pasaron resultados, récord y revancha desde victoria y derrota.
+Los trece clips y los componentes de escena resolvieron sus referencias.
+No hubo errores de compilación ni excepciones de juego en esta ejecución.
+
+Lectura de proyectiles
+Se detectó en las capturas que multiplicar la textura azul por ámbar oscurecía
+los tiros. FlashDiddy.shader y FlashLegible.mat conservan la silueta existente
+y aclaran su color antes de aplicar rosa, ámbar o cian. No se crearon sprites.
+El flash usa escala uniforme 1,3 y radio local 0,125: radio físico 0,1625,
+exactamente el radio anterior (0,65 por 0,25). Los flotadores conservan sus
+colores originales y su radio propio, sin el material aclarado de los flashes.
+Las capturas revisadas muestran las salvas y la cortina dentro del juego.
+
+Último ajuste del corredor
+El refugio se desplaza 3,6 unidades y obliga a abandonar la posición original.
+Al comenzar la cortina se retiran solo los disparos enemigos anteriores para
+que el refugio anunciado permanezca libre. El resto de la lluvia conserva
+el objetivo fijado; no sigue al jugador. La selección evita iniciar una ola
+si quedan más de seis flashes en vuelo.
+Se añadió una ejecución específica de presión para volver a probar este ajuste.
+
+
+Archivos de esta iteración de combate
+Assets/_Project/Scripts/Bosses/DiddyGonzalez.cs
+Assets/_Project/Scripts/Bosses/VisualFlashDiddy.cs
+Assets/_Project/Prefabs/Bosses/DiddyGonzalez.prefab
+Assets/_Project/Prefabs/Proyectiles/FlashDiddy.prefab
+Assets/_Project/Scenes/Level3_Diddy.unity
+Assets/_Project/Shaders/FlashDiddy.shader
+Assets/_Project/Art/Sprites/Diddy/FlashLegible.mat
+Assets/Editor/AjustarCombateDiddy.cs
+Assets/Editor/CrearNivelDiddy.cs
+Assets/Editor/ProbarNivelDiddy.cs
+Documentacion/DiddyNivel3_Entrega.txt
+Los archivos nuevos de Unity incluyen sus .meta.
+Se preservaron los demás cambios locales y la rama main. Sin commits ni push.
+
+Límites de verificación
+La partida automatizada usa inmunidad para recorrer los tres actos; las pruebas
+específicas de refugio, pasillo angular, agua, franja y parry usan contacto real
+con el jugador vulnerable. Esto verifica integración y escapes concretos.
+Quedan pendientes una partida humana completa para calibrar dificultad y diversión,
+y medidas de rendimiento sostenido en otros equipos. El pico de 40 se obtuvo
+forzando patrones del último acto en Play Mode; no es una medición de FPS.
+
+Resultado del último ajuste de presión
+Logs/Diddy-Presion-Final2.log terminó con salida 0 y 16 comprobaciones.
+Detalle: Logs/Diddy-Presion/Pruebas.txt. Incluye la retirada de amenazas anteriores,
+la apertura exacta del corredor y su recorrido completo con Mateo vulnerable.
+Se comprobó explícitamente Mateo x=0, refugio x=3,6 y daño real si no se mueve.
+También pasó el límite de 40 amenazas ante 55 solicitudes de emisión.
+El primer ensayo específico falló al preparar la posición de Mateo para el segundo
+caso. Se sincronizaron cuerpo físico y Transform en el montaje de la prueba y se
+volvió a ejecutar, sin alterar el daño ni las colisiones del juego para hacerla pasar.
+La ejecución completa de 55 comprobaciones verifica el flujo de victoria/revancha;
+la ejecución específica de 16 verifica los cambios posteriores del corredor.
+Captura final de lluvia: Logs/Diddy-Presion/07-Cortina-1280x720.png.
+
+Ejecutable actualizado del combate intenso
+Builds/Mando/TorneoCellMando.exe. Compilación correcta, registro
+Logs/Diddy-Combate-Intenso-Build.log. Informe: OK · 463976687 bytes · 00:01:15.7088220
+El perfil de pruebas está separado del progreso habitual. Esta versión del
+ejecutable fue compilada; el comportamiento se probó en las ejecuciones de
+Unity descritas arriba. No se realizó una partida humana completa en el exe.
+Se retiró únicamente el ajuste automático de batching añadido por la compilación.

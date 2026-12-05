@@ -1,160 +1,179 @@
-RENATO PUENTE — CIERRE DEL NIVEL 1
+RENATO PUENTE — ENTREGA DE PULIDO DEL NIVEL 1
 
-Estado del trabajo
-Esta entrega describe el combate actual y sustituye las descripciones antiguas de patrones
-en RenatoFinal2026.txt. Se trabajó sobre main, con el repositorio actualizado al commit
-326f7b6 del equipo. Los cambios de esta entrega quedan locales para revisión.
+Estado del repositorio
+Se revisaron main, los cambios locales y origin/main. Al retomar el cierre, el equipo
+ya había integrado el trabajo en 193b19e, «mejoras animaciones renato». Esta sesión
+no creó commits ni realizó push. El informe se actualiza para describir la versión
+real y las limitaciones de su verificación.
+
+Calidad visual recuperada
+La lámina Renato_Final2026 tenía aproximadamente 184 píxeles de ancho por pose.
+Mostrada a tamaño de jefe perdía detalle frente a Renato_Busto, con poses de unos
+381 píxeles, y Renato_Fase2, con poses de más de 500 píxeles. Los clips activos
+ahora usan los bustos originales, manotazos detallados y las láminas de estornudos
+proporcionadas. Se conservan la polera roja, los lentes, el bolso y la cintura
+detrás del primer plano de la cancha.
+
+Reposo alterna guardia, perfil y expresión frontal. Preparación, lanzamiento,
+recuperación, giro, entrada, daño, manotazo y derrota usan gestos originales.
+El reposo dorado también alterna expresiones reales. Los dibujos del jefe usan
+filtrado bilineal, sin mipmaps, para suavizar la ampliación de sus contornos.
+La configuración de proyectiles deja de reescribir los clips de Renato.
+La herramienta PrepararRenatoFinal conserva los clips que ya tienen trabajo artístico.
+PrepararEstornudosRenato respeta el filtrado del personaje al volver a importar.
+
+Se eligió reutilizar las poses originales de mayor resolución. La cantidad de
+dibujos originales limita la continuidad de algunas transiciones. La valoración
+final de naturalidad y calidad comercial requiere una sesión humana de juego.
 
 Primera barra
-Renato conserva 1000 de vida, recibe daño de la pistola y desbloquea patrones por tramos
-de salud. Se combinan el triple estornudo, el abanico, los traslados con tres disparos por
-llegada y el manotazo reactivo con cinco patrones viscosos.
+Renato tiene 1000 de vida y recibe daño directo de los disparos de Mateo.
+Conserva ráfagas, abanicos, traslados y manotazos, junto con búmeran, saltarín,
+lluvia, rastrero y burbuja. Cada patrón respeta preparación y recuperación.
+El abanico espera el gesto de salida antes de emitir. Los disparos nacen en
+la nariz de la pose actual, después de terminar el traslado.
+Se eliminó la recuperación duplicada de los patrones nasales.
 
-- Búmeran con giro gradual y regreso por otra altura.
-- Saltarín con dos rebotes, pérdida de energía y salpicaduras.
-- Lluvia de tres parábolas hacia zonas separadas y anunciadas.
-- Rastrero que llega al suelo y continúa horizontalmente.
-- Burbuja que crece en la nariz y estalla en cinco gotas en abanico.
+La selección ponderada respeta recargas, evita repetir el último ataque cuando
+existe otra opción y considera altura, distancia y permanencia del jugador
+en una zona. La lluvia gana probabilidad cuando Mateo permanece quieto.
+La presión proviene de variar las respuestas y conservar espacios de reacción.
 
-Cada patrón tiene preparación, lanzamiento y recuperación. La selección ponderada respeta
-las recargas individuales y evita repetir el último ataque cuando existe otra opción.
-La recuperación de un patrón nasal ahora se reproduce una vez. Antes también se ejecutaba
-la recuperación común del controlador, añadiendo una segunda pausa al mismo ataque.
+El manotazo de suelo comparte su definición de zona entre advertencia y daño.
+Su aviso se presenta como una franja baja. La zona superior usa su propio aviso
+y deja una salida mediante el doble salto temporizado. El confinador de cámara
+responde sin demora para mantener los bordes dentro del fondo durante saltos.
 
 Segunda barra
-Al agotar la primera barra se conserva la transformación de 4,4 segundos. Renato muestra
-el torso con polera roja y reflejos dorados. La nueva barra tiene 375 de vida. Los disparos
-normales de Mateo se bloquean y cada gigante devuelto causa 75 de daño.
+Se activa al agotar completamente la primera barra. La transformación dura
+4,4 segundos y la nueva barra tiene 375 de vida. Los disparos normales de Mateo
+se bloquean y cada gigante devuelto mediante parry causa 75 de daño.
+Renato conserva el torso dorado y cambia de posición antes de lanzar.
 
-El repertorio incluye gigantes directos, diagonales, meteoros parabólicos, guiados brevemente,
-saltarines, péndulos, superestornudos, nubes viscosas y el estornudo de emergencia. Se conserva
-el desplazamiento dentro del arco. Las cargas nasales ayudan a reconocer las trayectorias.
-La nube tiene una sola hitbox. El seguimiento del guiado termina tras 0,38 segundos.
-Devolver un meteoro retira inmediatamente el marcador de caída.
+El repertorio contiene directo, diagonal, globo parabólico, guiado breve,
+saltarín, péndulo, superestornudo, nube y emergencia nasal.
+La carga del globo utiliza el mismo cálculo de salida que el proyectil.
+La selección considera posición de Mateo, altura, ataques recientes, recargas,
+refuerzos y balas cercanas. Con amenazas presentes favorece el gigante directo
+y reduce la probabilidad de patrones complejos.
+La reserva de lanzamiento impide iniciar otro ataque de un refuerzo en esa ventana.
 
-El estornudo de emergencia usa las variantes roja y morada de las láminas adjuntas. El Cell
-se aproxima aleteando, intenta frenar, queda atascado y sale con el gigante. Al separarse
-del proyectil cae a la cancha, se aturde, se levanta y desaparece. Esa caída es decorativa.
-Se completa tras un impacto contra el suelo, Mateo o Renato. También se completa cuando
-el moco abandona el área de combate, sin dejar al personaje atrapado en una bala retirada.
+El ataque de emergencia tiene una recarga de 14 segundos y peso 0,48.
+El Cell vuela hacia la nariz, queda atascado, es absorbido y expulsado dentro
+del moco. Puede devolverse contra Renato. Completa caída, rebote, salpicadura,
+aturdimiento y recuperación al llegar al suelo. El jefe termina su gesto de
+recuperación antes de volver a reposo, incluida la limpieza de nariz.
 
-El texto del último adjunto termina en «El Cell Junior entra de cabeza». La continuación
-de la secuencia se interpretó a partir de los fotogramas adjuntos de expulsión, caída,
-aturdimiento y recuperación.
+Parry, colisiones y movimiento
+El clic derecho disponible muestra el intento azul. El contacto confirmado
+muestra verde o dorado según el timing. Un intento vacío no concede puntos.
+El parry tiene prioridad sobre el daño del mismo contacto.
+El barrido relativo entre Mateo y el gigante detecta cruces rápidos, incluido
+el dash. El núcleo se alinea con la cabeza visible y la cola es decorativa.
+Los lóbulos visibles de la nube también permiten parry, manteniendo el daño
+limitado a su núcleo. Los Gizmos muestran el núcleo y el margen defensivo.
 
-Hitboxes, parry y contacto con el escenario
-Los gigantes usan un núcleo físico centrado en su cabeza y un margen defensivo adicional.
-Las colas y partículas son decorativas. Un barrido relativo entre el proyectil y Mateo
-comprueba cruces rápidos. La entrada de parry se evalúa antes del daño pendiente.
-La devolución cambia el propietario y dirige el gigante a Renato con un único impacto.
-Se conservan el intento azul, el éxito normal verde y el perfecto dorado, junto con el
-hit-stop breve del perfecto. Los Gizmos de contacto se activan desde el Inspector.
+Los proyectiles usan barridos de suelo basados en el dibujo visible y sitúan
+la salpicadura sobre la superficie. Sus impactos y disipaciones terminan
+con un efecto sin collider ni daño adicional.
 
-Los mocos pequeños adaptan su collider al dibujo. Al devolver un patrón especial se cancela
-su comportamiento anterior y se reanuda el vuelo animado. Las colisiones de suelo usan
-la silueta visible y sitúan el efecto de impacto en la superficie de la cancha.
+Mateo dispone de 80 ms de margen al abandonar un apoyo. El salto de borde
+conserva el doble salto. El apoyo se invalida al ascender para evitar recuperar
+saltos mientras el detector todavía roza el piso. Disparo y parry siguen
+disponibles durante dash.
+Los Cell voladores sincronizan la oscilación corporal con el ciclo del Animator,
+usan una postura horizontal al desplazarse lateralmente y restauran el controlador
+de vuelo al reactivarse. Sus colisiones permanecen independientes del dibujo.
 
-Recursos y sincronización
-Se reutilizan los bustos originales de Renato. Los clips DisparoRafaga, DisparoExterno y
-DisparoAbanico incluyen poses de preparación, ejecución y recuperación. Los lanzamientos
-esperan el fotograma de salida y actualizan el punto nasal antes de crear el proyectil.
-La burbuja dispone de tres recortes redondos propios de MocosEspeciales.png. Las nuevas
-láminas del atasco, los clips SuperEstornudo, AlertaNasal, AtascoRojo y AtascoMorado y sus
-referencias ya forman parte de main. Se mantienen sonidos, gotas, estelas e impulsos de
-cámara del sistema de combate existente.
+Parámetros principales del Inspector
+BossController permite ajustar influenciaPosicion, variacionPausa, tramos de salud,
+repertorio y manotazos. Cada AtaqueNasalRenato expone peso, recarga, aviso,
+recuperación, rapidez, rebotes y altura de lluvia.
+SegundaFaseRenato expone influenciaContexto, vida, daño devuelto, pesos, recargas,
+preparación, recuperación y rapidez de cada gigante, además de intervalo,
+variación de ritmo, traslado, vuelo mínimo, altura, guiado, péndulo y rebotes.
+El intervalo base es 1,8 s, la variación es 13 % y el vuelo mínimo es 0,58 s.
+El núcleo usa escala 0,92 y margen de parry 0,28 unidades.
+Los refuerzos tienen un máximo de dos y un intervalo de 10 s.
+PresentacionRenato expone intensidadAura, avisoManotazo y recuperacionManotazo.
+PlayerMovement expone margenSaltoEnBorde. AnimacionVueloCellJunior expone
+fotogramasPorSegundo y oscilacionCuerpo.
+EfectosRenatoFinal permite ajustar volúmenes de efectos, música y ambiente.
 
-Parámetros del Inspector
-En Assets/_Project/Prefabs/Bosses/BossRenato.prefab se pueden ajustar los siguientes valores.
-
-- BossController controla los tramos de salud, ataques disponibles, pausas y el manotazo.
-- Cada AtaqueNasalRenato controla peso, recarga, aviso, recuperación, rapidez, rebotes y
-  altura de la lluvia. La burbuja parte de 1,05 s de aviso y 7 s de recarga.
-- AtaqueExterno controla la velocidad de traslado, el aviso al llegar, los tiros por
-  llegada y sus intervalos. Actualmente salen tres tiros separados unos 0,30 s.
-- SegundaFaseRenato controla la vida de la segunda barra, el daño devuelto y el repertorio.
-  Cada entrada tiene peso, recarga, preparación, recuperación y multiplicador de rapidez.
-  Emergencia tiene peso 0,48 y recarga de 14 s. Superestornudo usa rapidez x1,55 y la nube x0,62.
-- El intervalo base de gigantes es 1,8 s, con variación de ritmo del 13 %. El vuelo mínimo
-  es 0,58 s. También se ajustan altura del meteoro, duración y giro del guiado, amplitud
-  y periodo del péndulo y número de rebotes.
-- El núcleo del gigante usa escala 0,92 y margen de parry de 0,28 unidades. Ambos se
-  configuran por separado. Visualizar Contactos activa sus Gizmos.
-- Los refuerzos tienen un máximo de dos y un intervalo de aparición de 10 s. Durante
-  el lanzamiento del gigante esperan antes de iniciar ataques nuevos.
-- EfectosRenatoFinal expone los volúmenes de efectos, música y ambiente.
-
-Archivos del cierre
-Los dos ajustes de ejecución de esta entrega están en los siguientes archivos.
-Assets/_Project/Scripts/Bosses/BossController.cs
-Assets/_Project/Scripts/Bosses/ProyectilRenato.cs
-
-También se corrigió el aislamiento de la prueba de impactos en ProbarIntegracionFinal.cs.
-La prueba de retroceso podía dejar a Mateo debajo de la bala morada. Esta golpeaba al
-jugador antes de llegar al suelo y se interpretaba como un impacto de suelo incorrecto.
-Ahora la prueba coloca a Mateo fuera de esa columna. ProbarRenatoFinal.cs añade la
-comprobación del Cell cuando un proyectil de emergencia abandona el área de combate.
-
-El conjunto ya integrado en main incluye los siguientes archivos y recursos del trabajo.
+Archivos del trabajo
+Assets/_Project/Scenes/Level1_Renato.unity
+Assets/_Project/Scripts/Bosses/AtaqueAbanico.cs
 Assets/_Project/Scripts/Bosses/AtaqueNasalRenato.cs
-Assets/_Project/Scripts/Bosses/AtaqueExterno.cs
-Assets/_Project/Scripts/Bosses/AtaqueRafaga.cs
+Assets/_Project/Scripts/Bosses/BossController.cs
 Assets/_Project/Scripts/Bosses/PresentacionRenato.cs
+Assets/_Project/Scripts/Bosses/ProyectilRenato.cs
 Assets/_Project/Scripts/Bosses/SegundaFaseRenato.cs
-Assets/_Project/Scripts/Bosses/VueloMocoEspecial.cs
-Assets/_Project/Scripts/Bosses/EfectoBaba.cs
-Assets/_Project/Scripts/Bosses/RecursosRenatoFinal.cs
-Assets/_Project/Scripts/Combat/VisualProyectilNeon.cs
-Assets/_Project/Prefabs/Bosses/BossRenato.prefab
-Assets/_Project/Resources/RenatoFinal.asset
-Assets/_Project/Art/Animations/Renato/DisparoRafaga.anim
-Assets/_Project/Art/Animations/Renato/DisparoExterno.anim
-Assets/_Project/Art/Animations/Renato/DisparoAbanico.anim
-Assets/_Project/Art/Sprites/Proyectiles/Neon2026/MocosEspeciales.png.meta
+Assets/_Project/Scripts/Combat/AnimacionVueloCellJunior.cs
+Assets/_Project/Scripts/Player/PlayerMovement.cs
+Assets/_Project/Art/Animations/Renato/ contiene los clips retocados.
+Assets/_Project/Art/Sprites/Bosses/RenatoExpresivo/ contiene los ajustes
+de importación de busto, fase dorada, manotazo y tres láminas de estornudos.
 Assets/Editor/PrepararEstornudosRenato.cs
 Assets/Editor/PrepararNeon2026.cs
+Assets/Editor/PrepararRenatoFinal.cs
+Assets/Editor/ProbarIntegracionFinal.cs
 Assets/Editor/ProbarRenatoFinal.cs
+Assets/Editor/ProbarRenatoVisual.cs
+Documentacion/RenatoNivel1_Entrega.txt
 
-Las animaciones de Mateo, Cell Juniors, recompensas, puntuación y revancha se integran
-mediante sus componentes existentes. La escena Level1_Renato usa el prefab del jefe.
+Referencia de diseño
+Se consultó la entrevista de Chad y Jared Moldenhauer sobre Cuphead.
+La coordinación entre dibujos, hitboxes y timing, la evolución entre fases
+y el proceso iterativo de combate guiaron las decisiones de esta entrega.
+https://www.gamedeveloper.com/business/road-to-the-igf-studio-mdhr-s-i-cuphead-i-
 
-Pruebas finales del 4 de diciembre de 2026
-Unity 6000.3.26f1 ejecutó las pruebas en Play Mode con salida 0.
+Verificación registrada antes de este cierre
+Unity 6000.3.26f1 ejecutó en Play Mode la suite con 141 comprobaciones,
+el repertorio y dos partidas con 104, y la integración final con 81.
+Registros en Logs/RenatoArteFinal-ProbarRenatoFinal.Suite.log,
+Logs/RenatoArteFinal-ProbarRenatoFinal.Estornudos.log y
+Logs/RenatoArteFinal-ProbarIntegracionFinal.Run.log.
+Las pruebas cubren impactos, avisos, salto, doble salto, disparo y parry durante
+dash, pausa, derrota, victoria, puntuación, récord, puntos de control y Revancha.
+También se registraron 179 comprobaciones de Padre Pasta y menús con mando
+en Logs/Pulido-ProbarIntegracionFinal.Extras.log.
 
-- Integración general con 79 comprobaciones aprobadas. Incluye retroceso, los tres tipos
-  de proyectil contra el suelo, recompensas, salto, doble salto, disparo y parry durante
-  dash, muerte, puntos de control, victoria, derrota, puntuación, récord y revancha.
-  Registro de ejecución en Logs/RenatoCierreIntegracion3.log.
-  Resultados detallados en Logs/IntegracionFinal/Pruebas.txt.
-- Repertorio y combate con 101 comprobaciones aprobadas. Se prueban los cinco patrones
-  viscosos y los nueve perfiles de gigantes, el aterrizaje del meteoro dentro del aviso,
-  rebotes, fin del guiado, devolución, núcleo y cola decorativa, prioridad del parry y
-  contacto a 115 unidades por segundo. El Cell completa su caída al devolver el estornudo
-  contra Renato y también al retirar un moco fuera de la cancha.
-  Registro de ejecución en Logs/RenatoCierreFinal.log.
-  Resultados detallados en Logs/EstornudosRenato/Pruebas.txt.
-- Se completaron dos partidas desde las oleadas hasta resultados con semillas 37 y 824.
-  Los daños al jefe proceden de disparos y parrys realizados mediante entradas del juego.
-  La segunda barra de la segunda partida se completó a velocidad normal, con Mateo
-  vulnerable y los refuerzos activos. Conservó sus tres puntos de salud.
-- Ambas victorias registraron cinco parrys perfectos, 8500 puntos y clasificación A.
-  El reloj se detuvo en resultados. Revancha reinició estadísticas y fase inicial,
-  conservando el récord. Padre Pasta siguió disponible desde el selector.
-- Se revisaron las capturas de gameplay del atasco, aterrizaje y resultados. Los clips
-  del jefe resolvieron sus referencias en Unity y la escena recargada pasó la comprobación
-  de componentes faltantes. Las ejecuciones finales terminaron sin excepciones ni errores C#.
-- Se comprobaron los cambios locales y el formato mediante git diff --check. Las pruebas
-  restauraron las preferencias guardadas y no dejaron copias de respaldo pendientes.
+Dos partidas completas usaron las semillas 37 y 824. Los daños al jefe
+procedieron de disparos y parrys reales mediante entradas automáticas.
+Las oleadas y la primera barra usaron invulnerabilidad y tiempo x2.
+Una partida mantuvo asistencia hasta terminar. La otra completó la barra
+dorada con Mateo vulnerable y tiempo normal. Terminó con tres puntos de vida.
+Se registraron cinco parrys perfectos, 8500 puntos y rango A. Revancha limpió
+las estadísticas del intento y conservó el récord y el acceso a Padre Pasta.
+Las pruebas restauran las preferencias originales al salir del Editor.
 
-Alcance de la verificación
-Las partidas usaron entradas automáticas. Las oleadas y la primera barra tuvieron
-invulnerabilidad de prueba y tiempo x2 para recorrer todo el flujo. La primera partida
-conservó esa asistencia hasta vencer. La segunda desactivó esa asistencia al entrar en
-la barra dorada. Las pruebas aisladas fijan posiciones y perfiles para reproducir cada caso.
+Pendientes de evaluación
+La dificultad percibida, la naturalidad de todas las transiciones y la mezcla
+sonora requieren evaluación humana. El rendimiento en otros equipos y una
+partida completa en un ejecutable independiente requieren validación adicional.
 
-Quedan pendientes la evaluación humana del equilibrio y de la mezcla sonora, las pruebas
-de rendimiento en otros equipos y el recorrido de esta versión en un ejecutable independiente.
-La compilación Windows descrita en RenatoFinal2026.txt corresponde a una versión anterior.
-El cierre actual se verificó en el Editor. Los registros de los dos primeros intentos de
-integración contienen el fallo de aislamiento de la prueba, ya corregido en el tercer intento.
+Reverificación del cierre
+La primera ejecución de cierre se detuvo antes de cargar el proyecto con código 198
+por licencia. Se actualizó la licencia desde Unity Hub y el reintento arrancó.
+Logs/RenatoEntrega-Reintento.log terminó con salida 0 y 142 comprobaciones en Play Mode.
+Esta ejecución incluye las poses originales detalladas, cámara dentro del fondo,
+franja del manotazo, salto al perder apoyo, pausa durante el gigante, parry durante
+dash, derrota, partida hasta victoria, puntuación, récord y Revancha.
+Se inspeccionó visualmente la captura nueva Logs/RenatoFinal/03-Brazo-levantado.png.
+El resultado detallado está en Logs/RenatoFinal/Suite/Pruebas.txt.
 
-Los cambios permanecen en main para revisión. No se realizaron commits ni push.
+Ejecutable de revisión
+La compilación Windows de esta versión terminó con salida 0 y 440962199 bytes
+en 2 min 33 s. Registro Logs/RenatoEntrega-Build.log y Logs/Mando-Build.txt.
+El ejecutable está en Builds/Mando/TorneoCellMando.exe y usa el perfil separado
+TorneoCellPruebas para conservar los datos habituales del usuario.
+Se abrió y se observaron menú, selector, Padre Pasta disponible, entrada a
+Level1_Renato, HUD, oleadas, derrota y Revancha. El clic en Revancha restauró
+3/3 de vida, tres vidas extra y el inicio de la oleada 1.
+Las pulsaciones enviadas por la herramienta de control no confirmaron la pausa.
+La prueba del teclado físico en el ejecutable queda pendiente. El registro
+Player.log de esta apertura no mostró excepciones ni errores de referencias.
+La partida completa hasta victoria sigue verificada en Play Mode.
+Se retiró únicamente el ajuste de batching que Unity añadió durante la compilación.
+El cierre deja modificado el informe. Los scripts, clips y escena del trabajo ya
+estaban integrados por el equipo al retomar esta sesión. Esta sesión no creó commits.

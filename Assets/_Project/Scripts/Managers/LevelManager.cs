@@ -13,6 +13,7 @@ public class LevelManager : MonoBehaviour
     [Header("Victoria")]
     [SerializeField] private Health jefe;
     [SerializeField] private int idJefe = 0;
+    [SerializeField] private string nombreJefeResultados;
     [SerializeField] private Sprite poseVictoriaMateo;
     [SerializeField] private PuntuacionNivel puntuacion = new PuntuacionNivel();
 
@@ -195,7 +196,8 @@ public class LevelManager : MonoBehaviour
             VolverASeleccion();
             return;
         }
-        string nombre = padrePasta ? "Padre Pasta" : "Renato Puente";
+        string nombre = !string.IsNullOrWhiteSpace(nombreJefeResultados) ? nombreJefeResultados :
+            padrePasta ? "Padre Pasta" : "Renato Puente";
         resultados = ResultadosCombate.Mostrar(canvas, textoVidas.font, poseVictoriaMateo, nombre,
             "Combate superado", estadisticas, puntuacionFinal,
             record, puntuacion.Clasificar(puntuacionFinal.Total), this);

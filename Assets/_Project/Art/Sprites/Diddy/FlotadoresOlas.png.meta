@@ -1,0 +1,505 @@
+fileFormatVersion: 2
+guid: 63a16c6d7efc3e745ae0e49d2beb64d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3651680353181924564
+    second: FlotadoresOlas_0
+  - first:
+      213: 2840274194239605873
+    second: FlotadoresOlas_1
+  - first:
+      213: -4316343206767604173
+    second: FlotadoresOlas_2
+  - first:
+      213: -6682894622956423546
+    second: FlotadoresOlas_3
+  - first:
+      213: -1000431075694488133
+    second: FlotadoresOlas_4
+  - first:
+      213: -8843676526695383434
+    second: FlotadoresOlas_5
+  - first:
+      213: 3768674494040727078
+    second: FlotadoresOlas_6
+  - first:
+      213: 462737978582889141
+    second: FlotadoresOlas_7
+  - first:
+      213: 2177761074063549241
+    second: FlotadoresOlas_8
+  - first:
+      213: 889550619275020916
+    second: FlotadoresOlas_9
+  - first:
+      213: 3701330540445892605
+    second: FlotadoresOlas_10
+  - first:
+      213: 2307039222610835952
+    second: FlotadoresOlas_11
+  - first:
+      213: 3591540996422259060
+    second: FlotadoresOlas_12
+  - first:
+      213: -7712599003729730300
+    second: FlotadoresOlas_13
+  - first:
+      213: -3522238595634733456
+    second: FlotadoresOlas_14
+  - first:
+      213: -1062981382984671691
+    second: FlotadoresOlas_15
+  - first:
+      213: -5956836742293022751
+    second: FlotadoresOlas_16
+  - first:
+      213: 3337611284434446923
+    second: FlotadoresOlas_17
+  - first:
+      213: 8730527566706824623
+    second: FlotadoresOlas_18
+  - first:
+      213: 570251580216195654
+    second: FlotadoresOlas_19
+  - first:
+      213: -9071925075979202023
+    second: FlotadoresOlas_20
+  - first:
+      213: 7381104038185298598
+    second: FlotadoresOlas_21
+  - first:
+      213: -6182624428150231020
+    second: FlotadoresOlas_22
+  - first:
+      213: 2136134255777876031
+    second: FlotadoresOlas_23
+  - first:
+      213: -6888129668963661244
+    second: FlotadoresOlas_24
+  - first:
+      213: -1963910702690663386
+    second: FlotadoresOlas_25
+  - first:
+      213: -7149186837946849102
+    second: FlotadoresOlas_26
+  - first:
+      213: -1127184525432268578
+    second: FlotadoresOlas_27
+  - first:
+      213: -5909559338156595236
+    second: FlotadoresOlas_28
+  - first:
+      213: -9191852851073800263
+    second: FlotadoresOlas_29
+  - first:
+      213: -6810815116909045464
+    second: FlotadoresOlas_30
+  - first:
+      213: 853977112068782574
+    second: FlotadoresOlas_31
+  - first:
+      213: -6650003334692698741
+    second: FlotadoresOlas_32
+  - first:
+      213: -340190334425102529
+    second: FlotadoresOlas_33
+  - first:
+      213: -7655626695679750716
+    second: FlotadoresOlas_34
+  - first:
+      213: 6006259894353871547
+    second: FlotadoresOlas_35
+  - first:
+      213: 848730994698766880
+    second: FlotadoresOlas_36
+  - first:
+      213: -6546796068387695991
+    second: FlotadoresOlas_37
+  - first:
+      213: -7396045059295608630
+    second: FlotadoresOlas_38
+  - first:
+      213: -5099363673106322813
+    second: FlotadoresOlas_39
+  - first:
+      213: -4583757040049674887
+    second: FlotadoresOlas_40
+  - first:
+      213: -3291533885906893046
+    second: FlotadoresOlas_41
+  - first:
+      213: 8947566325300142172
+    second: FlotadoresOlas_42
+  - first:
+      213: 6049561950457062655
+    second: FlotadoresOlas_43
+  - first:
+      213: -6812905104592805370
+    second: FlotadoresOlas_44
+  - first:
+      213: -9168209682438663992
+    second: FlotadoresOlas_45
+  - first:
+      213: -3435333923842999973
+    second: FlotadoresOlas_46
+  - first:
+      213: -4457174645584006865
+    second: FlotadoresOlas_47
+  - first:
+      213: -1049559200998558952
+    second: FlotadoresOlas_48
+  - first:
+      213: -5504651377789569004
+    second: FlotadoresOlas_49
+  - first:
+      213: 6628701146330895557
+    second: FlotadoresOlas_50
+  - first:
+      213: 1783038975760973196
+    second: FlotadoresOlas_51
+  - first:
+      213: -8677377612953663434
+    second: FlotadoresOlas_52
+  - first:
+      213: 688986971029321980
+    second: FlotadoresOlas_53
+  - first:
+      213: -1589294412713371010
+    second: FlotadoresOlas_54
+  - first:
+      213: -1309647793631284773
+    second: FlotadoresOlas_55
+  - first:
+      213: 2494851694603873363
+    second: FlotadoresOlas_56
+  - first:
+      213: -4467319631685627787
+    second: FlotadoresOlas_57
+  - first:
+      213: 9201342604812711576
+    second: FlotadoresOlas_58
+  - first:
+      213: 422836151089604543
+    second: FlotadoresOlas_59
+  - first:
+      213: -6570250958562814174
+    second: FlotadoresOlas_60
+  - first:
+      213: 4831406817090497530
+    second: FlotadoresOlas_61
+  - first:
+      213: 7109502414265688538
+    second: FlotadoresOlas_62
+  - first:
+      213: -8158338452482942496
+    second: FlotadoresOlas_63
+  - first:
+      213: -4572572175528171230
+    second: FlotadoresOlas_64
+  - first:
+      213: -3590120355295008951
+    second: FlotadoresOlas_65
+  - first:
+      213: 7532785580281787677
+    second: FlotadoresOlas_66
+  - first:
+      213: 5877051614062276432
+    second: FlotadoresOlas_67
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Objeto00
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 468
+        width: 357
+        height: 347
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7edee6c3f68cf5408c36b0b2f99671a
+      internalID: 1583076379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Objeto01
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 471
+        width: 336
+        height: 344
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c69142afa3136ed4a957429495ed33cd
+      internalID: -373788323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Objeto02
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 478
+        width: 314
+        height: 329
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f26d3abbaba237344960c1bdc8045cdd
+      internalID: -2112831407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Objeto03
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 484
+        width: 298
+        height: 310
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f4228fef6e923947aa92d86ca39c365
+      internalID: -1517744092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Objeto04
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 120
+        width: 393
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b6387e02fe03f44b9b70626a4381a16
+      internalID: 712842287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Objeto05
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 120
+        width: 393
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b86050a24b09c414ba1a4b51f376d526
+      internalID: 261158651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Objeto06
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 120
+        width: 408
+        height: 211
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8f9afe91a6863e478e84c84de287c2d
+      internalID: 1300603444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Objeto07
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 120
+        width: 413
+        height: 173
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52509893e70d62b4cbdddee13b7d79cc
+      internalID: 2090010064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dc1e82126a8e50145856cc8c4c8fad90
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Objeto00: 1583076379
+      Objeto01: -373788323
+      Objeto02: -2112831407
+      Objeto03: -1517744092
+      Objeto04: 712842287
+      Objeto05: 261158651
+      Objeto06: 1300603444
+      Objeto07: 2090010064
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

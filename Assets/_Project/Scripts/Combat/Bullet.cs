@@ -23,6 +23,7 @@ public class Bullet : MonoBehaviour
     private bool notaMusical;
     private VisualProyectilNeon neon;
     private bool terminado;
+    internal event System.Action<bool> Finalizo;
     internal VueloMocoEspecial Especial { get; set; }
     private Collider2D terreno;
     internal bool EsProyectilRenato => proyectilRenato != null;
@@ -187,6 +188,7 @@ public class Bullet : MonoBehaviour
 
     internal void Terminar(bool impacto) {
         if(terminado)return;terminado=true;
+        Finalizo?.Invoke(impacto);
         foreach(var c in GetComponents<Collider2D>())c.enabled=false;
         if(rb!=null){rb.linearVelocity=Vector2.zero;rb.simulated=false;}
         neon?.Terminar(impacto);gameObject.SetActive(false);Destroy(gameObject);
