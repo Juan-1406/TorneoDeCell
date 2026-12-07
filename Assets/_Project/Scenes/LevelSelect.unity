@@ -241,7 +241,7 @@ MonoBehaviour:
     boton: {fileID: 866789407}
     etiqueta: {fileID: 1307406665}
     retrato: {fileID: 1595262289, guid: 657f496d4028e1c4c98a232a432de24d, type: 3}
-    escenario: {fileID: -7776385696922170881, guid: 423f19f84ec43e74b96109d160b742f9, type: 3}
+    escenario: {fileID: 21300000, guid: a18a5314d91741a0a7c3d2e3cd95c50c, type: 3}
   - nombre: JBL La Voz
     escena: Level4_JBL
     boton: {fileID: 903613043}

@@ -11,6 +11,8 @@ public sealed class VueloMocoEspecial : MonoBehaviour
     private float radioOriginal;
     private float tiempo, gravedad, piso, sentido;
     private int rebotes;
+    private EfectosRenatoFinal efectos;
+    private float siguienteGota;
     private bool arrastrando;
     private LineRenderer marca;
     public int RebotesRealizados { get; private set; }
@@ -19,6 +21,7 @@ public sealed class VueloMocoEspecial : MonoBehaviour
         float superficie, LineRenderer aviso)
     {
         tipo = patron;
+        efectos = FindFirstObjectByType<EfectosRenatoFinal>();
         cuerpo = GetComponent<Rigidbody2D>();
         visual = GetComponent<VisualProyectilNeon>();
         nucleo = GetComponent<CircleCollider2D>();
@@ -31,7 +34,7 @@ public sealed class VueloMocoEspecial : MonoBehaviour
         rebotes = saltos;
         marca = aviso;
         var arte = RecursosRenatoFinal.Cargar();
-        cuadros = tipo == AtaqueNasalRenato.Tipo.Boomerang ? arte.curva : arte.gota;
+        cuadros = tipo == AtaqueNasalRenato.Tipo.Boomerang ? arte.curva : tipo == AtaqueNasalRenato.Tipo.Burbuja ? arte.burbuja : arte.gota;
         GetComponent<Bullet>().Especial = this;
         Dibujar();
     }
@@ -49,11 +52,17 @@ public sealed class VueloMocoEspecial : MonoBehaviour
         if (!arrastrando) v.y -= gravedad * Time.fixedDeltaTime;
         cuerpo.linearVelocity = v;
         Dibujar();
+        if (tiempo >= siguienteGota)
+        {
+            siguienteGota = tiempo + .11f;
+            efectos?.Gota(visual.Imagen.bounds.center);
+        }
     }
 
     private void Dibujar()
     {
-        transform.right = cuerpo.linearVelocity.normalized;
+        if (cuerpo.linearVelocity.sqrMagnitude > .0001f) transform.right = cuerpo.linearVelocity.normalized;
+        if (cuadros == null || cuadros.Length == 0 || visual == null) return;
         Sprite cuadro = cuadros[Mathf.FloorToInt(tiempo * 12f) % cuadros.Length];
         visual.DibujarBaba(cuadro, arrastrando ? .9f : tipo == AtaqueNasalRenato.Tipo.Boomerang ? 1f : .82f, arrastrando);
         var imagen = visual.Imagen.transform;

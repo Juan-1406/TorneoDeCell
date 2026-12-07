@@ -9,6 +9,11 @@ public class SeguirCamaraX : MonoBehaviour
     [Header("Puesta en escena de Renato")]
     [SerializeField] private bool movimientoEscenico;
     [SerializeField] private Collider2D sueloEscenario;
+    [Header("Posicion de ataque de Renato")]
+    [SerializeField, Range(1,3)] private int ataquesAntesDeRecolocar = 2;
+    [SerializeField, Min(4f)] private float distanciaUtilMinima = 5f;
+    [SerializeField, Min(6f)] private float distanciaUtilMaxima = 11f;
+    private int ataquesDesdePosicion;
     private PresentacionRenato presentacion;
     private Vector3 ancla;
     private bool trasladando;
@@ -38,12 +43,22 @@ public class SeguirCamaraX : MonoBehaviour
         presentacion = GetComponent<PresentacionRenato>();
     }
 
-    private void OnDisable() { trasladando = false; }
+    private void OnDisable() { trasladando = false; ataquesDesdePosicion = 0; }
     public void EstablecerFase(int fase) => faseEscenica = Mathf.Clamp(fase, 0, 2);
 
     public IEnumerator ColocarParaAtaque(BossAttack ataque, Transform jugador)
     {
         if (!movimientoEscenico || presentacion == null || jugador == null) yield break;
+        float distanciaJugador = Mathf.Abs(jugador.position.x-transform.position.x);
+        if (!(ataque is AtaqueExterno) && ataquesDesdePosicion < ataquesAntesDeRecolocar &&
+            distanciaJugador >= distanciaUtilMinima && distanciaJugador <= Mathf.Max(distanciaUtilMinima,distanciaUtilMaxima))
+        {
+            ataquesDesdePosicion++;
+            yield return presentacion.GirarHacia(jugador.position.x);
+            presentacion.Reposo();
+            yield break;
+        }
+        ataquesDesdePosicion = 1;
         movimientos++;
         float centro = sueloEscenario != null ? sueloEscenario.bounds.center.x : 0f;
         float semiancho = sueloEscenario != null ? sueloEscenario.bounds.extents.x : 12f;

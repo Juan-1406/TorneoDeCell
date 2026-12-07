@@ -89,6 +89,15 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     public string PatronActual { get; private set; }
     public int PatronesCompletados { get; private set; }
 
+    [Header("Presion de la segunda barra")]
+    [SerializeField, Range(.65f,1f)] private float factorIntervalo = .8f;
+    [SerializeField, Range(0f,.3f)] private float anticipacionHorizontal = .16f;
+    [SerializeField, Range(0f,1f)] private float influenciaHabitos = .75f;
+    [Header("Cells expulsados y continuidad")]
+    [SerializeField, Range(1,6)] private int maximoAtaquesEntreCells = 2;
+    [SerializeField, Range(1,3)] private int lanzamientosPorPosicion = 2;
+    [SerializeField, Range(.12f,.4f)] private float ventanaRefuerzos = .2f;
+    private int ataquesSinCell, lanzamientosEnPosicion;
     private Etapa etapa;
     private DirectorOleadas director;
     private Health jugador;
@@ -206,6 +215,11 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     {
         etapa = Etapa.Segunda;
         controlador.DetenerCombate();
+        ultimoPatron = penultimoPatron = null;
+        ataquesSinCell = lanzamientosEnPosicion = 0;
+        if (repertorio != null)
+            foreach (var patron in repertorio)
+                if (patron != null) patron.disponible = 0f;
         // La recarga elimina enemigos, proyectiles, recogibles y efectos del intento anterior.
         // La primera entrada usa las mismas posiciones de escena que los reintentos.
         director.LimpiarProyectiles();
@@ -239,13 +253,20 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             PatronActual = patron.trayectoria.ToString();
             float inicio = Time.time;
             float distancia = patron.trayectoria == Trayectoria.Diagonal ? Random.Range(4.5f, 6.7f) : Random.Range(7f, 13f);
-            Vector2 destino = mover.DestinoDeLanzamiento(CuerpoMateo.bounds.center.x, distancia);
-            yield return mover.TrasladoRapido(destino, Vector2.Distance(transform.position, destino) / duracionTraslado);
+            Vector2 posicionLeida = controlador.AnticiparObjetivo(CuerpoMateo.bounds.center,.2f,.8f);
+            float separacionActual = Mathf.Abs(posicionLeida.x-transform.position.x);
+            if (lanzamientosEnPosicion >= lanzamientosPorPosicion || separacionActual < 4.5f || separacionActual > 11f ||
+                patron.trayectoria == Trayectoria.Diagonal)
+            {
+                Vector2 destino = mover.DestinoDeLanzamiento(posicionLeida.x, distancia);
+                yield return mover.TrasladoRapido(destino, Vector2.Distance(transform.position, destino) / duracionTraslado);
+                lanzamientosEnPosicion = 0;
+            }
             ReservandoLanzamiento = true;
             // Un refuerzo que ya anunció un ataque conserva tiempo para acabarlo.
             while (director.RefuerzoComprometido) yield return null;
 
-            Vector2 blanco = CuerpoMateo.bounds.center;
+            Vector2 blanco = controlador.AnticiparObjetivo(CuerpoMateo.bounds.center,anticipacionHorizontal,1f);
             var tipo = patron.trayectoria;
             float aviso = Mathf.Max(.32f, patron.preparacion * avisoGigante / .5f * Random.Range(1f - variacionRitmo, 1f + variacionRitmo));
             if (tipo == Trayectoria.Globo)
@@ -284,6 +305,8 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             presentacion.PulsoDisparo(false);
             presentacion.Animador.speed = 1f;
             PatronesCompletados++;
+            lanzamientosEnPosicion++;
+            ataquesSinCell = emergencia ? 0 : ataquesSinCell + 1;
             patron.disponible = Time.time + patron.recarga;
             float recuperacion = patron.recuperacion;
             if (gesto)
@@ -297,7 +320,9 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             // Protege el cruce por Mateo y deja al lanzador en su sitio para la devolución.
             yield return new WaitForSeconds(Mathf.Max(.05f, vuelo - recuperacion + .12f));
             ReservandoLanzamiento = false;
-            float siguiente = inicio + intervaloGigantes * Random.Range(1f - variacionRitmo, 1f + variacionRitmo);
+            // Da a los Cells una oportunidad de anunciar su turno antes de reservar el siguiente disparo.
+            if (director.EnemigosActivos > 0) yield return new WaitForSeconds(ventanaRefuerzos);
+            float siguiente = inicio + intervaloGigantes * factorIntervalo * Random.Range(1f - variacionRitmo, 1f + variacionRitmo);
             while (Time.time < siguiente || moco != null && (moco.DevueltoAlJefe || tipo == Trayectoria.Saltarin)) yield return null;
         }
     }
@@ -380,17 +405,22 @@ public sealed class SegundaFaseRenato : MonoBehaviour
 
     private PatronGigante ElegirPatron()
     {
-        bool otraLista = System.Array.Exists(repertorio, p =>
-            p != null && p != ultimoPatron && p.peso > 0f && p.disponible <= Time.time);
+        if (repertorio == null || repertorio.Length == 0) return null;
+        // La animación nasal vuelve tras varias rondas, respetando su recarga y la desactivación por peso.
+        if (ataquesSinCell >= Mathf.Max(1,maximoAtaquesEntreCells))
+            foreach (var patron in repertorio)
+                if (patron != null && patron.trayectoria == Trayectoria.Emergencia && patron.peso > 0f &&
+                    patron.disponible <= Time.time && patron != ultimoPatron) return patron;
+        bool otraLista = false;
+        foreach (var patron in repertorio)
+            if (patron != null && patron != ultimoPatron && patron.peso > 0f && patron.disponible <= Time.time)
+            { otraLista = true; break; }
         float suma = 0f;
         Vector2 posicion = CuerpoMateo.bounds.center;
         bool elevado = CuerpoMateo.bounds.min.y > Cancha.max.y + .6f;
         float distancia = Mathf.Abs(posicion.x - transform.position.x);
-        int amenazas = director.EnemigosActivos;
-        int capaHostil = LayerMask.NameToLayer("EnemyBullet");
-        foreach (var balaActiva in Bullet.Activas)
-            if (balaActiva.gameObject.layer == capaHostil &&
-                ((Vector2)balaActiva.transform.position - posicion).sqrMagnitude < 36f) amenazas++;
+        int amenazas = director.EnemigosActivos + controlador.AmenazasCercanas(posicion);
+        var memoria = controlador.Memoria;
         PatronGigante elegido = null;
         foreach (var p in repertorio)
         {
@@ -406,11 +436,36 @@ public sealed class SegundaFaseRenato : MonoBehaviour
                 case Trayectoria.Saltarin: contexto = amenazas > 0 ? .45f : 1.15f; break;
             }
             float peso = p.peso * Mathf.Lerp(1f, contexto, influenciaContexto);
+            if (memoria.TieneHistoria)
+                peso *= Mathf.Lerp(1f,AfinidadHabitos(p.trayectoria,memoria,amenazas),influenciaHabitos);
             if (p == penultimoPatron) peso *= .6f;
             suma += peso;
             if (Random.value * suma <= peso) elegido = p;
         }
         return elegido;
+    }
+
+    private float AfinidadHabitos(Trayectoria tipo, MemoriaCombateRenato memoria, int amenazas)
+    {
+        bool aire = memoria.FraccionAire > .55f;
+        bool baja = memoria.Elevado && memoria.VelocidadVertical < -2f;
+        float peso = 1f;
+        switch (tipo)
+        {
+            case Trayectoria.Directa: peso = memoria.PermaneceEnZona ? 1.55f : 1f; break;
+            case Trayectoria.Diagonal: peso = aire ? 1.8f : 1f; break;
+            case Trayectoria.Globo: peso = memoria.PermaneceEnZona ? 1.9f : baja ? 1.45f : .8f; break;
+            case Trayectoria.Guiado: peso = Mathf.Abs(memoria.VelocidadHorizontal) > 3f && !memoria.Zigzag ? 1.6f : .7f; break;
+            case Trayectoria.Saltarin: peso = baja ? 1.6f : aire ? .45f : 1.1f; break;
+            case Trayectoria.Pendulo: peso = memoria.Zigzag ? 1.7f : 1f; break;
+            case Trayectoria.Nube: peso = memoria.PermaneceEnZona ? 1.5f : memoria.Zigzag ? 1.3f : .85f; break;
+            case Trayectoria.Superestornudo: peso = aire ? 1.35f : 1f; break;
+        }
+        if (ultimoPatron != null && ultimoPatron.trayectoria == Trayectoria.Globo &&
+            !memoria.PermaneceEnZona && tipo == Trayectoria.Directa) peso *= 1.3f;
+        // Con peligros cercanos favorece tiros simples que Mateo puede devolver.
+        if (amenazas >= 3) peso *= tipo == Trayectoria.Directa || tipo == Trayectoria.Diagonal ? 1.4f : .4f;
+        return Mathf.Clamp(peso,.2f,2.5f);
     }
 
     private void OnDrawGizmos()

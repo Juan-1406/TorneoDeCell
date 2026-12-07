@@ -7,7 +7,7 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class DiddyGonzalez : MonoBehaviour
 {
-    public enum Ataque { Rafaga, Abanico, Encuadre, Corte, Flotador, Ola, Cortina, Rueda }
+    public enum Ataque { Rafaga, Abanico, Encuadre, Corte, Flotador, Ola, Cortina, Rueda, Eliminacion, Catapulta, Huevos, Almohada, Algoritmo, Productor, Produccion }
     [Header("Referencias")]
     [SerializeField] private Health jugador;
     [SerializeField] private Animator animador;
@@ -18,6 +18,27 @@ public sealed class DiddyGonzalez : MonoBehaviour
     [SerializeField] private AudioClip obturador, musica;
     [SerializeField] private Sprite[] flotador, ola;
     [SerializeField] private AudioClip salpicadura;
+    [Header("Secreto en el Lago")]
+    [SerializeField] private Sprite[] posesStrike, posesSobre, posesPato, posesHuevo, posesPluma, posesRed, posesDirector;
+    [SerializeField] private Sprite[] utileria;
+    [System.Serializable]
+    private sealed class Produccion
+    {
+        public string nombre;
+        public int categoria;
+        public Sprite[] actores;
+        public Sprite[] objetos;
+    }
+    [SerializeField] private Produccion[] producciones;
+    [SerializeField, Range(8f,18f)] private float cuadrosPorSegundo = 12f;
+    [SerializeField, Min(.45f)] private float advertenciaProduccion = .7f;
+    private readonly List<int> bolsaProducciones = new List<int>();
+    private int numeroProduccion;
+    private Vector3 escalaOriginal;
+    private Sprite poseDelSet;
+    [SerializeField, Min(.7f)] private float avisoPuerta = 1f;
+    [SerializeField, Min(.7f)] private float vueloObjetos = 1.35f;
+    private float reaccionHasta;
     [Header("Rodaje")]
     [SerializeField, Min(.4f)] private float preparacion = .7f;
     [SerializeField, Min(.3f)] private float descanso = .4f;
@@ -53,7 +74,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
     [SerializeField, Range(.1f,.35f)] private float umbralUltimoClip = .25f;
     private readonly List<OlaPiscinaDiddy> olasActivas = new List<OlaPiscinaDiddy>();
     private Health vida;
-    private Collider2D hurtbox;
+    private Collider2D hurtbox, colisionJugador;
     private Material material;
     private LineRenderer marca;
     private AudioSource audioEfectos, audioMusica;
@@ -82,9 +103,11 @@ public sealed class DiddyGonzalez : MonoBehaviour
 
     private void Awake()
     {
+        escalaOriginal = cuerpo.transform.localScale;
         vida = GetComponent<Health>();
         if (jugador == null) jugador = GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
         hurtbox = GetComponent<Collider2D>();
+        colisionJugador = jugador.GetComponent<Collider2D>();
         suelo = GameObject.Find("Ground").GetComponent<Collider2D>().bounds.max.y;
         material = new Material(Shader.Find("Sprites/Default"));
         marca = new GameObject("Encuadre anunciado").AddComponent<LineRenderer>();
@@ -106,13 +129,15 @@ public sealed class DiddyGonzalez : MonoBehaviour
         vida.AplazarMuerte = Despedida;
     }
 
-    private void OnEnable() { jugador.OnMuerte += Detener; }
+    private void OnEnable() { jugador.OnMuerte += Detener; vida.OnDanioRecibido += Reaccionar; }
     private void Start() => StartCoroutine(Combate());
     private void OnDisable()
     {
         jugador.OnMuerte -= Detener;
+        vida.OnDanioRecibido -= Reaccionar;
+        poseDelSet = null;
         StopAllCoroutines();
-        if (marca != null) marca.enabled = false;
+        if (marca != null) { marca.enabled = false; foreach (Transform panel in marca.transform) Destroy(panel.gameObject); }
         LimpiarFlashes();
         if (audioMusica != null) audioMusica.Stop();
         foreach (var activa in olasActivas) if (activa != null) Destroy(activa.gameObject);
@@ -121,7 +146,13 @@ public sealed class DiddyGonzalez : MonoBehaviour
     private void OnDestroy() { if (material != null) Destroy(material); }
     private void Detener() => enabled = false;
     private void Mensaje(string texto) { if (aviso != null) HudCombate.MostrarIndicador(aviso, texto); }
-    private void Pose(string estado) { animador.speed = 1f; animador.Play(estado, 0, 0f); }
+    private void Pose(string estado) { poseDelSet = null; cuerpo.transform.localScale = escalaOriginal; animador.speed = 1f; animador.Play(estado, 0, 0f); }
+    private void Reaccionar() => reaccionHasta = Time.time + .09f;
+    private void LateUpdate()
+    {
+        if (poseDelSet != null) cuerpo.sprite = poseDelSet;
+        cuerpo.color = Time.time < reaccionHasta ? new Color(1f,.72f,.68f) : Color.white;
+    }
     private void Update()
     {
         bool pausa = SesionJuego.EnPausa || Time.timeScale == 0f;
@@ -136,7 +167,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
         vida.Invulnerable = true;
         audioMusica.Play();
         Pose("Selfie");
-        Mensaje("LA PREVIA EN LA CABAÑA\nYa po, Mateo, saluda a la cámara.");
+        Mensaje("SECRETO EN EL LAGO\nYa po, Mateo, saluda a la cámara.");
         yield return new WaitForSeconds(2f);
         vida.Invulnerable = false;
         while (vida.VidaActual > 0 && jugador.VidaActual > 0)
@@ -145,10 +176,11 @@ public sealed class DiddyGonzalez : MonoBehaviour
             if (!SegundaToma && vida.VidaActual <= vida.VidaMaxima * umbralSegundaToma)
             {
                 SegundaToma = true;
+                bolsaProducciones.Clear();
                 estrenoSegundo = true;
                 vida.Invulnerable = true;
                 Pose("Mojado");
-                Mensaje("ACTO II · SE PRENDIÓ LA PISCINA\n¡Oye, la cámara no se moja, po!");
+                Mensaje("ACTO II · SE PRENDIÓ EL SHOW\n¡Oye, la cámara no se moja, po!");
                 LimpiarFlashes();
                 audioMusica.pitch = 1.08f;
                 impulso?.GenerateImpulse(.04f);
@@ -173,6 +205,10 @@ public sealed class DiddyGonzalez : MonoBehaviour
             cuerpo.flipX = jugador.transform.position.x < transform.position.x;
             switch (siguiente)
             {
+                case Ataque.Produccion: yield return Producir(); break;
+                case Ataque.Eliminacion: yield return Eliminacion(); break;
+                case Ataque.Catapulta: case Ataque.Huevos: case Ataque.Almohada:
+                case Ataque.Algoritmo: case Ataque.Productor: yield return NumerosDelSet(siguiente); break;
                 case Ataque.Encuadre: yield return Encuadre(); break;
                 case Ataque.Corte: yield return Corte(); break;
                 case Ataque.Flotador: yield return Flotador(); break;
@@ -195,13 +231,15 @@ public sealed class DiddyGonzalez : MonoBehaviour
         // Bolsa ponderada según distancia y posición. Ningún patrón se repite inmediatamente.
         Ataque elegido = Ataque.Rafaga;
         float acumulado = 0f;
-        bool elevado = jugador.GetComponent<Collider2D>().bounds.min.y > suelo + 1f;
+        bool elevado = colisionJugador.bounds.min.y > suelo + 1f;
         olasActivas.RemoveAll(o=>o==null);
         bool olaEnCurso = olasActivas.Count > 0;
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i <= (int)Ataque.Productor; i++)
         {
             var tipo = (Ataque)i;
             if (tieneUltimo && tipo == ultimo) continue;
+            if ((tipo == Ataque.Algoritmo || tipo == Ataque.Productor) && !SegundaToma) continue;
+            if (tipo == Ataque.Eliminacion && FlashesEnVuelo() > 3) continue;
             if (tipo == Ataque.Ola && (!SegundaToma || olaEnCurso)) continue;
             // Una ola obliga a saltar: solo se superpone con tiros dirigidos o flotadores rosas.
             if (olaEnCurso && tipo != Ataque.Rafaga && tipo != Ataque.Flotador) continue;
@@ -210,6 +248,9 @@ public sealed class DiddyGonzalez : MonoBehaviour
             acumulado += peso;
             if (Random.value * acumulado <= peso) elegido = tipo;
         }
+        if (producciones != null && producciones.Length > 0 && !olaEnCurso &&
+            (ultimo != Ataque.Produccion || Random.value < .8f))
+            return Ataque.Produccion;
         return elegido;
     }
 
@@ -234,7 +275,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
     private IEnumerator Flashes(bool abanico)
     {
         yield return Cargar(abanico ? "FOTO DE GRUPO\nSalvas ámbar: esquiva. Rosa: parry." : "PAL FEED\nTres tiros por encuadre. ¡No te quedís quieto!");
-        Vector2 blanco = jugador.GetComponent<Collider2D>().bounds.center;
+        Vector2 blanco = colisionJugador.bounds.center;
         yield return Apuntar(blanco);
         Vector2 direccion = (blanco - Origen).normalized;
         Pose("Disparar");
@@ -259,7 +300,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
             {
                 if (i>0 && i%3==0)
                 {
-                    blanco = jugador.GetComponent<Collider2D>().bounds.center;
+                    blanco = colisionJugador.bounds.center;
                     yield return Apuntar(blanco);
                     direccion = (blanco-Origen).normalized;
                     Pose("Disparar");
@@ -300,8 +341,9 @@ public sealed class DiddyGonzalez : MonoBehaviour
         foreach (var bala in pendientes)
             if (bala.gameObject.scene==gameObject.scene && bala.gameObject.layer==LayerMask.NameToLayer("EnemyBullet"))
                 bala.Terminar(false);
-        Mensaje("LLUVIA DE FLASHES\n¡Métete al marco verde!");
+        Mensaje("STRIKE DE YOUTUBE\n¡Métete al marco verde!");
         Pose("Dirigir");
+        poseDelSet = posesStrike[1];
         float lado = jugador.transform.position.x > 0 ? -1f : 1f;
         CentroRefugio = Mathf.Clamp(jugador.transform.position.x+lado*desplazamientoRefugio,-8f,8f);
         var refugio = new Bounds(new Vector3(CentroRefugio,suelo+4.5f),new Vector3(anchoRefugio,9f,1f));
@@ -309,6 +351,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
         DibujarZona(refugio,new Color(.3f,1f,.55f,.75f));
         yield return new WaitForSeconds(Mathf.Max(.8f,preparacion));
         Pose("Disparar");
+        poseDelSet = posesStrike[2];
         int columnas = Mathf.Clamp(columnasCortina,7,15);
         for (int fila=0; fila<PorActo(filasCortina); fila++)
         {
@@ -317,7 +360,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
                 float x = Mathf.Lerp(-12f,12f,(float)col/(columnas-1));
                 // Siempre la misma abertura durante toda la lluvia, incluso en el último acto.
                 if (Mathf.Abs(x-CentroRefugio) < anchoRefugio*.5f+.3f) continue;
-                EmitirDesde(new Vector2(x,suelo+9f),Vector2.down,rapidezCortina,(col+fila)%5==0);
+                Objeto(new Vector2(x,suelo+9f), Vector2.down*rapidezCortina, 0, (col+fila)%5==0, 0f, .58f);
             }
             yield return new WaitForSeconds(intervaloCortina);
         }
@@ -327,15 +370,236 @@ public sealed class DiddyGonzalez : MonoBehaviour
         Pose("Recuperar");
     }
 
+    private Bullet Objeto(Vector2 origen, Vector2 velocidad, int dibujo, bool rosa, float gravedad, float ancho)
+    {
+        var bala = EmitirDesde(origen, velocidad.normalized, velocidad.magnitude, rosa);
+        if (bala == null) return null;
+        var sprite = utileria[dibujo];
+        float escala = ancho / sprite.bounds.size.x;
+        bala.transform.localScale = Vector3.one * escala;
+        bala.GetComponent<CircleCollider2D>().radius = ancho * .38f / escala;
+        bala.GetComponent<Rigidbody2D>().gravityScale = gravedad / Mathf.Max(.01f, Mathf.Abs(Physics2D.gravity.y));
+        bala.GetComponent<VisualFlashDiddy>().Vestir(sprite, dibujo == 3 ? utileria[7] : null);
+        return bala;
+    }
+
+    private IEnumerator Eliminacion()
+    {
+        Mensaje("¡ESTÁS ELIMINADO!\nSal del panel antes de que cierre.");
+        Vector2 centro = colisionJugador.bounds.center;
+        var zona = new Bounds(new Vector3(Mathf.Clamp(centro.x,-10f,10f), suelo+2f), new Vector3(2.4f,4f,1));
+        var panel = new GameObject("Puerta de eliminación").AddComponent<SpriteRenderer>();
+        panel.transform.SetParent(marca.transform,false);
+        panel.transform.position = zona.center;
+        panel.sortingOrder = 8;
+        panel.sprite = utileria[1];
+        poseDelSet = posesSobre[1];
+        marca.enabled = true;
+        for (float t=0; t<avisoPuerta; t+=Time.deltaTime)
+        {
+            float u=t/avisoPuerta;
+            poseDelSet = posesSobre[Mathf.Min(3,(int)(u*4))];
+            panel.color = new Color(1,1,1,.13f+u*.32f);
+            panel.transform.localScale = new Vector3(zona.size.x/panel.sprite.bounds.size.x, zona.size.y/panel.sprite.bounds.size.y,1);
+            DibujarZona(zona,new Color(1,.32f,.2f,.6f+u*.4f));
+            yield return null;
+        }
+        Impactar(zona);
+        poseDelSet = posesSobre[3];
+        panel.color = Color.white;
+        yield return new WaitForSeconds(.16f);
+        Destroy(panel.gameObject);
+        marca.enabled = false;
+    }
+
+    private void DibujarActor(Produccion produccion, int cuadro)
+    {
+        animador.speed = 0f;
+        poseDelSet = produccion.actores[Mathf.Clamp(cuadro,0,produccion.actores.Length-1)];
+        // Uniform size preserves the drawing's proportions and keeps the feet planted.
+        cuerpo.transform.localScale = Vector3.one * (5.5f / poseDelSet.bounds.size.y);
+    }
+
+    private IEnumerator AnimarActor(Produccion produccion, int desde, int hasta)
+    {
+        for (int cuadro=desde; cuadro<=hasta; cuadro++)
+        {
+            DibujarActor(produccion,cuadro);
+            yield return new WaitForSeconds(1f/cuadrosPorSegundo);
+        }
+    }
+
+    private int SacarProduccion()
+    {
+        int variantes = SegundaToma ? 3 : 1;
+        if (bolsaProducciones.Count == 0)
+        {
+            for (int i=0;i<producciones.Length*variantes;i++) bolsaProducciones.Add(i);
+        }
+        int indice = Random.Range(0,bolsaProducciones.Count);
+        int numero = bolsaProducciones[indice];
+        bolsaProducciones.RemoveAt(indice);
+        return numero;
+    }
+
+    private IEnumerator Producir()
+    {
+        numeroProduccion = SacarProduccion();
+        var produccion = producciones[numeroProduccion % producciones.Length];
+        int variante = numeroProduccion / producciones.Length;
+        Mensaje(produccion.nombre.ToUpperInvariant() +
+            (variante == 0 ? "\n¡Atento a la preparación!" : variante == 1 ? "\n¡Va en abanico!" : "\n¡Doble toma!"));
+        yield return AnimarActor(produccion,0,2);
+        Vector2 blanco = colisionJugador.bounds.center;
+        Vector2 origen = Origen;
+        Vector2 direccion = (blanco-origen).normalized;
+        bool puerta = produccion.categoria == 1 || produccion.categoria == 8;
+        if (produccion.categoria == 0)
+        {
+            origen = new Vector2(Mathf.Clamp(blanco.x,-11f,11f),suelo+9f);
+            direccion = Vector2.down;
+        }
+        Bounds zona = new Bounds(new Vector3(Mathf.Clamp(blanco.x,-10f,10f),suelo+2f),
+            new Vector3(variante == 0 ? 2.2f : 3f,4f,1f));
+        marca.enabled = true;
+        for (float t=0;t<advertenciaProduccion;t+=Time.deltaTime)
+        {
+            float intensidad=.25f+.65f*t/advertenciaProduccion;
+            if (puerta) DibujarZona(zona,new Color(1f,.3f,.5f,intensidad));
+            else
+            {
+                Vector3 hasta = origen+direccion*28f;
+                marca.SetPositions(new[]{(Vector3)origen,hasta,hasta,hasta,hasta});
+                marca.startColor=marca.endColor=new Color(1f,.7f,.25f,intensidad);
+            }
+            yield return null;
+        }
+        marca.enabled = false;
+        DibujarActor(produccion,3);
+        if (puerta)
+        {
+            var panel = new GameObject(produccion.nombre).AddComponent<SpriteRenderer>();
+            panel.transform.SetParent(marca.transform,false);
+            panel.transform.position=zona.center;
+            panel.sortingOrder=9;
+            // Animated panels share the exact marked damage area.
+            for (int i=0;i<produccion.objetos.Length;i++)
+            {
+                panel.sprite=produccion.objetos[i];
+                panel.transform.localScale=Vector3.one*(zona.size.y/panel.sprite.bounds.size.y);
+                if (i==produccion.objetos.Length/2)
+                {
+                    DibujarActor(produccion,4);
+                    if (zona.Intersects(colisionJugador.bounds)) jugador.RecibirDanio(danio);
+                    impulso?.GenerateImpulse(.025f);
+                }
+                yield return new WaitForSeconds(.07f);
+            }
+            Destroy(panel.gameObject);
+        }
+        else
+        {
+            int salvas=variante==2 ? 3 : 2;
+            int cantidad=variante==1 ? 5 : variante==2 ? 3 : 1;
+            for (int ronda=0;ronda<salvas;ronda++)
+            {
+                DibujarActor(produccion,3+ronda%2);
+                for (int j=0;j<cantidad;j++)
+                {
+                    float angulo=(j-(cantidad-1)*.5f)*(variante==1 ? 19f : 25f);
+                    Vector2 rumbo=Quaternion.Euler(0,0,angulo)*direccion;
+                    Vector2 salida=origen;
+                    float gravedad = produccion.categoria==2 || produccion.categoria==3 ? 6f : 0f;
+                    Vector2 velocidad=rumbo*(produccion.categoria==4 ? 5f : rapidezFlash*.85f);
+                    if (gravedad>0f)
+                    {
+                        Vector2 destino=blanco+Vector2.right*(j-(cantidad-1)*.5f)*1.6f;
+                        velocidad=(destino-salida)/vueloObjetos+Vector2.up*(gravedad*vueloObjetos*.5f);
+                    }
+                    if (produccion.categoria == 10)
+                    {
+                        salida = new Vector2(origen.x,suelo+.45f);
+                        velocidad = Vector2.right * Mathf.Sign(blanco.x-origen.x)*rapidezOla;
+                    }
+                    // Strike drops from above after its target is fixed.
+                    if (produccion.categoria==0)
+                    {
+                        salida=new Vector2(Mathf.Clamp(blanco.x+(j-(cantidad-1)*.5f)*2.3f,-11f,11f),suelo+9f);
+                        velocidad=Vector2.down*rapidezCortina;
+                        gravedad=0f;
+                    }
+                    var bala=Objeto(salida,velocidad,Mathf.Min(produccion.categoria,6),
+                        (j+ronda)%3==0,gravedad,produccion.categoria==2 ? .95f : .65f);
+                    if (bala!=null)
+                        bala.GetComponent<VisualFlashDiddy>().Secuencia(produccion.objetos,cuadrosPorSegundo);
+                }
+                if (produccion.categoria == 11) impulso?.GenerateImpulse(.035f);
+                DestelloDiddy.Emitir(origen,new Color(1f,.7f,.3f),5);
+                yield return new WaitForSeconds(Mathf.Max(.3f,intervaloSalvas));
+            }
+        }
+        yield return AnimarActor(produccion,4,5);
+        Pose("Recuperar");
+        yield return new WaitForSeconds(.2f);
+    }
+
+    private IEnumerator NumerosDelSet(Ataque tipo)
+    {
+        Sprite[] poses;
+        string avisoAtaque;
+        int objeto;
+        switch (tipo)
+        {
+            case Ataque.Catapulta: poses=posesPato; objeto=2; avisoAtaque="CATAPULTA DEL LAGO\n¡Patos al agua!"; break;
+            case Ataque.Huevos: poses=posesHuevo; objeto=3; avisoAtaque="GUERRA DE HUEVOS\nMuévete cuando levante la mano."; break;
+            case Ataque.Almohada: poses=posesPluma; objeto=4; avisoAtaque="ALMOHADAZO\nCruza entre las plumas."; break;
+            case Ataque.Algoritmo: poses=posesRed; objeto=5; avisoAtaque="EL ALGORITMO\n¡Ahí vienen los likes!"; break;
+            default: poses=posesDirector; objeto=6; avisoAtaque="PRODUCTOR FINAL\n¡Silencio en el set!"; break;
+        }
+        Mensaje(avisoAtaque);
+        poseDelSet=poses[0];
+        yield return new WaitForSeconds(.32f);
+        poseDelSet=poses[1];
+        int tandas = tipo == Ataque.Productor ? 4 : SegundaToma ? 3 : 2;
+        for (int i=0; i<tandas; i++)
+        {
+            Vector2 blanco=colisionJugador.bounds.center;
+            Vector2 origen=Origen;
+            Vector2 direccion=(blanco-origen).normalized;
+            poseDelSet=poses[2];
+            yield return new WaitForSeconds(i==0 ? .4f : .23f);
+            poseDelSet=poses[3];
+            if (tipo==Ataque.Catapulta || tipo==Ataque.Huevos)
+            {
+                float gravedad=tipo==Ataque.Huevos ? 8f : 5f;
+                Vector2 velocidad=(blanco-origen)/vueloObjetos + Vector2.up*(gravedad*vueloObjetos*.5f);
+                Objeto(origen,velocidad,objeto,i%2==0,gravedad,tipo==Ataque.Huevos ? .62f : .98f);
+            }
+            else
+            {
+                int cuenta=tipo==Ataque.Almohada ? 5 : 3;
+                for (int j=0;j<cuenta;j++)
+                {
+                    float angulo=(j-(cuenta-1)*.5f)*20f+(i%2)*7f;
+                    Vector2 rumbo=Quaternion.Euler(0,0,angulo)*direccion;
+                    Objeto(origen,rumbo*(tipo==Ataque.Productor ? 8f : 6f),objeto,j==1,0f,.63f);
+                }
+            }
+            yield return new WaitForSeconds(tipo==Ataque.Huevos ? .28f : .48f);
+        }
+        Pose("Recuperar");
+        yield return new WaitForSeconds(.32f);
+    }
+
     private IEnumerator Rueda()
     {
         yield return Cargar("CARRETE SIN CORTE\nBusca el hueco entre los flashes.");
-        Vector2 blanco = jugador.GetComponent<Collider2D>().bounds.center;
+        Vector2 blanco = colisionJugador.bounds.center;
         yield return Apuntar(blanco);
         Vector2 direccion = (blanco-Origen).normalized;
         float distancia = Vector2.Distance(blanco,Origen);
         // Amplía el pasillo angular a corta distancia para que quepa el collider de Mateo.
-        float margen = jugador.GetComponent<Collider2D>().bounds.extents.magnitude+.35f;
+        float margen = colisionJugador.bounds.extents.magnitude+.35f;
         float medioHueco = Mathf.Max(huecoRueda*.5f,Mathf.Atan2(margen,Mathf.Max(.1f,distancia))*Mathf.Rad2Deg);
         Pose("Disparar");
         int cantidad = PorActo(tirosAbanico)+5;
@@ -372,7 +636,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
     private IEnumerator Corte()
     {
         var zona = new Bounds(new Vector3(0,suelo+.35f),new Vector3(25f,.7f,1));
-        yield return Anunciar(zona,"PLANO BAJO\nSalta sobre la franja ámbar del patio.");
+        yield return Anunciar(zona,"PLANO BAJO\nSalta sobre la franja ámbar del escenario.");
         Impactar(zona);
         yield return new WaitForSeconds(.18f);
         marca.enabled = false;
@@ -406,7 +670,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
         impulso?.GenerateImpulse(.035f);
         if (obturador != null) audioEfectos.PlayOneShot(obturador);
         // El flash instantáneo daña una sola vez y coincide con su encuadre anunciado.
-        if (zona.Intersects(jugador.GetComponent<Collider2D>().bounds)) jugador.RecibirDanio(danio);
+        if (zona.Intersects(colisionJugador.bounds)) jugador.RecibirDanio(danio);
     }
     private IEnumerator Trasladar()
     {
@@ -427,6 +691,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
         terminando = true;
         StopAllCoroutines();
         marca.enabled = false;
+        foreach (Transform panel in marca.transform) Destroy(panel.gameObject);
         hurtbox.enabled = false;
         LimpiarFlashes();
         Pose("Derrota");
@@ -453,7 +718,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
         Mensaje("FLOTADOR PAL INVITADO\nEl rosa se puede devolver con parry.");
         Pose("LanzarFlotador");
         Vector2 salida = new Vector2(transform.position.x + (cuerpo.flipX ? -2f : 2f), suelo + 2.4f);
-        Vector2 blanco = jugador.GetComponent<Collider2D>().bounds.center;
+        Vector2 blanco = colisionJugador.bounds.center;
         yield return new WaitForSeconds(.65f);
         float vuelo = Mathf.Max(.8f,Vector2.Distance(salida,blanco)/6.5f);
         const float gravedad = 2.5f;

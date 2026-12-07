@@ -32,12 +32,22 @@ public class BossController : MonoBehaviour
 
     [SerializeField, Range(0f, .25f)] private float variacionPausa = .12f;
     [SerializeField, Range(0f, 1f)] private float influenciaPosicion = .8f;
-    private float ultimaPosicionObjetivo = float.NaN;
+    [Header("Presion de Renato")]
+    [SerializeField, Range(.4f,1f)] private float factorPausaRenato = .65f;
+    [SerializeField, Range(.15f,.4f)] private float recuperacionRenato = .25f;
+    [Header("Memoria de combate")]
+    [SerializeField, Range(.6f,2.5f)] private float ventanaMemoria = 2.2f;
+    [SerializeField, Range(.15f,1f)] private float pesoPenultimoAtaque = .45f;
+    [SerializeField, Range(0f,1f)] private float influenciaHabitos = .75f;
+    internal MemoriaCombateRenato Memoria { get; } = new MemoriaCombateRenato();
+    private Collider2D cuerpoObjetivo, sueloObservado;
+    private Health vidaObjetivo;
     private Transform objetivo;
     private SeguirCamaraX movimiento;
     private int faseActual = -1;
     private BossAttack ataqueActual;
     private BossAttack ultimoAtaque;
+    private BossAttack penultimoAtaque;
     private readonly List<BossAttack> candidatos = new List<BossAttack>();
     private bool iniciado;
     private PresentacionRenato presentacion;
@@ -104,9 +114,40 @@ public class BossController : MonoBehaviour
 
         GameObject jugador = GameObject.FindGameObjectWithTag("Player");
         if (jugador != null) objetivo = jugador.transform;
+        cuerpoObjetivo = jugador != null ? jugador.GetComponent<Collider2D>() : null;
+        vidaObjetivo = jugador != null ? jugador.GetComponent<Health>() : null;
+        sueloObservado = GameObject.Find("Ground")?.GetComponent<Collider2D>();
+        Memoria.Reiniciar();
 
         RevisarFase(vida.VidaActual, vida.VidaMaxima);
         StartCoroutine(Combate());
+    }
+
+    private void Update()
+    {
+        if (presentacion == null || cuerpoObjetivo == null || sueloObservado == null ||
+            vidaObjetivo == null || vidaObjetivo.VidaActual <= 0 || SesionJuego.EnPausa || Time.timeScale == 0f) return;
+        if (segundaFase != null && segundaFase.FueraDePrimeraFase && !segundaFase.CombateTransformado) return;
+        Memoria.Observar(cuerpoObjetivo.bounds,sueloObservado.bounds.max.y,ventanaMemoria);
+    }
+
+    internal Vector2 AnticiparObjetivo(Vector2 centro, float segundos, float maximo)
+    {
+        if (!Memoria.TieneHistoria || Memoria.Zigzag) return centro;
+        centro.x += Mathf.Clamp(Memoria.VelocidadHorizontal*Mathf.Max(0f,segundos),-maximo,maximo);
+        if (sueloObservado != null)
+            centro.x = Mathf.Clamp(centro.x,sueloObservado.bounds.min.x+.5f,sueloObservado.bounds.max.x-.5f);
+        return centro;
+    }
+
+    internal int AmenazasCercanas(Vector2 centro)
+    {
+        int cantidad = 0;
+        int capaHostil = LayerMask.NameToLayer("EnemyBullet");
+        foreach (var bala in Bullet.Activas)
+            if (bala.gameObject.scene == gameObject.scene && bala.gameObject.layer == capaHostil &&
+                ((Vector2)bala.transform.position-centro).sqrMagnitude < 36f) cantidad++;
+        return cantidad;
     }
 
     public bool RecibirDisparoRenato(int danio)
@@ -171,6 +212,7 @@ public class BossController : MonoBehaviour
                 continue;
             }
 
+            penultimoAtaque = ultimoAtaque;
             ultimoAtaque = ataque;
             if (presentacion != null)
             {
@@ -199,11 +241,12 @@ public class BossController : MonoBehaviour
                 if (!(ataque is AtaqueNasalRenato))
                 {
                     presentacion.Recuperar();
-                    yield return new WaitForSeconds(0.4f);
+                    yield return new WaitForSeconds(recuperacionRenato);
                 }
                 presentacion.Reposo();
             }
-            float pausa = Mathf.Max(0f, fase.pausaEntreAtaques - (presentacion != null ? 0.4f : 0f));
+            float pausa = Mathf.Max(0f, fase.pausaEntreAtaques - (presentacion != null ? recuperacionRenato : 0f));
+            if (presentacion != null) pausa *= factorPausaRenato;
             float finPausa = Time.time + pausa * Random.Range(1f - variacionPausa, 1f + variacionPausa);
             while (Time.time < finPausa)
             {
@@ -304,25 +347,60 @@ public class BossController : MonoBehaviour
         BossAttack elegido = null;
         bool leerCancha = objetivo != null && presentacion != null && movimiento != null;
         float x = leerCancha ? objetivo.position.x : 0f;
-        bool permanece = leerCancha && Mathf.Abs(x - ultimaPosicionObjetivo) < 1.5f;
+        bool permanece = leerCancha && Memoria.PermaneceEnZona;
         bool elevado = leerCancha && objetivo.TryGetComponent(out Collider2D cuerpo) &&
             cuerpo.bounds.min.y > movimiento.SueloY + .4f;
+        int amenazas = leerCancha ? AmenazasCercanas(objetivo.position) : 0;
         foreach (var candidato in candidatos)
         {
             float peso = candidato.Peso;
             if (leerCancha && candidato is AtaqueNasalRenato nasal)
                 peso *= Mathf.Lerp(1f, nasal.Afinidad(elevado, permanece, Mathf.Abs(x - transform.position.x)), influenciaPosicion);
+            if (leerCancha)
+            {
+                peso *= Mathf.Lerp(1f,ValorarRespuesta(candidato,amenazas),influenciaHabitos);
+                if (candidato == penultimoAtaque) peso *= pesoPenultimoAtaque;
+            }
             total += peso;
             if (Random.value * total <= peso) elegido = candidato;
         }
-        if (leerCancha && (elegido != null || puedeRepetir)) ultimaPosicionObjetivo = x;
         if (elegido != null) return elegido;
         return puedeRepetir ? ultimoAtaque : null;
+    }
+
+    private float ValorarRespuesta(BossAttack ataque, int amenazas)
+    {
+        float valor = 1f;
+        bool saltando = Memoria.TieneHistoria && Memoria.FraccionAire > .55f;
+        bool aterrizando = Memoria.Elevado && Memoria.VelocidadVertical < -2f;
+        if (ataque is AtaqueRafaga)
+            valor = Memoria.PermaneceEnZona ? 1.65f : saltando ? 1.35f : 1f;
+        else if (ataque is AtaqueAbanico)
+            valor = Memoria.Zigzag ? 1.8f : saltando ? 1.5f : 1f;
+        else if (ataque is AtaqueExterno)
+            valor = Memoria.PermaneceEnZona ? 1.6f : Memoria.Zigzag ? .7f : 1f;
+        else if (ataque is AtaqueNasalRenato nasal)
+        {
+            switch (nasal.Patron)
+            {
+                case AtaqueNasalRenato.Tipo.Rastrero: valor = aterrizando ? 1.6f : saltando ? .4f : 1f; break;
+                case AtaqueNasalRenato.Tipo.Saltarin: valor = Memoria.Zigzag ? 1.5f : 1f; break;
+                case AtaqueNasalRenato.Tipo.Burbuja: valor = saltando || Memoria.Zigzag ? 1.6f : 1f; break;
+                case AtaqueNasalRenato.Tipo.Lluvia: valor = Memoria.PermaneceEnZona ? 1.6f : aterrizando ? 1.35f : .8f; break;
+            }
+        }
+        // Un ataque bajo invita al salto. La respuesta siguiente usa un patrón aéreo anunciado.
+        if (ultimoAtaque is AtaqueNasalRenato anterior && anterior.Patron == AtaqueNasalRenato.Tipo.Rastrero &&
+            Memoria.Elevado && (ataque is AtaqueRafaga || ataque is AtaqueAbanico)) valor *= 1.3f;
+        if (amenazas >= 3) valor *= ataque is AtaqueRafaga ? 1.4f : .45f;
+        return Mathf.Clamp(valor,.2f,2.5f);
     }
 
     internal void DetenerCombate()
     {
         StopAllCoroutines();
+        Memoria.Reiniciar();
+        ultimoAtaque = penultimoAtaque = null;
         // Cancelar la corutina no garantiza que se retiren sus avisos visuales.
         if (ataqueActual != null) ataqueActual.Cancelar();
         ataqueActual = null;

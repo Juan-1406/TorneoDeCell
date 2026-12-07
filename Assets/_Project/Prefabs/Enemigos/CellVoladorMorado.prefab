@@ -366,12 +366,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d016422f394204b4f86f147875c1fe8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemigoMenor
+  intervaloDecisionVuelo: 0.75
+  separacionCompaneros: 1.8
+  anticipacionVuelo: 0.16
+  pausaEntreCells: 0.3
   tipoAtaque: 2
   velocidad: 2.3
   distanciaMinima: 2.8
   aceleracion: 9
   distanciaAtaque: 1.35
-  intervaloAtaque: 1.6
+  intervaloAtaque: 1.25
   avisoAtaque: 0.45
   esperaTrasAparecer: 0.9
   danio: 1

@@ -4700,7 +4700,7 @@ GameObject:
   - component: {fileID: 1854008274}
   - component: {fileID: 1854008275}
   m_Layer: 0
-  m_Name: "Caba\xF1a y piscina"
+  m_Name: Secreto en el Lago
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4715,8 +4715,8 @@ Transform:
   m_GameObject: {fileID: 1854008271}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 10}
-  m_LocalScale: {x: 1.6148326, y: 1.6148326, z: 1.6148326}
+  m_LocalPosition: {x: 0, y: 0.85, z: 10}
+  m_LocalScale: {x: 1.615, y: 1.615, z: 1.615}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 379989375}
@@ -4770,7 +4770,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -100
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7776385696922170881, guid: 423f19f84ec43e74b96109d160b742f9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a18a5314d91741a0a7c3d2e3cd95c50c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4806,6 +4806,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3351554f1f3a69c40a9fa5c07f0cea65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmbienteCabanaDiddy
+  brindis:
+  - {fileID: 21300100, guid: 8bde5254c3f64cdb89955378b95f7242, type: 3}
+  - {fileID: 21300101, guid: 8bde5254c3f64cdb89955378b95f7242, type: 3}
+  - {fileID: 21300102, guid: 8bde5254c3f64cdb89955378b95f7242, type: 3}
+  - {fileID: 21300103, guid: 8bde5254c3f64cdb89955378b95f7242, type: 3}
+  - {fileID: 21300104, guid: 8bde5254c3f64cdb89955378b95f7242, type: 3}
 --- !u!1 &1992700073
 GameObject:
   m_ObjectHideFlags: 0

@@ -42,6 +42,15 @@ public class EnemigoMenor : MonoBehaviour
     [SerializeField, Tooltip("Área de respaldo para apariciones sin DirectorOleadas. Con director se usa el suelo real de la arena.")]
     private Rect areaVuelo = new Rect(-12.25f, -3.7f, 24.5f, 8.2f);
     [SerializeField, Min(0f)] private float margenVisualVuelo = .2f;
+    [Header("Decisiones de los Cell Juniors voladores")]
+    [SerializeField, Range(.3f,1.5f)] private float intervaloDecisionVuelo = .75f;
+    [SerializeField, Range(1f,3f)] private float separacionCompaneros = 1.8f;
+    [SerializeField, Range(0f,.3f)] private float anticipacionVuelo = .16f;
+    [SerializeField, Range(.2f,.8f)] private float pausaEntreCells = .35f;
+    private Vector2 puntoVueloTactico;
+    private float siguienteDecisionVuelo, cederAtaqueHasta;
+    private Collider2D colisionJugador;
+    private Rigidbody2D movimientoJugador;
 
     private Health vida, jugador;
     internal SegundaFaseRenato JefeDeRefuerzo { get; set; }
@@ -129,6 +138,8 @@ public class EnemigoMenor : MonoBehaviour
     public void Configurar(Health objetivo, float izquierda, float derecha)
     {
         jugador = objetivo; limiteIzquierdo = izquierda; limiteDerecho = derecha;
+        colisionJugador = jugador != null ? jugador.GetComponent<Collider2D>() : null;
+        movimientoJugador = jugador != null ? jugador.GetComponent<Rigidbody2D>() : null;
         if (tipoAtaque == TipoAtaque.Volador)
         {
             var director = FindFirstObjectByType<DirectorOleadas>();
@@ -143,6 +154,9 @@ public class EnemigoMenor : MonoBehaviour
             cuerpo.linearVelocity = Vector2.zero;
             if (jugador != null) ladoVuelo = transform.position.x < jugador.transform.position.x ? -1f : 1f;
             MantenerDentroDeArena();
+            puntoVueloTactico = LimitarVuelo(cuerpo.position);
+            siguienteDecisionVuelo = 0f;
+            cederAtaqueHasta = 0f;
         }
         siguienteAtaque = Time.time + esperaTrasAparecer + UnityEngine.Random.Range(0f, 0.2f);
         StartCoroutine(Entrada());
@@ -224,14 +238,26 @@ public class EnemigoMenor : MonoBehaviour
     private void Update()
     {
         if (!PuedeActuar || SesionJuego.EnPausa || Time.timeScale == 0f || Entrando) return;
+        if (tipoAtaque == TipoAtaque.Volador &&
+            (EstadoActual == EstadoEnemigo.Buscando || EstadoActual == EstadoEnemigo.Recuperacion) &&
+            Time.time >= siguienteDecisionVuelo) ElegirPosicionVuelo();
         if (EstadoActual == EstadoEnemigo.Reposicion && Time.time >= reubicarHasta) EstadoActual = EstadoEnemigo.Buscando;
-        if (tipoAtaque == TipoAtaque.Proyectil && EstadoActual == EstadoEnemigo.Buscando &&
+        if ((tipoAtaque == TipoAtaque.Proyectil || tipoAtaque == TipoAtaque.Volador) && EstadoActual == EstadoEnemigo.Buscando &&
             Time.time >= revisarAmenaza && Time.time >= siguienteEvasion)
         {
             revisarAmenaza = Time.time + 0.18f;
             foreach (var bala in Bullet.Activas)
                 if (bala != null && bala.gameObject.scene == gameObject.scene && bala.AmenazaA(cuerpo.position))
-                { Reposicionar(); break; }
+                {
+                    if (tipoAtaque == TipoAtaque.Volador)
+                    {
+                        ladoVuelo = -ladoVuelo;
+                        siguienteDecisionVuelo = 0f;
+                        siguienteEvasion = Time.time + Mathf.Max(.7f,recargaEvasion);
+                    }
+                    else Reposicionar();
+                    break;
+                }
         }
         if (EstadoActual != EstadoEnemigo.Buscando || Time.time < siguienteAtaque ||
             JefeDeRefuerzo != null && JefeDeRefuerzo.ReservandoLanzamiento) return;
@@ -246,6 +272,7 @@ public class EnemigoMenor : MonoBehaviour
             : delta.magnitude <= distanciaAtaque;
         if (!enRango ||
             !TieneLineaLibre(jugador.transform.position)) return;
+        if (tipoAtaque == TipoAtaque.Volador && !TieneTurnoDeVuelo()) return;
         if ((tipoAtaque == TipoAtaque.Proyectil || proyectilesEnVuelo) && proyectilPrefab == null) return;
         StartCoroutine(tipoAtaque == TipoAtaque.Volador ? (proyectilesEnVuelo ? Rafaga() : Picada())
             : tipoAtaque == TipoAtaque.Cercano ? Cargar() : Rafaga());
@@ -254,8 +281,81 @@ public class EnemigoMenor : MonoBehaviour
     // ---------- Cell Junior volador ----------
     // Flota en diagonal sobre Mateo, avisa y se lanza en picada hacia donde estaba Mateo.
     // Después cruza al otro lado, así hay que apuntar en diagonal hacia ambos lados.
-    private Vector2 PuntoDeVuelo => LimitarVuelo((Vector2)jugador.transform.position +
-        new Vector2(ladoVuelo * separacionVuelo, alturaVuelo + Mathf.Sin(Time.time * 3f + GetInstanceID()) * 0.25f));
+    private Vector2 PuntoDeVuelo => LimitarVuelo(puntoVueloTactico +
+        Vector2.up * (Mathf.Sin(Time.time * 3f + GetInstanceID()) * .2f));
+
+    private Vector2 BlancoDeVuelo()
+    {
+        Vector2 blanco = colisionJugador != null ? (Vector2)colisionJugador.bounds.center : (Vector2)jugador.transform.position;
+        if (movimientoJugador != null)
+            blanco.x += Mathf.Clamp(movimientoJugador.linearVelocity.x * anticipacionVuelo,-.8f,.8f);
+        blanco.x = Mathf.Clamp(blanco.x,arenaVuelo.xMin+.4f,arenaVuelo.xMax-.4f);
+        return blanco;
+    }
+
+    private void ElegirPosicionVuelo()
+    {
+        siguienteDecisionVuelo = Time.time + Mathf.Max(.3f,intervaloDecisionVuelo);
+        Vector2 blanco = BlancoDeVuelo();
+        Vector2 elegida = puntoVueloTactico;
+        float mejor = float.PositiveInfinity;
+        for (int i = 0; i < 6; i++)
+        {
+            float lado = i < 3 ? -1f : 1f;
+            float altura = alturaVuelo + (i%3-1)*.9f;
+            Vector2 punto = LimitarVuelo(blanco + new Vector2(lado*separacionVuelo,altura));
+            float coste = (punto-cuerpo.position).sqrMagnitude*.08f;
+            if (lado != ladoVuelo) coste += 1.2f;
+            if (!TieneLineaLibreDesde(punto,blanco)) coste += 20f;
+            if (Vector2.Distance(punto,blanco) < 2.2f) coste += 8f;
+            foreach (var otro in presentes)
+            {
+                if (!ComparteVuelo(otro)) continue;
+                float distancia = Vector2.Distance(punto,otro.puntoVueloTactico);
+                coste += Mathf.Max(0f,separacionCompaneros*1.5f-distancia)*4f;
+            }
+            if (coste >= mejor) continue;
+            mejor = coste;
+            elegida = punto;
+        }
+        puntoVueloTactico = elegida;
+    }
+
+    private bool ComparteVuelo(EnemigoMenor otro) => otro != null && otro != this &&
+        otro.isActiveAndEnabled && otro.tipoAtaque == TipoAtaque.Volador && otro.jugador == jugador &&
+        otro.gameObject.scene == gameObject.scene && otro.PuedeActuar;
+
+    private bool TieneTurnoDeVuelo()
+    {
+        if (Time.time < cederAtaqueHasta) return false;
+        foreach (var otro in presentes)
+        {
+            if (!ComparteVuelo(otro)) continue;
+            if (!otro.PreparandoAtaque && otro.EstadoActual != EstadoEnemigo.Carga &&
+                otro.EstadoActual != EstadoEnemigo.Disparando) continue;
+            cederAtaqueHasta = Time.time + pausaEntreCells;
+            return false;
+        }
+        return true;
+    }
+
+    private Vector2 SepararVuelo()
+    {
+        Vector2 separacion = Vector2.zero;
+        foreach (var otro in presentes)
+        {
+            if (!ComparteVuelo(otro)) continue;
+            Vector2 delta = cuerpo.position-otro.cuerpo.position;
+            float distancia = delta.magnitude;
+            if (distancia >= separacionCompaneros) continue;
+            Vector2 rumbo = distancia > .01f ? delta/distancia : Vector2.right*(GetInstanceID() < otro.GetInstanceID() ? -1f : 1f);
+            separacion += rumbo*(separacionCompaneros-distancia)*2f;
+        }
+        return separacion;
+    }
+
+    private bool TieneLineaLibreDesde(Vector2 origen, Vector2 destino) =>
+        Physics2D.Linecast(origen,destino,filtroVuelo,impactosVuelo) == 0;
 
     private float RadioVuelo => colision.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.y));
 
@@ -316,13 +416,14 @@ public class EnemigoMenor : MonoBehaviour
         {
             velocidadVuelo = direccionPicada * velocidadPicada;
             Vector2 delta = (Vector2)jugador.transform.position - cuerpo.position;
-            if (!golpeAplicado && delta.magnitude <= distanciaAtaque) { golpeAplicado = true; jugador.RecibirDanio(danio); }
+            if (!golpeAplicado && delta.magnitude <= distanciaAtaque && TieneLineaLibre(jugador.transform.position))
+            { golpeAplicado = true; jugador.RecibirDanio(danio); }
         }
         else if (EstadoActual == EstadoEnemigo.Amago || EstadoActual == EstadoEnemigo.PreparandoRafaga || EstadoActual == EstadoEnemigo.Disparando)
             velocidadVuelo = Vector2.MoveTowards(velocidadVuelo, Vector2.zero, aceleracion * dt);
         else
         {
-            Vector2 deseada = Vector2.ClampMagnitude((PuntoDeVuelo - cuerpo.position) * 2f, velocidad * 1.8f);
+            Vector2 deseada = Vector2.ClampMagnitude((PuntoDeVuelo - cuerpo.position) * 2f + SepararVuelo(), velocidad * 1.8f);
             velocidadVuelo = Vector2.MoveTowards(velocidadVuelo, deseada, aceleracion * dt);
         }
         Vector2 siguiente = cuerpo.position + velocidadVuelo * dt;
@@ -341,7 +442,7 @@ public class EnemigoMenor : MonoBehaviour
     private IEnumerator Picada()
     {
         EstadoActual = EstadoEnemigo.Amago; golpeAplicado = false;
-        objetivoAtaque = LimitarVuelo(jugador.transform.position);
+        objetivoAtaque = LimitarVuelo(BlancoDeVuelo());
         direccionCarga = objetivoAtaque.x >= cuerpo.position.x ? 1f : -1f;
         yield return new WaitForSeconds(Mathf.Max(0.5f, avisoAtaque));
         if (!PuedeActuar) yield break;
@@ -355,6 +456,7 @@ public class EnemigoMenor : MonoBehaviour
             yield return null;
         EstadoActual = EstadoEnemigo.Recuperacion;
         ladoVuelo = -ladoVuelo;
+        siguienteDecisionVuelo = 0f;
         yield return new WaitForSeconds(0.4f);
         siguienteAtaque = Time.time + intervaloAtaque;
         EstadoActual = EstadoEnemigo.Buscando;
@@ -377,7 +479,7 @@ public class EnemigoMenor : MonoBehaviour
     {
         EstadoActual = EstadoEnemigo.PreparandoRafaga;
         if(gameObject.scene.name=="Level1_Renato")VisualProyectilNeon.Destello(transform.position,2,.45f);
-        objetivoAtaque = jugador.transform.position;
+        objetivoAtaque = tipoAtaque == TipoAtaque.Volador ? BlancoDeVuelo() : (Vector2)jugador.transform.position;
         yield return new WaitForSeconds(Mathf.Max(0.55f, avisoAtaque));
         if (!PuedeActuar) yield break;
         EstadoActual = EstadoEnemigo.Disparando;
@@ -402,6 +504,7 @@ public class EnemigoMenor : MonoBehaviour
         if (tipoAtaque == TipoAtaque.Volador)
         {
             ladoVuelo = -ladoVuelo;
+            siguienteDecisionVuelo = 0f;
             EstadoActual = EstadoEnemigo.Recuperacion;
             yield return new WaitForSeconds(.4f);
             EstadoActual = EstadoEnemigo.Buscando;
@@ -443,6 +546,7 @@ public class EnemigoMenor : MonoBehaviour
     }
     private bool TieneLineaLibre(Vector2 destino)
     {
+        if (tipoAtaque == TipoAtaque.Volador) return TieneLineaLibreDesde(cuerpo.position,destino);
         var impacto = Physics2D.Linecast(transform.position, destino, LayerMask.GetMask("Ground"));
         return impacto.collider == null || impacto.collider.isTrigger;
     }

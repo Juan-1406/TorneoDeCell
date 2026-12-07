@@ -151,6 +151,527 @@ MonoBehaviour:
   rapidezCortina: 4.8
   salvasRueda: {x: 3, y: 4, z: 5}
   huecoRueda: 32
+  posesStrike:
+  - {fileID: 21300100, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300101, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300102, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300103, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  posesSobre:
+  - {fileID: 21300112, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300113, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300114, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300115, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  posesPato:
+  - {fileID: 21300124, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300125, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300126, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300127, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  posesHuevo:
+  - {fileID: 21300136, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300137, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300138, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300139, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  posesPluma:
+  - {fileID: 21300148, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300149, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300150, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300151, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  posesRed:
+  - {fileID: 21300160, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300161, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300162, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300163, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  posesDirector:
+  - {fileID: 21300172, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300173, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300174, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300175, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  utileria:
+  - {fileID: 21300106, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300118, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300130, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300142, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300154, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300166, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300178, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - {fileID: 21300142, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  producciones:
+  - nombre: Strike digital
+    categoria: 0
+    actores:
+    - {fileID: 21300100, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300101, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300102, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300103, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300104, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300105, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    objetos:
+    - {fileID: 21300106, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300107, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300108, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300109, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300110, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300111, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - nombre: Sobre rojo
+    categoria: 1
+    actores:
+    - {fileID: 21300112, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300113, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300114, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300115, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300116, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300117, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    objetos:
+    - {fileID: 21300118, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300119, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300120, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300121, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300122, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300123, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - nombre: Catapulta de patos
+    categoria: 2
+    actores:
+    - {fileID: 21300124, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300125, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300126, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300127, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300128, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300129, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    objetos:
+    - {fileID: 21300130, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300131, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300132, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300133, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300134, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300135, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - nombre: Huevos del reality
+    categoria: 3
+    actores:
+    - {fileID: 21300136, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300137, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300138, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300139, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300140, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300141, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    objetos:
+    - {fileID: 21300142, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300143, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300144, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300145, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300146, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300147, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - nombre: Almohadazo
+    categoria: 4
+    actores:
+    - {fileID: 21300148, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300149, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300150, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300151, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300152, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300153, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    objetos:
+    - {fileID: 21300154, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300155, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300156, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300157, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300158, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300159, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - nombre: Celular viviente
+    categoria: 5
+    actores:
+    - {fileID: 21300160, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300161, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300162, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300163, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300164, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300165, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    objetos:
+    - {fileID: 21300166, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300167, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300168, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300169, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300170, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300171, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - nombre: Silla de director
+    categoria: 6
+    actores:
+    - {fileID: 21300172, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300173, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300174, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300175, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300176, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300177, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    objetos:
+    - {fileID: 21300178, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300179, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300180, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300181, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300182, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+    - {fileID: 21300183, guid: 05a8223b0a634f3ba3d38358d25ff98a, type: 3}
+  - nombre: Castigo del algoritmo
+    categoria: 0
+    actores:
+    - {fileID: 21300100, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300101, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300102, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300103, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300104, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300105, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    objetos:
+    - {fileID: 21300106, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300107, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300108, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300109, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300110, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300111, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+  - nombre: Puerta estrella
+    categoria: 1
+    actores:
+    - {fileID: 21300112, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300113, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300114, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300115, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300116, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300117, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    objetos:
+    - {fileID: 21300118, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300119, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300120, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300121, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300122, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300123, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+  - nombre: Patito al lago
+    categoria: 2
+    actores:
+    - {fileID: 21300124, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300125, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300126, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300127, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300128, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300129, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    objetos:
+    - {fileID: 21300130, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300131, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300132, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300133, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300134, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300135, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+  - nombre: Bandeja de huevos
+    categoria: 3
+    actores:
+    - {fileID: 21300136, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300137, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300138, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300139, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300140, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300141, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    objetos:
+    - {fileID: 21300142, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300143, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300144, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300145, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300146, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300147, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+  - nombre: Torbellino de plumas
+    categoria: 4
+    actores:
+    - {fileID: 21300148, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300149, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300150, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300151, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300152, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300153, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    objetos:
+    - {fileID: 21300154, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300155, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300156, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300157, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300158, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300159, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+  - nombre: Likes en vivo
+    categoria: 5
+    actores:
+    - {fileID: 21300160, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300161, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300162, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300163, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300164, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300165, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    objetos:
+    - {fileID: 21300166, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300167, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300168, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300169, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300170, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300171, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+  - nombre: Rodaje mecanico
+    categoria: 6
+    actores:
+    - {fileID: 21300172, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300173, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300174, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300175, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300176, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300177, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    objetos:
+    - {fileID: 21300178, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300179, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300180, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300181, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300182, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+    - {fileID: 21300183, guid: bd1fee806a0748cf85b227f5b3dd10dc, type: 3}
+  - nombre: Flamenco inflable
+    categoria: 2
+    actores:
+    - {fileID: 21300100, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300101, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300102, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300103, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300104, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300105, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    objetos:
+    - {fileID: 21300106, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300107, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300108, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300109, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+  - nombre: Pelota de playa
+    categoria: 2
+    actores:
+    - {fileID: 21300110, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300111, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300112, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300113, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300114, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300115, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    objetos:
+    - {fileID: 21300116, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300117, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300118, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300119, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+  - nombre: Canon de agua
+    categoria: 2
+    actores:
+    - {fileID: 21300120, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300121, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300122, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300123, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300124, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300125, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    objetos:
+    - {fileID: 21300126, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300127, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300128, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300129, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+  - nombre: Golpe de parlante
+    categoria: 0
+    actores:
+    - {fileID: 21300130, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300131, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300132, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300133, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300134, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300135, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    objetos:
+    - {fileID: 21300136, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300137, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300138, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300139, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+  - nombre: Llamado de produccion
+    categoria: 6
+    actores:
+    - {fileID: 21300140, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300141, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300142, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300143, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300144, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300145, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    objetos:
+    - {fileID: 21300146, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300147, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300148, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+    - {fileID: 21300149, guid: 4c585179b1934d02987dc64ffe781747, type: 3}
+  - nombre: Flamenco de fiesta
+    categoria: 2
+    actores:
+    - {fileID: 21300100, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300101, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300102, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300103, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300104, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300105, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    objetos:
+    - {fileID: 21300106, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300107, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300108, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300109, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+  - nombre: Pelotazo del lago
+    categoria: 2
+    actores:
+    - {fileID: 21300110, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300111, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300112, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300113, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300114, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300115, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    objetos:
+    - {fileID: 21300116, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300117, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300118, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300119, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+  - nombre: Manguera del set
+    categoria: 2
+    actores:
+    - {fileID: 21300120, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300121, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300122, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300123, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300124, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300125, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    objetos:
+    - {fileID: 21300126, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300127, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300128, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300129, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+  - nombre: Bajos del parlante
+    categoria: 0
+    actores:
+    - {fileID: 21300130, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300131, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300132, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300133, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300134, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300135, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    objetos:
+    - {fileID: 21300136, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300137, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300138, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300139, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+  - nombre: Micro de produccion
+    categoria: 6
+    actores:
+    - {fileID: 21300140, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300141, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300142, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300143, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300144, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300145, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    objetos:
+    - {fileID: 21300146, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300147, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300148, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+    - {fileID: 21300149, guid: 86dc5cd76cd74813b4ad869246a762f1, type: 3}
+  - nombre: Flash paparazzi
+    categoria: 7
+    actores:
+    - {fileID: 21300100, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300101, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300102, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300103, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300104, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300105, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    objetos:
+    - {fileID: 21300106, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300107, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300108, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300109, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300110, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300111, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+  - nombre: Zona REC
+    categoria: 8
+    actores:
+    - {fileID: 21300112, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300113, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300114, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300115, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300116, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300117, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    objetos:
+    - {fileID: 21300118, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300119, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300120, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300121, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300122, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300123, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+  - nombre: Fotografia viviente
+    categoria: 9
+    actores:
+    - {fileID: 21300124, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300125, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300126, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300127, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300128, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300129, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    objetos:
+    - {fileID: 21300130, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300131, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300132, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300133, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300134, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300135, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+  - nombre: Ola del reality
+    categoria: 10
+    actores:
+    - {fileID: 21300136, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300137, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300138, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300139, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300140, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300141, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    objetos:
+    - {fileID: 21300142, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300143, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300144, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300145, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300146, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300147, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+  - nombre: Flotador rebote
+    categoria: 2
+    actores:
+    - {fileID: 21300148, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300149, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300150, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300151, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300152, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300153, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    objetos:
+    - {fileID: 21300154, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300155, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300156, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300157, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300158, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300159, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+  - nombre: Barrido de estudio
+    categoria: 7
+    actores:
+    - {fileID: 21300160, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300161, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300162, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300163, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300164, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300165, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    objetos:
+    - {fileID: 21300166, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300167, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300168, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300169, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300170, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300171, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+  - nombre: Camara gigante
+    categoria: 11
+    actores:
+    - {fileID: 21300172, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300173, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300174, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300175, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300176, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300177, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    objetos:
+    - {fileID: 21300178, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300179, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300180, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300181, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300182, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
+    - {fileID: 21300183, guid: d4f8aad1a2104c38bcc30d86e899e5d3, type: 3}
   rapidezOla: 5.5
   alturaOla: 1.1
   avisoOla: 1.05

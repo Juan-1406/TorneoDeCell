@@ -961,6 +961,9 @@ MonoBehaviour:
   reduccionDanioEscudo: 0.65
   recargaEscudo: 5
   variacionPausa: 0.12
+  ventanaMemoria: 2.2
+  pesoPenultimoAtaque: 0.45
+  influenciaHabitos: 0.75
 --- !u!114 &1997553605195989562
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -973,6 +976,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f769c8e79fd1494aaf7c523c2f62a21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SeguirCamaraX
+  ataquesAntesDeRecolocar: 2
+  distanciaUtilMinima: 5
+  distanciaUtilMaxima: 11
   desfaseX: 5
   suavidad: 2
   limitesArena: {fileID: 0}
@@ -1456,6 +1462,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9ae66e0237248909a0be25c18cda74b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SegundaFaseRenato
+  influenciaHabitos: 0.75
   duracionTransformacion: 4.4
   retratoDorado: {fileID: 764901005, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
   retratoAbatido: {fileID: 764901006, guid: e5c79f2cfe4b4110bd1198612bad42be, type: 3}
@@ -1465,8 +1472,12 @@ MonoBehaviour:
   danioDevuelto: 75
   danioEnemigos: 12
   maximoRefuerzos: 2
-  intervaloRefuerzos: 10
+  intervaloRefuerzos: 7
   intervaloGigantes: 1.8
+  factorIntervalo: 0.7
+  maximoAtaquesEntreCells: 2
+  lanzamientosPorPosicion: 2
+  ventanaRefuerzos: 0.2
   duracionTraslado: 0.25
   avisoGigante: 0.5
   repertorio:
@@ -1519,8 +1530,8 @@ MonoBehaviour:
     recuperacion: 0.56
     velocidad: 0.62
   - trayectoria: 8
-    peso: 0.48
-    recarga: 14
+    peso: 1.6
+    recarga: 5
     preparacion: 1.14
     recuperacion: 0.56
     velocidad: 1

@@ -68,8 +68,9 @@ public static class ProbarNivelDiddy
             animator.runtimeAnimatorController.animationClips.All(c=>AnimationUtility.GetObjectReferenceCurveBindings(c)
                 .All(b=>AnimationUtility.GetObjectReferenceCurve(c,b).All(k=>k.value!=null))),
             "Trece clips resuelven sus dibujos reales de cámara y piscina");
-        Check(GameObject.Find("Cabaña y piscina").GetComponent<SpriteRenderer>().sprite.texture.name=="CabanaPiscina",
-            "El escenario usa la cabaña con piscina");
+        Check(GameObject.Find("Secreto en el Lago").GetComponent<SpriteRenderer>().sprite.texture.name=="SecretoEnElLago" &&
+            GameObject.Find("Flaitiano · brindis en el muelle")?.GetComponent<SpriteRenderer>().sprite != null,
+            "El lago incluye el brindis animado de Flaitiano");
         yield return new WaitForSeconds(2.3f);
         yield return Capturar("01-Combate",1280,720);
         int inicio=jefe.AtaquesCompletados;
@@ -77,6 +78,18 @@ public static class ProbarNivelDiddy
         jefe.StopAllCoroutines();
         foreach(var b in Bullet.Activas.ToArray())typeof(Bullet).GetMethod("Terminar",Privado).Invoke(b,new object[]{false});
         yield return null;
+        foreach (var numero in new[] { DiddyGonzalez.Ataque.Catapulta, DiddyGonzalez.Ataque.Huevos,
+            DiddyGonzalez.Ataque.Almohada, DiddyGonzalez.Ataque.Algoritmo, DiddyGonzalez.Ataque.Productor })
+        {
+            int antes = jefe.ProyectilesEmitidos;
+            yield return (IEnumerator)typeof(DiddyGonzalez).GetMethod("NumerosDelSet",Privado).Invoke(jefe,new object[]{numero});
+            Check(jefe.ProyectilesEmitidos > antes, numero+" emite proyectiles en Play Mode");
+            foreach (var proyectil in Bullet.Activas.ToArray()) typeof(Bullet).GetMethod("Terminar",Privado).Invoke(proyectil,new object[]{false});
+            yield return null;
+        }
+        yield return (IEnumerator)typeof(DiddyGonzalez).GetMethod("Eliminacion",Privado).Invoke(jefe,null);
+        yield return null;
+        Check(GameObject.Find("Puerta de eliminación")==null,"La puerta se retira al terminar el cierre");
         var rb=jugador.GetComponent<Rigidbody2D>();
         var movimiento=jugador.GetComponent<PlayerMovement>();
         movimiento.enabled=false;

@@ -272,3 +272,58 @@ El perfil de pruebas está separado del progreso habitual. Esta versión del
 ejecutable fue compilada; el comportamiento se probó en las ejecuciones de
 Unity descritas arriba. No se realizó una partida humana completa en el exe.
 Se retiró únicamente el ajuste automático de batching añadido por la compilación.
+
+
+Nuevo fondo de Diddy · Gala del Torneo · 5 de diciembre de 2026
+
+Se reemplazó la piscina por un escenario ficticio de gala y streaming inspirado
+en el entorno de la Gala Épica y las producciones chilenas del Torneo de Cell.
+La Gala Épica del Teatro Mori fue organizada por Iván Martínez; se usa como
+referencia visual, no se atribuye su organización a Diego González.
+Fuentes consultadas:
+https://www.chilevision.cl/noticias/tendencias/video-hasta-con-botella-en-mano-viralizan-pelea-de-influencers-en-gala-de-ivan-martinez/
+https://www.adnradio.cl/2026/02/02/revelan-el-origen-de-la-feroz-pelea-entre-rene-puente-y-papi-micky-en-el-wrestlemania-del-esquizoverso-no-estaba-solo/
+https://www.revistaanfibia.cl/secreto-en-la-cabana-secreto-en-el-lago-cual-es-el-secreto-de-diego-gonzalez/
+
+Recurso nuevo: Assets/_Project/Art/Sprites/Diddy/GalaTorneo.png.
+Generado con la herramienta integrada de imágenes, fondo opaco de 1672 x 941.
+Los telones, letrero, banderas, cámaras, sofá y equipos son parte del fondo.
+La imagen es una adaptación original para el juego, no una fotografía ni una
+reconstrucción exacta de un lugar real. El centro oscuro favorece leer los tiros.
+
+Integración: PrepararGalaDiddy.cs importa sin compresión, point, sin mipmaps,
+conecta Level3_Diddy y la tercera miniatura de LevelSelect. Retira únicamente
+AmbienteCabanaDiddy de esta escena para eliminar los reflejos de la piscina.
+Conserva los recursos anteriores y el recorte PrimerPlanoArenaRenato a -3,5.
+La escala uniforme cubre 27 unidades de ancho. No se mueven colliders ni suelo.
+DiddyGonzalez.cs adapta tres mensajes al escenario de gala.
+ProbarNivelDiddy.cs actualiza la comprobación del fondo y de ausencia de reflejos.
+Los ataques, vida, cadencias, controles, puntuación y revancha se conservan.
+
+Prompt final del generador integrado:
+Use case: stylized-concept. Asset type: finished panoramic 16:9 background for a 2D side-scrolling bullet-hell boss fight in a Chilean pixel-art videogame. Primary request: replace a generic swimming pool with an iconic Chilean internet tournament gala / streaming stage, an original fictional adaptation inspired by the Gala Epica at Teatro Mori and the Torneo de Cell Chile associated with Diego Gonzalez and Rene Puente. Render a SINGLE full-bleed wide landscape image, ideally 1792x1024 or wide 16:9. Highly crafted 16-bit / 32-bit pixel art, crisp deliberate pixels, detailed theatrical scenery, warm cinematic lighting, no blur, same colorful arcade aesthetic as a lovingly painted pixel-art boss game. Scene: intimate Chilean theater transformed into an improvised internet gala, burgundy velvet curtains pulled open, black rear wall, a large central green-and-gold tournament banner that clearly reads exactly 'TORNEO DE CELL' with smaller 'CHILE' below; modest gold stars on banner, overhead theater truss with warm amber spotlights, two small Chilean flags at sides. Streaming camera on tripod far left, a cheap ring light and folding production table far right, microphone stand and small red upholstered interview sofa on a rear riser, speaker stacks at far edges, dark audience silhouettes ONLY on the far left and right background, restrained hints of phone screens. The center is a dark, uncluttered performance area so pink and amber enemy bullets stand out. Strict composition for gameplay: camera looks straight-on across an EMPTY long flat horizontal wooden stage platform, perfectly horizontal playable top edge at exactly 72 percent of image height, from edge to edge with NO steps, NO holes, NO railings, NO ropes, NO furniture and NO obstacles in front of this line. The entire bottom 28 percent is the shaded front face of the stage, dark wood / theater fascia, evenly readable and unobstructed; no audience or foreground objects covering it. All decorative props stay behind the playable line and mostly at the margins. Large dark central negative space between banner and stage for airborne bullets. Keep the very top 14 percent dark and sparse for the game HUD. No pool, no lake, no water, no countryside, no soccer field, no Dragon Ball characters or anime arena, no fighters or playable characters, no HUD, no game mockup, no pixel typography other than the exact banner, no watermark. Emphasize locally produced Chilean internet spectacle rather than a glamorous Las Vegas stage; humorous handmade production details but a visually polished background.
+
+Versión jugable actual — Secreto en el Lago
+El nivel y la miniatura del selector usan el set del lago al atardecer. La gala
+descrita arriba corresponde a una versión anterior. La superficie física del
+muelle sigue en y=-3,5. Flaitiano brinda al fondo con cinco dibujos y los
+reflejos del agua varían de intensidad. Ambos son decorativos.
+
+La primera toma presenta la catapulta de patos, los huevos en arco, la ráfaga
+de plumas, la puerta de eliminación y el Strike con refugio. En la segunda se
+incorporan El algoritmo y Productor final. El último clip conserva el aumento
+de presión. La puerta solo resuelve daño en el instante del cierre. Las manchas
+de huevo son visuales. Las piezas con rombo rosa admiten parry.
+El prefab DiddyGonzalez permite ajustar Aviso Puerta y Vuelo Objetos en
+segundos, además de los intervalos, velocidades, salvas y umbrales existentes.
+
+Integración ampliada solicitada
+Arena Sunset Party Arena suministrada por el usuario, sin regenerarla.
+31 secuencias del reality, 186 poses del jefe y 166 cuadros de objetos.
+Cada producción tiene tiro dirigido, abanico y doble toma, 93 variantes en total.
+La bolsa de selección recorre las producciones sin repetir hasta agotarse.
+Las variantes adicionales entran en la segunda toma.
+Se reproducen cuadros de preparación, ejecución y recuperación. Los objetos
+usan cuadros de vuelo y los cuadros finales para la ruptura al impactar.
+Se mantienen las producciones anteriores y los flashes originales.
+No se ejecutaron comprobaciones ni Unity en esta ampliación, por solicitud.
