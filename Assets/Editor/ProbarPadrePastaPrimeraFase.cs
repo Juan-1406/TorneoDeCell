@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 public static class ProbarPadrePastaPrimeraFase
 {
     private static readonly BindingFlags Privado = BindingFlags.Instance | BindingFlags.NonPublic;
-    public static void Run() => Ejecutar("Logs/PadrePastaPrimeraFase", Partida);
+    public static void Run() { PrepararPadrePastaVisuales.Preparar(); Ejecutar("Logs/PadrePastaPrimeraFase", Partida); }
     private static void Poner(object objeto, string campo, object valor) => objeto.GetType().GetField(campo, Privado).SetValue(objeto, valor);
     private static void Detener(PadrePasta padre)
     {
@@ -64,9 +64,10 @@ public static class ProbarPadrePastaPrimeraFase
             var plataforma = plataformas[i];
             var superficie = plataforma.GetComponent<BoxCollider2D>();
             var paso = plataforma.GetComponent<PlatformEffector2D>();
-            Check(Vector2.Distance(plataforma.transform.position, posiciones[i]) < .001f && superficie.enabled &&
+            Check(Mathf.Abs(plataforma.transform.position.y - posiciones[i].y) < .8f &&
+                Mathf.Abs(plataforma.transform.position.x - posiciones[i].x) < 1.25f && superficie.enabled &&
                 !superficie.isTrigger && superficie.usedByEffector && paso.useOneWay && plataforma.GetComponent<SpriteRenderer>().sprite != null,
-                "Plataforma original activa, con sprite, posición y superficie de un sentido: " + plataforma.name);
+                "Plataforma original activa, dentro de su recorrido y con superficie de un sentido: " + plataforma.name);
             float desplazamientoCentro = hitbox.bounds.center.y - cuerpo.position.y;
             cuerpo.position = new Vector2(plataforma.transform.position.x, superficie.bounds.max.y - .45f + hitbox.bounds.extents.y - desplazamientoCentro);
             cuerpo.linearVelocity = Vector2.zero;
@@ -130,8 +131,11 @@ public static class ProbarPadrePastaPrimeraFase
         parry.ParryPerfecto -= perfecto;
         Check(jugador.GetComponent<VisualParryMateo>().Perfecto, "El parry perfecto mantiene la animación especial de Mateo");
         yield return Capturar("Abanico-disparo-parry", 1280, 720);
-        yield return Esperar(() => padre.transform.Find("Ataques de Padre Pasta/Trayectoria del micrófono") != null,
-            "El segundo abanico tiene su propio aviso antes de disparar");
+        Check((bool)typeof(PadrePasta).GetProperty("Expuesto", Privado).GetValue(padre),
+            "Devolver la nota interrumpe el micrófono y expone al jefe");
+        yield return new WaitForSeconds(.7f);
+        Check(padre.transform.Find("Ataques de Padre Pasta/Trayectoria del micrófono") == null,
+            "El parry cancela el segundo llamado pendiente");
         Detener(padre);
         yield return null;
 
@@ -193,9 +197,9 @@ public static class ProbarPadrePastaPrimeraFase
         Vector2 rumboBorde = ((Vector2)avisoBorde.GetPosition(1) - origenBorde).normalized;
         yield return Esperar(() => Object.FindObjectsByType<Bullet>(FindObjectsSortMode.None).Length > 0, "El borde vuelve a emitir su nota");
         var borde = Object.FindFirstObjectByType<Bullet>();
-        Check(!borde.EsReflejable && Vector2.Distance(borde.GetComponent<Rigidbody2D>().linearVelocity, rumboBorde * 8f) < .01f &&
+        Check(!borde.EsReflejable && Vector2.Distance(borde.GetComponent<Rigidbody2D>().linearVelocity, rumboBorde * 12f) < .01f &&
             Mathf.Abs(borde.transform.position.y - origenBorde.y) < .01f,
-            "El borde conserva su velocidad, su trayectoria anunciada y su condición de esquiva");
+            "El borde alcanza 12 unidades/s y respeta trayectoria y condición de esquiva");
         yield return null;
         Color estelaBorde = borde.GetComponent<TrailRenderer>().startColor;
         Check(estelaBorde.r > .9f && estelaBorde.b < .3f, "Las notas naranjas conservan una estela ámbar, distinta de las celestes y rosadas");
@@ -205,10 +209,21 @@ public static class ProbarPadrePastaPrimeraFase
             "Desaparecer deja un eco del sprite que se desvanece sin collider ni Bullet");
         Detener(padre);
 
+        yield return ProbarPadrePastaDinamico.Comprobar(padre, jugador);
+
         vida.RestaurarVida(1);
         SesionJuego.VidasExtra = 2;
         salud.RestaurarVida(salud.VidaMaxima);
         salud.RecibirDanio(999);
+        var movilFinal = Object.FindObjectsByType<ParlanteFlotante>(FindObjectsSortMode.None).Single(p =>
+            typeof(ParlanteFlotante).GetProperty("Rol", Privado).GetValue(p).ToString() == "Movil");
+        yield return new WaitForFixedUpdate();
+        Vector3 posicionFinal = movilFinal.transform.position;
+        yield return new WaitForSeconds(.15f);
+        Check(movilFinal.transform.position == posicionFinal &&
+            Object.FindObjectsByType<ParlanteFlotante>(FindObjectsSortMode.None).All(p =>
+                !(bool)typeof(ParlanteFlotante).GetProperty("AvisandoSobrecarga", Privado).GetValue(p)),
+            "La derrota detiene el transporte y elimina todos los avisos de sobrecarga");
         yield return Esperar(() => padre == null, "La vida de reserva recarga el nivel");
         yield return null;
         padre = Object.FindFirstObjectByType<PadrePasta>();
@@ -236,5 +251,6 @@ public static class ProbarPadrePastaPrimeraFase
             "Revancha recupera también las tres plataformas y su entrada");
         Check(SceneManager.GetActiveScene().GetRootGameObjects().All(raiz => raiz.GetComponentsInChildren<Component>(true).All(c => c != null)),
             "La escena no contiene componentes ni scripts faltantes");
+        yield return ProbarPadrePastaArte.Recorrido();
     }
 }

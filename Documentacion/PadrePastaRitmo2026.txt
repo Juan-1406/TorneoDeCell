@@ -1,0 +1,51 @@
+PADRE PASTA — TAMAÑO, RITMO Y PLATAFORMAS INTERACTIVAS
+
+Primera fase únicamente. Se mantienen la vida, los controles y la fase 2 desactivada.
+Los atlas animados se reutilizan; no se regeneraron ni sobrescribieron imágenes.
+
+Tamaño y velocidad
+Las notas se reducen al 80% del tamaño anterior, junto con su núcleo físico y
+su contorno. Se conserva un tamaño mayor que el de los primeros iconos del nivel.
+Los laterales pasan de 8 a 12 unidades/s y las ondas del suspendido de 6 a 9.
+La caída dura 0,30 s tras un aviso de 0,90 s. El aviso lateral dura 0,85 s.
+El descanso entre patrones pasa de 0,80 a 0,42 s. Los tiros ascendentes se
+retiran al salir de la cámara para no esperar proyectiles que ya no se ven.
+
+Síncopa
+Nuevo patrón lateral con la secuencia baja, alta y baja, usando notas naranjas.
+Cada tiro anuncia su trayectoria. Entre lanzamientos hay 0,95 s, suficiente
+para un salto corto, aterrizar y agacharse antes de volver a saltar.
+Se introduce después del repertorio inicial y por debajo del 80% de vida.
+El director mantiene el máximo de dos fuentes de ataque simultáneas.
+
+Plataformas
+Izquierda: ascensor que sube suavemente 0,65 unidades al recibir el peso de
+Mateo y baja cuando lo abandona. Central: recorrido oval con desplazamiento
+horizontal de 0,70 y desnivel de 0,75 en un ciclo de 6,5 s. Derecha: traslado
+diagonal de 1,10 horizontal y 0,65 vertical, con pausas en los extremos.
+Permanecer 2,4 s sobre la derecha solicita una sobrecarga al director; la
+descarga espera su turno y conserva su aviso, sin crear ataques independientes.
+
+El movimiento del pasajero usa la velocidad del apoyo en ambos ejes.
+El estado de apoyo se calcula con velocidad vertical relativa, para conservar
+salto, doble salto y postura sobre ascensores. Las superficies de un sentido
+no recogen a Mateo desde abajo al aparecer o al desplazarse.
+Los apoyos elegidos por un ataque o como refugio se fijan antes de su aviso.
+El refugio de un cruce puede requerir un salto o doble salto según su altura.
+Las ondas de una caída sobre plataforma salen a 0,65 sobre su superficie,
+dejando una salida por el muelle agachado. Las del suelo siguen siendo bajas.
+
+Verificación
+ProbarPadrePastaRitmo.Run comprueba las rutas verticales, el ascensor por peso,
+la reducción de tamaño, las velocidades y la síncopa con el jugador vulnerable.
+ProbarPadrePastaPrimeraFase.Run cubre repertorio, salidas, parry, pausa,
+vidas de reserva, derrota, Revancha y los recursos animados.
+Resultados del 8 de diciembre de 2026, en Play Mode de Unity 6000.3.26f1:
+- ProbarPadrePastaRitmo.Run: 31 comprobaciones aprobadas, salida 0.
+- ProbarPadrePastaPrimeraFase.Run: 178 aprobadas, salida 0; incluye dinámica y arte.
+- ProbarDashDisparo.Run: 186 aprobadas, salida 0, por el cambio de transporte
+  en PlayerMovement. Incluye dash, disparo y parry después de Revancha.
+Los informes están en Logs/PadrePastaRitmo, Logs/PadrePastaPrimeraFase y
+Logs/DashDisparo. Las rutas vulnerables usan entradas simuladas de teclado;
+la selección de veinte patrones usa invulnerabilidad y tiempo acelerado.
+La dificultad percibida y la comodidad de cada maniobra requieren juego manual.

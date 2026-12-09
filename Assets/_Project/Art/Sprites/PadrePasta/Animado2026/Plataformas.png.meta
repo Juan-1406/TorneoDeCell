@@ -1,0 +1,465 @@
+fileFormatVersion: 2
+guid: e2cdc5fd60601664497b657b6d0820e7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8328390875483262479
+    second: Plataformas_0
+  - first:
+      213: -5655046417607356049
+    second: Plataformas_1
+  - first:
+      213: 2360641886889620012
+    second: Plataformas_2
+  - first:
+      213: -4448944686521128253
+    second: Plataformas_3
+  - first:
+      213: -3220624066673605797
+    second: Plataformas_4
+  - first:
+      213: 7833601704088360960
+    second: Plataformas_5
+  - first:
+      213: 6663812194638565937
+    second: Plataformas_6
+  - first:
+      213: -2441588107002760806
+    second: Plataformas_7
+  - first:
+      213: -6224164403066737511
+    second: Plataformas_8
+  - first:
+      213: -2172034307940613531
+    second: Plataformas_9
+  - first:
+      213: -8620123681157035400
+    second: Plataformas_10
+  - first:
+      213: 6809993789380107538
+    second: Plataformas_11
+  - first:
+      213: -3612708302317335468
+    second: Plataformas_12
+  - first:
+      213: 3293966860918920456
+    second: Plataformas_13
+  - first:
+      213: 4401430998032284367
+    second: Plataformas_14
+  - first:
+      213: 6707324096214919494
+    second: Plataformas_15
+  - first:
+      213: 254498086938644316
+    second: Plataformas_16
+  - first:
+      213: 1178393202014093806
+    second: Plataformas_17
+  - first:
+      213: -3674257608469129555
+    second: Plataformas_18
+  - first:
+      213: -8105704999881407651
+    second: Plataformas_19
+  - first:
+      213: -7000993816424055490
+    second: Plataformas_20
+  - first:
+      213: 1417841510734371999
+    second: Plataformas_21
+  - first:
+      213: -6501064212883482946
+    second: Plataformas_22
+  - first:
+      213: -3803698073096166223
+    second: Plataformas_23
+  - first:
+      213: 8230517775749555212
+    second: Plataformas_24
+  - first:
+      213: 49973536096445933
+    second: Plataformas_25
+  - first:
+      213: 6458667731416874968
+    second: Plataformas_26
+  - first:
+      213: 6243732795960154919
+    second: Plataformas_27
+  - first:
+      213: 290910438562158535
+    second: Plataformas_28
+  - first:
+      213: 1677857279186564355
+    second: Plataformas_29
+  - first:
+      213: 6338923645212545892
+    second: Plataformas_30
+  - first:
+      213: -3631936787306767357
+    second: Plataformas_31
+  - first:
+      213: -7602896465530419214
+    second: Plataformas_32
+  - first:
+      213: -4949832706551239428
+    second: Plataformas_33
+  - first:
+      213: 5537053821712775773
+    second: Plataformas_34
+  - first:
+      213: 6337188498470459271
+    second: Plataformas_00
+  - first:
+      213: -1185242098667066671
+    second: Plataformas_01
+  - first:
+      213: 2394813535495802867
+    second: Plataformas_02
+  - first:
+      213: -7735823153589364001
+    second: Plataformas_03
+  - first:
+      213: 8133829530942140373
+    second: Plataformas_04
+  - first:
+      213: -4752550816284102614
+    second: Plataformas_05
+  - first:
+      213: -2448233052065055349
+    second: Plataformas_06
+  - first:
+      213: -7322048515384823133
+    second: Plataformas_07
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 148
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Plataformas_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.65}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787d50e0d5732f750800000000000000
+      internalID: 6337188498470459271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plataformas_01
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.65}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da6c18479c2d8fe0800000000000000
+      internalID: -1185242098667066671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plataformas_02
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.65}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff4686e8361c3120800000000000000
+      internalID: 2394813535495802867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plataformas_03
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.65}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda5015f3d5d4a490800000000000000
+      internalID: -7735823153589364001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plataformas_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.65}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df636f0dda21e070800000000000000
+      internalID: 8133829530942140373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plataformas_05
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.65}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20b462763c8b0eb0800000000000000
+      internalID: -4752550816284102614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plataformas_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.65}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8dba4ca201260ed0800000000000000
+      internalID: -2448233052065055349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plataformas_07
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.65}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2bf4c4babd26a90800000000000000
+      internalID: -7322048515384823133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Plataformas_0: -8328390875483262479
+      Plataformas_00: 6337188498470459271
+      Plataformas_01: -1185242098667066671
+      Plataformas_02: 2394813535495802867
+      Plataformas_03: -7735823153589364001
+      Plataformas_04: 8133829530942140373
+      Plataformas_05: -4752550816284102614
+      Plataformas_06: -2448233052065055349
+      Plataformas_07: -7322048515384823133
+      Plataformas_1: -5655046417607356049
+      Plataformas_10: -8620123681157035400
+      Plataformas_11: 6809993789380107538
+      Plataformas_12: -3612708302317335468
+      Plataformas_13: 3293966860918920456
+      Plataformas_14: 4401430998032284367
+      Plataformas_15: 6707324096214919494
+      Plataformas_16: 254498086938644316
+      Plataformas_17: 1178393202014093806
+      Plataformas_18: -3674257608469129555
+      Plataformas_19: -8105704999881407651
+      Plataformas_2: 2360641886889620012
+      Plataformas_20: -7000993816424055490
+      Plataformas_21: 1417841510734371999
+      Plataformas_22: -6501064212883482946
+      Plataformas_23: -3803698073096166223
+      Plataformas_24: 8230517775749555212
+      Plataformas_25: 49973536096445933
+      Plataformas_26: 6458667731416874968
+      Plataformas_27: 6243732795960154919
+      Plataformas_28: 290910438562158535
+      Plataformas_29: 1677857279186564355
+      Plataformas_3: -4448944686521128253
+      Plataformas_30: 6338923645212545892
+      Plataformas_31: -3631936787306767357
+      Plataformas_32: -7602896465530419214
+      Plataformas_33: -4949832706551239428
+      Plataformas_34: 5537053821712775773
+      Plataformas_4: -3220624066673605797
+      Plataformas_5: 7833601704088360960
+      Plataformas_6: 6663812194638565937
+      Plataformas_7: -2441588107002760806
+      Plataformas_8: -6224164403066737511
+      Plataformas_9: -2172034307940613531
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

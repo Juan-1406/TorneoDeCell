@@ -64,7 +64,9 @@ public class PlayerMovement : MonoBehaviour
     internal bool ApuntadoFijo { get; private set; }
     internal bool HaciendoDash => haciendoDash;
     internal bool Agachado { get; private set; }
-    internal bool EnSueloVisual => enSuelo && rb.linearVelocity.y >= -0.05f && rb.linearVelocity.y <= 0.2f;
+    internal bool EnSueloVisual => enSuelo && rb.linearVelocity.y - velocidadApoyo.y >= -.05f && rb.linearVelocity.y - velocidadApoyo.y <= .2f;
+    internal ParlanteFlotante PlataformaActual { get; private set; }
+    private Vector2 velocidadApoyo;
     internal float InstanteSalto { get; private set; } = float.NegativeInfinity;
     internal float InstanteDobleSalto { get; private set; } = float.NegativeInfinity;
     public Vector2 DireccionDisparo { get; private set; } = Vector2.right;
@@ -183,6 +185,8 @@ public class PlayerMovement : MonoBehaviour
         else return;
 
         CambiarPostura(false);
+        PlataformaActual = null;
+        velocidadApoyo = Vector2.zero;
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, fuerza);
         InstanteSalto = Time.time;
     }
@@ -190,12 +194,17 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Collider2D suelo = Physics2D.OverlapCircle(groundCheck.position, radioSuelo, capaSuelo);
+        ParlanteFlotante apoyo = suelo != null ? suelo.GetComponent<ParlanteFlotante>() : null;
+        Vector2 transporte = apoyo != null ? apoyo.Velocidad : Vector2.zero;
+        bool continuaApoyo = apoyo != null && PlataformaActual == apoyo;
         enSuelo = suelo != null;
-        if (enSuelo && suelo.usedByEffector && suelo.TryGetComponent<ParlanteFlotante>(out _))
-            enSuelo = rb.linearVelocity.y <= 0.05f && groundCheck.position.y >= suelo.bounds.max.y - 0.05f;
+        if (enSuelo && suelo.usedByEffector && apoyo != null)
+            enSuelo = groundCheck.position.y >= suelo.bounds.max.y - .07f;
 
         // Al tocar el suelo (sin estar subiendo) se recupera el doble salto.
-        enSuelo = enSuelo && rb.linearVelocity.y <= .05f;
+        enSuelo = enSuelo && (continuaApoyo || rb.linearVelocity.y - transporte.y <= (apoyo != null ? .25f : .05f));
+        PlataformaActual = enSuelo ? apoyo : null;
+        velocidadApoyo = enSuelo ? transporte : Vector2.zero;
         if (enSuelo)
         {
             ultimoApoyo = Time.time;
@@ -214,7 +223,8 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        rb.linearVelocity = new Vector2(inputHorizontal * velocidad * (Agachado ? velocidadAgachado : 1f), rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(inputHorizontal * velocidad * (Agachado ? velocidadAgachado : 1f) + velocidadApoyo.x,
+            PlataformaActual != null ? velocidadApoyo.y : rb.linearVelocity.y);
     }
 
     public void RecibirEmpuje(Vector2 impulso)
@@ -295,6 +305,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDisable()
     {
+        PlataformaActual = null;
+        velocidadApoyo = Vector2.zero;
         ultimoApoyo = float.NegativeInfinity;
         enSuelo = false;
         StopAllCoroutines();

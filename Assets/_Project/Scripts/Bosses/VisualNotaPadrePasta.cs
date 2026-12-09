@@ -18,6 +18,13 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
     private Sprite ultimoSprite;
     private Color ultimoColor;
     private bool retirada;
+    private SpriteRenderer silueta, contorno;
+    private SpriteRenderer dibujo;
+    private RecursosPadrePastaVisuales arte;
+    private CircleCollider2D nucleo;
+    private float nacimiento;
+    private int tipo;
+    private bool efectoEmitido;
 
     internal void Configurar(Material material, float duracion, VisualCombatePadrePasta visual, float frecuencia, Color tono)
     {
@@ -26,14 +33,37 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
         cuerpo = GetComponent<Rigidbody2D>();
         efectos = visual;
         colorBase = tono;
+        nacimiento = Time.time;
+        tipo = tono.r > tono.b ? 1 : 0;
+        arte = RecursosPadrePastaVisuales.Cargar();
+        nucleo = GetComponent<CircleCollider2D>();
+        silueta = new GameObject("Silueta de contraste de la nota").AddComponent<SpriteRenderer>();
+        silueta.transform.SetParent(transform, false);
+        silueta.sharedMaterial = material;
+        silueta.sortingOrder = imagen.sortingOrder - 2;
+        silueta.transform.localScale = Vector3.one * 1.16f;
+        silueta.color = new Color(.035f, .025f, .1f, .95f);
+        if (arte != null)
+        {
+            dibujo = new GameObject("Nota animada por cuadros").AddComponent<SpriteRenderer>();
+            dibujo.transform.SetParent(transform, false);
+            dibujo.sharedMaterial = material;
+            dibujo.sortingLayerID = imagen.sortingLayerID;
+            dibujo.sortingOrder = imagen.sortingOrder;
+            imagen.forceRenderingOff = true;
+            silueta.enabled = false;
+            nota.Finalizo += AlTerminar;
+        }
+        var aro = transform.Find("Contorno del proyectil");
+        if (aro != null) contorno = aro.GetComponent<SpriteRenderer>();
         intervaloFragmentos = frecuencia > 0f ? 1f / frecuencia : float.PositiveInfinity;
         siguienteFragmento = Time.time + intervaloFragmentos;
         estela = gameObject.AddComponent<TrailRenderer>();
         estela.sharedMaterial = material;
         estela.sortingOrder = imagen.sortingOrder - 1;
-        estela.time = duracion;
+        estela.time = Mathf.Min(duracion, .11f);
         estela.minVertexDistance = .08f;
-        estela.startWidth = .12f;
+        estela.startWidth = .08f;
         estela.endWidth = 0f;
         estela.numCapVertices = 2;
         GuardarVisual();
@@ -43,6 +73,25 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
     {
         Color color = nota.EsReflejable ? new Color(1f, .32f, .72f) : imagen.color;
         if (!nota.EsReflejable && imagen.color == Color.white) color = colorBase;
+        if (dibujo != null)
+        {
+            bool devuelta = gameObject.layer == LayerMask.NameToLayer("PlayerBullet");
+            int categoria = devuelta ? 0 : nota.EsReflejable ? 2 : tipo;
+            var cuadros = arte.Notas(categoria);
+            dibujo.sprite = cuadros[Mathf.FloorToInt((Time.time - nacimiento) * 12f) % 4];
+            float diametro = nucleo.radius * Mathf.Abs(transform.lossyScale.x) * 2f;
+            estela.startWidth = Mathf.Min(.08f, diametro * .2f);
+            float anchoNucleo = categoria == 2 ? .82f : .43f;
+            dibujo.transform.localScale = Vector3.one * (diametro / anchoNucleo / Mathf.Abs(transform.lossyScale.x));
+            float inclinacion = Mathf.Atan2(cuerpo.linearVelocity.y, Mathf.Abs(cuerpo.linearVelocity.x)) * Mathf.Rad2Deg;
+            dibujo.flipX = cuerpo.linearVelocity.x > 0f;
+            dibujo.transform.rotation = Quaternion.Euler(0, 0, dibujo.flipX ? inclinacion : -inclinacion);
+            dibujo.color = devuelta ? new Color(.65f, 1f, .75f) : Color.white;
+        }
+        silueta.sprite = imagen.sprite;
+        silueta.flipX = imagen.flipX;
+        silueta.flipY = imagen.flipY;
+        if (contorno != null) contorno.color = new Color(color.r, color.g, color.b, .95f);
         color.a = .38f;
         estela.startColor = color;
         color.a = 0f;
@@ -58,11 +107,26 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
 
     private void GuardarVisual()
     {
-        ultimaPosicion = transform.position;
-        ultimaEscala = transform.lossyScale;
-        ultimaRotacion = transform.rotation;
-        ultimoSprite = imagen.sprite;
-        ultimoColor = imagen.color;
+        var visible = dibujo != null ? dibujo : imagen;
+        ultimaPosicion = visible.transform.position;
+        ultimaEscala = visible.transform.lossyScale;
+        ultimaRotacion = visible.transform.rotation;
+        ultimoSprite = visible.sprite;
+        ultimoColor = visible.color;
+    }
+
+    private void AlTerminar(bool impacto)
+    {
+        if (efectoEmitido || efectos == null || !efectos.Disponible || dibujo == null) return;
+        efectoEmitido = true;
+        GuardarVisual();
+        var go = new GameObject(impacto ? "Impacto musical por cuadros" : "Disipación musical por cuadros");
+        go.transform.SetParent(efectos.transform, false);
+        go.transform.SetPositionAndRotation(ultimaPosicion, ultimaRotacion);
+        Vector3 padreEscala = efectos.transform.lossyScale;
+        go.transform.localScale = new Vector3(ultimaEscala.x / padreEscala.x, ultimaEscala.y / padreEscala.y, ultimaEscala.z / padreEscala.z);
+        int categoria = nota.EsReflejable ? 2 : tipo;
+        go.AddComponent<ImpactoNotaPadrePasta>().Configurar(arte.Notas(categoria), dibujo.sharedMaterial, dibujo.sortingOrder, impacto);
     }
 
     private void OnTriggerEnter2D(Collider2D otro)
@@ -80,8 +144,9 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (nota != null) nota.Finalizo -= AlTerminar;
         // Desactivar el árbol del jefe antes de limpiarlo impide efectos al morir o recargar la escena.
-        if (retirada || efectos == null || !efectos.Disponible) return;
+        if (efectoEmitido || retirada || efectos == null || !efectos.Disponible) return;
         if (imagen != null) GuardarVisual();
         efectos.Desvanecer(ultimoSprite, ultimaPosicion, ultimaEscala, ultimaRotacion, ultimoColor);
         if (fotogramaImpacto == Time.frameCount)
@@ -92,5 +157,32 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
     {
         // Destroy deshabilita el componente; SetActive(false) representa una retirada de combate.
         retirada |= !gameObject.activeSelf;
+    }
+}
+
+// Solo presentación: no tiene Bullet ni Collider y desaparece con el árbol visual del jefe.
+public sealed class ImpactoNotaPadrePasta : MonoBehaviour
+{
+    private Sprite[] cuadros;
+    private SpriteRenderer imagen;
+    private float inicio;
+    private bool impacto;
+    internal void Configurar(Sprite[] serie, Material material, int orden, bool golpe)
+    {
+        cuadros = serie;
+        impacto = golpe;
+        inicio = Time.time;
+        imagen = gameObject.AddComponent<SpriteRenderer>();
+        imagen.sharedMaterial = material;
+        imagen.sortingOrder = orden;
+        Update();
+    }
+    private void Update()
+    {
+        if (imagen == null) return;
+        int cuadro = Mathf.FloorToInt((Time.time - inicio) * 14f);
+        if (cuadro >= 4) { Destroy(gameObject); return; }
+        imagen.sprite = cuadros[impacto ? 4 + cuadro : Mathf.Min(7, 6 + cuadro / 2)];
+        imagen.color = new Color(1, 1, 1, Mathf.Clamp01(1f - (Time.time - inicio) * 2f));
     }
 }

@@ -1,0 +1,517 @@
+fileFormatVersion: 2
+guid: 118cca95a3224874ca17ed723bac1c17
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5928621229384787610
+    second: NotasRosadas_0
+  - first:
+      213: -1541240523743203980
+    second: NotasRosadas_1
+  - first:
+      213: -5427432719128642925
+    second: NotasRosadas_2
+  - first:
+      213: 4512376492744941760
+    second: NotasRosadas_3
+  - first:
+      213: 273379796612954690
+    second: NotasRosadas_4
+  - first:
+      213: -8030424022641426783
+    second: NotasRosadas_5
+  - first:
+      213: -846651923397432703
+    second: NotasRosadas_6
+  - first:
+      213: 553895501115205383
+    second: NotasRosadas_7
+  - first:
+      213: -8554257646938074147
+    second: NotasRosadas_8
+  - first:
+      213: -4450674273736303683
+    second: NotasRosadas_9
+  - first:
+      213: 5060183759386489223
+    second: NotasRosadas_10
+  - first:
+      213: 5499537224854363907
+    second: NotasRosadas_11
+  - first:
+      213: 2174494561893432874
+    second: NotasRosadas_12
+  - first:
+      213: 3513110118806296076
+    second: NotasRosadas_13
+  - first:
+      213: 7770841094024967989
+    second: NotasRosadas_14
+  - first:
+      213: 7044980149613574625
+    second: NotasRosadas_15
+  - first:
+      213: 9189423829300286607
+    second: NotasRosadas_16
+  - first:
+      213: 6055337905642409452
+    second: NotasRosadas_17
+  - first:
+      213: 8350536339758673784
+    second: NotasRosadas_18
+  - first:
+      213: -5522449216963970842
+    second: NotasRosadas_19
+  - first:
+      213: -7949076859350217203
+    second: NotasRosadas_20
+  - first:
+      213: -5482095408021179166
+    second: NotasRosadas_21
+  - first:
+      213: -3035781958980966804
+    second: NotasRosadas_22
+  - first:
+      213: 5248951550367639440
+    second: NotasRosadas_23
+  - first:
+      213: 3399877305974858410
+    second: NotasRosadas_24
+  - first:
+      213: 5189917702585840024
+    second: NotasRosadas_25
+  - first:
+      213: -8752009277127250149
+    second: NotasRosadas_26
+  - first:
+      213: -1690419447381692571
+    second: NotasRosadas_27
+  - first:
+      213: 6542747898959585363
+    second: NotasRosadas_28
+  - first:
+      213: -2966281973931680055
+    second: NotasRosadas_29
+  - first:
+      213: -6778242960521714976
+    second: NotasRosadas_30
+  - first:
+      213: 4026780203459311075
+    second: NotasRosadas_31
+  - first:
+      213: 212112752041441987
+    second: NotasRosadas_32
+  - first:
+      213: -5595041482138775817
+    second: NotasRosadas_33
+  - first:
+      213: -838656290062763953
+    second: NotasRosadas_34
+  - first:
+      213: -1967950762721100945
+    second: NotasRosadas_35
+  - first:
+      213: -4235999680097531585
+    second: NotasRosadas_36
+  - first:
+      213: 2991576637840572877
+    second: NotasRosadas_37
+  - first:
+      213: 8133971637642589395
+    second: NotasRosadas_38
+  - first:
+      213: 7110086198284485937
+    second: NotasRosadas_39
+  - first:
+      213: 6678100262735244071
+    second: NotasRosadas_40
+  - first:
+      213: 2667984638949401823
+    second: NotasRosadas_41
+  - first:
+      213: 8428408485739147627
+    second: NotasRosadas_42
+  - first:
+      213: -485508080891791564
+    second: NotasRosadas_43
+  - first:
+      213: 5197330886166942175
+    second: NotasRosadas_44
+  - first:
+      213: -2670741050443967256
+    second: NotasRosadas_45
+  - first:
+      213: 266497337364135592
+    second: NotasRosadas_46
+  - first:
+      213: -3830102375616242902
+    second: NotasRosadas_47
+  - first:
+      213: 8962225075129457441
+    second: NotasRosadas_00
+  - first:
+      213: 2599445858716222574
+    second: NotasRosadas_01
+  - first:
+      213: -8237912533693316053
+    second: NotasRosadas_02
+  - first:
+      213: -4955171448072847004
+    second: NotasRosadas_03
+  - first:
+      213: 2420656604907159934
+    second: NotasRosadas_04
+  - first:
+      213: 5941142213388155785
+    second: NotasRosadas_05
+  - first:
+      213: 8164962988752107373
+    second: NotasRosadas_06
+  - first:
+      213: 8969775059900058997
+    second: NotasRosadas_07
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NotasRosadas_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.37, y: 0.275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12b9030d838306c70800000000000000
+      internalID: 8962225075129457441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NotasRosadas_01
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.37, y: 0.275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6404ad6c36131420800000000000000
+      internalID: 2599445858716222574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NotasRosadas_02
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.37, y: 0.275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b24c87a623e0dad80800000000000000
+      internalID: -8237912533693316053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NotasRosadas_03
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.37, y: 0.275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 461c57452d1bb3bb0800000000000000
+      internalID: -4955171448072847004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NotasRosadas_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71c1b26b56e79120800000000000000
+      internalID: 2420656604907159934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NotasRosadas_05
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b34159d5d237250800000000000000
+      internalID: 5941142213388155785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NotasRosadas_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67f7c41496cf4170800000000000000
+      internalID: 8164962988752107373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NotasRosadas_07
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d4080a4ea0b7c70800000000000000
+      internalID: 8969775059900058997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NotasRosadas_0: -5928621229384787610
+      NotasRosadas_00: 8962225075129457441
+      NotasRosadas_01: 2599445858716222574
+      NotasRosadas_02: -8237912533693316053
+      NotasRosadas_03: -4955171448072847004
+      NotasRosadas_04: 2420656604907159934
+      NotasRosadas_05: 5941142213388155785
+      NotasRosadas_06: 8164962988752107373
+      NotasRosadas_07: 8969775059900058997
+      NotasRosadas_1: -1541240523743203980
+      NotasRosadas_10: 5060183759386489223
+      NotasRosadas_11: 5499537224854363907
+      NotasRosadas_12: 2174494561893432874
+      NotasRosadas_13: 3513110118806296076
+      NotasRosadas_14: 7770841094024967989
+      NotasRosadas_15: 7044980149613574625
+      NotasRosadas_16: 9189423829300286607
+      NotasRosadas_17: 6055337905642409452
+      NotasRosadas_18: 8350536339758673784
+      NotasRosadas_19: -5522449216963970842
+      NotasRosadas_2: -5427432719128642925
+      NotasRosadas_20: -7949076859350217203
+      NotasRosadas_21: -5482095408021179166
+      NotasRosadas_22: -3035781958980966804
+      NotasRosadas_23: 5248951550367639440
+      NotasRosadas_24: 3399877305974858410
+      NotasRosadas_25: 5189917702585840024
+      NotasRosadas_26: -8752009277127250149
+      NotasRosadas_27: -1690419447381692571
+      NotasRosadas_28: 6542747898959585363
+      NotasRosadas_29: -2966281973931680055
+      NotasRosadas_3: 4512376492744941760
+      NotasRosadas_30: -6778242960521714976
+      NotasRosadas_31: 4026780203459311075
+      NotasRosadas_32: 212112752041441987
+      NotasRosadas_33: -5595041482138775817
+      NotasRosadas_34: -838656290062763953
+      NotasRosadas_35: -1967950762721100945
+      NotasRosadas_36: -4235999680097531585
+      NotasRosadas_37: 2991576637840572877
+      NotasRosadas_38: 8133971637642589395
+      NotasRosadas_39: 7110086198284485937
+      NotasRosadas_4: 273379796612954690
+      NotasRosadas_40: 6678100262735244071
+      NotasRosadas_41: 2667984638949401823
+      NotasRosadas_42: 8428408485739147627
+      NotasRosadas_43: -485508080891791564
+      NotasRosadas_44: 5197330886166942175
+      NotasRosadas_45: -2670741050443967256
+      NotasRosadas_46: 266497337364135592
+      NotasRosadas_47: -3830102375616242902
+      NotasRosadas_5: -8030424022641426783
+      NotasRosadas_6: -846651923397432703
+      NotasRosadas_7: 553895501115205383
+      NotasRosadas_8: -8554257646938074147
+      NotasRosadas_9: -4450674273736303683
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

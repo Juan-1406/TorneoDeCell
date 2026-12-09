@@ -5126,6 +5126,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParlanteFlotante
   encendido: {fileID: 21300000, guid: a7e018a79fd2596b80f871d190f0a283, type: 3}
   desplazamientoEntrada: {x: -6, y: 0}
+  funcion: 0
+  recorridoVertical: 0.65
   retraso: 1.7
   duracionEntrada: 1.2
 --- !u!1 &91003110
@@ -5157,7 +5159,7 @@ Transform:
   m_GameObject: {fileID: 91003110}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.25, y: -1.9, z: 0}
+  m_LocalPosition: {x: -3.1, y: -1.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5301,6 +5303,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParlanteFlotante
   encendido: {fileID: 21300000, guid: a7e018a79fd2596b80f871d190f0a283, type: 3}
   desplazamientoEntrada: {x: -9, y: 0}
+  funcion: 1
+  recorridoHorizontal: 0.7
+  recorridoVertical: 0.75
+  periodoMovimiento: 6.5
   retraso: 4.3
   duracionEntrada: 1.2
 --- !u!1 &91003120
@@ -5476,6 +5482,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParlanteFlotante
   encendido: {fileID: 21300000, guid: a7e018a79fd2596b80f871d190f0a283, type: 3}
   desplazamientoEntrada: {x: 11, y: 0}
+  funcion: 2
+  recorridoHorizontal: 1.1
+  recorridoVertical: 0.65
+  periodoMovimiento: 7.2
   retraso: 6.8
   duracionEntrada: 1.2
 --- !u!1660057539 &9223372036854775807

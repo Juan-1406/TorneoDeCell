@@ -1,0 +1,64 @@
+PADRE PASTA — PRIMERA FASE DINÁMICA
+
+Alcance
+La pelea conserva el muelle, las tres plataformas y los proyectiles musicales.
+La vida del jefe sigue siendo 750. No se activa el prototipo de segunda fase
+ni se incorpora contenido de Padre Predicador.
+
+Plataformas
+El parlante izquierdo funciona como ascensor por peso. El central recorre una
+elipse y el derecho se traslada en diagonal con pausas en los extremos.
+El transporte del jugador se suma en ambos ejes mientras tiene apoyo físico.
+Los parámetros actuales y la nueva síncopa están en PadrePastaRitmo2026.txt.
+El apoyo móvil se fija antes de anunciar una caída o un carril que lo ataca.
+Los apoyos elegidos como refugio del cruce también se fijan durante el ataque.
+Arte, montajes de parlantes y prompts: Documentacion/PadrePastaArte2026.txt.
+
+Ataques
+Cada abanico vuelve a apuntar antes de su propio aviso; después de fijarlo
+respeta esa trayectoria. La nota central rosada admite parry.
+Las notas naranjas conservan carriles altos y bajos y pueden cruzar la altura
+de una plataforma. El parlante suspendido reconoce el apoyo ocupado y sus
+ondas nacen en la superficie anunciada. La sobrecarga se anuncia durante
+1,5 segundos; permite salir del apoyo y agacharse en el muelle, o saltar las ondas.
+
+El cruce alterna abanico o ráfaga con una nota naranja baja. Su aviso dura 1,4 segundos
+y señala un apoyo seguro en verde. Las notas pasan por debajo de ese apoyo.
+El director espera que se retiren las notas enemigas antes del próximo patrón,
+por lo que una combinación no acumula un tercer ataque independiente.
+
+Progresión
+Primero se muestran los siete patrones individuales. Después se introduce
+la síncopa baja-alta-baja por debajo del 80% de vida, y la selección
+evita repeticiones inmediatas, considera altura y permanencia de Mateo y
+favorece ataques poco recientes. Permanecer en un apoyo provoca una respuesta
+a su altura. Los cruces se habilitan al 65% de vida y quedan separados por
+al menos dos patrones individuales. Bajo el 30% aumenta su probabilidad,
+con descargas laterales a 12 unidades/s y ondas a 9. El descanso base es de 0,42 segundos.
+
+Parry y lectura
+Devolver una nota del jefe cancela el siguiente llamado pendiente del micrófono,
+retira la reducción de daño y deja 1,4 segundos de exposición. Los disparos
+normales siguen siendo válidos durante toda la primera fase.
+El escudo celeste muestra la reducción de daño; la pose de reacción y el aviso
+de interrupción muestran la exposición. Los avisos tienen mayor contraste y
+las notas usan una silueta oscura, sin añadir colisiones.
+
+Validación
+La suite ProbarPadrePastaPrimeraFase.Run incluye las pruebas físicas adicionales
+de ProbarPadrePastaDinamico. ProbarPadrePastaDinamico.Rutas permite ejecutar
+por separado las rutas del cruce. Los resultados y capturas se guardan en Logs.
+Tras el ajuste de ritmo y alturas, la suite completa terminó con 178
+comprobaciones aprobadas y salida 0, incluyendo dinámica y arte.
+La prueba adicional ProbarPadrePastaRitmo.Run terminó con 31 aprobadas,
+incluyendo el transporte vertical y la salida vulnerable de la síncopa.
+La suite existente ProbarDashDisparo.Run terminó con 186 comprobaciones
+aprobadas y salida 0, incluidos disparo y parry durante dash y tras Revancha.
+Incluyen transporte durante cinco segundos, cambios de sentido, salto y doble
+salto, parry por contacto físico, avisos fijados, ondas sobre cada superficie,
+salidas sin daño de las caídas y cruces, pausa, selección de veinte patrones,
+vida de reserva, derrota y Revancha. Las rutas se comprueban a velocidad normal
+y con Mateo vulnerable. El recorrido de veinte patrones usa invulnerabilidad
+y tiempo x3 para comprobar selección y limpieza, no para medir dificultad.
+La dificultad percibida, el ritmo de una partida sin asistencia y la comodidad
+con mando requieren evaluación manual, además de las comprobaciones automáticas.

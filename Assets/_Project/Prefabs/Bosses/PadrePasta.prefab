@@ -1191,11 +1191,13 @@ MonoBehaviour:
   notasPorRafaga: 5
   velocidadFrontal: 10
   danioFrontal: 1
-  avisoCaida: 1.1
-  duracionCaida: 0.42
+  escalaNotas: 0.8
+  avisoCaida: 0.9
+  duracionCaida: 0.3
   danioCaida: 1
-  avisoBorde: 1.05
-  velocidadBorde: 8
+  velocidadOndas: 9
+  avisoBorde: 0.85
+  velocidadBorde: 12
   danioBorde: 1
   habilitarContratiempo: 0
   multiplicadorCadencia: 1.5
@@ -1208,8 +1210,14 @@ MonoBehaviour:
   descansoTransicion: 0.65
   vibracionTransicion: 0.07
   colorSegundaFase: {r: 1, g: 0.68, b: 0.48, a: 1}
-  anchoTrayectoria: 0.055
-  opacidadTrayectoria: 0.24
+  avisoSobrecarga: 1.5
+  recuperacionParry: 1.4
+  umbralCombinaciones: 0.65
+  avisoCruce: 1.4
+  descansoEntrePatrones: 0.42
+  intervaloContrapunto: 0.95
+  anchoTrayectoria: 0.075
+  opacidadTrayectoria: 0.55
   duracionEstela: 0.16
   particulasPorLinea: 3
   particulasViajePorSegundo: 8

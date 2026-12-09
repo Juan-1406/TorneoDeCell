@@ -1,0 +1,58 @@
+PADRE PASTA — ARTE Y ANIMACIÓN DE LA PRIMERA FASE
+
+Herramienta: image_gen integrado, usando la skill imagegen.
+Referencias: los sprites originales de Padre Pasta y MocosEspeciales de Renato.
+Los originales se conservan. Los seis PNG nuevos están en:
+Assets/_Project/Art/Sprites/PadrePasta/Animado2026/
+
+Archivos: NotasCelestes.png, NotasNaranjas.png, NotasRosadas.png,
+Plataformas.png, ParlanteLateral.png, ParlanteSuspendido.png.
+Cada archivo tiene ocho cuadros (1536 x 1024, RGBA). Los atlas se recortan
+mediante el importador de Unity, sin modificar los píxeles de los PNG.
+PrepararPadrePastaVisuales.Run permite regenerar la configuración de importación
+y Recursos/PadrePastaVisuales.asset sin tocar los otros niveles.
+
+Las notas separan el núcleo físico del dibujo animado, con cuatro cuadros de
+vuelo y cuatro de impacto/disipación. Las colas y banderas son presentación.
+Las plataformas animan su mecanismo inferior sin inclinar la superficie física.
+Los recorridos se actualizaron a ascensor por peso, elipse y traslado diagonal,
+y las notas al 80% del tamaño de esta primera integración visual. Parámetros
+y pruebas actuales: Documentacion/PadrePastaRitmo2026.txt.
+El derecho se detiene al cargar su sobrecarga; los apoyos elegidos por un ataque
+se fijan antes del aviso para mantener las salidas anunciadas.
+Los parlantes laterales tienen bases permanentes sobre el muelle y columnas
+que elevan la caja hasta el carril. El suspendido muestra riel, carro y dos cables,
+con cuadros de carga, compresión y recuperación. La fase 2 sigue desactivada.
+
+Validación: la prueba inicial de arte terminó con 29 comprobaciones aprobadas.
+Tras el ajuste posterior de ritmo y alturas, la suite conjunta terminó con
+salida 0 y 178 comprobaciones aprobadas. Resultado actualizado:
+Logs/PadrePastaPrimeraFase/Pruebas.txt y Logs/PadrePastaRitmo-Completa3.log.
+Las capturas finales están en Logs/PadrePastaPrimeraFase/.
+Se comprobaron transporte en las tres plataformas, cuadros de vuelo e
+impacto sin cambios de hitbox, pausa, bases apoyadas, elevación y retorno de
+las cajas, dos cables de suspensión, limpieza, rutas de esquiva, parry,
+progresión, derrota, vidas de reserva y Revancha.
+La evaluación final de ritmo, dificultad percibida y comodidad con mando
+requiere partidas manuales.
+
+PROMPTS FINALES UTILIZADOS
+
+CELESTE
+Use case: precise-object-edit. Asset type: production Unity 2D game animation sprite sheet, transparent PNG. Input 1 is the existing cyan musical projectile to redesign; input 2 is STYLE ONLY, the hand-drawn volumetric slime animation from Renato in this same game. Redesign the cyan projectile to the same level of expressive animation and painterly detail, while retaining a recognizable musical eighth-note identity, vivid TURQUOISE CYAN, dark navy outlines and bright cream highlights. No green, no eyes, no characters, no words. Produce ONE sheet with exactly FOUR columns and TWO rows, equal cells with generous fully transparent gutters, preferably 1536x1024. All four TOP cells are a seamless four-frame flight loop: a compact rounded note head with a flexible note flag/short sonic tail trailing to the RIGHT, moving LEFT. The solid rounded leading head is centered at the same point in each cell; subtle squash and stretch and fluttering flag, no translation, no rotation between frames. Keep head size consistent and clearly separate from decorative tail. The FOUR BOTTOM cells form its impact animation in chronological order: compressed note, bright burst, spreading cyan musical fragments, faint dissolving fragments. Each animation frame fully inside its cell, consistent scale and baselines, no connecting trails between cells. Hand-painted 2D cel shaded game sprite with strong dark ink, sculpted volume, crisp readable silhouette at 32 pixels. True alpha transparency outside all sprite shapes, no checkerboard, no background, no floor, no labels, no grids. Preserve the musical identity of input 1; do not copy slime shape or color from input 2.
+
+NARANJA
+Edit the supplied orange musical projectile into a production animation atlas for the same hand-painted 2D game. Make a transparent PNG sheet with 4 equal columns and 2 equal rows. Top row: 4 consecutive frames of a chunky amber-orange eighth note with a short curling sound-wave tail streaming to the right, traveling left, elastic squash and stretch, strong dark brown-purple ink outline, sculpted honey highlights, no eyes or face. Same head anchor and scale in every cell. Bottom row: 4 impact frames: compression, burst, musical fragments, disappearing fragments. Like expressive hand-drawn boss projectiles, not a flat icon. Keep each frame wholly inside its cell with transparent gutters. No words, no grid, no background or checkerboard, no ambient haze. Genuine transparent alpha. Preserve orange non-parry musical identity. Preferred sheet 1536x1024.
+
+ROSADA
+Redesign the supplied pink musical projectile as ONE polished transparent 2D game animation atlas. 4 equal columns, 2 equal rows, preferred 1536x1024. Top row exactly four loop frames of the SAME sculpted double musical note, saturated HOT PINK/MAGENTA, dark plum hand-inked outline, cream highlights, rounded note heads, flexible connecting beam and a short sonic tail to the RIGHT as it travels LEFT. Add one tiny diamond glint to make it clearly the parry projectile. Stable note-head anchor and consistent scale; flutter and squash stretch only, no frame translation. Rich hand-painted cel shading and volume like the animated boss projectiles in Renato's level, not flat icons. Bottom row four impact frames: squash, bright starburst, musical fragments, disappearing fragments. Equal isolated cells, generous genuinely transparent margins, no grid, no words or labels, no faces or eyes, no background or checkerboard. No broad glow or mist. Keep musical identity and exclusive pink color.
+
+PLATAFORMA
+Redesign the supplied hover-speaker platform into ONE production transparent 2D game sprite sheet. Retain its broad horizontal walkable deck, purple reinforced casing, orange safety strips, silver bolts and cyan underside woofer/hover mechanism, but give it hand-painted sculpted metal shading and worn wood/grip on the top deck appropriate to a Chilean beach pier. Crisp dark cartoon ink outline, detailed like the animated projectiles of Renato's boss fight, same stylized game universe. Exactly 4 columns by 2 rows in a 1536x1024 transparent sheet, one complete platform per cell. TOP four frames are its idle animation loop: woofer bellows expand and contract, cyan small exhaust curls change, mechanical braces flex. All four TOP SURFACES must remain perfectly level at exactly the same height, width and pivot, no rotation, no translation. BOTTOM four frames are increasing overload charge states, with orange speaker lights and coiling orange energy below, no pink. Same platform shell, same top baseline and size in ALL eight cells. Each sprite horizontally wide, viewed slightly from above in the same perspective as input, with fully transparent generous margins between sprites. Do not connect or overlap frames. No floor, background, mist, ambient glow, checkerboard, text, labels or grid. Real transparent alpha and clean cutout edges.
+
+LATERAL
+Redesign the supplied purple pier loudspeaker as ONE transparent modular sprite atlas for a 2D side-view hand-painted cartoon game. Exactly 4 equal columns by 2 equal rows, preferred 1536x1024. TOP FOUR cells: four animation frames of the SAME compact standalone SPEAKER CABINET ONLY, no stand attached: rugged purple casing, orange safety stripes, silver corner bolts, dark grille and ONE large CYAN woofer aimed toward the RIGHT, slightly visible right side for depth. Consecutive woofer cone idle, compression, expansion, release; same outer shell shape and position in all four cells. Rich worn painted-metal shading, crisp dark ink, expressive detailed game art rather than flat vector. BOTTOM ROW contains four separate assembly parts, one centered per cell: cell 1 a heavy weighted purple-and-dark-metal ground BASE with broad rubber feet resting on one flat baseline; cell 2 one straight dark metal telescopic vertical MAST segment with silver collars; cell 3 a single loose black coiled AUDIO CABLE loop; cell 4 a small purple-and-metal ceiling TROLLEY CLAMP with two wheels and cable attachment rings. These are separate reusable parts for constructing a naturally grounded telescopic speaker and a hanging rig. Transparent margins around every piece, NO full assembled tower in a cell, no background, floor plane, labels, words, grid, haze or checkerboard. True transparent alpha and clean cutout edges. Preserve the purple/cyan/orange identity of the reference.
+
+SUSPENDIDO
+Redesign the supplied hanging purple loudspeaker as ONE high-quality hand-painted 2D game animation atlas on TRUE transparent alpha. Exactly 4 equal columns and 2 equal rows, preferred landscape 1536x1024. Eight complete views of the SAME heavy purple suspended speaker cabinet, orange safety stripes, scuffed metal, silver corner bolts, dark grille and CYAN woofer, two clearly visible lifting eyes/brackets on its TOP for suspension cables. Face mostly toward viewer with slightly visible side and lower horn directing sound downward, chunky dark ink outlines and sculpted cartoon shading matching a detailed animated boss game. No built-in floor stand or tripod, no painted long ropes. TOP row four chronological idle/charge animation frames: woofer contracts, opens, expands, releases. BOTTOM row four chronological landing/recovery frames: normal contact, brief squash at the bottom, spring rebound, recovered upright. Consistent width, all bottoms perfectly aligned on the SAME baseline within their equal cells; no drift between cells. Keep mounting eyes, handle, casing and geometry consistent. Fully isolated sprites, transparent generous gutters, no background, floor, checkerboard, glow haze, labels or text. Preserve identity of the purple/orange speaker but replace magenta cone with cyan so pink remains reserved for parry projectiles.
+

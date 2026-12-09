@@ -1,0 +1,569 @@
+fileFormatVersion: 2
+guid: 694aa6cd0c458564c951ad9bae18ebd4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -407874556781443986
+    second: ParlanteLateral_0
+  - first:
+      213: -8987264634712438178
+    second: ParlanteLateral_1
+  - first:
+      213: 1850065690670000379
+    second: ParlanteLateral_2
+  - first:
+      213: -2875445703215688763
+    second: ParlanteLateral_3
+  - first:
+      213: 5696217074181101284
+    second: ParlanteLateral_4
+  - first:
+      213: 7288246288328083176
+    second: ParlanteLateral_5
+  - first:
+      213: 3063906179957511532
+    second: ParlanteLateral_6
+  - first:
+      213: -5958617474042986356
+    second: ParlanteLateral_7
+  - first:
+      213: -4987191267903057339
+    second: ParlanteLateral_8
+  - first:
+      213: 5081043819111628212
+    second: ParlanteLateral_9
+  - first:
+      213: 3997567665341911508
+    second: ParlanteLateral_10
+  - first:
+      213: -7683294383140435083
+    second: ParlanteLateral_11
+  - first:
+      213: 3637464878936090601
+    second: ParlanteLateral_12
+  - first:
+      213: 8550393417023370015
+    second: ParlanteLateral_13
+  - first:
+      213: 5180879075495945140
+    second: ParlanteLateral_14
+  - first:
+      213: -8579422982709197084
+    second: ParlanteLateral_15
+  - first:
+      213: 6768259213961086438
+    second: ParlanteLateral_16
+  - first:
+      213: -108217181587589230
+    second: ParlanteLateral_17
+  - first:
+      213: 958414466545010501
+    second: ParlanteLateral_18
+  - first:
+      213: -2718058514944995575
+    second: ParlanteLateral_19
+  - first:
+      213: -7980078531325940770
+    second: ParlanteLateral_20
+  - first:
+      213: -9111268238198819091
+    second: ParlanteLateral_21
+  - first:
+      213: -3940198498408868744
+    second: ParlanteLateral_22
+  - first:
+      213: -6182934599751539611
+    second: ParlanteLateral_23
+  - first:
+      213: 3491082655744493363
+    second: ParlanteLateral_24
+  - first:
+      213: -3691545688902812865
+    second: ParlanteLateral_25
+  - first:
+      213: -4481090362820714819
+    second: ParlanteLateral_26
+  - first:
+      213: -5962816311609727991
+    second: ParlanteLateral_27
+  - first:
+      213: -9034040157359152590
+    second: ParlanteLateral_28
+  - first:
+      213: -6352730276353853531
+    second: ParlanteLateral_29
+  - first:
+      213: -7476508939578832083
+    second: ParlanteLateral_30
+  - first:
+      213: -8901581260394200825
+    second: ParlanteLateral_31
+  - first:
+      213: 5277677952331686529
+    second: ParlanteLateral_32
+  - first:
+      213: -8841568778530103868
+    second: ParlanteLateral_33
+  - first:
+      213: -5521765223087232043
+    second: ParlanteLateral_34
+  - first:
+      213: -8560787917087129116
+    second: ParlanteLateral_35
+  - first:
+      213: -3326926443720561709
+    second: ParlanteLateral_36
+  - first:
+      213: -2887202707280906412
+    second: ParlanteLateral_37
+  - first:
+      213: -4805939284453195336
+    second: ParlanteLateral_38
+  - first:
+      213: 2127924351602796656
+    second: ParlanteLateral_39
+  - first:
+      213: 1560461825865275781
+    second: ParlanteLateral_40
+  - first:
+      213: 9092914354771772870
+    second: ParlanteLateral_41
+  - first:
+      213: -7915406268983459041
+    second: ParlanteLateral_42
+  - first:
+      213: 5362363947475691951
+    second: ParlanteLateral_43
+  - first:
+      213: -4002798363388736754
+    second: ParlanteLateral_44
+  - first:
+      213: -8867701025351107204
+    second: ParlanteLateral_45
+  - first:
+      213: 4577850602663875624
+    second: ParlanteLateral_46
+  - first:
+      213: 1955288080810527893
+    second: ParlanteLateral_47
+  - first:
+      213: 162483175470878620
+    second: ParlanteLateral_48
+  - first:
+      213: 6942948221480956835
+    second: ParlanteLateral_49
+  - first:
+      213: 2921294102799736941
+    second: ParlanteLateral_50
+  - first:
+      213: -6544450376546301280
+    second: ParlanteLateral_51
+  - first:
+      213: 7784340365707775429
+    second: ParlanteLateral_52
+  - first:
+      213: 4712558389475720611
+    second: ParlanteLateral_53
+  - first:
+      213: -380874204663575419
+    second: ParlanteLateral_54
+  - first:
+      213: -6323336036434601206
+    second: ParlanteLateral_55
+  - first:
+      213: 1543673119320276361
+    second: ParlanteLateral_56
+  - first:
+      213: -3442174376181259202
+    second: ParlanteLateral_57
+  - first:
+      213: -1184280025797702966
+    second: ParlanteLateral_58
+  - first:
+      213: -2908564593489955610
+    second: ParlanteLateral_59
+  - first:
+      213: -6984366271853002968
+    second: ParlanteLateral_60
+  - first:
+      213: -2558948991354648942
+    second: ParlanteLateral_00
+  - first:
+      213: -5831917263200214526
+    second: ParlanteLateral_01
+  - first:
+      213: 8322119648793612544
+    second: ParlanteLateral_02
+  - first:
+      213: 2796886539014116902
+    second: ParlanteLateral_03
+  - first:
+      213: -6524619197006695562
+    second: ParlanteLateral_04
+  - first:
+      213: -8244329109217865663
+    second: ParlanteLateral_05
+  - first:
+      213: -8538898432340574707
+    second: ParlanteLateral_06
+  - first:
+      213: -1787725563538222208
+    second: ParlanteLateral_07
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ParlanteLateral_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.45, y: 0.45}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29646f34379cc7cd0800000000000000
+      internalID: -2558948991354648942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParlanteLateral_01
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.45, y: 0.45}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 202ab7fd52ed01fa0800000000000000
+      internalID: -5831917263200214526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParlanteLateral_02
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.45, y: 0.45}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00154a46abb1e7370800000000000000
+      internalID: 8322119648793612544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParlanteLateral_03
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 512
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.45, y: 0.45}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626120b1d7980d620800000000000000
+      internalID: 2796886539014116902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParlanteLateral_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673b8b3c865e375a0800000000000000
+      internalID: -6524619197006695562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParlanteLateral_05
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14018a10b52469d80800000000000000
+      internalID: -8244329109217865663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParlanteLateral_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e3337ed1dbf7980800000000000000
+      internalID: -8538898432340574707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParlanteLateral_07
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 384
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0835b6d5219b037e0800000000000000
+      internalID: -1787725563538222208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ParlanteLateral_0: -407874556781443986
+      ParlanteLateral_00: -2558948991354648942
+      ParlanteLateral_01: -5831917263200214526
+      ParlanteLateral_02: 8322119648793612544
+      ParlanteLateral_03: 2796886539014116902
+      ParlanteLateral_04: -6524619197006695562
+      ParlanteLateral_05: -8244329109217865663
+      ParlanteLateral_06: -8538898432340574707
+      ParlanteLateral_07: -1787725563538222208
+      ParlanteLateral_1: -8987264634712438178
+      ParlanteLateral_10: 3997567665341911508
+      ParlanteLateral_11: -7683294383140435083
+      ParlanteLateral_12: 3637464878936090601
+      ParlanteLateral_13: 8550393417023370015
+      ParlanteLateral_14: 5180879075495945140
+      ParlanteLateral_15: -8579422982709197084
+      ParlanteLateral_16: 6768259213961086438
+      ParlanteLateral_17: -108217181587589230
+      ParlanteLateral_18: 958414466545010501
+      ParlanteLateral_19: -2718058514944995575
+      ParlanteLateral_2: 1850065690670000379
+      ParlanteLateral_20: -7980078531325940770
+      ParlanteLateral_21: -9111268238198819091
+      ParlanteLateral_22: -3940198498408868744
+      ParlanteLateral_23: -6182934599751539611
+      ParlanteLateral_24: 3491082655744493363
+      ParlanteLateral_25: -3691545688902812865
+      ParlanteLateral_26: -4481090362820714819
+      ParlanteLateral_27: -5962816311609727991
+      ParlanteLateral_28: -9034040157359152590
+      ParlanteLateral_29: -6352730276353853531
+      ParlanteLateral_3: -2875445703215688763
+      ParlanteLateral_30: -7476508939578832083
+      ParlanteLateral_31: -8901581260394200825
+      ParlanteLateral_32: 5277677952331686529
+      ParlanteLateral_33: -8841568778530103868
+      ParlanteLateral_34: -5521765223087232043
+      ParlanteLateral_35: -8560787917087129116
+      ParlanteLateral_36: -3326926443720561709
+      ParlanteLateral_37: -2887202707280906412
+      ParlanteLateral_38: -4805939284453195336
+      ParlanteLateral_39: 2127924351602796656
+      ParlanteLateral_4: 5696217074181101284
+      ParlanteLateral_40: 1560461825865275781
+      ParlanteLateral_41: 9092914354771772870
+      ParlanteLateral_42: -7915406268983459041
+      ParlanteLateral_43: 5362363947475691951
+      ParlanteLateral_44: -4002798363388736754
+      ParlanteLateral_45: -8867701025351107204
+      ParlanteLateral_46: 4577850602663875624
+      ParlanteLateral_47: 1955288080810527893
+      ParlanteLateral_48: 162483175470878620
+      ParlanteLateral_49: 6942948221480956835
+      ParlanteLateral_5: 7288246288328083176
+      ParlanteLateral_50: 2921294102799736941
+      ParlanteLateral_51: -6544450376546301280
+      ParlanteLateral_52: 7784340365707775429
+      ParlanteLateral_53: 4712558389475720611
+      ParlanteLateral_54: -380874204663575419
+      ParlanteLateral_55: -6323336036434601206
+      ParlanteLateral_56: 1543673119320276361
+      ParlanteLateral_57: -3442174376181259202
+      ParlanteLateral_58: -1184280025797702966
+      ParlanteLateral_59: -2908564593489955610
+      ParlanteLateral_6: 3063906179957511532
+      ParlanteLateral_60: -6984366271853002968
+      ParlanteLateral_7: -5958617474042986356
+      ParlanteLateral_8: -4987191267903057339
+      ParlanteLateral_9: 5081043819111628212
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
