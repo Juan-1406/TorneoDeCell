@@ -1,0 +1,255 @@
+fileFormatVersion: 2
+guid: 9f23170d80f6da140bdae160230dd8b5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3833893355173508272
+    second: Pulpito_Parlantes_0
+  - first:
+      213: 4628815734730771456
+    second: Pulpito_Parlantes_1
+  - first:
+      213: 7050254935430369524
+    second: Pulpito_Parlantes_2
+  - first:
+      213: -1197626394855835235
+    second: Pulpito_Parlantes_3
+  - first:
+      213: -7103736670588898358
+    second: Pulpito_Parlantes_4
+  - first:
+      213: 1420656319984061742
+    second: Pulpito_Parlantes_5
+  - first:
+      213: 4877430153237946353
+    second: Pulpito_Parlantes_6
+  - first:
+      213: -111462393929264566
+    second: Pulpito_Parlantes_7
+  - first:
+      213: -6110792959772912907
+    second: Pulpito_Parlantes_8
+  - first:
+      213: 7889772351640971224
+    second: Pulpito_Parlantes_9
+  - first:
+      213: 6594770123675328657
+    second: Pulpito_Parlantes_10
+  - first:
+      213: 4719600698382433264
+    second: Pulpito_Parlantes_11
+  - first:
+      213: -2393633818181079314
+    second: Pulpito_Parlantes_12
+  - first:
+      213: 1196182046955131586
+    second: Pulpito_Parlantes_13
+  - first:
+      213: 7612166384191680229
+    second: Pulpito_Parlantes_14
+  - first:
+      213: 1084492103257003914
+    second: Pulpito_Parlantes_15
+  - first:
+      213: 1636328504098862144
+    second: Pulpito_Parlantes_16
+  - first:
+      213: 1879229912736124791
+    second: Pulpito_Parlantes_17
+  - first:
+      213: -4838231659262904622
+    second: Pulpito_Parlantes_18
+  - first:
+      213: 4501851085430848306
+    second: Pulpito_Parlantes_19
+  - first:
+      213: -2304694257927295002
+    second: Pulpito_Parlantes_20
+  - first:
+      213: -6585463264807550780
+    second: Pulpito_Parlantes_21
+  - first:
+      213: 3340285282759465657
+    second: Pulpito_Parlantes_22
+  - first:
+      213: 3954366483844924883
+    second: Pulpito_Parlantes_23
+  - first:
+      213: -3142971826425100299
+    second: Pulpito_Parlantes_24
+  - first:
+      213: -9003087648970803868
+    second: Pulpito_Parlantes_25
+  - first:
+      213: -2326638127200569686
+    second: Pulpito_Parlantes_26
+  - first:
+      213: -7610162998787419883
+    second: Pulpito_Parlantes_27
+  - first:
+      213: 8196405267135517469
+    second: Pulpito_Parlantes_00
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pulpito_Parlantes_00
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 186
+        width: 964
+        height: 651
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13d0cef92b7fb170800000000000000
+      internalID: 8196405267135517469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pulpito_Parlantes_0: -3833893355173508272
+      Pulpito_Parlantes_00: 8196405267135517469
+      Pulpito_Parlantes_1: 4628815734730771456
+      Pulpito_Parlantes_10: 6594770123675328657
+      Pulpito_Parlantes_11: 4719600698382433264
+      Pulpito_Parlantes_12: -2393633818181079314
+      Pulpito_Parlantes_13: 1196182046955131586
+      Pulpito_Parlantes_14: 7612166384191680229
+      Pulpito_Parlantes_15: 1084492103257003914
+      Pulpito_Parlantes_16: 1636328504098862144
+      Pulpito_Parlantes_17: 1879229912736124791
+      Pulpito_Parlantes_18: -4838231659262904622
+      Pulpito_Parlantes_19: 4501851085430848306
+      Pulpito_Parlantes_2: 7050254935430369524
+      Pulpito_Parlantes_20: -2304694257927295002
+      Pulpito_Parlantes_21: -6585463264807550780
+      Pulpito_Parlantes_22: 3340285282759465657
+      Pulpito_Parlantes_23: 3954366483844924883
+      Pulpito_Parlantes_24: -3142971826425100299
+      Pulpito_Parlantes_25: -9003087648970803868
+      Pulpito_Parlantes_26: -2326638127200569686
+      Pulpito_Parlantes_27: -7610162998787419883
+      Pulpito_Parlantes_3: -1197626394855835235
+      Pulpito_Parlantes_4: -7103736670588898358
+      Pulpito_Parlantes_5: 1420656319984061742
+      Pulpito_Parlantes_6: 4877430153237946353
+      Pulpito_Parlantes_7: -111462393929264566
+      Pulpito_Parlantes_8: -6110792959772912907
+      Pulpito_Parlantes_9: 7889772351640971224
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

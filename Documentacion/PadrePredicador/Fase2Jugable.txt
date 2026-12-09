@@ -1,0 +1,121 @@
+PADRE PASTA / PADRE PREDICADOR — DOS BARRAS EN EL MISMO NIVEL
+9 de diciembre de 2026
+
+Activación
+Level2_PadrePasta conserva su escena, controles, escenario inicial y primera
+barra de 750 puntos. Solo agotar esa barra inicia la nueva procesión.
+El antiguo prototipo que aceleraba ataques al 50% continúa desactivado.
+La segunda barra tiene 600 puntos. Su derrota publica la victoria del combate.
+No hay resultados, récord ni victoria definitiva al terminar únicamente la primera.
+
+Transición de 4,6 segundos
+Se cancelan las notas y avisos del jefe y se fijan temporalmente los apoyos.
+Mateo queda protegido en su posición, sin gastar una vida. Se suspende el
+movimiento, el parry y el disparo; se conserva la mejora temporal de cadencia.
+Terminar un dash antes de congelar al jugador restaura su invulnerabilidad previa.
+El paso al predicador no conserva indefinidamente la invulnerabilidad del dash.
+
+Unas bandas de presentación y páginas en movimiento acompañan el cambio del
+muelle al atardecer. La góndola entra desde el lateral por el riel y el jefe
+salta hasta ella, desaparece brevemente y se revela con el traje aprobado.
+La presentación «Padre Predicador» precede a la nueva barra y al retorno del
+control. El reloj de puntuación excluye esta transición. La pausa la congela.
+
+Arte de producción
+Las imágenes aprobadas se copian a Assets/_Project/Art/Sprites/PadrePredicador/,
+sin modificar los PNG originales ni depender de rutas externas al proyecto.
+Recursos/PadrePredicador.asset enlaza cuatro poses, un retrato recortado en el
+importador, el montaje con carros/cables y el fondo de atardecer.
+Se conservan la cara y el diseño cómico aprobados: traje marfil grande, corbata
+torcida, zapatos grandes y libro al revés al perder el hilo.
+Se combinan las poses con anticipación, retroceso y partículas existentes;
+no se presenta esta animación como un nuevo ciclo dibujado cuadro a cuadro.
+
+La góndola y los proyectiles tienen raíces separadas: trasladar al jefe no
+arrastra una nota o devolución que todavía siga en vuelo. Los parlantes del
+muelle y su mecánica visible tampoco viajan junto al jefe.
+
+Plataformas de fase 2
+Las tres usan un reloj propio y recorridos en ambos ejes, no las funciones de
+ascensor por peso, elipse y sobrecarga de la primera fase:
+- Izquierda: x=-6,8 ±0,9; y=-2,65 ±0,55, con frecuencias distintas en cada eje.
+- Central: x=-2,9 ±0,65; y=-1,9 ±0,8, con ritmo distinto al apoyo izquierdo.
+- Derecha: x=1 ±0,8; y=-2,4 ±0,65, con cambios constantes de dirección.
+Las franjas horizontales conservan separación entre cuerpos. El paso desde
+las posiciones iniciales se mezcla durante 1,25 s, conservando al pasajero.
+La altura y el transporte usan el sistema físico ya existente en PlayerMovement.
+
+Retirada y regreso
+Tras los primeros segundos de combate, el director elige un apoyo y espera
+a que termine la frase y se despejen las notas. No retira todos a la vez.
+El apoyo da un aviso luminoso de 1,35 s mientras sigue siendo sólido.
+Después desaparece, retira su collider y deja 0,85 s sin nuevas descargas
+para que Mateo pueda caer al muelle o terminar un salto.
+Permanece ausente y reingresa en 1,1 s: izquierda por el lado izquierdo,
+central desde abajo y derecha desde el lateral derecho. La silueta es translúcida
+y no tiene colisión. Se vuelve sólida al llegar, cuando el jugador no está
+intersectando su volumen desde abajo; nunca empuja a Mateo para hacerle sitio.
+Mientras una está ausente o entrando, las otras dos permanecen disponibles.
+El apoyo comprometido por un aviso de caída se fija y no se retira durante él.
+
+Combate
+El predicador viaja entre tres paradas, frena y entonces anuncia el ataque.
+El traslado no contiene tiros del micrófono. Cada dirección anunciada queda fija.
+Primero se presentan tres patrones individuales:
+- Amén: abanico de tres notas a 10 unidades/s, centro rosado reflejable, aviso 1,05 s.
+- Eco: un parlante responde desde una parada anterior o un origen alejado seguro.
+  La nota naranja viaja a 12 unidades/s; el aviso fija origen, altura y dirección.
+  Si Mateo permanece elevado, el eco disputa esa altura.
+- Apoyo: el parlante suspendido ataca la superficie ocupada o el muelle con el
+  aviso y la salida de ondas de la primera fase. El predicador calla durante él.
+Después de enseñarlos, y bajo el 70% de vida, puede alternar Amén + Eco.
+El director conserva un máximo de dos fuentes y breves descansos; cada dos
+frases, el jefe busca la página siguiente y deja una apertura natural.
+
+Parry
+La nota central conserva el rosado. Devolver una nota propia interrumpe un eco
+pendiente, retira el escudo y deja 1,4 s de exposición con el libro al revés.
+Las notas ya disparadas conservan su trayectoria. La fase se puede terminar
+con disparos normales y esquive, sin obligar a devolver proyectiles.
+
+Vidas, derrota y Revancha
+Una vida de reserva guarda la etapa y la vida exacta del jefe. Si se pierde en
+fase 2, vuelve el predicador con esa segunda barra, sin repetir la transición.
+Una derrota durante el cambio se recupera en fase 2 con la barra correspondiente.
+Revancha reinicia desde la primera barra, con las vidas habituales.
+Salir al selector limpia el estado de la partida. Los resultados definitivos
+corresponden a vencer las dos barras y mantienen el récord existente si era mayor.
+
+Código
+PadrePastaPredicador.cs: segunda barra, transición, repertorio y coordinación.
+PresentacionPadrePredicador.cs: montaje, atardecer, páginas y título adaptable.
+ParlanteFlotanteProcesion.cs: recorridos, retirada y reentrada sin empujones.
+Health conserva su mecanismo existente AplazarMuerte, usado también por Renato.
+LevelManager y SesionJuego guardan la etapa junto con la vida de reserva.
+HealthBarUI actualiza nombre, retrato y segunda barra mediante los eventos de salud.
+PrepararPadrePredicadorJugable.Run prepara los recursos y activa únicamente
+la nueva procesión; no activa el prototipo antiguo.
+
+Verificación
+ProbarPadrePredicador.Run cubre dos barras, pausa, cambio de traje, mejora de
+cadencia, dash interrumpido, transporte, salto/doble salto, retiradas y regreso,
+guías fijadas, esquiva vulnerable de una combinación, parry físico, coordinación
+del director, reserva, derrota, Revancha y victoria con disparos normales.
+La coordinación del director usa tiempo acelerado e invulnerabilidad; el
+transporte y la esquiva concreta se comprueban a velocidad normal.
+Las capturas incluyen 1280x720, 2560x1080 y 1080x2340.
+Resultados en Unity 6000.3.26f1, todos con salida 0:
+- ProbarPadrePredicador.Run: 67 comprobaciones de la nueva fase y su integración.
+- ProbarPadrePredicador.Rutas: 7 comprobaciones; dos recorridos con teclado desde
+  el muelle, pasando por los tres apoyos sin fijar su movimiento.
+- ProbarPadrePastaPrimeraFase.Run: 178 comprobaciones de regresión de fase 1 y arte.
+- ProbarDashDisparo.Run: 186 comprobaciones de controles, disparo, parry y Revancha.
+- ProbarProgresoJuego.ProbarPuntuacion: 60 comprobaciones de progreso y puntuación.
+- ProbarProgresoJuego.VerificarPersistencia: 10 comprobaciones tras cerrar y abrir
+  Unity, con restauración final de las preferencias originales.
+La prueba antigua de progreso se adaptó a las dos barras y a la disponibilidad
+ya existente de Diddy; no se modificaron sus reglas ni el comportamiento de ese nivel.
+Informes: Logs/PadrePredicador, Logs/PadrePredicadorRutas, Logs/PadrePastaPrimeraFase,
+Logs/DashDisparo y Logs/ProgresoJuego. Las preferencias de prueba se restauraron.
+La dificultad percibida de una partida completa, el ritmo con mando y el
+conjunto de rutas posibles requieren evaluación manual adicional.

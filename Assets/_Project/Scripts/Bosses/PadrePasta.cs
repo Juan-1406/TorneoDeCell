@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Health), typeof(SpriteRenderer))]
-public sealed class PadrePasta : MonoBehaviour
+public sealed partial class PadrePasta : MonoBehaviour
 {
     [Header("Poses")]
     [SerializeField] private Sprite reposo, carga, disparo, avisoHorizontal, avisoVertical, danio;
@@ -106,11 +106,12 @@ public sealed class PadrePasta : MonoBehaviour
     private VisualCombatePadrePasta visual;
     private VisualParlantesPadrePasta visualParlantes;
 
-    private float Rapidez(float valor) => valor * (SegundaFaseActiva ? Mathf.Max(1f, multiplicadorVelocidad) : 1f);
-    private float Advertencia(float valor) => SegundaFaseActiva
+    private bool ContratiempoActivo => habilitarContratiempo && SegundaFaseActiva && !ProcesionAlcanzada;
+    private float Rapidez(float valor) => valor * (ContratiempoActivo ? Mathf.Max(1f, multiplicadorVelocidad) : 1f);
+    private float Advertencia(float valor) => ContratiempoActivo
         ? Mathf.Max(avisoMinimo, valor * multiplicadorAviso) : valor;
     private float Intervalo => Mathf.Max(.04f, intervaloRafaga) * Mathf.Clamp(factorIntervalos, .4f, 1f) /
-        (SegundaFaseActiva ? Mathf.Max(1f, multiplicadorCadencia) : 1f);
+        (ContratiempoActivo ? Mathf.Max(1f, multiplicadorCadencia) : 1f);
 
     private readonly EscudoPorDisparos escudo = new EscudoPorDisparos();
     private static readonly Color ParlanteEnEspera = new Color(0.75f, 0.75f, 0.8f);
@@ -156,6 +157,7 @@ public sealed class PadrePasta : MonoBehaviour
         colorInicial = cuerpo.color;
         posicionParlanteVertical = parlanteVertical.transform.localPosition;
         posicionParlanteHorizontal = parlanteHorizontal.transform.localPosition;
+        PrepararSegundaBarra();
     }
 
     private void OnEnable() => vida.OnDanioRecibido += Reaccionar;
@@ -206,7 +208,8 @@ public sealed class PadrePasta : MonoBehaviour
         brilloMicrofono.sprite = FeedbackCombate.Aro;
         brilloMicrofono.sortingOrder = 23;
         brilloMicrofono.enabled = false;
-        StartCoroutine(Combate());
+        if (restaurarProcesion) EntrarEnProcesion(true);
+        else StartCoroutine(Combate());
     }
 
     private void Update()
@@ -228,6 +231,7 @@ public sealed class PadrePasta : MonoBehaviour
 
     internal void RestaurarFase()
     {
+        if (ProcesionAlcanzada) return;
         // Una vida de reserva conserva la fase del jefe sin repetir su entrada.
         SegundaFaseActiva = habilitarContratiempo && vida.VidaActual <= vida.VidaMaxima * umbralContratiempo;
         cuerpo.color = SegundaFaseActiva ? colorSegundaFase : colorInicial;
@@ -256,6 +260,8 @@ public sealed class PadrePasta : MonoBehaviour
     private void LimpiarAtaques()
     {
         AmenazasSimultaneas = 0;
+        if (presentacionProcesion != null)
+            foreach (Transform n in presentacionProcesion.Notas) { n.gameObject.SetActive(false); Destroy(n.gameObject); }
         if (plataformas != null)
             foreach (var plataforma in plataformas) if (plataforma != null) plataforma.MostrarSobrecarga(false);
         if (efectos == null) return;
@@ -278,7 +284,7 @@ public sealed class PadrePasta : MonoBehaviour
     {
         cuerpo.sprite = Time.time < reaccionHasta || Expuesto ? danio : pose;
         if (visualParlantes != null && visualParlantes.Listo) cable.enabled = false;
-        cuerpo.color = Expuesto ? new Color(1f, .9f, .6f) : colorInicial;
+        cuerpo.color = Expuesto ? new Color(1f, .9f, .6f, opacidadCambio) : new Color(colorInicial.r, colorInicial.g, colorInicial.b, opacidadCambio);
         escudoVisual.enabled = Protegido;
         escudoVisual.transform.position = cuerpo.bounds.center;
         escudoVisual.transform.localScale = new Vector3(2.2f, 2.7f, 1f);
@@ -293,7 +299,7 @@ public sealed class PadrePasta : MonoBehaviour
         }
         if (aura != null)
         {
-            aura.enabled = SegundaFaseActiva;
+            aura.enabled = ContratiempoActivo;
             aura.transform.position = cuerpo.bounds.center;
             aura.transform.localScale = Vector3.one * (2.4f + Mathf.Sin(Time.time * 4f) * .12f);
             aura.color = new Color(colorSegundaFase.r, colorSegundaFase.g, colorSegundaFase.b, .24f);
@@ -304,6 +310,7 @@ public sealed class PadrePasta : MonoBehaviour
 
     private void OnDisable()
     {
+        CerrarProcesion();
         AvisoPatron?.Invoke("");
         vida.OnDanioRecibido -= Reaccionar;
         StopAllCoroutines();
@@ -343,7 +350,7 @@ public sealed class PadrePasta : MonoBehaviour
         // La señal global del jugador solo premia devoluciones que pertenecen a este jefe.
         bool propia = false;
         foreach (var bala in Bullet.Activas)
-            if (bala != null && bala.transform.IsChildOf(efectos) &&
+            if (NotaPropia(bala) &&
                 bala.gameObject.layer == LayerMask.NameToLayer("PlayerBullet")) { propia = true; break; }
         if (!propia) return;
         devoluciones++;
@@ -351,6 +358,7 @@ public sealed class PadrePasta : MonoBehaviour
         expuestoHasta = Time.time + recuperacionParry;
         AvisoPatron?.Invoke("<b>¡INTERRUMPIDO!</b>\nPadre Pasta queda expuesto. ¡Dispara!");
         visual.Impacto(bocaMicrofono.position, new Color(1f, .85f, .3f));
+        if (ProcesionAlcanzada) AlParryPredicador();
     }
 
     private IEnumerator Combate()
@@ -438,7 +446,7 @@ public sealed class PadrePasta : MonoBehaviour
     private bool HayNotasEnemigas()
     {
         foreach (var bala in Bullet.Activas)
-            if (bala != null && bala.gameObject.layer == LayerMask.NameToLayer("EnemyBullet") && bala.transform.IsChildOf(efectos)) return true;
+            if (NotaPropia(bala) && bala.gameObject.layer == LayerMask.NameToLayer("EnemyBullet")) return true;
         return false;
     }
 
@@ -895,7 +903,7 @@ public sealed class PadrePasta : MonoBehaviour
 
     private Bullet Lanzar(Sprite nota, Vector2 origen, Vector2 direccion, float rapidez, int impacto, float duracion)
     {
-        Bullet proyectil = Instantiate(notaPrefab, origen, Quaternion.identity, efectos);
+        Bullet proyectil = Instantiate(notaPrefab, origen, Quaternion.identity, presentacionProcesion != null ? presentacionProcesion.Notas : efectos);
         proyectil.DispararNota(nota, direccion, rapidez, impacto, duracion);
         AjustarNota(proyectil, .19f);
         if (((Vector2)bocaMicrofono.position - origen).sqrMagnitude < .01f) destelloHasta = Time.time + .1f;

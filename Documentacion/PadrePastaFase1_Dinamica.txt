@@ -2,8 +2,9 @@ PADRE PASTA — PRIMERA FASE DINÁMICA
 
 Alcance
 La pelea conserva el muelle, las tres plataformas y los proyectiles musicales.
-La vida del jefe sigue siendo 750. No se activa el prototipo de segunda fase
-ni se incorpora contenido de Padre Predicador.
+La primera barra sigue siendo de 750 puntos y el prototipo antiguo permanece
+apagado. La nueva fase de Padre Predicador comienza al agotar esa barra;
+su implementación se documenta en PadrePredicador/Fase2Jugable.txt.
 
 Plataformas
 El parlante izquierdo funciona como ascensor por peso. El central recorre una

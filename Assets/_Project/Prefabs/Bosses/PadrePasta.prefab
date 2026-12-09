@@ -1200,6 +1200,9 @@ MonoBehaviour:
   velocidadBorde: 12
   danioBorde: 1
   habilitarContratiempo: 0
+  habilitarProcesion: 1
+  vidaPredicador: 600
+  duracionEntradaPredicador: 4.6
   multiplicadorCadencia: 1.5
   multiplicadorVelocidad: 1.25
   multiplicadorAviso: 0.75

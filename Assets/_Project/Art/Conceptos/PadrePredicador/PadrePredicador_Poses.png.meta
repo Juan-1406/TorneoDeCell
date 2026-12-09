@@ -1,0 +1,301 @@
+fileFormatVersion: 2
+guid: 6b3162462559a8940923d8fb81260637
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7633012803085479533
+    second: PadrePredicador_Poses_0
+  - first:
+      213: -8529458751355833378
+    second: PadrePredicador_Poses_1
+  - first:
+      213: -230491699897916642
+    second: PadrePredicador_Poses_2
+  - first:
+      213: 698670998300295482
+    second: PadrePredicador_Poses_3
+  - first:
+      213: 8166846105442082251
+    second: PadrePredicador_Poses_4
+  - first:
+      213: -6280050075588926932
+    second: PadrePredicador_Poses_5
+  - first:
+      213: -5187655537296482635
+    second: PadrePredicador_Poses_6
+  - first:
+      213: -8957172364084622751
+    second: PadrePredicador_Poses_7
+  - first:
+      213: -4698460805207677037
+    second: PadrePredicador_Poses_8
+  - first:
+      213: 6387281754768744912
+    second: PadrePredicador_Poses_9
+  - first:
+      213: -2304159875983223407
+    second: PadrePredicador_Poses_10
+  - first:
+      213: 5700486183485714713
+    second: PadrePredicador_Poses_11
+  - first:
+      213: -2866457631456340984
+    second: PadrePredicador_Poses_12
+  - first:
+      213: -7306379196059506520
+    second: PadrePredicador_Poses_13
+  - first:
+      213: -4589821807830759700
+    second: PadrePredicador_Poses_14
+  - first:
+      213: -8656273300233734483
+    second: PadrePredicador_Poses_15
+  - first:
+      213: 4818939599195503473
+    second: PadrePredicador_Poses_16
+  - first:
+      213: 289863599707630001
+    second: PadrePredicador_Poses_17
+  - first:
+      213: 3620044598357101749
+    second: PadrePredicador_Poses_18
+  - first:
+      213: -7849980665301046169
+    second: PadrePredicador_Poses_19
+  - first:
+      213: -3920881382377514708
+    second: PadrePredicador_Poses_00
+  - first:
+      213: -1386947213979273872
+    second: PadrePredicador_Poses_01
+  - first:
+      213: -2388870348820001378
+    second: PadrePredicador_Poses_02
+  - first:
+      213: -4150131386609176193
+    second: PadrePredicador_Poses_03
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 140
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PadrePredicador_Poses_00
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 521
+        width: 268
+        height: 498
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2912fc082b3699c0800000000000000
+      internalID: -3920881382377514708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PadrePredicador_Poses_01
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 521
+        width: 339
+        height: 496
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0753c847bd290cce0800000000000000
+      internalID: -1386947213979273872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PadrePredicador_Poses_02
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 9
+        width: 497
+        height: 487
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9dce14131709ded0800000000000000
+      internalID: -2388870348820001378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PadrePredicador_Poses_03
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 9
+        width: 307
+        height: 502
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71f5f10e75c766c0800000000000000
+      internalID: -4150131386609176193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PadrePredicador_Poses_0: -7633012803085479533
+      PadrePredicador_Poses_00: -3920881382377514708
+      PadrePredicador_Poses_01: -1386947213979273872
+      PadrePredicador_Poses_02: -2388870348820001378
+      PadrePredicador_Poses_03: -4150131386609176193
+      PadrePredicador_Poses_1: -8529458751355833378
+      PadrePredicador_Poses_10: -2304159875983223407
+      PadrePredicador_Poses_11: 5700486183485714713
+      PadrePredicador_Poses_12: -2866457631456340984
+      PadrePredicador_Poses_13: -7306379196059506520
+      PadrePredicador_Poses_14: -4589821807830759700
+      PadrePredicador_Poses_15: -8656273300233734483
+      PadrePredicador_Poses_16: 4818939599195503473
+      PadrePredicador_Poses_17: 289863599707630001
+      PadrePredicador_Poses_18: 3620044598357101749
+      PadrePredicador_Poses_19: -7849980665301046169
+      PadrePredicador_Poses_2: -230491699897916642
+      PadrePredicador_Poses_3: 698670998300295482
+      PadrePredicador_Poses_4: 8166846105442082251
+      PadrePredicador_Poses_5: -6280050075588926932
+      PadrePredicador_Poses_6: -5187655537296482635
+      PadrePredicador_Poses_7: -8957172364084622751
+      PadrePredicador_Poses_8: -4698460805207677037
+      PadrePredicador_Poses_9: 6387281754768744912
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -3,7 +3,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
 [DefaultExecutionOrder(-30)]
-public sealed class ParlanteFlotante : MonoBehaviour
+public sealed partial class ParlanteFlotante : MonoBehaviour
 {
     public enum Funcion { Ascensor, Movil, Sobrecarga }
     [SerializeField] private Funcion funcion;
@@ -16,7 +16,7 @@ public sealed class ParlanteFlotante : MonoBehaviour
     [SerializeField, Min(0.1f)] private float duracionEntrada = 1.2f;
 
     internal Funcion Rol => funcion;
-    internal bool Disponible => lista && isActiveAndEnabled;
+    internal bool Disponible => lista && isActiveAndEnabled && !AusenteProcesion && !EntrandoProcesion;
     internal Vector2 Velocidad { get; private set; }
     internal Bounds Superficie => superficie.bounds;
     internal bool AvisandoSobrecarga { get; private set; }
@@ -53,6 +53,7 @@ public sealed class ParlanteFlotante : MonoBehaviour
     {
         var mateo = GameObject.FindGameObjectWithTag("Player");
         if (mateo != null) { jugador = mateo.GetComponent<PlayerMovement>(); cuerpoJugador = mateo.GetComponent<Collider2D>(); }
+        if (modoProcesion) yield break;
         Vector3 entrada = (Vector3)destino + (Vector3)desplazamientoEntrada;
         transform.position = entrada;
         imagen.enabled = false;
@@ -85,8 +86,9 @@ public sealed class ParlanteFlotante : MonoBehaviour
     private void FixedUpdate()
     {
         Velocidad = Vector2.zero;
-        if (!Disponible || cuerpo == null) return;
+        if (!lista || !isActiveAndEnabled || cuerpo == null) return;
         ActualizarPasoDesdeAbajo();
+        if (modoProcesion) { ActualizarRutaProcesion(); return; }
         bool ocupada = jugador != null && jugador.isActiveAndEnabled && jugador.PlataformaActual == this;
         segundosOcupada = ocupada && !AvisandoSobrecarga ? segundosOcupada + Time.fixedDeltaTime : 0f;
         if (!combateActivo || MovimientoFijado || SesionJuego.EnPausa)
@@ -164,11 +166,13 @@ public sealed class ParlanteFlotante : MonoBehaviour
             imagen.color = Color.white;
         }
         if (sombra != null) sombra.transform.position = new Vector3(transform.position.x, -4.12f, .1f);
+        if (modoProcesion) VisualRutaProcesion();
     }
 
     internal void DetenerCombate()
     {
         combateActivo = false;
+        if (modoProcesion) StopAllCoroutines();
         Velocidad = Vector2.zero;
         if (cuerpo != null) cuerpo.linearVelocity = Vector2.zero;
         MostrarSobrecarga(false);

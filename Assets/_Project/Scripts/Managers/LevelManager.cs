@@ -23,6 +23,7 @@ public class LevelManager : MonoBehaviour
     private EstadisticasNivel estadisticas;
     private PlayerParry parry;
     private SegundaFaseRenato faseRenato;
+    private PadrePasta fasePadre;
     private GameObject resultados;
     private double ultimoInstante;
     private bool relojIniciado;
@@ -32,6 +33,7 @@ public class LevelManager : MonoBehaviour
         estadisticas = SesionJuego.RestaurarEstadisticas(gameObject.scene.name);
         if (jugador != null) parry = jugador.GetComponent<PlayerParry>();
         if (jefe != null) faseRenato = jefe.GetComponent<SegundaFaseRenato>();
+        if (jefe != null) fasePadre = jefe.GetComponent<PadrePasta>();
     }
 
     private void OnEnable()
@@ -78,7 +80,7 @@ public class LevelManager : MonoBehaviour
     {
         double ahora = Time.realtimeSinceStartupAsDouble;
         if (relojIniciado && Registrando && !SesionJuego.EnPausa && Time.timeScale > 0f &&
-            (faseRenato == null || !faseRenato.EnDialogo))
+            (faseRenato == null || !faseRenato.EnDialogo) && (fasePadre == null || !fasePadre.EnTransicion))
             estadisticas.Segundos += (float)System.Math.Max(0, ahora - ultimoInstante);
         ultimoInstante = ahora;
     }
@@ -104,10 +106,14 @@ public class LevelManager : MonoBehaviour
         }
         ActualizarTexto();
 
-        if (jefe != null && SesionJuego.IntentarRestaurarVidaJefe(gameObject.scene.name, out int vidaJefe))
+        if (jefe != null && SesionJuego.IntentarRestaurarVidaJefe(gameObject.scene.name, out int vidaJefe, out int etapaJefe))
         {
-            jefe.RestaurarVida(vidaJefe);
-            if (jefe.TryGetComponent(out PadrePasta padrePasta)) padrePasta.RestaurarFase();
+            if (fasePadre != null && etapaJefe == 2) fasePadre.RestaurarProcesion(vidaJefe);
+            else
+            {
+                jefe.RestaurarVida(vidaJefe);
+                if (fasePadre != null) fasePadre.RestaurarFase();
+            }
         }
     }
 
@@ -122,10 +128,11 @@ public class LevelManager : MonoBehaviour
         {
             SesionJuego.GuardarEstadisticas(gameObject.scene.name, estadisticas);
             DirectorOleadas director = FindFirstObjectByType<DirectorOleadas>();
-            if (jefe != null && jefe.VidaActual > 0 &&
+            int vidaGuardada = fasePadre != null ? fasePadre.VidaParaReserva : jefe != null ? jefe.VidaActual : 0;
+            if (jefe != null && vidaGuardada > 0 &&
                 (!jefe.TryGetComponent(out SegundaFaseRenato segundaFase) || !segundaFase.FueraDePrimeraFase) &&
                 (director == null || director.FaseJefeAlcanzada))
-                SesionJuego.GuardarVidaJefe(gameObject.scene.name, jefe.VidaActual);
+                SesionJuego.GuardarVidaJefe(gameObject.scene.name, vidaGuardada, fasePadre != null ? fasePadre.EtapaParaReserva : 1);
             Invoke(nameof(RecargarNivel), retardo);
         }
         else
@@ -196,7 +203,8 @@ public class LevelManager : MonoBehaviour
             VolverASeleccion();
             return;
         }
-        string nombre = !string.IsNullOrWhiteSpace(nombreJefeResultados) ? nombreJefeResultados :
+        string nombre = fasePadre != null && fasePadre.ProcesionAlcanzada ? "Padre Pasta / Padre Predicador" :
+            !string.IsNullOrWhiteSpace(nombreJefeResultados) ? nombreJefeResultados :
             padrePasta ? "Padre Pasta" : "Renato Puente";
         resultados = ResultadosCombate.Mostrar(canvas, textoVidas.font, poseVictoriaMateo, nombre,
             "Combate superado", estadisticas, puntuacionFinal,

@@ -15,6 +15,8 @@ public class HealthBarUI : MonoBehaviour
     private Image relleno;
     private Image ilustracion;
     private SegundaFaseRenato faseRenato;
+    private PadrePasta fasePadre;
+    private TMP_Text identidad;
     private bool esJugador;
     private float proporcion;
     private float inicioRastro;
@@ -42,17 +44,18 @@ public class HealthBarUI : MonoBehaviour
         EstiloTorneo.Anclar(foto.rectTransform, new Vector2(esJugador ? 0 : 1, .5f),
             new Vector2(esJugador ? 13 : -13, 0), new Vector2(esJugador ? 80 : 94, 94));
         ilustracion = EstiloTorneo.Retrato(foto.rectTransform, retrato, 1.38f);
-        if (!esJugador) objetivo.TryGetComponent(out faseRenato);
+        if (!esJugador) { objetivo.TryGetComponent(out faseRenato); objetivo.TryGetComponent(out fasePadre); }
         destello = EstiloTorneo.Imagen(foto.transform, "Impacto", Color.clear, 0, 0, 1, 1);
         EstiloTorneo.Imagen(foto.transform, "Pie del retrato", acento, 0, 0, 1, .045f);
 
         var cuerpo = EstiloTorneo.Caja(placa.transform, "Salud");
         cuerpo.offsetMin = new Vector2(esJugador ? 108 : 18, 3);
         cuerpo.offsetMax = new Vector2(esJugador ? -18 : -122, -3);
-        var identidad = EstiloTorneo.Texto(cuerpo, nombre.ToUpperInvariant(), fuente, esJugador ? 36 : 39,
+        identidad = EstiloTorneo.Texto(cuerpo, nombre.ToUpperInvariant(), fuente, esJugador ? 36 : 39,
             0, .53f, .625f, .43f, EstiloTorneo.Papel);
         identidad.fontStyle |= FontStyles.Italic;
         identidad.alignment = TextAlignmentOptions.MidlineLeft;
+        identidad.enableAutoSizing = true; identidad.fontSizeMin = 24;
         cantidad = EstiloTorneo.Texto(cuerpo, "", fuente, 29, .665f, .53f, .335f, .41f, EstiloTorneo.Papel);
         cantidad.name = "Vida numérica";
         cantidad.alignment = TextAlignmentOptions.MidlineRight;
@@ -111,7 +114,8 @@ public class HealthBarUI : MonoBehaviour
     private void Actualizar(int actual, int maxima)
     {
         float anterior = proporcion;
-        bool nuevaBarra = faseRenato != null && faseRenato.CombateTransformado && ultimaMaxima > 0 && ultimaMaxima != maxima && actual == maxima;
+        bool transformado = faseRenato != null && faseRenato.CombateTransformado || fasePadre != null && fasePadre.ProcesionAlcanzada;
+        bool nuevaBarra = transformado && ultimaMaxima > 0 && ultimaMaxima != maxima && actual == maxima;
         ultimaMaxima = maxima;
         proporcion = maxima > 0 ? Mathf.Clamp01((float)actual / maxima) : 0f;
         slider.normalizedValue = proporcion;
@@ -127,6 +131,17 @@ public class HealthBarUI : MonoBehaviour
             estado.text = critica ? "¡CRÍTICA!" : "JUGADOR";
             estado.color = critica ? EstiloTorneo.Oro : EstiloTorneo.Energia;
             relleno.color = critica ? EstiloTorneo.Oro : EstiloTorneo.Energia;
+        }
+        else if (fasePadre != null && fasePadre.ProcesionAlcanzada && !fasePadre.EnTransicion)
+        {
+            identidad.text = "PADRE PREDICADOR";
+            EstiloTorneo.MostrarPrimerPlano(ilustracion, fasePadre.RetratoPredicador);
+            estado.text = "FASE 2"; estado.color = relleno.color = EstiloTorneo.Oro;
+            if (nuevaBarra)
+            {
+                if (recargaFase != null) StopCoroutine(recargaFase);
+                recargaFase = StartCoroutine(RellenarSegundaBarra());
+            }
         }
         else if (faseRenato != null)
         {

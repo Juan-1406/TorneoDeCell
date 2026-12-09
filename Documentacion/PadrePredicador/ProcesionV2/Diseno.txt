@@ -1,0 +1,167 @@
+PROCESIÓN DEL MUELLE V2 — DIRECCIÓN ELEGIDA
+9 de diciembre de 2026
+
+ACTUALIZACIÓN: esta dirección ya se integró en Level2_PadrePasta con una nueva
+segunda barra. La implementación vigente está descrita en ../Fase2Jugable.txt.
+Las escenas de concepto descritas aquí se conservan como estudios estáticos.
+La versión jugable usa recorridos constantes y retirada/reentrada de apoyos,
+reemplazando la propuesta de ascensor por peso de este documento.
+
+ALCANCE
+Refinamiento del diseño elegido, la opción 3. Continúa siendo arte y escenas
+estáticas para revisión. No se ha implementado transporte, combate, transición
+de fase, hitboxes, daño, animación ni interacción del jugador.
+Los apoyos, las trayectorias y las tres paradas son ejemplos visuales.
+Las muestras anteriores se conservan para comparar, incluido el púlpito.
+
+ABRIR EN UNITY
+Assets/_Project/Scenes/Conceptos/PadrePredicador_03_ProcesionV2.unity
+Assets/_Project/Scenes/Conceptos/PadrePredicador_PosesV2.unity
+Usar Game a 16:9. No es necesario pulsar Play.
+La jerarquía «Guías V2» permite ocultar las flechas y notas del ejemplo.
+Las escenas no se añaden a Build Settings ni al selector o recorrido del juego.
+El menú Herramientas > Padre Predicador > Crear procesión V2 y traje cómico
+regenera únicamente las dos nuevas composiciones. La llamada batch es
+CrearMuestrasPadrePredicador.RunProcesionV2; también valida y captura.
+
+EL JEFE: MISMA CARA, OTRO VESTUARIO
+Se usaron el sprite original de Padre Pasta y el estudio anterior como
+referencias de rostro: nariz larga y curvada, ojos grandes con sus cejas,
+orejas marcadas, barbilla larga, pelo negro y sonrisa amplia, sin barba.
+La cara sigue siendo el vínculo con el personaje de la primera fase.
+Se elimina gorra, camiseta de básquetbol, número 8 y calzado deportivo.
+No se sostiene la transformación únicamente agregando una camisa a la camiseta.
+
+Nuevo vestuario: chaqueta de traje marfil, un poco grande de hombros, camisa
+celeste abotonada, corbata morada ancha y torcida con franjas verde apagado,
+pantalón de vestir oscuro con bastilla demasiado corta, calcetines claros
+y zapatos cafés enormes. Peinado negro de lado con un pequeño mechón rebelde.
+El conjunto debe parecer el traje más solemne que encontró para predicar.
+La exageración está en la ropa y los gestos, sin deformar sus rasgos para
+convertirlo en otra cara. El contorno oscuro sostiene la lectura contra el cielo.
+
+Actuación cómica propuesta
+Reposo: sonríe con excesiva solemnidad, abraza el libro y saca un poco el pecho.
+Anuncio: levanta el libro, toma aire y alza las cejas; la corbata se infla.
+Prédica: se entusiasma, se inclina hacia el micrófono, se le vuela la corbata
+y un zapato pierde casi todo el apoyo. El ataque sale después de ese gesto.
+Interrupción: se queda tieso, mira el libro al revés y no sabe dónde iba.
+La risa debe venir del contraste entre lo convencido que empieza y cómo pierde
+el hilo. No depende de una caída que tape el aviso o produzca daño inesperado.
+
+Los cuatro dibujos son estudios de pose, no un ciclo terminado. Para animar
+faltan anticipación, transición, retorno, pivotes y ajuste de libro/micrófono.
+La muestra de personaje permite revisar su cara a mayor tamaño que en combate.
+
+EL MONTAJE: PÚLPITO AMBULANTE
+La góndola conserva las cajas moradas y los conos celestes, pero ahora tiene:
+- Carros más grandes con ruedas, frenos mecánicos y una luz de estado turquesa.
+- Dos cables trenzados y anclajes reforzados, con la zona de la cabeza despejada.
+- Repisa de madera al frente, emblema de sonido y hojas sujetas con pinzas.
+- Una pequeña bocina de latón a un lado, fijada mediante una abrazadera.
+La bocina puede ayudar a representar un eco, pero no añade por sí sola un
+tercer ataque. El micrófono y cada parlante deben seguir siendo orígenes claros.
+El borde frontal es bajo para mostrar la ropa y la actuación; no encierra
+la cara entre barrotes ni oculta el libro detrás de un gran atril.
+
+El riel se plantea como acero con canto de rodadura, apoyado en la estructura
+del muelle y un soporte al otro extremo. El freno debe tener un cambio visible
+al llegar a una parada; no se confunde con la señal naranja de una descarga.
+La muestra incorpora números y placas para explicar las tres estaciones.
+Estas etiquetas explicativas no son un HUD definitivo ni una regla de que
+cada estación solo pueda ejecutar un tipo de ataque.
+
+EL ESCENARIO: EL MISMO MUELLE AL ATARDECER
+Se generó una variante con la misma geografía y posiciones del fondo actual:
+puestos, bandera chilena, costa, mar, piso, columna derecha y pedestal.
+Cielo lavanda con nubes durazno, mar más apagado y pequeñas luces cálidas.
+Esto da a la transformación un cambio de ambiente sin mover la arena.
+El contraste central se reduce para separar notas celestes, naranjas y rosadas.
+La maqueta permite revisar composición; todavía debe medirse legibilidad de
+notas y avisos animados en movimiento y en distintas pantallas.
+
+TRES PARADAS CON UNA RAZÓN JUGABLE (PROPUESTA)
+La cámara permanece fija. Tres paradas amplían los ángulos sin teletransportes.
+El director elige una parada diferente de la anterior, conservando descansos.
+Se presenta primero un circuito de dos y después se incorpora la tercera.
+El jugador debe reconocer el ciclo:
+1. Viaje: ruedas en marcha, libro recogido, sin descarga del micrófono.
+2. Freno: el carro se detiene y el jefe recupera equilibrio; el gesto tiene humor.
+3. Anuncio: el jefe toma aire y fija el carril o abanico después de frenar.
+4. Prédica: el disparo respeta la dirección fijada, aunque Mateo se haya movido.
+5. Página: busca el versículo siguiente, se calma y deja una ventana para atacar.
+La duración del viaje no debe crecer tanto que se convierta en una espera sin
+decisiones. La altura del montaje debe dejar tiros alcanzables desde el muelle
+o el apoyo bajo; no se exige seguirlo por el aire para poder hacerle daño.
+
+PLATAFORMAS CON FUNCIONES DIFERENTES (PROPUESTA)
+Entrada baja: apoyo accesible para incorporarse a la ruta y volver desde el suelo.
+Ascensor central: sube por peso; obliga a elegir cuánto tiempo permanecer arriba.
+Traslado diagonal: conecta dos alturas con pausas breves en los extremos.
+El cambio de parada no activa simultáneamente una sobrecarga en todos los apoyos.
+Se conserva una llegada visible al muelle y al menos un apoyo alcanzable.
+El apoyo que recibe una marca de ataque se fija durante aviso e impacto.
+El transporte del pasajero se deberá probar en los dos ejes antes de aprobar
+estas rutas; las flechas de esta escena no demuestran alcanzabilidad.
+
+REPERTORIO REFINADO (PROPUESTA)
+«Amén por estaciones»
+Abanico de tres notas desde el micrófono, con centro rosado. Cambiar de parada
+cambia el ángulo; el aviso siempre sucede después de frenar. Un anuncio largo
+con la misma dirección enseña el patrón antes de combinarlo con otra fuente.
+
+«El eco quedó atrás»
+El parlante de una parada anterior se ilumina y anuncia un carril naranja.
+No sigue a Mateo después de fijarlo. En la muestra se ilustra una onda baja
+y un abanico, dos fuentes; el orden y el desfase todavía requieren prueba.
+El eco nunca aparece al mismo tiempo en ambos extremos sin advertencia.
+
+«Este apoyo no»
+Una sola plataforma ocupada se marca y queda inmóvil. El parlante auxiliar
+desciende sobre ella después del aviso. En ese llamado no dispara la góndola.
+Las ondas salen desde el apoyo, con una salida por abajo u otro apoyo previsto.
+La góndola y el jefe no se dejan caer sobre el jugador.
+
+«Se me perdió el versículo»
+Recuperación natural después de dos frases: el jefe busca la página, pasa una
+de más y tarda un instante en encontrarla. Esta apertura no exige parry.
+No se arrojan páginas dañinas como partículas que parezcan decoración inocua.
+
+PARRY QUE TAMBIÉN DA PERSONALIDAD (PROPUESTA)
+La nota rosada devuelta corta el eco que no ha salido y provoca la pose del
+libro al revés. El carro conserva su parada, la voz se corta y el jefe queda
+expuesto durante una ventana breve (punto de partida: unos 1,4 s).
+Al recuperar el hilo comienza con otro aviso, nunca con una descarga instantánea.
+Un soporte no debe alejarse de Mateo durante el momento elegido para devolver
+la nota. Cualquier reducción de daño tendría que apagarse con una señal clara.
+La misma fase debe poder completarse disparando y esquivando. Ninguna frase
+depende de repetir parry antes de que termine su recarga.
+
+PROGRESIÓN Y RESTRICCIONES
+Primero se enseñan parada, abanico y eco por separado; después se solapan
+como máximo dos fuentes, sin acumular también caída o sobrecarga del apoyo.
+La presión debe variar con la altura elegida por Mateo y la parada del jefe.
+El tramo final cambia el orden de estaciones y las respuestas, manteniendo
+avisos, breves recuperaciones y rutas de aterrizaje. No escala solo en velocidad.
+La comedia de la ropa y el libro no debe desplazar el núcleo físico de una nota,
+ocultar el rosado del parry o parecer un aviso de daño nuevo.
+
+ARTE NUEVO Y VERIFICACIÓN
+Assets/_Project/Art/Conceptos/PadrePredicador/ProcesionV2/
+Predicador_TrajeComico.png — cuatro estudios de pose con ropa nueva.
+Pulpito_Ambulante.png — montaje con carros, cables, bocina y repisa.
+Muelle_Atardecer.png — variante de iluminación del fondo.
+Herramienta image_gen integrada y skill imagegen; solicitudes exactas en Prompts.txt.
+Las variantes previas y todos los recursos de la fase 1 se conservan.
+El importador recorta sprites sin editar los píxeles del PNG mediante scripts.
+Validacion.txt recoge las comprobaciones de referencias y aislamiento en Unity.
+Las capturas de Unity están en esta carpeta. No acreditan una prueba jugable.
+
+Resultado de la revisión del 9 de diciembre: las dos escenas se generaron y
+capturaron en Unity 6000.3.26f1 con salida 0. Se revisaron visualmente vestuario,
+rasgos, composición, apoyos del montaje, dirección del eco y origen del abanico.
+La validación estructural confirmó referencias presentes, ausencia de física,
+animadores y combate, exclusión de Build Settings y prototipo antiguo apagado.
+Registro final: Logs/PadrePredicador-ProcesionV2-Final.log.
+La dificultad, los tiempos, el movimiento del pasajero y la animación del jefe
+permanecen pendientes de una futura implementación y prueba jugable.

@@ -1,0 +1,234 @@
+PADRE PREDICADOR — DOS DIRECCIONES PARA LA FASE 2
+9 de diciembre de 2026
+
+ACTUALIZACIÓN: el usuario eligió la opción 3. La dirección vigente, con traje
+completamente nuevo y actuación cómica, está en ProcesionV2/Diseno.txt y en
+las escenas PadrePredicador_03_ProcesionV2 y PadrePredicador_PosesV2.
+Su implementación jugable en el nivel se describe ahora en Fase2Jugable.txt.
+Este documento y las primeras muestras se conservan como comparación histórica.
+
+ESTADO Y ALCANCE
+Documento de diseño y escenas de muestra. Los patrones, tiempos, transporte,
+transición y recompensas que siguen son propuestas para decidir y probar después.
+No hay combate, colisiones, animadores, movimiento ni cambio de fase implementados.
+El prototipo antiguo sigue apagado y Level2_PadrePasta conserva su funcionamiento.
+Las dos opciones son alternativas; no son dos etapas consecutivas ya aprobadas.
+
+PARA VER LAS MUESTRAS
+Abrir directamente desde Project, sin pasar por el selector de niveles:
+Assets/_Project/Scenes/Conceptos/PadrePredicador_02_Pulpito.unity
+Assets/_Project/Scenes/Conceptos/PadrePredicador_03_Procesion.unity
+Assets/_Project/Scenes/Conceptos/PadrePredicador_Poses.unity
+Usar Game a 16:9. No es necesario pulsar Play. Las notas y flechas son dibujos
+estáticos de un momento representativo, no una demostración física del patrón.
+En las dos arenas se puede ocultar el grupo «Guías de propuesta» para revisar
+la composición sin trayectorias. Los sprites permanecen separados y editables.
+Las escenas no se incluyen en Build Settings ni se conectan al menú o al nivel.
+
+Las tres capturas de Unity están junto a este documento. El menú del editor
+Herramientas > Padre Predicador > Crear escenas de diseño (sin combate)
+regenera estas muestras a partir del arte; reemplaza las composiciones generadas.
+CrearMuestrasPadrePredicador.Run también las genera, valida y captura en batch.
+
+EL JEFE COMPARTIDO
+La transformación debe leerse como el mismo Padre Pasta que cambia de discurso.
+Se conservan su nariz larga, orejas, sonrisa, gorra amarilla, camiseta número 8
+y proporciones delgadas. Se incorporan camisa marfil abierta y con mangas
+arremangadas, pantalón morado oscuro, zapatillas amarillas y un libro usado.
+El micrófono sustituye el parlante de mano para que el gesto y la voz sean
+el centro de la actuación. Los parlantes pasan a formar parte del montaje.
+La ropa clara separa el torso del mar; el contorno oscuro conserva la silueta.
+Las páginas del libro llevan un marcador turquesa, sin brillos rosados de adorno.
+
+Se dibujaron cuatro estudios de pose (no son todavía una animación):
+1. Reposo: micrófono a la boca, libro abierto a media altura, piernas flexionadas.
+2. Anuncio: levanta el libro, abre los ojos y toma aire antes de disparar.
+3. Prédica: se inclina hacia Mateo, abre la boca y extiende el libro.
+4. Interrupción: se encoge, baja el micrófono y pierde el hilo del discurso.
+Para producción faltan transiciones, cuadros intermedios y revisión de pivotes
+con el movimiento real. Estas poses sirven para escoger cara, ropa y actuación.
+
+Paleta: morado en maquinaria y pantalón, marfil en camisa/páginas, amarillo en
+gorra y señalética; celeste en notas normales y conos; naranja en peligro.
+El rosado se reserva para la nota reflejable, conservando la regla de la fase 1.
+No se propone cambiar las notas por letras, cruces o grandes rayos opacos:
+la voz se representa con las notas y ondas musicales ya reconocibles.
+
+OPCIÓN 2 — PÚLPITO DE PARLANTES
+Idea central: leer y responder a una prédica con pausas. Padre permanece en el
+extremo derecho y dirige el montaje como un pequeño escenario callejero.
+La fase se distinguiría por el cambio de alturas y la alternancia entre su voz
+y los parlantes; el jefe no necesita perseguir al jugador para generar presión.
+
+Montaje visual
+Atril de madera salitrada, frente morado con emblema de sonido y bordes de latón.
+La columna queda atornillada a una base baja con parlantes, patas y cable de audio.
+El libro y la cara deben sobresalir por encima del atril. Los conos se comprimen
+durante el aviso y se expanden al responder. El soporte no flota ni aparece sin
+unión visible al muelle. El dibujo de la muestra oculta parte de las piernas;
+la futura hitbox debe corresponder al torso visible, sin una gran caja invisible.
+El atril es decorado del jefe, no un muro que cierre el recorrido de Mateo.
+
+Transición propuesta
+Al terminar la primera barra se retiran los ataques y se permite reposicionar.
+Padre coloca el libro en el atril y prueba el micrófono. Los tres apoyos cambian
+de formación de manera visible y sin daño. La segunda barra empieza al terminar
+la presentación. Esto sería una transición nueva, no reactivar el aumento de
+cadencia del prototipo antiguo al 50%.
+
+Comportamiento propuesto de los tres apoyos
+- Bajo: queda accesible desde el muelle y funciona como descanso y primer escalón.
+- Central: responde al peso, sube de forma suave y vuelve a bajar al abandonarlo.
+- Alto: alterna dos alturas, con parada reconocible antes de una descarga dirigida.
+Los movimientos no se sincronizan para retirar todos los apoyos a la vez.
+Cambiar de formación se anuncia mediante luces celestes y un pequeño impulso
+del mecanismo inferior. Ese aviso debe diferenciarse de la sobrecarga naranja.
+Un apoyo marcado por un ataque conserva su posición durante el aviso e impacto.
+El primer escalón y una salida al muelle siguen disponibles al cambiar el resto.
+
+Patrones propuestos
+A. «Llamado y respuesta»
+   Libro arriba y compresión de los conos durante aproximadamente 1,0 s.
+   Los parlantes de la base emiten una onda baja naranja que invita a saltar o subir.
+   La respuesta del micrófono es un abanico de tres notas con centro rosado y su
+   propio aviso fijado. Al principio se enseñan por separado. Más adelante puede
+   anunciarse la respuesta mientras viaja la onda, con un desfase suficiente para
+   aterrizar o abandonar el apoyo. Son dos fuentes: base y micrófono.
+B. «Versículo a tu altura»
+   Señala un apoyo ocupado. Un parlante lateral se eleva al carril correspondiente.
+   Una línea naranja anuncia origen, dirección y altura durante 1,0–1,2 s.
+   Al fijarse el aviso deja de seguir a Mateo. El tiro invita a bajar o cambiar
+   de plataforma; no se agrega simultáneamente otra descarga sobre el aterrizaje.
+C. «Eco alternado»
+   Una frase de notas celestes sale del micrófono; después un parlante lateral
+   repite desde otra altura la misma frase, con una señal visual y sonora propia.
+   El primer eco puede ser alto y el segundo bajo en distintas ejecuciones.
+   No es un rebote sorpresa ni una nota que cambie de dirección a mitad de vuelo.
+D. «Punto y aparte»
+   Cierra el libro, bajan los conos y queda una recuperación breve y legible.
+   Se propone una pausa natural después de dos frases, incluso si no hubo parry.
+   Mateo puede disparar desde el muelle o un apoyo sin esperar un proyectil rosado.
+
+Recompensa de parry propuesta
+Devolver el centro rosado corta el eco pendiente de esa frase y fuerza la pose
+de interrupción, con el libro recogido y los conos sin carga durante unos 1,4 s.
+Si se conserva reducción de daño, un contorno celeste separado del cuerpo la
+haría visible; desaparecería al quedar expuesto. El jefe siempre acepta disparos.
+La cadencia no debe convertir la recarga de parry en una obligación: se conserva
+una ruta de esquive para cada frase. El parry premia el riesgo y acorta la pelea.
+
+Progresión propuesta
+Primer tramo: presentar llamado, carril y eco individualmente.
+Tramo medio: alternar respuestas según dónde permanece Mateo y combinar como
+máximo base + micrófono. Evitar repetir el mismo patrón inmediatamente.
+Tramo final: variar el orden de las frases y el apoyo disputado, conservando
+avisos y descansos. No escalar dificultad solo con más velocidad o más notas.
+
+Ejemplo de decisión buscada
+Onda baja → subo al escalón central → veo el abanico fijado a mi altura → bajo
+por el lateral libre o lo atravieso con parry → disparo durante la recuperación.
+El objetivo es comprobar esa ruta físicamente antes de aprobar la combinación;
+esta muestra estática no demuestra que sus tiempos sean alcanzables.
+
+OPCIÓN 3 — PROCESIÓN DEL MUELLE
+Idea central: el predicador cambia de posición y con ello cambia el ángulo de
+lectura y disparo. El muelle permanece en una pantalla fija; no hay autoscroll.
+La presión viene de reposicionarse entre estaciones, no de perseguir un jefe
+que dispara mientras sigue continuamente a Mateo.
+
+Montaje visual
+Góndola baja de metal morado con dos woofers, borde protector, piso de madera
+y dos ojos de izaje reforzados. Dos cables separados la unen a carros del riel.
+El riel se sujeta a las estructuras del muelle. Debe quedar claro dónde soporta
+el peso; ningún cable atraviesa la cara, las manos o el libro del jefe.
+Ruedas y cable se tensan al frenar. Los conos se comprimen antes de la frase.
+La góndola no tapa una franja completa de cielo ni bloquea los avisos del suelo.
+La muestra usa un tinte más frío para estudiar contraste, sin reemplazar el fondo.
+
+Movimiento propuesto del jefe
+Tres estaciones de predicación, separadas de las zonas de aterrizaje del jugador.
+Viaja hacia la siguiente estación → frena → avisa → fija trayectoria → dispara
+→ recupera. No dispara durante el traslado en la primera versión del diseño.
+Un sonido de rueda y luces de borde anuncian el recorrido sin usar naranja
+de peligro. Se evita un teletransporte de lado o cambiar la dirección tras el aviso.
+La ruta debe quedar a suficiente altura para no aplastar ni encerrar a Mateo.
+El disparo normal de Mateo debe poder alcanzarlo desde el muelle o un apoyo bajo.
+
+Comportamiento propuesto de los tres apoyos
+- Bajo: facilita volver a entrar a la ruta desde el muelle.
+- Central: asciende o desciende al llegar el jefe a una nueva estación.
+- Derecho: recorre una diagonal corta para ofrecer otra ventana de disparo.
+No forman un ascensor obligatorio ni un acertijo que detenga la pelea.
+Los cambios principales ocurren entre frases. La plataforma marcada queda fija;
+las otras dos no pueden abandonar simultáneamente las posiciones de llegada.
+Permanecer siempre en una misma altura debe provocar una respuesta anunciada,
+sin convertir cada movimiento de plataforma en una nueva fuente de daño.
+
+Patrones propuestos
+A. «Sermón por estaciones»
+   La góndola frena en un extremo. Padre levanta el libro y fija un abanico de
+   tres notas hacia la posición de Mateo, con centro rosado. Desde otra estación,
+   el mismo repertorio cambia de diagonal y demanda otra posición del jugador.
+   Se conserva un aviso de aproximadamente 1,0 s después de frenar.
+B. «El eco quedó atrás»
+   Tras una frase, un parlante del muelle responde desde la estación anterior.
+   Se ilumina y anuncia su carril antes del tiro naranja. La salida exige mirar
+   el origen anterior, no solo al jefe. No hay disparo escondido detrás del HUD.
+C. «Este apoyo no»
+   Un único apoyo ocupado se marca y queda fijo. El parlante suspendido auxiliar
+   baja después del aviso y emite ondas desde esa superficie, como en la fase 1.
+   Durante este llamado, la góndola calla: no se acumulan góndola + eco + caída.
+   No cae el jefe ni toda su góndola sobre el jugador.
+D. «Pausa del predicador»
+   Después de dos estaciones, la góndola se queda quieta y Padre busca una página.
+   Es una apertura natural para atacar desde una posición accesible, con una
+   animación y unos conos sin carga claramente distintos de un aviso de peligro.
+
+Recompensa de parry propuesta
+La nota devuelta interrumpe el eco que aún no salió y hace que el jefe pierda
+el hilo. Se propone conservar la estación durante unos 1,4 s de exposición,
+sin cambiar trayectoria ni retirar el apoyo que usaba Mateo para devolverla.
+Al recuperarse retoma el ciclo desde una nueva advertencia, nunca con un tiro
+instantáneo. La góndola frenada abre una ventana más cómoda para apuntar.
+
+Progresión propuesta
+Primero dos estaciones y abanicos aislados, luego la tercera y los ecos.
+Después se alternan «eco anterior» y «apoyo marcado», respetando dos fuentes.
+El final cambia el orden de las estaciones para romper la memorización, con
+avisos equivalentes y sin una aceleración continua del transporte.
+
+Ejemplo de decisión buscada
+Veo la nueva estación → me coloco en el apoyo bajo → el jefe frena y fija el
+abanico → dejo esa altura → el parlante de la estación anterior anuncia su eco
+→ uso la ruta libre y vuelvo a disparar mientras el jefe busca la página.
+De nuevo, es una intención de diseño que requiere probar alturas y tiempos.
+
+COMPARACIÓN Y RECOMENDACIÓN
+Púlpito: lectura más clara del ciclo, foco en cambiar de altura, menos estados
+de movimiento del jefe y más facilidad para dar personalidad con la actuación.
+Procesión: mayor cambio espacial respecto a la primera fase, más variedad de
+ángulos, pero más riesgo de ocultar avisos y de crear rutas de salto injustas.
+Se recomienda definir primero el jefe común y elegir UNA estructura principal.
+Si se busca mayor diferencia con la fase 1, la procesión es la candidata más
+fuerte; el púlpito permite un combate de lectura y respuesta más concentrado.
+Combinar ambas estructuras en una misma fase alargaría transición y repertorio;
+no se propone hacerlo de entrada.
+
+QUÉ FALTA ANTES DE CONSTRUIR JUGABILIDAD
+Decidir entre escenario fijo y jefe viajero, aprobar ropa/cara del jefe y revisar
+la escala de los montajes. Después producir los cuadros de animación, comprobar
+hitboxes y pivotes y construir un solo patrón con una salida vulnerable real.
+Los avisos de 1,0–1,2 s, ventanas de 1,4 s y reglas de progresión son puntos de
+partida de diseño, no valores validados con una partida.
+En una futura implementación habría que verificar pausa, reserva de vida,
+derrota, Revancha y una segunda barra nueva sin activar el prototipo antiguo.
+
+ARTE Y HERRAMIENTAS
+Skill imagegen, herramienta image_gen integrada. Prompts en Prompts.txt.
+Tres PNG nuevos bajo Assets/_Project/Art/Conceptos/PadrePredicador/:
+PadrePredicador_Poses.png, Pulpito_Parlantes.png y Gondola_Parlantes.png.
+Se reutilizan el muelle, Mateo, plataformas y notas de la primera fase.
+El recorte de sprites se realiza en el importador; no se editaron píxeles
+con scripts ni se reemplazaron los originales o recursos de combate.
+Validacion.txt recoge los controles estructurales ejecutados en Unity.
+La verificación de referencias y aislamiento no valida dificultad ni jugabilidad.

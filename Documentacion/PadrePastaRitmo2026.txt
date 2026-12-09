@@ -1,6 +1,8 @@
 PADRE PASTA — TAMAÑO, RITMO Y PLATAFORMAS INTERACTIVAS
 
-Primera fase únicamente. Se mantienen la vida, los controles y la fase 2 desactivada.
+Este documento describe únicamente los ajustes de la primera fase, cuya vida
+y controles se mantienen. La nueva segunda barra se documenta ahora en
+Documentacion/PadrePredicador/Fase2Jugable.txt; el prototipo antiguo sigue apagado.
 Los atlas animados se reutilizan; no se regeneraron ni sobrescribieron imágenes.
 
 Tamaño y velocidad

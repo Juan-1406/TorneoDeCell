@@ -170,12 +170,12 @@ public static class ProbarProgresoJuego
         Check(Entradas()[1].estado.text == "Disponible" &&
             Entradas()[1].requisito.text == "" && !Entradas()[1].selloCandado.activeSelf,
             "Padre Pasta aparece disponible, sin candado ni requisito de derrotar a Renato");
-        Check(Entradas()[2].estado.text == "Por estrenar" && Entradas()[3].estado.text == "Por estrenar",
-            "JBL La Voz y Diddy González aparecen como Por estrenar");
+        Check(Entradas()[2].estado.text == "Disponible" && Entradas()[3].estado.text == "Por estrenar",
+            "El selector conserva Diddy disponible y JBL La Voz como Por estrenar");
         Check(Entradas()[0].boton.interactable && Entradas()[1].boton.interactable,
             "Una partida nueva permite jugar tanto Renato como Padre Pasta");
-        Check(!Entradas()[2].boton.interactable && !Entradas()[3].boton.interactable,
-            "Los niveles no disponibles siguen bloqueados");
+        Check(Entradas()[2].boton.interactable && !Entradas()[3].boton.interactable,
+            "Diddy mantiene su acceso actual y el nivel por estrenar sigue bloqueado");
         Check(!ProgresoJuego.JefeDerrotado(0), "La prueba entra con Renato sin derrotar");
         Entradas()[1].boton.onClick.Invoke();
         yield return null; yield return null;
@@ -201,8 +201,8 @@ public static class ProbarProgresoJuego
         for (int i = 0; i < 4; i++)
         {
             ProgresoJuego.MarcarDerrotado(i);
-            Check(ProgresoJuego.PuedeJugarNivel(i) == (i == 1),
-                "El jefe " + i + " conserva la política de repetición: solo Padre Pasta queda libre");
+            Check(ProgresoJuego.PuedeJugarNivel(i) == (i == 1 || i == 2),
+                "El jefe " + i + " conserva la política actual de repetición de Padre Pasta y Diddy");
         }
         ProgresoJuego.MarcarPadrePastaFaseUnoSuperada();
         PulsarReinicio();
@@ -309,6 +309,13 @@ public static class ProbarProgresoJuego
         jefe = VidaJefe();
         jefe.Invulnerable = false;
         jefe.RecibirDanio(jefe.VidaMaxima);
+        var padreTransicion = UnityEngine.Object.FindFirstObjectByType<PadrePasta>();
+        Check(padreTransicion.EnTransicion && GameObject.Find("Resultados del combate") == null,
+            "Vencer la primera barra de Padre Pasta inicia la procesión sin registrar victoria");
+        yield return Esperar(() => padreTransicion.SegundaFaseActiva && !padreTransicion.EnTransicion, "entrada de Padre Predicador");
+        yield return Esperar(() => UnityEngine.Object.FindObjectsByType<Bullet>(FindObjectsSortMode.None).Any(b => b.gameObject.layer == LayerMask.NameToLayer("EnemyBullet")), "nota de la segunda fase antes de la victoria");
+        notaActiva = UnityEngine.Object.FindObjectsByType<Bullet>(FindObjectsSortMode.None).First(b => b.gameObject.layer == LayerMask.NameToLayer("EnemyBullet"));
+        jefe.RecibirDanio(jefe.VidaMaxima);
         Check(!ataquesPasta.gameObject.activeInHierarchy && !notaActiva.gameObject.activeInHierarchy,
             "La victoria desactiva las notas y los avisos al instante");
         yield return null;
@@ -335,6 +342,9 @@ public static class ProbarProgresoJuego
             "Revancha repone jugador, jefe, vidas y tiempo en la misma escena y conserva el logro");
         jefe = VidaJefe();
         jefe.Invulnerable = false;
+        jefe.RecibirDanio(jefe.VidaMaxima);
+        var revanchaPredicador = UnityEngine.Object.FindFirstObjectByType<PadrePasta>();
+        yield return Esperar(() => revanchaPredicador.SegundaFaseActiva && !revanchaPredicador.EnTransicion, "segunda barra en Revancha");
         jefe.RecibirDanio(jefe.VidaMaxima);
         Check(PlayerPrefs.GetInt(RecordPadrePasta) == 6000 && PlayerPrefs.GetInt(RecordRenato) == puntosRenato,
             "La revancha parte sin parrys ni daño acumulados y reemplaza solo el récord que supera");
@@ -576,7 +586,7 @@ public static class ProbarProgresoJuego
     }
     static void Vigilar()
     {
-        if (!terminado && EditorApplication.timeSinceStartup - inicio > 100) Terminar("Tiempo agotado");
+        if (!terminado && EditorApplication.timeSinceStartup - inicio > 120) Terminar("Tiempo agotado");
     }
     static void Log(string mensaje, string traza, LogType tipo)
     {

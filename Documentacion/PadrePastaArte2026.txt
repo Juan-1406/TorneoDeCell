@@ -22,7 +22,8 @@ El derecho se detiene al cargar su sobrecarga; los apoyos elegidos por un ataque
 se fijan antes del aviso para mantener las salidas anunciadas.
 Los parlantes laterales tienen bases permanentes sobre el muelle y columnas
 que elevan la caja hasta el carril. El suspendido muestra riel, carro y dos cables,
-con cuadros de carga, compresión y recuperación. La fase 2 sigue desactivada.
+con cuadros de carga, compresión y recuperación. El prototipo antiguo sigue
+desactivado; la nueva fase 2 se documenta en PadrePredicador/Fase2Jugable.txt.
 
 Validación: la prueba inicial de arte terminó con 29 comprobaciones aprobadas.
 Tras el ajuste posterior de ritmo y alturas, la suite conjunta terminó con

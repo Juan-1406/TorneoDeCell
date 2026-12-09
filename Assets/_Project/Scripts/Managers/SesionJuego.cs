@@ -9,6 +9,7 @@ public static class SesionJuego
 
     private static string escenaJefePendiente;
     private static int vidaJefePendiente = -1;
+    private static int etapaJefePendiente = 1;
     // Sólo vive en esta partida; nunca se escribe en el progreso permanente.
     private static string escenaPuntoControlRenato;
     internal static bool TienePuntoControlRenato(string escena) => escenaPuntoControlRenato == escena;
@@ -49,14 +50,19 @@ public static class SesionJuego
         siguienteOleada = 0;
     }
 
-    public static void GuardarVidaJefe(string escena, int vida)
+    public static void GuardarVidaJefe(string escena, int vida, int etapa = 1)
     {
         escenaJefePendiente = escena;
         vidaJefePendiente = vida;
+        etapaJefePendiente = etapa;
     }
 
     public static bool IntentarRestaurarVidaJefe(string escena, out int vida)
+        => IntentarRestaurarVidaJefe(escena, out vida, out _);
+
+    internal static bool IntentarRestaurarVidaJefe(string escena, out int vida, out int etapa)
     {
+        etapa = etapaJefePendiente;
         if (vidaJefePendiente >= 0 && escenaJefePendiente == escena)
         {
             vida = vidaJefePendiente;
@@ -72,6 +78,7 @@ public static class SesionJuego
     {
         escenaJefePendiente = null;
         vidaJefePendiente = -1;
+        etapaJefePendiente = 1;
     }
 
     public static void Reiniciar()
