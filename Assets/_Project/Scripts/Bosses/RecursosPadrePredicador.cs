@@ -5,6 +5,9 @@ public sealed class RecursosPadrePredicador : ScriptableObject
 {
     public Sprite[] poses;
     public Sprite[] gestos;
+    public Sprite[] desenlace;
+    public Sprite reposoMateoCierre;
+    public AudioClip cierreComico;
     public AudioClip avisoAmen, avisoCortina, avisoEco, premioParry;
     public Sprite montaje, atardecer, retrato;
     public Sprite cabina, carroIzquierdo, carroDerecho, cuerda;

@@ -22,9 +22,15 @@ MonoBehaviour:
   - {fileID: 6763385956238787685, guid: c6abd849f6d0fb842b05930db9cf43d1, type: 3}
   - {fileID: 4919334376062410849, guid: c6abd849f6d0fb842b05930db9cf43d1, type: 3}
   - {fileID: 7378411958027759344, guid: c6abd849f6d0fb842b05930db9cf43d1, type: 3}
-  avisoAmen: {fileID: 8300000, guid: 85261ca21a3bb2b45aeb43df76b36fc5, type: 3}
-  avisoCortina: {fileID: 8300000, guid: c69fbc644c4437448874176212af4b2e, type: 3}
-  avisoEco: {fileID: 8300000, guid: 5518c83a6bddbfb47abaca096a544dc0, type: 3}
+  desenlace:
+  - {fileID: -6053095504907209421, guid: bcf04711a3745e4478abcb76da836c59, type: 3}
+  - {fileID: 5573141123677949506, guid: bcf04711a3745e4478abcb76da836c59, type: 3}
+  - {fileID: 2291325263565147381, guid: bcf04711a3745e4478abcb76da836c59, type: 3}
+  reposoMateoCierre: {fileID: 725320001, guid: 6d832e9b28aa43a6ad6325c2974bf509, type: 3}
+  cierreComico: {fileID: 8300000, guid: 7b46d22b2176b104e9375d143f0c136c, type: 3}
+  avisoAmen: {fileID: 8300000, guid: c619c1129a79b614c94b8cf844c7c952, type: 3}
+  avisoCortina: {fileID: 8300000, guid: 73f1b3b5a94eb1d47ac3b67da6fc27a8, type: 3}
+  avisoEco: {fileID: 8300000, guid: 8723d4e244c42ff4aa113462d8a2520a, type: 3}
   premioParry: {fileID: 8300000, guid: 1b68b53170e935f48b800b6fa300d082, type: 3}
   montaje: {fileID: -4094111266753170704, guid: d650ff92b901efd4db5047bdc98ad8bf, type: 3}
   atardecer: {fileID: 7882299260584179913, guid: 68719c5e73e2b5447a755b667f574b74, type: 3}

@@ -6,6 +6,8 @@ public sealed partial class ParlanteFlotante
     private float oportunidadHasta, impactoHasta, siguienteImpacto;
     private System.Func<float, float> pisoProcesion;
     private BoxCollider2D interceptor;
+    private LineRenderer franjaCobertura, bordeCobertura, marcaDorada;
+    private LineRenderer[] siluetaRegreso, avisoSalida;
     private readonly System.Collections.Generic.HashSet<int> impactosRegistrados = new System.Collections.Generic.HashSet<int>();
     private readonly System.Collections.Generic.Queue<int> ordenImpactos = new System.Collections.Generic.Queue<int>();
     internal bool VentanaDeAtaque => Time.time < oportunidadHasta && Disponible;
@@ -21,6 +23,51 @@ public sealed partial class ParlanteFlotante
         interceptor.includeLayers = 1 << LayerMask.NameToLayer("EnemyBullet");
         interceptor.excludeLayers = ~(1 << LayerMask.NameToLayer("EnemyBullet")); interceptor.layerOverridePriority = 2;
         cobertura.AddComponent<IntercepcionNotaPredicador>().Configurar(this);
+        bordeCobertura = TrazoEstado("Contraste de cobertura", new Vector3(-1.02f, .035f), new Vector3(1.02f, .035f), .095f);
+        bordeCobertura.sortingOrder--; bordeCobertura.startColor = bordeCobertura.endColor = new Color(.08f, .12f, .18f);
+        franjaCobertura = TrazoEstado("Franja celeste de cobertura", new Vector3(-1.02f, .035f), new Vector3(1.02f, .035f), .045f);
+        marcaDorada = TrazoEstado("Diamante de oportunidad", new Vector3(-.9f, .2f), new Vector3(-.79f, .32f), .045f);
+        marcaDorada.positionCount = 5; marcaDorada.SetPosition(2, new Vector3(-.9f, .44f));
+        marcaDorada.SetPosition(3, new Vector3(-1.01f, .32f)); marcaDorada.SetPosition(4, new Vector3(-.9f, .2f));
+        avisoSalida = new LineRenderer[2];
+        for (int i = 0; i < 2; i++)
+        {
+            float x = i == 0 ? -.7f : .7f;
+            avisoSalida[i] = TrazoEstado("Chevron de retirada", new Vector3(x - .12f, .35f), new Vector3(x, .23f), .045f);
+            avisoSalida[i].positionCount = 3; avisoSalida[i].SetPosition(2, new Vector3(x + .12f, .35f));
+        }
+        siluetaRegreso = new LineRenderer[12];
+        // Contorno discontinuo: la forma, además del color, indica que todavía es intangible.
+        Vector3[] esquinas = { new Vector3(-1.14f, .08f), new Vector3(1.14f, .08f), new Vector3(1.14f, -.85f), new Vector3(-1.14f, -.85f) };
+        for (int i = 0; i < 12; i++)
+        {
+            int lado = i / 3; float p = (i % 3) / 3f;
+            siluetaRegreso[i] = TrazoEstado("Silueta intangible " + i, Vector3.Lerp(esquinas[lado], esquinas[(lado + 1) % 4], p),
+                Vector3.Lerp(esquinas[lado], esquinas[(lado + 1) % 4], p + .2f), .035f);
+        }
+    }
+
+    private LineRenderer TrazoEstado(string nombre, Vector3 a, Vector3 b, float ancho)
+    {
+        var trazo = new GameObject(nombre).AddComponent<LineRenderer>(); trazo.transform.SetParent(transform, false);
+        trazo.useWorldSpace = false; trazo.sharedMaterial = imagen.sharedMaterial; trazo.sortingOrder = imagen.sortingOrder + 4;
+        trazo.widthMultiplier = ancho; trazo.positionCount = 2; trazo.SetPosition(0, a); trazo.SetPosition(1, b); trazo.enabled = false;
+        return trazo;
+    }
+
+    private void MostrarEstadoApoyo()
+    {
+        bool activo = combateActivo && modoProcesion;
+        Color c = avisoRetirada ? new Color(1, .57f, .14f) : VentanaDeAtaque ? new Color(1, .82f, .3f) : new Color(.38f, .96f, 1);
+        if (franjaCobertura != null)
+        { franjaCobertura.enabled = activo && Disponible; franjaCobertura.startColor = franjaCobertura.endColor = c; }
+        if (bordeCobertura != null) bordeCobertura.enabled = activo && Disponible;
+        if (marcaDorada != null)
+        { marcaDorada.enabled = activo && VentanaDeAtaque; marcaDorada.startColor = marcaDorada.endColor = c; }
+        if (avisoSalida != null) foreach (var l in avisoSalida)
+        { l.enabled = activo && avisoRetirada; l.startColor = l.endColor = c; }
+        if (siluetaRegreso != null) foreach (var l in siluetaRegreso)
+        { l.enabled = activo && reingresando; l.startColor = l.endColor = new Color(.4f, .95f, 1, .85f); }
     }
 
     internal void ConfigurarPasoNota(Bullet nota, bool celeste)
@@ -31,6 +78,11 @@ public sealed partial class ParlanteFlotante
     private void RestaurarCapasProcesion()
     {
         if (interceptor != null) interceptor.gameObject.SetActive(false);
+        if (franjaCobertura != null) franjaCobertura.enabled = false;
+        if (bordeCobertura != null) bordeCobertura.enabled = false;
+        if (marcaDorada != null) marcaDorada.enabled = false;
+        if (siluetaRegreso != null) foreach (var l in siluetaRegreso) l.enabled = false;
+        if (avisoSalida != null) foreach (var l in avisoSalida) l.enabled = false;
     }
 
     internal void DestacarOportunidad(float segundos)

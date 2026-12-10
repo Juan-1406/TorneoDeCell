@@ -103,12 +103,14 @@ public sealed partial class ParlanteFlotante
     {
         MostrarVentanasProcesion();
         imagen.color = new Color(1, 1, 1, alfaRuta);
+        MostrarEstadoApoyo();
+        if (reingresando) imagen.color = new Color(.5f, .9f, 1, alfaRuta);
         if (sombra != null) sombra.enabled = !ausente;
         if (balizaRuta == null) return;
         if (!combateActivo) { balizaRuta.enabled = false; return; }
         balizaRuta.enabled = avisoRetirada || reingresando;
-        balizaRuta.color = avisoRetirada ? new Color(1f, .94f, .76f, .55f + .3f * Mathf.Sin(Time.time * 15f)) :
+        balizaRuta.color = avisoRetirada ? new Color(1f, .57f, .14f, .55f + .3f * Mathf.Sin(Time.time * 15f)) :
             new Color(.4f, .95f, 1f, .65f);
-        if (avisoRetirada) imagen.color = Color.Lerp(Color.white, new Color(.58f, .85f, 1f), .35f + .2f * Mathf.Sin(Time.time * 15f));
+        if (avisoRetirada) imagen.color = Color.Lerp(Color.white, new Color(1f, .7f, .3f), .25f + .15f * Mathf.Sin(Time.time * 15f));
     }
 }

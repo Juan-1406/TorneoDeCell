@@ -282,9 +282,9 @@ public sealed partial class PadrePasta : MonoBehaviour
 
     private void LateUpdate()
     {
-        cuerpo.sprite = Time.time < reaccionHasta || Expuesto ? danio : pose;
+        cuerpo.sprite = !FinalizandoPredicador && (Time.time < reaccionHasta || Expuesto) ? danio : pose;
         if (visualParlantes != null && visualParlantes.Listo) cable.enabled = false;
-        cuerpo.color = Expuesto ? new Color(1f, .9f, .6f, opacidadCambio) : new Color(colorInicial.r, colorInicial.g, colorInicial.b, opacidadCambio);
+        cuerpo.color = vestidoPredicador ? new Color(1, 1, 1, opacidadCambio) : Expuesto ? new Color(1f, .9f, .6f, opacidadCambio) : new Color(colorInicial.r, colorInicial.g, colorInicial.b, opacidadCambio);
         escudoVisual.enabled = Protegido;
         escudoVisual.transform.position = cuerpo.bounds.center;
         escudoVisual.transform.localScale = new Vector3(2.2f, 2.7f, 1f);

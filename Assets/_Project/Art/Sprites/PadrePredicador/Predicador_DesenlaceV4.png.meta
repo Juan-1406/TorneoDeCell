@@ -1,0 +1,411 @@
+fileFormatVersion: 2
+guid: bcf04711a3745e4478abcb76da836c59
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1675782024058561979
+    second: Predicador_DesenlaceV4_0
+  - first:
+      213: 6842547659427125656
+    second: Predicador_DesenlaceV4_1
+  - first:
+      213: -7641366063722511514
+    second: Predicador_DesenlaceV4_2
+  - first:
+      213: 1709603333004593400
+    second: Predicador_DesenlaceV4_3
+  - first:
+      213: 1785175330507211436
+    second: Predicador_DesenlaceV4_4
+  - first:
+      213: 7619468981997868362
+    second: Predicador_DesenlaceV4_5
+  - first:
+      213: 6852403991816072990
+    second: Predicador_DesenlaceV4_6
+  - first:
+      213: 1232729177422016453
+    second: Predicador_DesenlaceV4_7
+  - first:
+      213: -6718813700444520722
+    second: Predicador_DesenlaceV4_8
+  - first:
+      213: 7202745807383586203
+    second: Predicador_DesenlaceV4_9
+  - first:
+      213: -2279951476507973574
+    second: Predicador_DesenlaceV4_10
+  - first:
+      213: -2139258781982229938
+    second: Predicador_DesenlaceV4_11
+  - first:
+      213: 3323539297731936074
+    second: Predicador_DesenlaceV4_12
+  - first:
+      213: -4181662771306998924
+    second: Predicador_DesenlaceV4_13
+  - first:
+      213: -6095779956665011725
+    second: Predicador_DesenlaceV4_14
+  - first:
+      213: -2437162616728138657
+    second: Predicador_DesenlaceV4_15
+  - first:
+      213: 5519170966675533277
+    second: Predicador_DesenlaceV4_16
+  - first:
+      213: -7377644406345841243
+    second: Predicador_DesenlaceV4_17
+  - first:
+      213: 5158849430091267543
+    second: Predicador_DesenlaceV4_18
+  - first:
+      213: 4862607462771111972
+    second: Predicador_DesenlaceV4_19
+  - first:
+      213: -6090194456939749153
+    second: Predicador_DesenlaceV4_20
+  - first:
+      213: 7921817774779802320
+    second: Predicador_DesenlaceV4_21
+  - first:
+      213: -4909978072018572976
+    second: Predicador_DesenlaceV4_22
+  - first:
+      213: -3674119630403199661
+    second: Predicador_DesenlaceV4_23
+  - first:
+      213: 1828841962529558735
+    second: Predicador_DesenlaceV4_24
+  - first:
+      213: -686770293779719154
+    second: Predicador_DesenlaceV4_25
+  - first:
+      213: 7920777552125384802
+    second: Predicador_DesenlaceV4_26
+  - first:
+      213: -6610721972188822860
+    second: Predicador_DesenlaceV4_27
+  - first:
+      213: 8704932745375520191
+    second: Predicador_DesenlaceV4_28
+  - first:
+      213: -5808585593203342512
+    second: Predicador_DesenlaceV4_29
+  - first:
+      213: 5432503486128248968
+    second: Predicador_DesenlaceV4_30
+  - first:
+      213: -7276109466161430256
+    second: Predicador_DesenlaceV4_31
+  - first:
+      213: -649729757157799402
+    second: Predicador_DesenlaceV4_32
+  - first:
+      213: -4617287384863570259
+    second: Predicador_DesenlaceV4_33
+  - first:
+      213: 506706252011328672
+    second: Predicador_DesenlaceV4_34
+  - first:
+      213: 3503922307128739818
+    second: Predicador_DesenlaceV4_35
+  - first:
+      213: -8243825586499969168
+    second: Predicador_DesenlaceV4_36
+  - first:
+      213: 5985742222587687897
+    second: Predicador_DesenlaceV4_37
+  - first:
+      213: 4008386722091477567
+    second: Predicador_DesenlaceV4_38
+  - first:
+      213: -7812452953093160550
+    second: Predicador_DesenlaceV4_39
+  - first:
+      213: -253516288435019849
+    second: Predicador_DesenlaceV4_40
+  - first:
+      213: 3604043162797321868
+    second: Predicador_DesenlaceV4_41
+  - first:
+      213: 8864655124857765499
+    second: Predicador_DesenlaceV4_42
+  - first:
+      213: -7806200264153748317
+    second: Predicador_DesenlaceV4_43
+  - first:
+      213: -6172508241479762137
+    second: Predicador_DesenlaceV4_44
+  - first:
+      213: 4745197809932244954
+    second: Predicador_DesenlaceV4_45
+  - first:
+      213: -8275807105902114836
+    second: Predicador_DesenlaceV4_46
+  - first:
+      213: -9032200010676336570
+    second: Predicador_DesenlaceV4_47
+  - first:
+      213: 5643710644231428025
+    second: Predicador_DesenlaceV4_48
+  - first:
+      213: 7342177192062381349
+    second: Predicador_DesenlaceV4_49
+  - first:
+      213: -5051290828537858993
+    second: Predicador_DesenlaceV4_50
+  - first:
+      213: 5760516215524143735
+    second: Predicador_DesenlaceV4_51
+  - first:
+      213: -5296722825434884020
+    second: Predicador_DesenlaceV4_52
+  - first:
+      213: -4480985847437126439
+    second: Predicador_DesenlaceV4_53
+  - first:
+      213: -6053095504907209421
+    second: Desenlace_0
+  - first:
+      213: 5573141123677949506
+    second: Desenlace_1
+  - first:
+      213: 2291325263565147381
+    second: Desenlace_2
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 210
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Desenlace_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 512
+        height: 800
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 335fd7e75b51ffba0800000000000000
+      internalID: -6053095504907209421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desenlace_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 80
+        width: 512
+        height: 800
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e02fff256c75d40800000000000000
+      internalID: 5573141123677949506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desenlace_2
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 80
+        width: 512
+        height: 800
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fccdafef2c6ccf10800000000000000
+      internalID: 2291325263565147381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Desenlace_0: -6053095504907209421
+      Desenlace_1: 5573141123677949506
+      Desenlace_2: 2291325263565147381
+      Predicador_DesenlaceV4_0: -1675782024058561979
+      Predicador_DesenlaceV4_1: 6842547659427125656
+      Predicador_DesenlaceV4_10: -2279951476507973574
+      Predicador_DesenlaceV4_11: -2139258781982229938
+      Predicador_DesenlaceV4_12: 3323539297731936074
+      Predicador_DesenlaceV4_13: -4181662771306998924
+      Predicador_DesenlaceV4_14: -6095779956665011725
+      Predicador_DesenlaceV4_15: -2437162616728138657
+      Predicador_DesenlaceV4_16: 5519170966675533277
+      Predicador_DesenlaceV4_17: -7377644406345841243
+      Predicador_DesenlaceV4_18: 5158849430091267543
+      Predicador_DesenlaceV4_19: 4862607462771111972
+      Predicador_DesenlaceV4_2: -7641366063722511514
+      Predicador_DesenlaceV4_20: -6090194456939749153
+      Predicador_DesenlaceV4_21: 7921817774779802320
+      Predicador_DesenlaceV4_22: -4909978072018572976
+      Predicador_DesenlaceV4_23: -3674119630403199661
+      Predicador_DesenlaceV4_24: 1828841962529558735
+      Predicador_DesenlaceV4_25: -686770293779719154
+      Predicador_DesenlaceV4_26: 7920777552125384802
+      Predicador_DesenlaceV4_27: -6610721972188822860
+      Predicador_DesenlaceV4_28: 8704932745375520191
+      Predicador_DesenlaceV4_29: -5808585593203342512
+      Predicador_DesenlaceV4_3: 1709603333004593400
+      Predicador_DesenlaceV4_30: 5432503486128248968
+      Predicador_DesenlaceV4_31: -7276109466161430256
+      Predicador_DesenlaceV4_32: -649729757157799402
+      Predicador_DesenlaceV4_33: -4617287384863570259
+      Predicador_DesenlaceV4_34: 506706252011328672
+      Predicador_DesenlaceV4_35: 3503922307128739818
+      Predicador_DesenlaceV4_36: -8243825586499969168
+      Predicador_DesenlaceV4_37: 5985742222587687897
+      Predicador_DesenlaceV4_38: 4008386722091477567
+      Predicador_DesenlaceV4_39: -7812452953093160550
+      Predicador_DesenlaceV4_4: 1785175330507211436
+      Predicador_DesenlaceV4_40: -253516288435019849
+      Predicador_DesenlaceV4_41: 3604043162797321868
+      Predicador_DesenlaceV4_42: 8864655124857765499
+      Predicador_DesenlaceV4_43: -7806200264153748317
+      Predicador_DesenlaceV4_44: -6172508241479762137
+      Predicador_DesenlaceV4_45: 4745197809932244954
+      Predicador_DesenlaceV4_46: -8275807105902114836
+      Predicador_DesenlaceV4_47: -9032200010676336570
+      Predicador_DesenlaceV4_48: 5643710644231428025
+      Predicador_DesenlaceV4_49: 7342177192062381349
+      Predicador_DesenlaceV4_5: 7619468981997868362
+      Predicador_DesenlaceV4_50: -5051290828537858993
+      Predicador_DesenlaceV4_51: 5760516215524143735
+      Predicador_DesenlaceV4_52: -5296722825434884020
+      Predicador_DesenlaceV4_53: -4480985847437126439
+      Predicador_DesenlaceV4_6: 6852403991816072990
+      Predicador_DesenlaceV4_7: 1232729177422016453
+      Predicador_DesenlaceV4_8: -6718813700444520722
+      Predicador_DesenlaceV4_9: 7202745807383586203
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

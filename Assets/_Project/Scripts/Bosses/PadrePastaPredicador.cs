@@ -34,7 +34,8 @@ public sealed partial class PadrePasta
 
     private bool AplazarPrimeraBarra()
     {
-        if (!habilitarProcesion || procesionAlcanzada || !isActiveAndEnabled) return false;
+        if (!habilitarProcesion || !isActiveAndEnabled) return false;
+        if (procesionAlcanzada) return ComenzarFinalPredicador();
         procesionAlcanzada = true; EnTransicion = true;
         StopAllCoroutines(); LimpiarAtaques(); escudo.Reiniciar();
         vida.Invulnerable = true; GetComponent<Collider2D>().enabled = false;
@@ -167,10 +168,13 @@ public sealed partial class PadrePasta
             while (cambiandoApoyos || Expuesto) yield return null;
             fraseEnCurso = true;
             yield return AnunciarProgresion();
+            RegistrarPermanenciaPredicador();
             if (frasesPredicador > 0 && frasesPredicador % 2 == 0) yield return ViajarPredicador();
             bool elevado = cuerpoJugador.bounds.min.y > alturaMuelle + .8f;
             int patron = frasesPredicador < 3 ? frasesPredicador : Random.Range(0, 4);
             if (frasesPredicador >= 3 && elevado && patron == 0) patron = 2;
+            // Una frase de cada tres se adapta al lugar: las otras conservan la variedad del repertorio.
+            if (frasesPredicador >= 3 && frasesEnSector >= 3 && frasesPredicador % 3 == 0) patron = elevado ? 2 : 1;
             if (patron == ultimoPatronPredicador) patron = (patron + 1) % 4;
             PatronPredicadorActual = patron == 0 ? "PredicaDoble" : patron == 1 ? "Cortina" : patron == 2 ? "EcosEscalera" : "AmenYEco";
             AmenazasSimultaneas = patron == 3 ? 2 : 1;
@@ -195,6 +199,11 @@ public sealed partial class PadrePasta
     {
         estacionAnterior = estacionActual;
         estacionActual = (estacionActual + 1 + Random.Range(0, 2)) % 3;
+        if (frasesEnSector >= 3)
+        {
+            int preferida = sectorPermanencia < 0 ? 2 : sectorPermanencia > 0 ? 0 : (estacionAnterior + 1) % 3;
+            estacionActual = preferida == estacionAnterior ? 1 : preferida;
+        }
         float[] estaciones = { -5.6f, -.5f, ParadaDerechaPredicador };
         Vector3 desde = transform.position, hasta = new Vector3(estaciones[estacionActual], AlturaPredicador, desde.z);
         float duracion = Mathf.Clamp(Mathf.Abs(hasta.x - desde.x) / 7.5f, .75f, 1.45f);
@@ -337,6 +346,7 @@ public sealed partial class PadrePasta
 
     private void CerrarProcesion()
     {
+        RestaurarActorDesenlace();
         CerrarArenaPredicador();
         if (vida.AplazarMuerte == AplazarPrimeraBarra) vida.AplazarMuerte = null;
         if (EnTransicion && jugador != null && jugador.VidaActual > 0) DevolverTrasCambio();

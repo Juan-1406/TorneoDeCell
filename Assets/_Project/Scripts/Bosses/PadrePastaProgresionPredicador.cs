@@ -6,6 +6,13 @@ public sealed partial class PadrePasta
     private VisualPredicadorEspectaculo espectaculo;
     private int tramoAnunciado;
     private int tramoEnCurso;
+    private int sectorPermanencia, frasesEnSector;
+    private void RegistrarPermanenciaPredicador()
+    {
+        int sector = cuerpoJugador.bounds.center.x < -4 ? -1 : cuerpoJugador.bounds.center.x > 4 ? 1 : 0;
+        frasesEnSector = sector == sectorPermanencia ? frasesEnSector + 1 : 1;
+        sectorPermanencia = sector;
+    }
     internal int TramoPredicador => vida.VidaActual > vidaPredicador * .66f ? 0 : vida.VidaActual > vidaPredicador * .33f ? 1 : 2;
     internal ParlanteFlotante ApoyoOportunidad { get; private set; }
     internal bool RecuperandoPredicador { get; private set; }
@@ -41,7 +48,9 @@ public sealed partial class PadrePasta
         foreach (var apoyo in plataformas)
         {
             if (!apoyo.PuedeRecibirAtaque || apoyo.AvisandoRetirada) continue;
-            float d = Mathf.Abs(apoyo.transform.position.x - jugador.transform.position.x);
+            float altura = apoyo.Superficie.max.y - cuerpoJugador.bounds.min.y;
+            if (altura > 3.4f) continue;
+            float d = Mathf.Abs(apoyo.transform.position.x - jugador.transform.position.x) + Mathf.Max(0, altura) * 1.4f;
             if (d < distancia) { distancia = d; ApoyoOportunidad = apoyo; }
         }
         Vector3 desde = transform.position;
@@ -56,15 +65,23 @@ public sealed partial class PadrePasta
             x = Mathf.Clamp(x, -5.6f, ParadaDerechaPredicador);
         }
         float traslado = Mathf.Clamp(Mathf.Abs(x - desde.x) / 8f, .35f, 1.45f);
-        const float ventana = 1.25f;
+        const float ventana = 1.65f;
+        float preparacion = ApoyoOportunidad == null ? traslado : Mathf.Max(traslado,
+            Mathf.Clamp(Mathf.Abs(ApoyoOportunidad.transform.position.x - cuerpoJugador.bounds.center.x) / 6f +
+            Mathf.Max(0, ApoyoOportunidad.Superficie.max.y - cuerpoJugador.bounds.min.y) * .32f + .8f, 1.1f, 3.1f));
         if (ApoyoOportunidad != null)
-        { ApoyoOportunidad.Fijar(traslado + ventana + .15f); ApoyoOportunidad.DestacarOportunidad(traslado + ventana); }
-        AvisoPatron?.Invoke("<b>¡AL APOYO DORADO!</b>\nBuen ángulo. ¡Prepara el disparo!");
+        { ApoyoOportunidad.Fijar(preparacion + ventana + .25f); ApoyoOportunidad.DestacarOportunidad(preparacion + ventana); }
+        AvisoPatron?.Invoke("<b>¡AL APOYO DORADO!</b>\nLlega al parlante. Después, ¡dispara!");
         pose = artePredicador.poses[0];
         for (float t = 0; t < traslado; t += Time.deltaTime)
         { transform.position = Vector3.Lerp(desde, new Vector3(x, AlturaPredicador, desde.z), Mathf.SmoothStep(0, 1, t / traslado)); yield return null; }
         transform.position = new Vector3(x, AlturaPredicador, desde.z);
+        // El viaje no consume la recompensa: cuenta al aterrizar, con un límite para no detener el combate.
+        for (float t = traslado; t < preparacion && ApoyoOportunidad != null &&
+            movimientoJugador.PlataformaActual != ApoyoOportunidad; t += Time.deltaTime) yield return null;
         RecuperandoPredicador = true; pose = artePredicador.gestos[3];
+        if (ApoyoOportunidad != null)
+        { ApoyoOportunidad.Fijar(ventana + .15f); ApoyoOportunidad.DestacarOportunidad(ventana); }
         escudo.Reiniciar(); expuestoHasta = Mathf.Max(expuestoHasta, Time.time + ventana);
         espectaculo.Exponer(ventana, false);
         AvisoPatron?.Invoke("<b>¿DÓNDE IBA?</b>\nLibro al revés. ¡Dispara!");

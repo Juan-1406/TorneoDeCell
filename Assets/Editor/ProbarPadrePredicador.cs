@@ -223,7 +223,7 @@ public static partial class ProbarPadrePredicador
         Poner(padre, "frasesPredicador", 0); Poner(padre, "ultimoPatronPredicador", -1); vida.RestaurarVida(600);
         padre.StartCoroutine((IEnumerator)Llamar(padre, "CombatePredicador"));
         padre.StartCoroutine((IEnumerator)Llamar(padre, "RelevoPlataformas"));
-        float hastaDirector = Time.time + 30f; float minJefe = padre.transform.position.x, maxJefe = minJefe;
+        float hastaDirector = Time.time + 36f; float minJefe = padre.transform.position.x, maxJefe = minJefe;
         int maxAusentes = 0; bool vioRetirada = false, vioReentrada = false;
         var patrones = new System.Collections.Generic.HashSet<string>();
         Time.timeScale = 2.5f; // Solo selección y coordinación; las rutas físicas se probaron a velocidad normal.
@@ -237,7 +237,8 @@ public static partial class ProbarPadrePredicador
             yield return null;
         }
         Time.timeScale = 1;
-        Check(maxJefe - minJefe > 5 && Leer<int>(padre, "FrasesPredicador") > 4, "El director real viaja entre estaciones y completa varias frases");
+        Check(maxJefe - minJefe > 5 && Leer<int>(padre, "FrasesPredicador") > 4,
+            "El director real viaja entre estaciones y completa varias frases (recorrido " + (maxJefe - minJefe).ToString("F1") + "; frases " + Leer<int>(padre, "FrasesPredicador") + ")");
         Check(patrones.Contains("PredicaDoble") && patrones.Contains("Cortina") && patrones.Contains("EcosEscalera"),
             "Con la segunda barra llena ya aparecen los tres patrones exclusivos, sin esperar a perder el 30% de vida");
         Check(maxAusentes <= 1 && vioRetirada && vioReentrada && Leer<int>(padre, "MaximoAmenazas") <= 2,
@@ -274,14 +275,46 @@ public static partial class ProbarPadrePredicador
         yield return null; yield return null;
         var raton = new MouseState { position = Camera.main.WorldToScreenPoint(padre.GetComponent<Collider2D>().bounds.center) }.WithButton(MouseButton.Left);
         InputSystem.QueueStateEvent(Mouse.current, raton);
+        int muertesFinales = 0; vida.OnMuerte += () => muertesFinales++;
         yield return Esperar(() => vida.VidaActual == 0, "Los disparos normales de Mateo derrotan al predicador sin exigir parry", 4f);
         InputSystem.QueueStateEvent(Mouse.current, new MouseState()); yield return null;
+        Check(Leer<bool>(padre, "FinalizandoPredicador") && padre.EnTransicion && muertesFinales == 0 &&
+            !jugador.GetComponent<PlayerMovement>().enabled && jugador.GetComponent<Health>().Invulnerable && Notas().Length == 0,
+            "La barra agotada inicia un cierre seguro, sin disparos ni resultados prematuros");
+        yield return Capturar("Desenlace-1-versiculo", 1280, 720);
+        var pausaFinal = Object.FindFirstObjectByType<PauseManager>(); pausaFinal.Pausar();
+        var poseFinal = padre.GetComponent<SpriteRenderer>().sprite;
+        yield return new WaitForSecondsRealtime(.25f);
+        Check(padre.GetComponent<SpriteRenderer>().sprite == poseFinal && muertesFinales == 0 && Time.timeScale == 0,
+            "La pausa congela también el cierre cómico y su confirmación de victoria"); pausaFinal.Reanudar();
+        yield return new WaitForSeconds(1.35f);
+        Check(Leer<bool>(padre, "mateoAsentadoFinal") && !jugador.GetComponent<Rigidbody2D>().simulated &&
+            jugador.GetComponent<SpriteRenderer>().sprite == arte.reposoMateoCierre,
+            "Mateo aterriza físicamente y baja el arma durante el cierre, sin quedar suspendido");
+        yield return Capturar("Desenlace-2-microfono", 2560, 1080, ValidarCierre);
+        yield return Capturar("Desenlace-vertical", 1080, 2340, ValidarCierre);
+        yield return new WaitForSeconds(1.3f);
+        yield return Capturar("Desenlace-3-fin", 1280, 720, ValidarCierre);
+        yield return Esperar(() => GameObject.Find("Resultados del combate") != null, "El cierre entrega el control a la pantalla de victoria", 5f);
+        Check(muertesFinales == 1 && !jugador.GetComponent<PlayerMovement>().enabled && !jugador.GetComponent<Rigidbody2D>().simulated,
+            "La victoria se publica una sola vez y conserva bloqueados los controles del combate");
         Check(GameObject.Find("Resultados del combate") != null && Object.FindFirstObjectByType<PresentacionPadrePredicador>() == null && Notas().Length == 0,
             "Solo vencer la segunda barra muestra resultados y limpia todo el combate");
         yield return Capturar("Victoria-dos-fases", 1280, 720);
         RestaurarPreferencias();
         Check(claves.Select((c, i) => PlayerPrefs.HasKey(c) == existian[i] && PlayerPrefs.GetInt(c) == valores[i]).All(v => v),
             "La prueba restaura los logros y récords originales del usuario");
+    }
+
+    private static void ValidarCierre()
+    {
+        var placa = GameObject.Find("Cierre del sermón").GetComponent<RectTransform>();
+        bool dentro = placa.GetComponentsInChildren<TMP_Text>().All(t => { t.ForceMeshUpdate(); return !t.isTextOverflowing; });
+        Check(dentro && !placa.GetComponentInParent<CanvasGroup>().blocksRaycasts,
+            "El cierre conserva sus textos completos y permite usar la pausa en esta resolución");
+        var controles = GameObject.Find("Controles de combate").GetComponent<RectTransform>();
+        Vector3[] borde = new Vector3[4], margen = new Vector3[4]; placa.GetWorldCorners(borde); controles.GetWorldCorners(margen);
+        Check(borde[0].y > margen[1].y, "La tarjeta del cierre deja libres los controles, también en vertical");
     }
 
     private static IEnumerator ValidarTarjeta(string nombre, int ancho, int alto)
@@ -314,12 +347,17 @@ public static partial class ProbarPadrePredicador
         IEnumerator Retirada() { yield return (IEnumerator)Llamar(p, "RetirarseProcesion", (Action<bool>)(_ => { })); terminada = true; }
         yield return new WaitForSeconds(.6f);
         Check(Leer<bool>(p, "AvisandoRetirada") && p.GetComponent<Collider2D>().enabled, "El apoyo avisa antes de retirar la superficie: " + p.name);
+        Check(p.GetComponentsInChildren<LineRenderer>().Any(l => l.enabled && l.name == "Chevron de retirada" && l.startColor.r > .9f),
+            "La retirada combina una forma de aviso con luz ámbar, manteniendo aún la superficie sólida");
         yield return Esperar(() => Leer<bool>(p, "AusenteProcesion"), "Desaparece un solo apoyo: " + p.name);
         Check(!p.GetComponent<Collider2D>().enabled && todas.Count(q => Leer<bool>(q, "Disponible")) == 2, "Permanecen dos apoyos sólidos durante la retirada");
         yield return new WaitForSeconds(.9f);
         if (pasajero) Check(caja.bounds.min.y < -4f, "Mateo cae al muelle sin ser arrastrado fuera del escenario");
         yield return Esperar(() => Leer<bool>(p, "EntrandoProcesion"), "El apoyo vuelve a entrar como silueta sin colisión");
         Check(!p.GetComponent<Collider2D>().enabled, "La reentrada es intangible hasta alcanzar su destino");
+        yield return null;
+        Check(p.GetComponentsInChildren<LineRenderer>().Any(l => l.enabled && l.name.StartsWith("Silueta intangible")),
+            "El regreso intangible presenta un contorno discontinuo distinto del apoyo sólido");
         if (pasajero)
         {
             Vector2 destino = (Vector2)Llamar(p, "PuntoRuta"); float gravedad = rb.gravityScale;

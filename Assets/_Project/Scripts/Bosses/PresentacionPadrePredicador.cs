@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Montaje y presentación; el daño y los avisos pertenecen al director del jefe.
-public sealed class PresentacionPadrePredicador : MonoBehaviour
+public sealed partial class PresentacionPadrePredicador : MonoBehaviour
 {
     private PadrePasta jefe;
     private SpriteRenderer montaje, tarde, escenario;
@@ -30,6 +30,7 @@ public sealed class PresentacionPadrePredicador : MonoBehaviour
         carros = new[] { Imagen("Carro izquierdo", arte.carroIzquierdo, 11, material), Imagen("Carro derecho", arte.carroDerecho, 11, material) };
         cuerdas = new[] { Imagen("Suspensión izquierda", arte.cuerda, 8, material), Imagen("Suspensión derecha", arte.cuerda, 8, material) };
         foreach (var c in carros) c.transform.localScale = Vector3.one * (.65f / c.sprite.bounds.size.x);
+        CrearMecanica(material);
         AjustarMontaje(EntradaLateral(), false);
         foreach (var sr in FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
             if (sr.name == "Playa chilena y muelle" && sr.gameObject.scene == gameObject.scene) { escenario = sr; break; }
@@ -141,6 +142,7 @@ public sealed class PresentacionPadrePredicador : MonoBehaviour
         {
             AjustarMontaje(jefe.transform.position.x - .12f, jefe.GetComponent<SpriteRenderer>().flipX);
         }
+        AnimarMecanica();
     }
     private float EntradaLateral() => Camera.main != null ? Camera.main.transform.position.x + Camera.main.orthographicSize * Camera.main.aspect + 3f : 13f;
     private void AjustarMontaje(float x, bool reflejado)

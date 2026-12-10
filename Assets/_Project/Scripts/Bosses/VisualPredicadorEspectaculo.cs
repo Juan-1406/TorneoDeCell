@@ -66,6 +66,15 @@ public sealed class VisualPredicadorEspectaculo : MonoBehaviour
         sonido.pitch = 1; if (parry && arte.premioParry != null) sonido.PlayOneShot(arte.premioParry, .3f);
     }
 
+    internal void Cerrar(AudioClip cierre)
+    {
+        hasta = expuestoHasta = 0; sonido.Stop(); sonido.pitch = 1;
+        origen.enabled = abertura.enabled = false;
+        foreach (var p in pulsos) p.enabled = false;
+        foreach (var s in sello) s.enabled = false;
+        if (cierre != null) sonido.PlayOneShot(cierre, .4f);
+    }
+
     private void LateUpdate()
     {
         if (SesionJuego.EnPausa || Time.timeScale == 0)

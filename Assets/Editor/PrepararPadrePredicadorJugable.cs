@@ -25,9 +25,9 @@ public static class PrepararPadrePredicadorJugable
         datos.carroDerecho = montaje.Single(s => s.name == "CarroDerecho");
         datos.cuerda = montaje.Single(s => s.name == "Cuerda");
         datos.gestos = ImportarGestos();
-        datos.avisoAmen = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/MenuAfiche/Confirmar.wav");
-        datos.avisoCortina = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/MenuAfiche/Papel.wav");
-        datos.avisoEco = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/MenuAfiche/Seleccion.wav");
+        datos.desenlace = PrepararEspectaculoPredicadorV4.ImportarDesenlace();
+        datos.reposoMateoCierre = AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/Sprites/Player/Mateo_Reposo.png").OfType<Sprite>().Single(s => s.name == "Mateo_Reposo");
+        PrepararEspectaculoPredicadorV4.Audio(datos);
         datos.premioParry = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/RenatoFinal/Parry_Perfecto.wav");
         EditorUtility.SetDirty(datos);
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Bosses/PadrePasta.prefab");

@@ -33,6 +33,20 @@ public static partial class ProbarPadrePredicador
             .Where(l => l.name == "Riel del cabrestante" || l.name == "Canto metálico del riel").All(l => !l.enabled),
             "El carro, el parlante suspendido y su riel antiguo quedan ocultos exclusivamente en fase 2");
 
+        bool viajeTerminado = false;
+        IEnumerator Viaje() { yield return (IEnumerator)Llamar(padre, "ViajarPredicador"); viajeTerminado = true; }
+        padre.StartCoroutine(Viaje()); yield return new WaitForSeconds(.25f);
+        var rueda = GameObject.Find("Rueda motriz 0").transform;
+        Quaternion antesGiro = rueda.rotation; float yJefe = padre.transform.position.y;
+        yield return new WaitForSeconds(.13f);
+        Check(Quaternion.Angle(antesGiro, rueda.rotation) > 1 && Mathf.Abs(padre.transform.position.y - yJefe) < .001f,
+            "Las ruedas giran durante el viaje sin añadir temblores a la hitbox del jefe");
+        var pausaRuedas = Object.FindFirstObjectByType<PauseManager>(); pausaRuedas.Pausar(); antesGiro = rueda.rotation;
+        yield return new WaitForSecondsRealtime(.15f);
+        Check(Quaternion.Angle(antesGiro, rueda.rotation) < .001f, "La pausa congela las ruedas y el movimiento del montaje"); pausaRuedas.Reanudar();
+        yield return Esperar(() => viajeTerminado, "La góndola frena antes de la siguiente descarga");
+        padre.transform.position = new Vector3(7.2f, 1.38f); yield return null;
+
         for (int tramo = 0; tramo < 3; tramo++)
         {
             vida.RestaurarVida(tramo == 0 ? 600 : tramo == 1 ? 350 : 150); Poner(padre, "frasesPredicador", 4);
@@ -117,10 +131,17 @@ public static partial class ProbarPadrePredicador
         // Se prueba el beneficio del apoyo con un disparo real, sin aumentar el daño del arma.
         vida.RestaurarVida(600); Colocar(jugador, apoyo.transform.position.x, -4.13f); yield return new WaitForSeconds(.2f);
         padre.StartCoroutine((IEnumerator)Llamar(padre, "RecuperacionConApoyo"));
-        yield return Esperar(() => Leer<bool>(padre, "RecuperandoPredicador"), "La recuperación prepara un ángulo de disparo desde el apoyo dorado");
+        yield return null;
         var dorado = Leer<ParlanteFlotante>(padre, "ApoyoOportunidad");
         Check(dorado != null && Leer<bool>(dorado, "VentanaDeAtaque") && Leer<bool>(dorado, "MovimientoFijado"), "El apoyo elegido se señala y mantiene estable durante la oportunidad");
-        Colocar(jugador, dorado.transform.position.x, Leer<Bounds>(dorado, "Superficie").max.y + .02f); yield return new WaitForSeconds(.12f);
+        // Desde aquí sólo entradas reales: la recompensa debe permitir subir desde el muelle.
+        yield return Tecla(Key.W); yield return new WaitForSeconds(.18f); yield return Tecla(Key.W);
+        yield return Esperar(() => Leer<ParlanteFlotante>(jugador.GetComponent<PlayerMovement>(), "PlataformaActual") == dorado,
+            "Mateo llega al apoyo dorado con salto y doble salto, sin teletransporte", 3f);
+        yield return Esperar(() => Leer<bool>(padre, "RecuperandoPredicador"), "La recuperación comienza después del viaje al apoyo dorado");
+        Check(Leer<float>(padre, "expuestoHasta") - Time.time > 1.4f, "Aterrizar deja disponible el tiempo de ataque completo");
+        Check(padre.GetComponent<SpriteRenderer>().color.g > .98f && padre.GetComponent<SpriteRenderer>().color.b > .98f,
+            "La exposición conserva el traje claro y la cara legible");
         float diferenciaX = Mathf.Abs(padre.GetComponent<Collider2D>().bounds.center.x - caja.bounds.center.x);
         float diferenciaY = Mathf.Abs(padre.GetComponent<Collider2D>().bounds.center.y - caja.bounds.center.y);
         Check(Mathf.Abs(diferenciaX - diferenciaY) < .5f, "El ángulo real desde el apoyo coincide con el apuntado diagonal de Mateo");
