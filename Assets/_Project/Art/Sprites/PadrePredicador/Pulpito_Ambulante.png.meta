@@ -11,6 +11,18 @@ TextureImporter:
   - first:
       213: -4094111266753170704
     second: Pulpito_Ambulante_00
+  - first:
+      213: 8592590414389693750
+    second: Cabina
+  - first:
+      213: 8771287756072131185
+    second: CarroIzquierdo
+  - first:
+      213: -6809013888278903623
+    second: CarroDerecho
+  - first:
+      213: 8660171206348474053
+    second: Cuerda
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -127,6 +139,94 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Cabina
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 12
+        width: 1070
+        height: 430
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63dcf16d4730f3770800000000000000
+      internalID: 8592590414389693750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarroIzquierdo
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 1062
+        width: 360
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a996bedbfd9b970800000000000000
+      internalID: 8771287756072131185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarroDerecho
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1062
+        width: 360
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b44f6eb1f58181a0800000000000000
+      internalID: -6809013888278903623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuerda
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 500
+        width: 42
+        height: 550
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6877024db1f2870800000000000000
+      internalID: 8660171206348474053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -141,6 +241,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Cabina: 8592590414389693750
+      CarroDerecho: -6809013888278903623
+      CarroIzquierdo: 8771287756072131185
+      Cuerda: 8660171206348474053
       Pulpito_Ambulante_0: -5275963042163821530
       Pulpito_Ambulante_00: -4094111266753170704
       Pulpito_Ambulante_1: -237702638533746443

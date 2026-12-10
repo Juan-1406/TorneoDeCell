@@ -20,3 +20,7 @@ MonoBehaviour:
   montaje: {fileID: -4094111266753170704, guid: d650ff92b901efd4db5047bdc98ad8bf, type: 3}
   atardecer: {fileID: 7882299260584179913, guid: 68719c5e73e2b5447a755b667f574b74, type: 3}
   retrato: {fileID: 1856469982902578560, guid: 455b21c398f668c41bbb10d8f1f22f55, type: 3}
+  cabina: {fileID: 8592590414389693750, guid: d650ff92b901efd4db5047bdc98ad8bf, type: 3}
+  carroIzquierdo: {fileID: 8771287756072131185, guid: d650ff92b901efd4db5047bdc98ad8bf, type: 3}
+  carroDerecho: {fileID: -6809013888278903623, guid: d650ff92b901efd4db5047bdc98ad8bf, type: 3}
+  cuerda: {fileID: 8660171206348474053, guid: d650ff92b901efd4db5047bdc98ad8bf, type: 3}

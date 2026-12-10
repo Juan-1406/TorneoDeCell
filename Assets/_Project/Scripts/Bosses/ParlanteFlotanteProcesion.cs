@@ -44,8 +44,8 @@ public sealed partial class ParlanteFlotante
     {
         float t = relojRuta;
         if (indiceRuta == 0) return new Vector2(-6.8f + .9f * Mathf.Sin(t * .9f), -2.65f + .55f * Mathf.Sin(t * 1.1f));
-        if (indiceRuta == 1) return new Vector2(-2.9f + .65f * Mathf.Sin(t * 1.05f + .5f), -1.9f + .8f * Mathf.Cos(t * .78f));
-        return new Vector2(1f + .8f * Mathf.Cos(t * .85f), -2.4f + .65f * Mathf.Sin(t * 1.2f + 1f));
+        if (indiceRuta == 1) return new Vector2(-1.9f + .8f * Mathf.Sin(t * 1.05f + .5f), -2.35f + .55f * Mathf.Cos(t * .78f));
+        return new Vector2(4.2f + 1.4f * Mathf.Cos(t * .85f), -2.4f + .65f * Mathf.Sin(t * 1.2f + 1f));
     }
 
     private void ActualizarRutaProcesion()

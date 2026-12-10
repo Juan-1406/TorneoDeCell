@@ -1,0 +1,44 @@
+MEJORAS DE PADRE PREDICADOR · 9 DE DICIEMBRE DE 2026
+
+Alcance: segunda fase del nivel Padre Pasta. La primera fase, sus recursos y controles permanecen sin cambios. El prototipo antiguo sigue desactivado.
+
+Recorrido y separación visual
+- El púlpito viaja por una franja elevada: base a y=0,5; riel a y=3,65.
+- La cabina, las dos suspensiones y los dos carros son recortes del PNG existente, realizados en el importador de Unity. No se altera la ilustración ni se sustituye la cara del jefe.
+- Los pies del predicador coinciden con la tarima a y=1,38. El traje se escala a 0,69 para dejar libre el HUD.
+- La ruta central de los apoyos tiene techo a y=-1,8. Los tres apoyos conservan movimiento en ambos ejes, retirada anunciada y reentrada intangible.
+- La cabina se dibuja detrás de Mateo durante sus saltos y no tiene colisión de escenario.
+
+Presentación
+- Tarjeta con marco, retrato, distintivo FASE II, título, subtítulo y frase del personaje.
+- Entrada lateral, línea de revelación y aparición progresiva del nombre.
+- Distribución mediante contenedores de Unity UI y área segura; no intercepta clics ni foco de pausa.
+- La animación conserva el reloj del juego: se congela al pausar.
+
+Repertorio de la segunda fase
+- Prédica doble: dos abanicos de tres notas. Cada uno toma una nueva instantánea de la posición de Mateo y anuncia exactamente sus tres trayectorias. Avisos de 0,9 y 0,8 s; notas a 11,5 unidades/s.
+- Cortina con abertura: cuatro notas a -28, -14, +14 y +28 grados respecto del eje anunciado. El centro queda vacío. Una nota interior rosada permite parry opcional. Aviso de 0,95 s.
+- Ecos en escalera: dos descargas naranjas a distintas alturas. Cada descarga fija y anuncia origen, altura y dirección durante 0,95 s. Velocidad de 14 unidades/s. La descarga baja seguida de alta deja tiempo para aterrizar o agacharse.
+- Combinación Amén + eco: dos fuentes como máximo; no se exige parry.
+- Los tres patrones individuales aparecen al comenzar la barra nueva, en ese orden. Después se habilita selección controlada sin repetición inmediata; permanecer elevado favorece ecos a la altura del jugador.
+- El jefe cambia de estación cada dos frases. Descanso entre frases de 0,28 s y recuperación del libro de 0,65 s cada tres frases.
+- Un parry conserva la cancelación de descargas pendientes y la recuperación reconocible del libro al revés. La separación entre abanicos supera la recarga de 0,6 s.
+- El director espera que se despejen las notas antes de retirar apoyos; mantiene como máximo un apoyo ausente y el intervalo de caída sin descargas nuevas.
+
+Validación
+- PrepararPadrePredicadorJugable.Run: importación de los recortes y compilación en Unity 6000.3.26f1, salida 0.
+- ProbarPadrePredicador.Run: 87 comprobaciones correctas en la versión final. Transporte real sobre las rutas móviles, espacio para la cabeza del pasajero, saltos, retiradas/reentradas, pausa, presentación adaptable, trayectorias fijadas, abertura vulnerable de la cortina, combinación vulnerable sin dash/parry, activación del escudo mediante Q, devolución física de nota, cancelación del eco, selección a barra llena, reserva con 317 puntos, Revancha y victoria con disparo normal.
+- ProbarPadrePredicador.Rutas: 7 comprobaciones correctas. Dos recorridos con entradas reales de salto y doble salto entre los tres apoyos en movimiento.
+- ProbarPadrePastaPrimeraFase.Run: 179 comprobaciones correctas; regresión de la primera fase.
+- ProbarDashDisparo.Run: 186 comprobaciones correctas; regresión de dash, disparo, parry y Revancha.
+- Total: 459 comprobaciones correctas entre las cuatro suites. Todas las ejecuciones finales devolvieron código 0.
+- Capturas renderizadas e inspeccionadas: transición 1280x720, transición vertical 1080x2340 y combate 1280x720. La suite también captura 2560x1080 y comprueba que los textos estén dentro de la tarjeta sin desbordarse.
+- Un primer intento se detuvo por un error del verificador al leer una propiedad cuyo valor inicial era nulo. Se corrigió el verificador y el recorrido completo posterior pasó las 86 comprobaciones.
+- Una repetición posterior detectó que la nota inyectada por la prueba podía alcanzar a Mateo antes de procesarse Q. El verificador ahora espera a que la entrada real active el escudo y luego crea la nota para comprobar el contacto físico. No se modifica la ventana ni la recarga del parry del juego.
+
+Evaluación manual pendiente
+- La curva de aprendizaje y la presión sostenida deben jugarse de principio a fin con personas. Las pruebas automáticas demuestran rutas y salidas concretas; no demuestran que todas las decisiones posibles sean cómodas o que la dificultad final esté equilibrada.
+- Revisar especialmente la cortina a corta distancia y las decisiones entre el eco alto y bajo cuando Mateo acaba de usar su doble salto.
+- Las capturas de proporciones de pantalla son pruebas de renderizado mediante cámara; no sustituyen una partida en cada dispositivo o resolución física.
+
+Se conservan los cuatro TXT locales de propuestas y validación anteriores, ajenos a esta tarea. No se crean commits ni se hace push.

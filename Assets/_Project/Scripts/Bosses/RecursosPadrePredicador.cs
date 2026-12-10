@@ -5,5 +5,7 @@ public sealed class RecursosPadrePredicador : ScriptableObject
 {
     public Sprite[] poses;
     public Sprite montaje, atardecer, retrato;
-    internal bool Listo => poses != null && poses.Length == 4 && montaje != null && atardecer != null && retrato != null;
+    public Sprite cabina, carroIzquierdo, carroDerecho, cuerda;
+    internal bool Listo => poses != null && poses.Length == 4 && montaje != null && atardecer != null && retrato != null &&
+        cabina != null && carroIzquierdo != null && carroDerecho != null && cuerda != null;
 }

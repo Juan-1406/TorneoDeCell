@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,20 +10,27 @@ public sealed class PresentacionPadrePredicador : MonoBehaviour
     private GameObject cine;
     private CanvasGroup cineGrupo;
     private Image bandaArriba, bandaAbajo, velo;
-    private TMP_Text titulo, subtitulo;
+    private CartelEntradaPredicador cartel;
+    private RecursosPadrePredicador recursos;
+    private SpriteRenderer[] carros, cuerdas;
     private bool seguir;
     private SpriteRenderer cajaEco, baseEco;
     private LineRenderer columnaEco;
     internal Transform Notas { get; private set; }
     internal float Avance { get; private set; }
+    internal Bounds LimitesCabina => montaje.bounds;
 
     internal void Configurar(PadrePasta padre, RecursosPadrePredicador arte, Material material)
     {
         jefe = padre;
+        recursos = arte;
         Notas = new GameObject("Notas de la procesión").transform; Notas.SetParent(transform, false);
-        montaje = Imagen("Púlpito ambulante con dos cables", arte.montaje, 22, material);
-        montaje.transform.localScale = Vector3.one * (4.4f / arte.montaje.bounds.size.x);
-        montaje.transform.position = new Vector3(13, -1.85f);
+        montaje = Imagen("Púlpito ambulante con dos cables", arte.cabina, 9, material);
+        montaje.transform.localScale = Vector3.one * (3.8f / arte.cabina.bounds.size.x);
+        carros = new[] { Imagen("Carro izquierdo", arte.carroIzquierdo, 11, material), Imagen("Carro derecho", arte.carroDerecho, 11, material) };
+        cuerdas = new[] { Imagen("Suspensión izquierda", arte.cuerda, 8, material), Imagen("Suspensión derecha", arte.cuerda, 8, material) };
+        foreach (var c in carros) c.transform.localScale = Vector3.one * (.65f / c.sprite.bounds.size.x);
+        AjustarMontaje(EntradaLateral(), false);
         foreach (var sr in FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
             if (sr.name == "Playa chilena y muelle" && sr.gameObject.scene == gameObject.scene) { escenario = sr; break; }
         if (escenario != null)
@@ -36,7 +42,7 @@ public sealed class PresentacionPadrePredicador : MonoBehaviour
         }
         var riel = new GameObject("Riel de la procesión").AddComponent<LineRenderer>();
         riel.transform.SetParent(transform, false); riel.sharedMaterial = material;
-        riel.positionCount = 2; riel.SetPosition(0, new Vector3(-9.45f, 3.22f)); riel.SetPosition(1, new Vector3(9.55f, 3.22f));
+        riel.positionCount = 2; riel.SetPosition(0, new Vector3(-9.45f, 3.65f)); riel.SetPosition(1, new Vector3(9.55f, 3.65f));
         riel.widthMultiplier = .13f; riel.startColor = riel.endColor = new Color(.24f, .23f, .29f); riel.sortingOrder = 9;
         paginas = new SpriteRenderer[14];
         for (int i = 0; i < paginas.Length; i++)
@@ -45,8 +51,8 @@ public sealed class PresentacionPadrePredicador : MonoBehaviour
         var parlantes = Resources.Load<RecursosPadrePastaVisuales>("PadrePastaVisuales");
         // El riel llega a la columna derecha del fondo y a este apoyo izquierdo.
         for (int lado = -1; lado <= 1; lado += 2)
-            Acero("Columna izquierda de la procesión", new[] { new Vector3(-9.45f + lado * .12f, -4.15f), new Vector3(-9.45f + lado * .12f, 3.22f) }, .075f, material);
-        for (float y = -4f; y < 3f; y += .65f)
+            Acero("Columna izquierda de la procesión", new[] { new Vector3(-9.45f + lado * .12f, -4.15f), new Vector3(-9.45f + lado * .12f, 3.65f) }, .075f, material);
+        for (float y = -4f; y < 3.4f; y += .65f)
             Acero("Arriostramiento del riel", new[] { new Vector3(-9.57f, y), new Vector3(-9.33f, y + .32f), new Vector3(-9.57f, y + .64f) }, .035f, material);
         var pieRiel = Imagen("Pie apoyado del riel", parlantes.lateral[4], 8, material);
         pieRiel.transform.position = new Vector3(-9.45f, -4.15f);
@@ -83,18 +89,16 @@ public sealed class PresentacionPadrePredicador : MonoBehaviour
         cine = EstiloTorneo.Caja(canvas.transform, "Transición Padre Predicador").gameObject;
         cineGrupo = cine.AddComponent<CanvasGroup>(); cineGrupo.blocksRaycasts = cineGrupo.interactable = false;
         velo = EstiloTorneo.Imagen(cine.transform, "Velo", new Color(.05f, .03f, .1f, .14f), 0, 0, 1, 1);
-        bandaArriba = EstiloTorneo.Imagen(cine.transform, "Banda superior", EstiloTorneo.Tinta, 0, .88f, 1, .12f);
-        bandaAbajo = EstiloTorneo.Imagen(cine.transform, "Banda inferior", EstiloTorneo.Tinta, 0, 0, 1, .12f);
-        var area = AreaSeguraCombate.Crear(cine.transform, "Título seguro");
-        titulo = EstiloTorneo.Texto(area.Contenido, "¡LA PELEA SIGUE!", TMP_Settings.defaultFontAsset, 72, .05f, .57f, .9f, .13f, EstiloTorneo.Papel);
-        subtitulo = EstiloTorneo.Texto(area.Contenido, "Se acabó la canción…", TMP_Settings.defaultFontAsset, 32, .08f, .48f, .84f, .07f, EstiloTorneo.Oro);
+        bandaArriba = EstiloTorneo.Imagen(cine.transform, "Banda superior", EstiloTorneo.Tinta, 0, .92f, 1, .08f);
+        bandaAbajo = EstiloTorneo.Imagen(cine.transform, "Banda inferior", EstiloTorneo.Tinta, 0, 0, 1, .08f);
+        cartel = CartelEntradaPredicador.Crear(cine.transform, recursos.retrato);
     }
 
     internal void Transicion(float progreso)
     {
         Avance = progreso;
         float entrada = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.15f, .7f, progreso));
-        montaje.transform.position = new Vector3(Mathf.Lerp(13, 5.1f, entrada), -1.85f);
+        AjustarMontaje(Mathf.Lerp(EntradaLateral(), PadrePasta.ParadaDerechaPredicador - .12f, entrada), false);
         if (tarde != null) tarde.color = new Color(1, 1, 1, Mathf.SmoothStep(0, 1, progreso));
         for (int i = 0; i < paginas.Length; i++)
         {
@@ -109,9 +113,7 @@ public sealed class PresentacionPadrePredicador : MonoBehaviour
         cineGrupo.alpha = Mathf.Clamp01(progreso / .1f) * (1 - Mathf.InverseLerp(.83f, 1, progreso));
         float banda = Mathf.SmoothStep(0, 1, Mathf.Clamp01(progreso / .15f));
         bandaArriba.rectTransform.localScale = bandaAbajo.rectTransform.localScale = new Vector3(1, banda, 1);
-        titulo.text = progreso < .47f ? "¡LA PELEA SIGUE!" : "PADRE PREDICADOR";
-        subtitulo.text = progreso < .47f ? "Se acabó la canción…" : "¡Ahora sí que les voy a predicar!";
-        titulo.rectTransform.localScale = Vector3.one * Mathf.Lerp(.92f, 1, Mathf.SmoothStep(0, 1, progreso));
+        cartel.Mostrar(progreso);
         velo.color = new Color(.05f, .03f, .1f, .16f + .22f * Mathf.Sin(progreso * Mathf.PI));
     }
 
@@ -137,8 +139,19 @@ public sealed class PresentacionPadrePredicador : MonoBehaviour
     {
         if (seguir && jefe != null)
         {
-            montaje.transform.position = jefe.transform.position + new Vector3(-.12f, -1f);
-            montaje.flipX = jefe.GetComponent<SpriteRenderer>().flipX;
+            AjustarMontaje(jefe.transform.position.x - .12f, jefe.GetComponent<SpriteRenderer>().flipX);
+        }
+    }
+    private float EntradaLateral() => Camera.main != null ? Camera.main.transform.position.x + Camera.main.orthographicSize * Camera.main.aspect + 3f : 13f;
+    private void AjustarMontaje(float x, bool reflejado)
+    {
+        montaje.transform.position = new Vector3(x, .5f); montaje.flipX = reflejado;
+        for (int i = 0; i < 2; i++)
+        {
+            float dx = i == 0 ? (reflejado ? -1.31f : -1.2f) : (reflejado ? 1.2f : 1.31f);
+            carros[i].transform.position = new Vector3(x + dx, 3.65f);
+            cuerdas[i].transform.position = new Vector3(x + dx, 1.94f);
+            cuerdas[i].transform.localScale = new Vector3(.085f / recursos.cuerda.bounds.size.x, 1.43f / recursos.cuerda.bounds.size.y, 1);
         }
     }
     private void OnDestroy() { if (cine != null) Destroy(cine); }

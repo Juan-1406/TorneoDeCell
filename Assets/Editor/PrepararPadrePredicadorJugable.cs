@@ -19,7 +19,11 @@ public static class PrepararPadrePredicadorJugable
         if (datos == null) { datos = ScriptableObject.CreateInstance<RecursosPadrePredicador>(); AssetDatabase.CreateAsset(datos, ruta); }
         datos.poses = poses.Where(s => s.name != "Predicador_Retrato").ToArray();
         datos.retrato = poses.Single(s => s.name == "Predicador_Retrato");
-        datos.montaje = montaje.Single(); datos.atardecer = fondo.Single();
+        datos.montaje = montaje.Single(s => s.name == "Pulpito_Ambulante_00"); datos.atardecer = fondo.Single();
+        datos.cabina = montaje.Single(s => s.name == "Cabina");
+        datos.carroIzquierdo = montaje.Single(s => s.name == "CarroIzquierdo");
+        datos.carroDerecho = montaje.Single(s => s.name == "CarroDerecho");
+        datos.cuerda = montaje.Single(s => s.name == "Cuerda");
         EditorUtility.SetDirty(datos);
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Bosses/PadrePasta.prefab");
         var ajustes = new SerializedObject(prefab.GetComponent<PadrePasta>());
@@ -50,6 +54,14 @@ public static class PrepararPadrePredicadorJugable
         var rects = fuente.Select((s, i) => new SpriteMetaData { name = nombre + "_" + i.ToString("00"), rect = s.rect,
             alignment = 9, pivot = nombre == "Muelle_Atardecer" ? Vector2.one * .5f : new Vector2(.5f, 0) }).ToList();
         if (personaje) rects.Add(new SpriteMetaData { name = "Predicador_Retrato", rect = new Rect(278, 843, 160, 180), alignment = 0, pivot = Vector2.one * .5f });
+        if (nombre == "Pulpito_Ambulante")
+        {
+            // Piezas del mismo PNG, recortadas únicamente en el importador.
+            rects.Add(new SpriteMetaData { name = "Cabina", rect = new Rect(20, 12, 1070, 430), alignment = 9, pivot = new Vector2(.5f, 0) });
+            rects.Add(new SpriteMetaData { name = "CarroIzquierdo", rect = new Rect(65, 1062, 360, 320), alignment = 0, pivot = Vector2.one * .5f });
+            rects.Add(new SpriteMetaData { name = "CarroDerecho", rect = new Rect(715, 1062, 360, 320), alignment = 0, pivot = Vector2.one * .5f });
+            rects.Add(new SpriteMetaData { name = "Cuerda", rect = new Rect(196, 500, 42, 550), alignment = 9, pivot = new Vector2(.5f, 0) });
+        }
 #pragma warning disable 618
         ti.spritesheet = rects.ToArray();
 #pragma warning restore 618
