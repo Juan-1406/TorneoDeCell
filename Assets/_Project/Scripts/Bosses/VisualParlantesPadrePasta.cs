@@ -7,7 +7,7 @@ public sealed class VisualParlantesPadrePasta : MonoBehaviour
     {
         internal Transform raiz;
         internal SpriteRenderer caja, mastil, cable;
-        internal float altura, desde, destino, inicio, duracion, disparoHasta, recuperar;
+        internal float altura, desde, destino, inicio, duracion, disparoHasta, recuperar, suelo;
         internal bool derecha;
     }
     private RecursosPadrePastaVisuales arte;
@@ -17,6 +17,36 @@ public sealed class VisualParlantesPadrePasta : MonoBehaviour
     private float piso, cargaHasta, impactoHasta, xCarro;
     private Material material;
     internal bool Listo => arte != null;
+    private bool retiradoSuspendido;
+
+    internal void OcultarParlanteDerecho()
+    {
+        if (derecha != null && derecha.raiz != null) derecha.raiz.gameObject.SetActive(false);
+    }
+
+    internal void RetirarSuspendido()
+    {
+        retiradoSuspendido = true;
+        suspendido.enabled = carro.enabled = false;
+        foreach (var c in cables) c.enabled = false;
+        foreach (var l in GetComponentsInChildren<LineRenderer>())
+            if (l.name == "Riel del cabrestante" || l.name == "Canto metálico del riel") l.enabled = false;
+    }
+
+    internal void AdaptarSueloProcesion(System.Func<float, float> altura)
+    {
+        foreach (var torre in new[] { izquierda, derecha })
+        {
+            torre.suelo = altura(torre.raiz.position.x);
+            torre.raiz.position = new Vector3(torre.raiz.position.x, torre.suelo);
+            torre.altura = torre.desde = torre.destino = torre.suelo + .36f;
+            torre.recuperar = 0;
+            var sombra = torre.raiz.Find("Sombra de contacto con madera").GetComponent<SpriteRenderer>();
+            sombra.sprite = SombraSuaveMuelle.Sprite;
+            float pendiente = Mathf.Atan2(altura(torre.raiz.position.x + .1f) - altura(torre.raiz.position.x - .1f), .2f) * Mathf.Rad2Deg;
+            sombra.transform.localRotation = Quaternion.Euler(0, 0, pendiente);
+        }
+    }
 
     internal void Configurar(SpriteRenderer horizontal, SpriteRenderer vertical, Material lineas, Vector2 limites, float suelo)
     {
@@ -46,7 +76,7 @@ public sealed class VisualParlantesPadrePasta : MonoBehaviour
     private Torre CrearTorre(string nombre, float x, bool ladoDerecho)
     {
         var t = new Torre { raiz = new GameObject(nombre).transform, derecha = ladoDerecho,
-            altura = piso + .36f, desde = piso + .36f, destino = piso + .36f, duracion = .1f };
+            altura = piso + .36f, desde = piso + .36f, destino = piso + .36f, duracion = .1f, suelo = piso };
         t.raiz.SetParent(transform, false); t.raiz.position = new Vector3(x, piso);
         var sombra = Imagen("Sombra de contacto con madera", FeedbackCombate.Punto, 3, t.raiz);
         sombra.transform.localScale = new Vector3(1.05f,.12f,1);
@@ -97,7 +127,7 @@ public sealed class VisualParlantesPadrePasta : MonoBehaviour
     {
         if (t.recuperar > 0f && Time.time >= t.recuperar)
         {
-            t.desde = t.altura; t.destino = piso + .36f; t.inicio = Time.time;
+            t.desde = t.altura; t.destino = t.suelo + .36f; t.inicio = Time.time;
             t.duracion = .65f; t.recuperar = 0f;
         }
         t.altura = Mathf.Lerp(t.desde, t.destino, Mathf.SmoothStep(0,1,(Time.time-t.inicio)/t.duracion));
@@ -105,7 +135,7 @@ public sealed class VisualParlantesPadrePasta : MonoBehaviour
         t.caja.transform.position = new Vector3(t.raiz.position.x + (t.derecha ? 1 : -1) * .045f * Mathf.Sin(retroceso * Mathf.PI), t.altura);
         int cuadro = Time.time < t.disparoHasta ? 2 : Mathf.FloorToInt(Time.time * 7f) % 4;
         t.caja.sprite = arte.lateral[cuadro];
-        float alto = Mathf.Max(0f, t.altura - piso - .3f);
+        float alto = Mathf.Max(0f, t.altura - t.suelo - .3f);
         t.mastil.enabled = alto > .07f;
         t.mastil.transform.localScale = new Vector3(.65f, alto / .88f, 1f);
         t.cable.transform.localScale = new Vector3(.45f, .35f + alto * .3f, 1f);
@@ -115,7 +145,8 @@ public sealed class VisualParlantesPadrePasta : MonoBehaviour
     {
         if (!Listo || SesionJuego.EnPausa || Time.timeScale == 0f) return;
         ActualizarTorre(izquierda); ActualizarTorre(derecha);
-        bool activo = referenciaVertical.enabled;
+        bool activo = referenciaVertical.enabled && !retiradoSuspendido;
+        carro.enabled = !retiradoSuspendido;
         suspendido.enabled = activo;
         foreach (var c in cables) c.enabled = activo;
         float blanco = activo ? referenciaVertical.transform.position.x : xCarro;
@@ -142,5 +173,30 @@ public sealed class VisualParlantesPadrePasta : MonoBehaviour
         // Las referencias antiguas solo sirven de ancla. No reaparecen al cerrar la ronda.
         if (referenciaHorizontal != null) referenciaHorizontal.forceRenderingOff = true;
         if (referenciaVertical != null) referenciaVertical.forceRenderingOff = true;
+    }
+}
+
+// Mancha de contacto suave compartida; conserva el tamaño de las sombras existentes.
+internal static class SombraSuaveMuelle
+{
+    private static Sprite imagen;
+    internal static Sprite Sprite
+    {
+        get
+        {
+            if (imagen != null) return imagen;
+            var textura = new Texture2D(64, 64, TextureFormat.RGBA32, false)
+                { name = "Sombra de contacto difusa", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            var colores = new Color[64 * 64];
+            for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++)
+            {
+                Vector2 punto = (new Vector2(x + .5f, y + .5f) - Vector2.one * 32f) / 32f;
+                float densidad = Mathf.Clamp01(1f - punto.sqrMagnitude);
+                colores[y * 64 + x] = new Color(1, 1, 1, densidad * densidad);
+            }
+            textura.SetPixels(colores); textura.Apply();
+            imagen = Sprite.Create(textura, new Rect(0, 0, 64, 64), Vector2.one * .5f, 64);
+            imagen.name = "Sombra suave del muelle"; return imagen;
+        }
     }
 }

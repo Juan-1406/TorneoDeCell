@@ -125,12 +125,12 @@ public sealed class PresentacionPadrePredicador : MonoBehaviour
         if (cine != null) { cine.SetActive(false); Destroy(cine); }
     }
 
-    internal void PrepararEco(Vector2 origen, Vector2 rumbo)
+    internal void PrepararEco(Vector2 origen, Vector2 rumbo, float suelo)
     {
         cajaEco.enabled = baseEco.enabled = columnaEco.enabled = true;
         cajaEco.transform.position = origen; cajaEco.flipX = rumbo.x > 0;
-        baseEco.transform.position = new Vector3(origen.x, -4.15f);
-        columnaEco.SetPosition(0, new Vector3(origen.x, -4.03f)); columnaEco.SetPosition(1, origen);
+        baseEco.transform.position = new Vector3(origen.x, suelo);
+        columnaEco.SetPosition(0, new Vector3(origen.x, suelo + .12f)); columnaEco.SetPosition(1, origen);
     }
     internal void OcultarEco()
     { if (cajaEco != null) cajaEco.enabled = baseEco.enabled = columnaEco.enabled = false; }

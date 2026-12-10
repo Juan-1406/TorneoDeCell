@@ -24,6 +24,11 @@ public static class PrepararPadrePredicadorJugable
         datos.carroIzquierdo = montaje.Single(s => s.name == "CarroIzquierdo");
         datos.carroDerecho = montaje.Single(s => s.name == "CarroDerecho");
         datos.cuerda = montaje.Single(s => s.name == "Cuerda");
+        datos.gestos = ImportarGestos();
+        datos.avisoAmen = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/MenuAfiche/Confirmar.wav");
+        datos.avisoCortina = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/MenuAfiche/Papel.wav");
+        datos.avisoEco = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/MenuAfiche/Seleccion.wav");
+        datos.premioParry = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/RenatoFinal/Parry_Perfecto.wav");
         EditorUtility.SetDirty(datos);
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Bosses/PadrePasta.prefab");
         var ajustes = new SerializedObject(prefab.GetComponent<PadrePasta>());
@@ -67,5 +72,25 @@ public static class PrepararPadrePredicadorJugable
 #pragma warning restore 618
         ti.SaveAndReimport();
         return AssetDatabase.LoadAllAssetsAtPath(ruta).OfType<Sprite>().OrderBy(s => s.name).ToArray();
+    }
+
+    private static Sprite[] ImportarGestos()
+    {
+        string ruta = Dir + "Predicador_GestosV3.png";
+        var ti = (TextureImporter)AssetImporter.GetAtPath(ruta);
+        ti.textureType = TextureImporterType.Sprite; ti.spriteImportMode = SpriteImportMode.Multiple;
+        ti.spritePixelsPerUnit = 140; ti.alphaIsTransparency = true; ti.mipmapEnabled = false;
+        ti.textureCompression = TextureImporterCompression.Uncompressed; ti.maxTextureSize = 2048;
+        ti.npotScale = TextureImporterNPOTScale.None; ti.filterMode = FilterMode.Bilinear;
+        var ajustes = new TextureImporterSettings(); ti.ReadTextureSettings(ajustes);
+        ajustes.spriteMeshType = SpriteMeshType.FullRect; ajustes.spriteGenerateFallbackPhysicsShape = false; ti.SetTextureSettings(ajustes);
+#pragma warning disable 618
+        ti.spritesheet = new[] {
+            new SpriteMetaData { name = "Gesto_0_Amen", rect = new Rect(190, 524, 430, 500), alignment = 9, pivot = new Vector2(.5f, 0) },
+            new SpriteMetaData { name = "Gesto_1_Cortina", rect = new Rect(850, 524, 500, 500), alignment = 9, pivot = new Vector2(.44f, 0) },
+            new SpriteMetaData { name = "Gesto_2_Eco", rect = new Rect(200, 12, 430, 500), alignment = 9, pivot = new Vector2(.5f, 0) },
+            new SpriteMetaData { name = "Gesto_3_Recuperacion", rect = new Rect(900, 12, 380, 500), alignment = 9, pivot = new Vector2(.5f, 0) } };
+#pragma warning restore 618
+        ti.SaveAndReimport(); return AssetDatabase.LoadAllAssetsAtPath(ruta).OfType<Sprite>().OrderBy(s => s.name).ToArray();
     }
 }

@@ -11,6 +11,7 @@ public sealed partial class PadrePasta
     private bool tarimaOriginalActiva;
     private GameObject accesoTarima;
     private Mesh mallaAccesoTarima;
+    private Material materialAccesoTarima;
     private PhysicsMaterial2D contactoAccesoTarima;
     private Vector2[] perfilAccesoTarima;
 
@@ -58,29 +59,38 @@ public sealed partial class PadrePasta
         tarimaOriginalProcesion = tarimaProcesion; tarimaOriginalActiva = tarimaProcesion.enabled;
         tarimaOriginalProcesion.enabled = false; tarimaProcesion = superficie;
 
-        mallaAccesoTarima = new Mesh { name = "Tablones de acceso a la tarima" };
-        mallaAccesoTarima.vertices = new[] { new Vector3(inicio, piso), new Vector3(tarima.min.x, tarima.max.y),
-            new Vector3(tarima.min.x, piso - .1f), new Vector3(inicio, piso - .1f) };
-        mallaAccesoTarima.triangles = new[] { 0, 1, 2, 0, 2, 3 };
-        mallaAccesoTarima.colors32 = new[] { new Color32(164, 104, 56, 255), new Color32(184, 123, 69, 255),
-            new Color32(93, 52, 34, 255), new Color32(93, 52, 34, 255) };
-        mallaAccesoTarima.RecalculateBounds();
-        accesoTarima.AddComponent<MeshFilter>().sharedMesh = mallaAccesoTarima;
-        var dibujo = accesoTarima.AddComponent<MeshRenderer>(); dibujo.sharedMaterial = materialLineas; dibujo.sortingOrder = 5;
-        DibujarTablaAcceso(perfilAccesoTarima[0], perfilAccesoTarima[1], .035f, new Color32(242, 184, 100, 255));
-        for (int i = 1; i <= 7; i++)
-        {
-            Vector2 borde = Vector2.Lerp(perfilAccesoTarima[0], perfilAccesoTarima[1], i / 8f);
-            DibujarTablaAcceso(new Vector2(borde.x, piso - .09f), borde, .022f, new Color32(91, 54, 36, 255));
-        }
+        DibujarAccesoPintado(inicio, piso, tarima.min.x, tarima.max.y);
     }
 
-    private void DibujarTablaAcceso(Vector2 a, Vector2 b, float ancho, Color color)
+    private void DibujarAccesoPintado(float inicio, float piso, float final, float alto)
     {
-        var linea = new GameObject("Borde de tablón").AddComponent<LineRenderer>();
-        linea.transform.SetParent(accesoTarima.transform, false); linea.sharedMaterial = materialLineas;
-        linea.positionCount = 2; linea.SetPosition(0, a); linea.SetPosition(1, b);
-        linea.widthMultiplier = ancho; linea.startColor = linea.endColor = color; linea.sortingOrder = 6;
+        var madera = artePredicador.atardecer;
+        materialAccesoTarima = new Material(materialLineas) { name = "Madera pintada del muelle", mainTexture = madera.texture };
+        var puntos = new System.Collections.Generic.List<Vector3>();
+        var uv = new System.Collections.Generic.List<Vector2>();
+        var indices = new System.Collections.Generic.List<int>();
+        // Las muestras proceden del propio fondo: misma veta, iluminación, contorno y paleta.
+        Cara(new[] { new Vector3(inicio, piso), new Vector3(final, alto),
+            new Vector3(final, piso), new Vector3(inicio, piso) }, new Rect(760, 82, 325, 42));
+        Cara(new[] { new Vector3(inicio, piso + .006f), new Vector3(final, alto + .006f),
+            new Vector3(final, alto - .065f), new Vector3(inicio, piso - .006f) }, new Rect(760, 116, 325, 7));
+        mallaAccesoTarima = new Mesh { name = "Acceso con madera y remate pintados" };
+        mallaAccesoTarima.SetVertices(puntos); mallaAccesoTarima.SetUVs(0, uv); mallaAccesoTarima.SetTriangles(indices, 0);
+        var colores = new Color32[puntos.Count]; for (int i = 0; i < colores.Length; i++) colores[i] = Color.white;
+        mallaAccesoTarima.colors32 = colores; mallaAccesoTarima.RecalculateBounds();
+        accesoTarima.AddComponent<MeshFilter>().sharedMesh = mallaAccesoTarima;
+        var dibujo = accesoTarima.AddComponent<MeshRenderer>(); dibujo.sharedMaterial = materialAccesoTarima; dibujo.sortingOrder = 5;
+
+        void Cara(Vector3[] vertices, Rect muestra)
+        {
+            int primero = puntos.Count; puntos.AddRange(vertices);
+            Rect region = madera.textureRect;
+            Vector2 Normalizar(float x, float y) => new Vector2((region.x + x * region.width / 1672f) / madera.texture.width,
+                (region.y + y * region.height / 941f) / madera.texture.height);
+            uv.Add(Normalizar(muestra.xMin, muestra.yMax)); uv.Add(Normalizar(muestra.xMax, muestra.yMax));
+            uv.Add(Normalizar(muestra.xMax, muestra.yMin)); uv.Add(Normalizar(muestra.xMin, muestra.yMin));
+            indices.AddRange(new[] { primero, primero + 1, primero + 2, primero, primero + 2, primero + 3 });
+        }
     }
 
     private float LimitarContraTarima(Vector2 origen, Vector2 direccion, float alcance)
@@ -105,6 +115,7 @@ public sealed partial class PadrePasta
         if (tarimaOriginalProcesion != null) tarimaOriginalProcesion.enabled = tarimaOriginalActiva;
         if (accesoTarima != null) { accesoTarima.SetActive(false); Destroy(accesoTarima); }
         if (mallaAccesoTarima != null) Destroy(mallaAccesoTarima);
+        if (materialAccesoTarima != null) Destroy(materialAccesoTarima);
         if (contactoAccesoTarima != null) Destroy(contactoAccesoTarima);
         perfilAccesoTarima = null; tarimaProcesion = tarimaOriginalProcesion;
         if (muroDerechoProcesion != null) muroDerechoProcesion.transform.position = posicionMuroPrimeraFase;

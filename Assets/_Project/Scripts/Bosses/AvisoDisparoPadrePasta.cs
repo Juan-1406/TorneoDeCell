@@ -9,6 +9,12 @@ public sealed class AvisoDisparoPadrePasta : MonoBehaviour
     private float inicio, duracion, ancho;
     private Color color;
 
+    internal void ContrastePredicador()
+    {
+        ancho *= .7f; color.a *= .78f;
+        for (int i = 1; i < motas.Length; i += 2) motas[i].gameObject.SetActive(false);
+    }
+
     internal void Configurar(LineRenderer trayectoria, float segundos, int cantidad)
     {
         linea = trayectoria;

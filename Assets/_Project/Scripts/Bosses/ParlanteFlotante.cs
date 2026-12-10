@@ -171,6 +171,7 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
 
     internal void DetenerCombate()
     {
+        RestaurarCapasProcesion();
         combateActivo = false;
         if (modoProcesion) StopAllCoroutines();
         Velocidad = Vector2.zero;
@@ -180,6 +181,7 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
 
     private void OnDisable()
     {
+        RestaurarCapasProcesion();
         if (ignorandoDesdeAbajo && cuerpoJugador != null && superficie != null)
             Physics2D.IgnoreCollision(cuerpoJugador, superficie, false);
         ignorandoDesdeAbajo = false;

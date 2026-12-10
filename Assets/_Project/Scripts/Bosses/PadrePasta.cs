@@ -905,6 +905,8 @@ public sealed partial class PadrePasta : MonoBehaviour
     {
         Bullet proyectil = Instantiate(notaPrefab, origen, Quaternion.identity, presentacionProcesion != null ? presentacionProcesion.Notas : efectos);
         proyectil.DispararNota(nota, direccion, rapidez, impacto, duracion);
+        if (ProcesionAlcanzada && plataformas != null)
+            foreach (var apoyo in plataformas) apoyo.ConfigurarPasoNota(proyectil, nota == notaCeleste);
         AjustarNota(proyectil, .19f);
         if (((Vector2)bocaMicrofono.position - origen).sqrMagnitude < .01f) destelloHasta = Time.time + .1f;
         Color tono = nota == notaNaranja ? new Color(1f, .7f, .25f) : new Color(.35f, .85f, 1f);

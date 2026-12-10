@@ -117,7 +117,7 @@ public sealed partial class PadrePasta
         vestidoPredicador = true;
         transform.localScale = Vector3.one * EscalaPredicador;
         reposo = artePredicador.poses[0]; carga = avisoHorizontal = avisoVertical = artePredicador.poses[1];
-        disparo = artePredicador.poses[2]; danio = artePredicador.poses[3];
+        disparo = artePredicador.poses[2]; danio = artePredicador.gestos[3];
         var caja = GetComponent<BoxCollider2D>();
         caja.size = new Vector2(1.35f, 3f); caja.offset = new Vector2(0, 1.7f);
         cuerpo.flipX = false; cuerpo.sprite = pose = artePredicador.poses[0];
@@ -130,12 +130,14 @@ public sealed partial class PadrePasta
         AbrirArenaPredicador(); CrearMontajeProcesion(); VestirPredicador();
         transform.position = new Vector3(ParadaDerechaPredicador, AlturaPredicador, transform.position.z);
         estacionActual = 2; estacionAnterior = 1;
+        PrepararEspectaculo(); tramoAnunciado = tramoEnCurso = 0;
         EnTransicion = false; SegundaFaseActiva = true; opacidadCambio = 1;
         presentacionProcesion.TerminarTransicion();
         if (!reserva) vida.IniciarEtapa(vidaPredicador);
         else vida.RestaurarVida(vidaProcesionGuardada);
         vida.Invulnerable = false; GetComponent<Collider2D>().enabled = true;
-        for (int i = 0; i < plataformas.Length; i++) plataformas[i].ActivarProcesion(i);
+        for (int i = 0; i < plataformas.Length; i++)
+        { plataformas[i].ActivarProcesion(i); plataformas[i].ConfigurarSueloProcesion(PisoProcesion); }
         StartCoroutine(RelevoPlataformas());
         StartCoroutine(CombatePredicador());
     }
@@ -164,6 +166,7 @@ public sealed partial class PadrePasta
         {
             while (cambiandoApoyos || Expuesto) yield return null;
             fraseEnCurso = true;
+            yield return AnunciarProgresion();
             if (frasesPredicador > 0 && frasesPredicador % 2 == 0) yield return ViajarPredicador();
             bool elevado = cuerpoJugador.bounds.min.y > alturaMuelle + .8f;
             int patron = frasesPredicador < 3 ? frasesPredicador : Random.Range(0, 4);
@@ -175,20 +178,13 @@ public sealed partial class PadrePasta
             if (patron == 0) yield return PredicaDoble();
             else if (patron == 1) yield return DescargaPredicador(true, .95f);
             else if (patron == 2) yield return EcosEscalera(elevado);
-            else
-            {
-                int version = devoluciones;
-                yield return AmenPredicador();
-                if (version == devoluciones) yield return EcoPredicador(version, false);
-            }
+            else yield return CombinacionPredicador(elevado);
             yield return EsperarArenaLibre();
             AmenazasSimultaneas = 0; frasesPredicador++; AtaquesCompletados++; ultimoPatronPredicador = patron;
             pose = artePredicador.poses[0];
-            if (frasesPredicador % 3 == 0)
+            if (frasesPredicador % 3 == 0 && !Expuesto)
             {
-                AvisoPatron?.Invoke("<b>¿DÓNDE IBA?</b>\nBusca el versículo. ¡Dispara!");
-                pose = artePredicador.poses[3];
-                yield return new WaitForSeconds(.65f);
+                yield return RecuperacionConApoyo();
             }
             fraseEnCurso = false;
             yield return new WaitForSeconds(.28f);
@@ -214,28 +210,54 @@ public sealed partial class PadrePasta
     private IEnumerator AmenPredicador()
     { yield return DescargaPredicador(false, .9f); }
 
+    private IEnumerator CombinacionPredicador(bool elevado)
+    {
+        int version = devoluciones;
+        bool cortina = tramoEnCurso == 2 && !elevado && Mathf.Abs(cuerpoJugador.bounds.center.x - transform.position.x) > 6f;
+        PatronPredicadorActual = cortina ? "CortinaYEco" : "AmenYEco";
+        if (cortina) yield return DescargaPredicador(true, .95f);
+        else yield return AmenPredicador();
+        if (version == devoluciones) yield return EcoPredicador(version, elevado);
+    }
+
     private IEnumerator PredicaDoble()
     {
         int version = devoluciones;
-        yield return AmenPredicador();
+        yield return DescargaFijadaPredicador(false, .9f, true);
         // El segundo aviso apunta de nuevo; cada trayectoria permanece fijada desde su propio aviso.
-        if (version == devoluciones) yield return DescargaPredicador(false, .8f);
+        if (version == devoluciones) yield return DescargaFijadaPredicador(false, .8f, true);
     }
 
     private IEnumerator DescargaPredicador(bool cortina, float aviso)
+    { yield return DescargaFijadaPredicador(cortina, aviso, false); }
+
+    private IEnumerator DescargaFijadaPredicador(bool cortina, float aviso, bool doble)
     {
-        pose = artePredicador.poses[1];
+        pose = artePredicador.gestos[cortina ? 1 : 0];
         cuerpo.flipX = cuerpoJugador.bounds.center.x > transform.position.x;
         bocaMicrofono.localPosition = new Vector3(cuerpo.flipX ? .94f : -.94f, 2.71f);
         int version = devoluciones;
         Vector2 origen = bocaMicrofono.position;
         Vector2 rumbo = ((Vector2)cuerpoJugador.bounds.center - origen).normalized;
+        if (cortina && tramoEnCurso > 0)
+        {
+            Vector2 blanco = cuerpoJugador.bounds.center;
+            Vector2 propuesta = Rotar(rumbo, (frasesPredicador % 2 == 0 ? 1 : -1) * (tramoEnCurso == 1 ? 7f : 11f));
+            float x = Mathf.Abs(propuesta.y) > .02f && propuesta.y * (blanco.y - origen.y) > 0
+                ? origen.x + propuesta.x * (blanco.y - origen.y) / propuesta.y : blanco.x;
+            x = Mathf.Clamp(x, blanco.x - 4.5f, blanco.x + 4.5f);
+            float margen = cuerpoJugador.bounds.extents.x + .25f;
+            x = Mathf.Clamp(x, limitesMuelle.x + margen, limitesMuelle.y - margen);
+            rumbo = (new Vector2(x, blanco.y) - origen).normalized;
+        }
         float[] angulos = cortina ? new[] { -28f, -14f, 14f, 28f } : new[] { -20f, 0f, 20f };
         int reflejable = 1;
         var guia = new GameObject(cortina ? "Aviso de cortina con abertura" : "Aviso del amén fijado"); guia.transform.SetParent(efectos, false);
         for (int i = 0; i < angulos.Length; i++)
         { Vector2 d = Rotar(rumbo, angulos[i]); DibujarFlechas(guia.transform, origen, d, AlcancePredicador(origen, d), i == reflejable, aviso); }
-        AvisoPatron?.Invoke(cortina ? "<b>¡ABRAN PASO!</b>\nPasa entre las dos notas interiores." : "<b>¡AMÉN, Y OTRA VEZ!</b>\nDos avisos. Muévete entre abanicos.");
+        AvisarDescargaPredicador(guia.transform, cortina ? 1 : 0, origen, rumbo, aviso, cortina ? 4 : doble ? 2 : 1);
+        AvisoPatron?.Invoke(cortina ? "<b>¡ABRAN PASO!</b>\nPasa entre las dos notas interiores." :
+            (doble ? "<b>¡AMÉN, Y OTRA VEZ!</b>" : "<b>¡AMÉN!</b>") + "\nCelestes: cobertura. Rosadas: parry.");
         yield return Cargar(origen, aviso);
         guia.SetActive(false); Destroy(guia);
         if (version != devoluciones) yield break;
@@ -266,13 +288,15 @@ public sealed partial class PadrePasta
     private IEnumerator EcosEscalera(bool elevado)
     {
         int version = devoluciones;
-        yield return EcoPredicador(version, elevado);
+        bool primeroAlto = elevado || tramoEnCurso > 0 && frasesPredicador % 2 == 0;
+        yield return DescargarEco(version, primeroAlto ? (elevado ? cuerpoJugador.bounds.center.y : SueloEcosPredicador + 1.55f) : SueloEcosPredicador + .36f);
         if (version == devoluciones)
-            yield return DescargarEco(version, SueloEcosPredicador + (elevado ? .36f : 1.55f));
+            yield return DescargarEco(version, SueloEcosPredicador + (primeroAlto ? .36f : 1.55f));
     }
 
     private IEnumerator DescargarEco(int version, float y)
     {
+        pose = artePredicador.gestos[2];
         float[] estaciones = { -5.6f, -.5f, limitesMuelle.y - .75f };
         float x = estaciones[estacionAnterior];
         if (Mathf.Abs(x - cuerpoJugador.bounds.center.x) < 3.5f)
@@ -283,7 +307,8 @@ public sealed partial class PadrePasta
         var guia = new GameObject("Aviso del eco fijado"); guia.transform.SetParent(efectos, false);
         const float aviso = .95f;
         DibujarFlechas(guia.transform, origen, rumbo, alcance, false, aviso);
-        presentacionProcesion.PrepararEco(origen, rumbo);
+        AvisarDescargaPredicador(guia.transform, 2, origen, rumbo, aviso);
+        presentacionProcesion.PrepararEco(origen, rumbo, PisoProcesion(origen.x));
         AvisoPatron?.Invoke(alto ? "<b>ECO EN ESCALERA · ALTO</b>\nBaja o deja pasar la nota sobre ti." : "<b>ECO EN ESCALERA · BAJO</b>\nSalta. Los ecos cambian de altura.");
         for (float t = 0; t < aviso && version == devoluciones; t += Time.deltaTime) yield return null;
         guia.SetActive(false); Destroy(guia);
@@ -298,7 +323,11 @@ public sealed partial class PadrePasta
 
     private void AlParryPredicador()
     {
-        pose = artePredicador.poses[3];
+        float viaje = Vector2.Distance(cuerpoJugador.bounds.center, GetComponent<Collider2D>().bounds.center) / 12f;
+        float ventana = recuperacionParry + Mathf.Clamp(viaje, .35f, 1.5f);
+        expuestoHasta = Time.time + ventana;
+        if (ApoyoOportunidad != null) ApoyoOportunidad.Fijar(ventana);
+        espectaculo.Exponer(ventana); pose = artePredicador.gestos[3];
         AvisoPatron?.Invoke("<b>¡PERDIÓ EL VERSÍCULO!</b>\nLibro al revés. ¡Dispara!");
         if (presentacionProcesion != null) presentacionProcesion.OcultarEco();
     }
@@ -314,5 +343,6 @@ public sealed partial class PadrePasta
         if (presentacionProcesion != null)
         { presentacionProcesion.gameObject.SetActive(false); Destroy(presentacionProcesion.gameObject); }
         cambiandoApoyos = fraseEnCurso = false;
+        RecuperandoPredicador = false; ApoyoOportunidad = null;
     }
 }

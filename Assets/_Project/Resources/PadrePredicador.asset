@@ -17,6 +17,15 @@ MonoBehaviour:
   - {fileID: -5796663134885143915, guid: 455b21c398f668c41bbb10d8f1f22f55, type: 3}
   - {fileID: -1080406690481078285, guid: 455b21c398f668c41bbb10d8f1f22f55, type: 3}
   - {fileID: 4941437252255126496, guid: 455b21c398f668c41bbb10d8f1f22f55, type: 3}
+  gestos:
+  - {fileID: 6262073258663709973, guid: c6abd849f6d0fb842b05930db9cf43d1, type: 3}
+  - {fileID: 6763385956238787685, guid: c6abd849f6d0fb842b05930db9cf43d1, type: 3}
+  - {fileID: 4919334376062410849, guid: c6abd849f6d0fb842b05930db9cf43d1, type: 3}
+  - {fileID: 7378411958027759344, guid: c6abd849f6d0fb842b05930db9cf43d1, type: 3}
+  avisoAmen: {fileID: 8300000, guid: 85261ca21a3bb2b45aeb43df76b36fc5, type: 3}
+  avisoCortina: {fileID: 8300000, guid: c69fbc644c4437448874176212af4b2e, type: 3}
+  avisoEco: {fileID: 8300000, guid: 5518c83a6bddbfb47abaca096a544dc0, type: 3}
+  premioParry: {fileID: 8300000, guid: 1b68b53170e935f48b800b6fa300d082, type: 3}
   montaje: {fileID: -4094111266753170704, guid: d650ff92b901efd4db5047bdc98ad8bf, type: 3}
   atardecer: {fileID: 7882299260584179913, guid: 68719c5e73e2b5447a755b667f574b74, type: 3}
   retrato: {fileID: 1856469982902578560, guid: 455b21c398f668c41bbb10d8f1f22f55, type: 3}

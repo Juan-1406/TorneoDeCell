@@ -11,7 +11,7 @@ using UnityEngine.UI;
 using static ProbarMenuPausa;
 using Object = UnityEngine.Object;
 
-public static class ProbarPadrePredicador
+public static partial class ProbarPadrePredicador
 {
     private const BindingFlags F = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     private static readonly string[] claves = { "jefe_derrotado_1", "padre_pasta_fase_1_superada", "record_nivel_Level2_PadrePasta" };
@@ -214,7 +214,7 @@ public static class ProbarPadrePredicador
         yield return Esperar(() => Leer<int>(padre, "devoluciones") > version, "El contacto físico con parry devuelve una nota propia del predicador");
         MantenerTeclas();
         yield return new WaitForSeconds(.15f);
-        Check(Leer<bool>(padre, "Expuesto") && padre.GetComponent<SpriteRenderer>().sprite == arte.poses[3] &&
+        Check(Leer<bool>(padre, "Expuesto") && padre.GetComponent<SpriteRenderer>().sprite == arte.gestos[3] &&
             !Notas().Any(n => n.GetComponent<SpriteRenderer>().sprite == Leer<Sprite>(padre, "notaNaranja")),
             "El parry cancela el eco pendiente y muestra la pose del libro al revés");
         yield return Capturar("Parry-libro-al-reves", 1280, 720); Detener(padre); yield return null;
@@ -368,16 +368,21 @@ public static class ProbarPadrePredicador
         tarima = GameObject.Find("Acceso continuo a la tarima").GetComponent<Collider2D>();
 
         var movimiento = jugador.GetComponent<PlayerMovement>(); float ultimoSalto = Leer<float>(movimiento, "InstanteSalto");
-        Colocar(jugador, 1, -4.13f); MantenerTeclas(Key.D); yield return new WaitForSeconds(1.2f);
+        Colocar(jugador, 1, -4.13f); MantenerTeclas(Key.D);
+        float limitePaso = Time.time + 3;
+        while (rb.position.x < 7.8f && Time.time < limitePaso) yield return null;
         MantenerTeclas(); yield return new WaitForSeconds(.3f);
         Check(rb.position.x > 7 && Mathf.Abs(cuerpo.bounds.min.y - tarima.bounds.max.y) < .07f,
             "Mateo sube caminando desde el muelle hasta la tarima sin quedar pegado");
         Check(Leer<float>(movimiento, "InstanteSalto") == ultimoSalto, "El acceso a la tarima no exige ni activa un salto");
         yield return Capturar("Mateo-en-antiguo-escenario", 1280, 720);
+        yield return CapturarDetalleAcceso();
 
-        MantenerTeclas(Key.A); yield return new WaitForSeconds(1.2f); MantenerTeclas(); yield return new WaitForSeconds(.3f);
+        MantenerTeclas(Key.A); limitePaso = Time.time + 3;
+        while (rb.position.x > .1f && Time.time < limitePaso) yield return null;
+        MantenerTeclas(); yield return new WaitForSeconds(.3f);
         Check(rb.position.x < 2 && Mathf.Abs(cuerpo.bounds.min.y + 4.15f) < .07f,
-            "Mateo vuelve caminando desde la tarima al muelle sin saltar ni atascarse");
+            "Mateo vuelve caminando desde la tarima al muelle sin saltar ni atascarse; x=" + rb.position.x + "; pies=" + cuerpo.bounds.min.y);
         Colocar(jugador, 1, -4.13f); MantenerTeclas(Key.D, Key.S); yield return new WaitForSeconds(2.6f);
         MantenerTeclas(); yield return new WaitForSeconds(.2f);
         Check(rb.position.x > 7 && Leer<float>(movimiento, "InstanteSalto") == ultimoSalto,
@@ -415,6 +420,25 @@ public static class ProbarPadrePredicador
         for (float t = 0; t < 9; t += Time.fixedDeltaTime)
         { yield return new WaitForFixedUpdate(); maximo = Mathf.Max(maximo, apoyo.GetComponent<Collider2D>().bounds.max.x); }
         Check(maximo > 6.5f, "El parlante derecho recorre parte del antiguo sector reservado al jefe");
+    }
+    private static IEnumerator CapturarDetalleAcceso()
+    {
+        var camara = Camera.main; Vector3 posicion = camara.transform.position; float altura = camara.orthographicSize;
+        var lienzos = Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None);
+        bool[] habilitados = lienzos.Select(c => c.enabled).ToArray();
+        try
+        {
+            yield return Capturar("Detalle-rampa", 1400, 400, () =>
+            {
+                camara.transform.position = new Vector3(3f, -3.95f, posicion.z); camara.orthographicSize = .7f;
+                foreach (var lienzo in lienzos) lienzo.enabled = false;
+            });
+        }
+        finally
+        {
+            camara.transform.position = posicion; camara.orthographicSize = altura;
+            for (int i = 0; i < lienzos.Length; i++) if (lienzos[i] != null) lienzos[i].enabled = habilitados[i];
+        }
     }
     private static IEnumerator RutasEnMovimiento()
     {

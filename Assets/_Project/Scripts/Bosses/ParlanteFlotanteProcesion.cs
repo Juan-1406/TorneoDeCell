@@ -101,6 +101,7 @@ public sealed partial class ParlanteFlotante
 
     private void VisualRutaProcesion()
     {
+        MostrarVentanasProcesion();
         imagen.color = new Color(1, 1, 1, alfaRuta);
         if (sombra != null) sombra.enabled = !ausente;
         if (balizaRuta == null) return;
