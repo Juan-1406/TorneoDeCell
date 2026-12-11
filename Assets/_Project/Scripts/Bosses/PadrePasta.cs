@@ -131,7 +131,7 @@ public sealed partial class PadrePasta : MonoBehaviour
     private PlayerMovement movimientoJugador;
     private int notasDelBorde;
     private int rafagas;
-    internal enum Patron { Rafaga, Abanico, Baja, Alta, Plataforma, Caida, Sobrecarga, Cruce, Contrapunto }
+    internal enum Patron { Rafaga, Abanico, Baja, Alta, Plataforma, Caida, Sobrecarga, Cruce, Contrapunto, Redoble, ReboteDeBorde }
     internal Patron PatronActual { get; private set; }
     internal int AtaquesCompletados { get; private set; }
     internal bool Expuesto => Time.time < expuestoHasta;
@@ -142,7 +142,7 @@ public sealed partial class PadrePasta : MonoBehaviour
     private ParlanteFlotante[] plataformas;
     private PlayerParry parryJugador;
     private Patron ultimoPatron = (Patron)(-1);
-    private readonly int[] antiguedad = new int[9];
+    private readonly int[] antiguedad = new int[(int)Patron.ReboteDeBorde + 1];
     private int introduccion, desdeCruce = 3, devoluciones, cruces, contrapuntos;
     private float expuestoHasta, permanenciaAltura;
     private bool estabaElevado;
@@ -263,7 +263,12 @@ public sealed partial class PadrePasta : MonoBehaviour
         if (presentacionProcesion != null)
             foreach (Transform n in presentacionProcesion.Notas) { n.gameObject.SetActive(false); Destroy(n.gameObject); }
         if (plataformas != null)
-            foreach (var plataforma in plataformas) if (plataforma != null) plataforma.MostrarSobrecarga(false);
+            foreach (var plataforma in plataformas)
+                if (plataforma != null)
+                {
+                    plataforma.MostrarSobrecarga(false);
+                    plataforma.DestacarRefugio(0f);
+                }
         if (efectos == null) return;
         foreach (Transform hijo in efectos)
         {
@@ -345,14 +350,9 @@ public sealed partial class PadrePasta : MonoBehaviour
 
     private void Reaccionar() => reaccionHasta = Time.time + 0.11f;
 
-    private void AlDevolverNota()
+    private void AlDevolverNota(Bullet nota)
     {
-        // La señal global del jugador solo premia devoluciones que pertenecen a este jefe.
-        bool propia = false;
-        foreach (var bala in Bullet.Activas)
-            if (NotaPropia(bala) &&
-                bala.gameObject.layer == LayerMask.NameToLayer("PlayerBullet")) { propia = true; break; }
-        if (!propia) return;
+        if (!NotaPropia(nota)) return;
         devoluciones++;
         escudo.Reiniciar();
         expuestoHasta = Time.time + recuperacionParry;
@@ -382,6 +382,8 @@ public sealed partial class PadrePasta : MonoBehaviour
                 case Patron.Sobrecarga: yield return Sobrecargar(); break;
                 case Patron.Cruce: yield return Cruce(); break;
                 case Patron.Contrapunto: yield return Contrapunto(); break;
+                case Patron.Redoble: yield return RedobleMicrofono(); break;
+                case Patron.ReboteDeBorde: yield return ReboteDeBorde(); break;
             }
             yield return EsperarArenaLibre();
             AmenazasSimultaneas = 0;
@@ -409,6 +411,8 @@ public sealed partial class PadrePasta : MonoBehaviour
             ultimoPatron != Patron.Plataforma && PlataformaCercana() != null) return Patron.Plataforma;
         if (permanenciaAltura > 4f && !estabaElevado && antiguedad[(int)Patron.Baja] >= 3 &&
             ultimoPatron != Patron.Baja) return Patron.Baja;
+        if (!redoblePresentado && ultimoPatron != Patron.Redoble) return Patron.Redoble;
+        if (!rebotePresentado && ultimoPatron != Patron.ReboteDeBorde) return Patron.ReboteDeBorde;
         Patron elegido = Patron.Rafaga;
         float total = 0f;
         for (int i = 0; i < antiguedad.Length; i++)
@@ -435,6 +439,8 @@ public sealed partial class PadrePasta : MonoBehaviour
         if (elevado && (patron == Patron.Plataforma || patron == Patron.Caida)) peso *= 2f;
         if (!elevado && (patron == Patron.Baja || patron == Patron.Cruce)) peso *= 2f;
         if (permanenciaAltura > 3f && (elevado ? patron == Patron.Plataforma || patron == Patron.Caida : patron == Patron.Baja)) peso *= 1.5f;
+        if (patron == Patron.Redoble && elevado) peso *= 1.45f;
+        if (patron == Patron.ReboteDeBorde && !elevado) peso *= 1.35f;
         return peso * (1f + Mathf.Min(antiguedad[(int)patron], 8) * .15f);
     }
 
@@ -540,6 +546,7 @@ public sealed partial class PadrePasta : MonoBehaviour
                 duracion = Alcance(origen, rumbo) / rapidez;
                 for (int i = 0; i < (SegundaFaseActiva ? notasSegundaFase : notasPorRafaga); i++)
                 {
+                    if (version != devoluciones) yield break;
                     pose = disparo;
                     Bullet nota = Lanzar(notaCeleste, origen, rumbo, rapidez, danioFrontal, duracion);
                     nota.PermiteParry = SegundaFaseActiva;
@@ -708,18 +715,17 @@ public sealed partial class PadrePasta : MonoBehaviour
     {
         var plataforma = ApoyoJugador() ?? PlataformaCercana();
         if (plataforma == null) { yield return NotaHorizontal(false); yield break; }
-        plataforma.Fijar(avisoBorde + 2.2f);
         float altura = plataforma.Superficie.max.y + movimientoJugador.AlturaVulnerableDePie * .5f;
-        yield return NotaCarril(altura, .22f, "<b>CAMBIA DE ALTURA</b>\nLa nota naranja cruza ese parlante.");
+        yield return NotaCarril(altura, .22f, "<b>CAMBIA DE ALTURA</b>\nLa nota naranja mantiene el carril anunciado.");
     }
 
-    private IEnumerator NotaCarril(float altura, float radio, string mensaje)
+    private IEnumerator NotaCarril(float altura, float radio, string mensaje, bool? bordeDerecho = null)
     {
         pose = avisoHorizontal;
         AvisoPatron?.Invoke(mensaje);
         // Si Mateo está junto al parlante, usa el borde opuesto: nunca aparece dentro de su hitbox
         // ni lo alcanza al aterrizar antes de que pueda agacharse después de una ráfaga.
-        bool desdeDerecha = Mathf.Abs(jugador.transform.position.x - (limitesMuelle.x + .85f)) < 2.5f;
+        bool desdeDerecha = bordeDerecho ?? (Mathf.Abs(jugador.transform.position.x - (limitesMuelle.x + .85f)) < 2.5f);
         Vector2 rumbo = desdeDerecha ? Vector2.left : Vector2.right;
         Vector2 origen = new Vector2(desdeDerecha ? limitesMuelle.y - .85f : limitesMuelle.x + .85f,
             altura);
@@ -909,7 +915,8 @@ public sealed partial class PadrePasta : MonoBehaviour
             foreach (var apoyo in plataformas) apoyo.ConfigurarPasoNota(proyectil, nota == notaCeleste);
         AjustarNota(proyectil, .19f);
         if (((Vector2)bocaMicrofono.position - origen).sqrMagnitude < .01f) destelloHasta = Time.time + .1f;
-        Color tono = nota == notaNaranja ? new Color(1f, .7f, .25f) : new Color(.35f, .85f, 1f);
+        Color tono = nota == notaRosada && notaRosada != null ? RosadoParry :
+            nota == notaNaranja ? new Color(1f, .7f, .25f) : new Color(.35f, .85f, 1f);
         proyectil.gameObject.AddComponent<VisualNotaPadrePasta>().Configurar(materialLineas, duracionEstela, visual, particulasViajePorSegundo, tono);
         return proyectil;
     }

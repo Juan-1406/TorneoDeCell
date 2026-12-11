@@ -5127,7 +5127,9 @@ MonoBehaviour:
   encendido: {fileID: 21300000, guid: a7e018a79fd2596b80f871d190f0a283, type: 3}
   desplazamientoEntrada: {x: -6, y: 0}
   funcion: 0
-  recorridoVertical: 0.65
+  recorridoVertical: 1
+  periodoMovimiento: 6.4
+  elevacionAlSubir: 0.24
   retraso: 1.7
   duracionEntrada: 1.2
 --- !u!1 &91003110
@@ -5304,9 +5306,9 @@ MonoBehaviour:
   encendido: {fileID: 21300000, guid: a7e018a79fd2596b80f871d190f0a283, type: 3}
   desplazamientoEntrada: {x: -9, y: 0}
   funcion: 1
-  recorridoHorizontal: 0.7
-  recorridoVertical: 0.75
-  periodoMovimiento: 6.5
+  recorridoHorizontal: 1.2
+  recorridoVertical: 0.8
+  periodoMovimiento: 6.2
   retraso: 4.3
   duracionEntrada: 1.2
 --- !u!1 &91003120
@@ -5483,9 +5485,9 @@ MonoBehaviour:
   encendido: {fileID: 21300000, guid: a7e018a79fd2596b80f871d190f0a283, type: 3}
   desplazamientoEntrada: {x: 11, y: 0}
   funcion: 2
-  recorridoHorizontal: 1.1
-  recorridoVertical: 0.65
-  periodoMovimiento: 7.2
+  recorridoHorizontal: 1.65
+  recorridoVertical: 0.9
+  periodoMovimiento: 6.6
   retraso: 6.8
   duracionEntrada: 1.2
 --- !u!1660057539 &9223372036854775807

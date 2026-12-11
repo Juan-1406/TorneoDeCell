@@ -11,7 +11,7 @@ public class PlayerParry : MonoBehaviour
     [SerializeField, Min(0f)] private float ventanaPerfecta = 0.1f;
     public event Action ParryPerfecto;
     public event Action<Vector2, bool> BloqueoConfirmado;
-    internal event Action ProyectilDevuelto;
+    internal event Action<Bullet> ProyectilDevuelto;
     private float inicioParry;
     private bool premioNotificado;
 
@@ -107,7 +107,7 @@ public class PlayerParry : MonoBehaviour
         BloqueoConfirmado?.Invoke(contacto, perfecto);
         visual.Mostrar(contacto, perfecto);
         GetComponent<MateoSpriteAnimator>()?.ConfirmarParry(perfecto);
-        ProyectilDevuelto?.Invoke();
+        ProyectilDevuelto?.Invoke(bala);
         if (!premioNotificado && perfecto)
         {
             premioNotificado = true;

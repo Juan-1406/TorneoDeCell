@@ -17,6 +17,10 @@ public sealed partial class PadrePasta
     private float opacidadCambio = 1;
     private int vidaProcesionGuardada, estacionActual = 2, estacionAnterior = 1, frasesPredicador;
     private int ultimoPatronPredicador = -1;
+    [Header("Cadencia del Predicador")]
+    [SerializeField, Range(.72f, 1f)] private float factorAvisoProcesion = .84f;
+    [SerializeField, Range(2, 5)] private int frasesPorTraslado = 3;
+    [SerializeField, Range(3, 6)] private int frasesPorDescanso = 4;
     internal bool ProcesionAlcanzada => procesionAlcanzada;
     internal int EtapaParaReserva => procesionAlcanzada ? 2 : 1;
     internal int VidaParaReserva => procesionAlcanzada && vida.VidaActual == 0 ? vidaPredicador : vida.VidaActual;
@@ -132,6 +136,8 @@ public sealed partial class PadrePasta
         transform.position = new Vector3(ParadaDerechaPredicador, AlturaPredicador, transform.position.z);
         estacionActual = 2; estacionAnterior = 1;
         PrepararEspectaculo(); tramoAnunciado = tramoEnCurso = 0;
+        ultimoPatronPredicador = -1;
+        coroPresentado = respuestaPresentada = puentePresentado = false;
         EnTransicion = false; SegundaFaseActiva = true; opacidadCambio = 1;
         presentacionProcesion.TerminarTransicion();
         if (!reserva) vida.IniciarEtapa(vidaPredicador);
@@ -139,7 +145,7 @@ public sealed partial class PadrePasta
         vida.Invulnerable = false; GetComponent<Collider2D>().enabled = true;
         for (int i = 0; i < plataformas.Length; i++)
         { plataformas[i].ActivarProcesion(i); plataformas[i].ConfigurarSueloProcesion(PisoProcesion); }
-        StartCoroutine(RelevoPlataformas());
+        if (plataformas.Length > 0) StartCoroutine(RelevoPlataformas());
         StartCoroutine(CombatePredicador());
     }
 
@@ -151,12 +157,12 @@ public sealed partial class PadrePasta
         {
             while (fraseEnCurso || Expuesto || HayNotasEnemigas()) yield return null;
             var p = plataformas[siguiente++ % plataformas.Length];
-            if (p.Disponible && !p.MovimientoFijado)
+            if (p.Disponible && !p.MovimientoFijado && !p.RefugioMarcado && p != movimientoJugador.PlataformaActual)
             {
                 AvisoPatron?.Invoke("<b>CAMBIO DE APOYO</b>\nEl parlante parpadea antes de retirarse.");
                 yield return p.RetirarseProcesion(valor => cambiandoApoyos = valor);
             }
-            yield return new WaitForSeconds(3.8f);
+            yield return new WaitForSeconds(5.2f);
         }
     }
 
@@ -167,31 +173,40 @@ public sealed partial class PadrePasta
         {
             while (cambiandoApoyos || Expuesto) yield return null;
             fraseEnCurso = true;
+            if (TramoPredicador > tramoAnunciado) yield return EsperarArenaLibre();
             yield return AnunciarProgresion();
             RegistrarPermanenciaPredicador();
-            if (frasesPredicador > 0 && frasesPredicador % 2 == 0) yield return ViajarPredicador();
-            bool elevado = cuerpoJugador.bounds.min.y > alturaMuelle + .8f;
-            int patron = frasesPredicador < 3 ? frasesPredicador : Random.Range(0, 4);
-            if (frasesPredicador >= 3 && elevado && patron == 0) patron = 2;
-            // Una frase de cada tres se adapta al lugar: las otras conservan la variedad del repertorio.
-            if (frasesPredicador >= 3 && frasesEnSector >= 3 && frasesPredicador % 3 == 0) patron = elevado ? 2 : 1;
-            if (patron == ultimoPatronPredicador) patron = (patron + 1) % 4;
-            PatronPredicadorActual = patron == 0 ? "PredicaDoble" : patron == 1 ? "Cortina" : patron == 2 ? "EcosEscalera" : "AmenYEco";
-            AmenazasSimultaneas = patron == 3 ? 2 : 1;
-            MaximoAmenazas = Mathf.Max(MaximoAmenazas, AmenazasSimultaneas);
-            if (patron == 0) yield return PredicaDoble();
-            else if (patron == 1) yield return DescargaPredicador(true, .95f);
-            else if (patron == 2) yield return EcosEscalera(elevado);
-            else yield return CombinacionPredicador(elevado);
-            yield return EsperarArenaLibre();
-            AmenazasSimultaneas = 0; frasesPredicador++; AtaquesCompletados++; ultimoPatronPredicador = patron;
-            pose = artePredicador.poses[0];
-            if (frasesPredicador % 3 == 0 && !Expuesto)
+            if (frasesPredicador > 0 && frasesPredicador % frasesPorTraslado == 0)
             {
-                yield return RecuperacionConApoyo();
+                yield return EsperarArenaLibre();
+                while (Expuesto) yield return null;
+                yield return ViajarPredicador();
+            }
+            bool elevado = cuerpoJugador.bounds.min.y > alturaMuelle + .8f;
+            PatronProcesion patron = ElegirFrasePredicador(elevado);
+            PatronPredicadorActual = patron.ToString();
+            AmenazasSimultaneas = patron == PatronProcesion.AmenYEco ? 2 :
+                patron == PatronProcesion.CoroDelMuelle || patron == PatronProcesion.PuenteDeSonido ? 3 : 1;
+            MaximoAmenazas = Mathf.Max(MaximoAmenazas, AmenazasSimultaneas);
+            switch (patron)
+            {
+                case PatronProcesion.PredicaDoble: yield return PredicaDoble(); break;
+                case PatronProcesion.Cortina: yield return DescargaPredicador(true, .95f); break;
+                case PatronProcesion.EcosEscalera: yield return EcosEscalera(elevado); break;
+                case PatronProcesion.AmenYEco: yield return CombinacionPredicador(elevado); break;
+                case PatronProcesion.CoroDelMuelle: yield return CoroDelMuelle(); break;
+                case PatronProcesion.LlamadaYRespuesta: yield return LlamadaYRespuesta(); break;
+                case PatronProcesion.PuenteDeSonido: yield return PuenteDeSonido(); break;
+            }
+            AmenazasSimultaneas = 0; frasesPredicador++; AtaquesCompletados++; ultimoPatronPredicador = (int)patron;
+            pose = artePredicador.poses[0];
+            if (frasesPredicador % frasesPorDescanso == 0)
+            {
+                yield return EsperarArenaLibre();
+                if (!Expuesto) yield return RecuperacionConApoyo();
             }
             fraseEnCurso = false;
-            yield return new WaitForSeconds(.28f);
+            yield return new WaitForSeconds(descansoProcesion * (tramoEnCurso == 2 ? .5f : .75f));
         }
     }
 
@@ -206,14 +221,14 @@ public sealed partial class PadrePasta
         }
         float[] estaciones = { -5.6f, -.5f, ParadaDerechaPredicador };
         Vector3 desde = transform.position, hasta = new Vector3(estaciones[estacionActual], AlturaPredicador, desde.z);
-        float duracion = Mathf.Clamp(Mathf.Abs(hasta.x - desde.x) / 7.5f, .75f, 1.45f);
+        float duracion = Mathf.Clamp(Mathf.Abs(hasta.x - desde.x) / 9f, .52f, 1.2f);
         pose = artePredicador.poses[0]; AvisoPatron?.Invoke("<b>CAMBIA DE PARADA</b>\nEspera la frenada y mira el aviso.");
         for (float t = 0; t < duracion; t += Time.deltaTime)
         { transform.position = Vector3.Lerp(desde, hasta, Mathf.SmoothStep(0, 1, t / duracion)); yield return null; }
         transform.position = hasta;
         cuerpo.flipX = cuerpoJugador.bounds.center.x > transform.position.x;
         bocaMicrofono.localPosition = new Vector3(cuerpo.flipX ? .94f : -.94f, 2.71f);
-        yield return new WaitForSeconds(.22f);
+        yield return new WaitForSeconds(.12f);
     }
 
     private IEnumerator AmenPredicador()
@@ -242,10 +257,13 @@ public sealed partial class PadrePasta
 
     private IEnumerator DescargaFijadaPredicador(bool cortina, float aviso, bool doble)
     {
+        int version = devoluciones;
+        aviso = AvisoEnCadena(aviso);
+        if (fraseEnCurso) yield return EsperarAntesDeAviso(aviso, version);
+        if (version != devoluciones) yield break;
         pose = artePredicador.gestos[cortina ? 1 : 0];
         cuerpo.flipX = cuerpoJugador.bounds.center.x > transform.position.x;
         bocaMicrofono.localPosition = new Vector3(cuerpo.flipX ? .94f : -.94f, 2.71f);
-        int version = devoluciones;
         Vector2 origen = bocaMicrofono.position;
         Vector2 rumbo = ((Vector2)cuerpoJugador.bounds.center - origen).normalized;
         if (cortina && tramoEnCurso > 0)
@@ -267,7 +285,7 @@ public sealed partial class PadrePasta
         AvisarDescargaPredicador(guia.transform, cortina ? 1 : 0, origen, rumbo, aviso, cortina ? 4 : doble ? 2 : 1);
         AvisoPatron?.Invoke(cortina ? "<b>¡ABRAN PASO!</b>\nPasa entre las dos notas interiores." :
             (doble ? "<b>¡AMÉN, Y OTRA VEZ!</b>" : "<b>¡AMÉN!</b>") + "\nCelestes: cobertura. Rosadas: parry.");
-        yield return Cargar(origen, aviso);
+        yield return CargarCompas(origen, aviso, version);
         guia.SetActive(false); Destroy(guia);
         if (version != devoluciones) yield break;
         pose = artePredicador.poses[2];
@@ -279,7 +297,7 @@ public sealed partial class PadrePasta
             n.PermiteParry = i == reflejable; if (i == reflejable) PintarRosada(n);
         }
         visual.Disparo(origen, rumbo, new Color(.4f, .9f, 1), false);
-        yield return new WaitForSeconds(.22f);
+        yield return new WaitForSeconds(fraseEnCurso ? .12f : .22f);
     }
 
     private float AlcancePredicador(Vector2 origen, Vector2 direccion)
@@ -305,6 +323,9 @@ public sealed partial class PadrePasta
 
     private IEnumerator DescargarEco(int version, float y)
     {
+        float aviso = AvisoEnCadena(.95f);
+        if (fraseEnCurso) yield return EsperarAntesDeAviso(aviso, version);
+        if (version != devoluciones) yield break;
         pose = artePredicador.gestos[2];
         float[] estaciones = { -5.6f, -.5f, limitesMuelle.y - .75f };
         float x = estaciones[estacionAnterior];
@@ -314,7 +335,6 @@ public sealed partial class PadrePasta
         Vector2 origen = new Vector2(x, y), rumbo = Vector2.right * (cuerpoJugador.bounds.center.x < x ? -1 : 1);
         float alcance = rumbo.x < 0 ? x - limitesMuelle.x + .5f : limitesMuelle.y - x + .5f;
         var guia = new GameObject("Aviso del eco fijado"); guia.transform.SetParent(efectos, false);
-        const float aviso = .95f;
         DibujarFlechas(guia.transform, origen, rumbo, alcance, false, aviso);
         AvisarDescargaPredicador(guia.transform, 2, origen, rumbo, aviso);
         presentacionProcesion.PrepararEco(origen, rumbo, PisoProcesion(origen.x));
@@ -325,7 +345,7 @@ public sealed partial class PadrePasta
         {
             var n = Lanzar(notaNaranja, origen, rumbo, 14, 1, alcance / 14f); n.PermiteParry = false; AjustarNota(n, .22f);
             visual.Disparo(origen, rumbo, new Color(1, .65f, .2f), false);
-            yield return new WaitForSeconds(.25f);
+            yield return new WaitForSeconds(fraseEnCurso ? .12f : .25f);
         }
         presentacionProcesion.OcultarEco();
     }

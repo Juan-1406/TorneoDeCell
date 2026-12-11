@@ -1202,6 +1202,10 @@ MonoBehaviour:
   habilitarContratiempo: 0
   habilitarProcesion: 1
   vidaPredicador: 600
+  factorAvisoProcesion: 0.84
+  frasesPorTraslado: 3
+  frasesPorDescanso: 4
+  avisoPuente: 1.05
   duracionEntradaPredicador: 4.6
   multiplicadorCadencia: 1.5
   multiplicadorVelocidad: 1.25

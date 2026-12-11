@@ -3,6 +3,8 @@ using System.Collections;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using static ProbarMenuPausa;
 using Object = UnityEngine.Object;
@@ -11,6 +13,7 @@ public static class ProbarPadrePastaArte
 {
     private const BindingFlags F = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     public static void Run() { PrepararPadrePastaVisuales.Preparar(); Ejecutar("Logs/PadrePastaArte", Recorrido); }
+    public static void RunConRecursosDelProyecto() => Ejecutar("Logs/PadrePastaArte", Recorrido);
     private static object Llamar(object o, string nombre, params object[] args) => o.GetType().GetMethod(nombre,F).Invoke(o,args);
     private static T Campo<T>(object o, string nombre) => (T)o.GetType().GetField(nombre,F).GetValue(o);
     private static void Detener(PadrePasta p) { p.StopAllCoroutines(); Llamar(p,"LimpiarAtaques"); }
@@ -32,10 +35,12 @@ public static class ProbarPadrePastaArte
         yield return new WaitForSeconds(8.2f);
         var plataformas = Object.FindObjectsByType<ParlanteFlotante>(FindObjectsSortMode.None).OrderBy(p=>p.name).ToArray();
         var fija = plataformas[0].GetComponent<SpriteRenderer>();
+        Llamar(plataformas[0], "Fijar", .4f);
+        yield return new WaitForFixedUpdate();
         var spriteFijo = fija.sprite; Bounds apoyo = plataformas[0].GetComponent<Collider2D>().bounds;
         yield return new WaitForSeconds(.18f);
         Check(fija.sprite != spriteFijo && plataformas[0].GetComponent<Collider2D>().bounds == apoyo,
-            "El apoyo fijo tiene animación de woofer sin mover la superficie física");
+            "El woofer sigue animado cuando se fija temporalmente la superficie física");
         foreach (var p in plataformas.Skip(1))
         {
             Check(p.GetComponent<Rigidbody2D>() != null, "El parlante " + p.name + " tiene movimiento físico");
@@ -50,8 +55,10 @@ public static class ProbarPadrePastaArte
             }
             Check(maximo-minimo>.15f && error<.08f, "Mateo viaja sin deriva en " + p.name + "; error=" + error);
         }
+        yield return ProbarPoseEnParlante(jugador, plataformas[1]);
         Colocar(jugador,-7.5f,-4.13f); yield return new WaitForSeconds(.15f);
         yield return Capturar("Arena-y-parlantes-apoyados",1280,720);
+        yield return ProbarBalaMateo(jugador);
 
         // Los cuadros solo mueven el dibujo, no el núcleo ni la velocidad de la nota.
         for(int tipo=0;tipo<3;tipo++)
@@ -115,5 +122,60 @@ public static class ProbarPadrePastaArte
         padre.enabled=false;yield return null;yield return null;
         Check(Object.FindFirstObjectByType<VisualParlantesPadrePasta>()==null && Object.FindFirstObjectByType<ImpactoNotaPadrePasta>()==null,
             "Finalizar el combate limpia montajes, cables e impactos animados");
+    }
+
+    private static IEnumerator ProbarPoseEnParlante(GameObject jugador, ParlanteFlotante plataforma)
+    {
+        var acciones = jugador.GetComponent<AnimacionAccionesMateo>();
+        var rb = jugador.GetComponent<Rigidbody2D>();
+        var caja = jugador.GetComponent<Collider2D>();
+        var movimiento = jugador.GetComponent<PlayerMovement>();
+        Colocar(jugador, plataforma.transform.position.x, plataforma.GetComponent<Collider2D>().bounds.max.y + .02f);
+        InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = Camera.main.WorldToScreenPoint(caja.bounds.center + Vector3.right * 9f) });
+        yield return new WaitForSeconds(.2f);
+        float maxRetroceso = 0f;
+        bool quieto = true;
+        for (float fin = Time.time + 6.4f; Time.time < fin;)
+        {
+            maxRetroceso = Mathf.Max(maxRetroceso, -rb.linearVelocity.x);
+            quieto &= acciones.EstadoActual == null;
+            yield return null;
+        }
+        Check(maxRetroceso > .3f && quieto, "El parlante lleva a Mateo hacia atrás sin reproducir pasos");
+        MantenerTeclas(Key.S);
+        yield return new WaitForSeconds(.25f);
+        Check(acciones.EstadoActual == "AgachadoReposo", "Mateo permanece agachado en reposo sobre el parlante móvil");
+        MantenerTeclas(Key.A);
+        yield return new WaitForSeconds(.15f);
+        Check(movimiento.DireccionMirada > 0f && acciones.EstadoActual == "CaminarAtras", "Caminar realmente en dirección contraria activa la animación de retroceso");
+        MantenerTeclas();
+        yield return null;
+    }
+
+    private static IEnumerator ProbarBalaMateo(GameObject jugador)
+    {
+        var caja = jugador.GetComponent<Collider2D>();
+        yield return Clic(Camera.main.WorldToScreenPoint(caja.bounds.center + Vector3.right * 9f));
+        var visual = Object.FindFirstObjectByType<VisualProyectilNeon>();
+        Check(visual != null && visual.Imagen.sprite != null && visual.GetComponent<SpriteRenderer>().forceRenderingOff,
+            "El disparo real de Mateo en el nivel 2 usa el dibujo por fotogramas del nivel 1");
+        var bala = visual.GetComponent<Bullet>();
+        Sprite primero = visual.Imagen.sprite;
+        yield return new WaitForSeconds(.12f);
+        Check(visual.Imagen.sprite != primero && visual.Imagen.GetComponent<TrailRenderer>() != null &&
+            Mathf.Approximately(bala.GetComponent<Rigidbody2D>().linearVelocity.x, 24f),
+            "La bala azul anima el vuelo y deja estela con su velocidad original");
+        yield return Capturar("Bala-azul-de-Mateo", 1280, 720);
+
+        // El vuelo animado conserva la colisión del nivel y no se apoya en el barrido especial de Renato.
+        var imagen = visual.Imagen;
+        bala.GetComponent<Rigidbody2D>().position = new Vector2(-8f, -3.5f);
+        bala.GetComponent<Rigidbody2D>().linearVelocity = Vector2.down * 24f;
+        for (float fin = Time.time + .25f; imagen != null && imagen.transform.parent != null && Time.time < fin;) yield return null;
+        Check(imagen != null && imagen.transform.parent == null &&
+            imagen.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).IsName("Impacto"),
+            "Al tocar el muelle, la bala azul se convierte en un impacto animado independiente");
+        yield return new WaitForSeconds(.45f);
+        Check(imagen == null, "El impacto de Mateo se limpia al terminar");
     }
 }

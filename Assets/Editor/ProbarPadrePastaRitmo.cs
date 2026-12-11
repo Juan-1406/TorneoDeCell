@@ -12,6 +12,7 @@ public static class ProbarPadrePastaRitmo
 {
     private const BindingFlags F = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     public static void Run() { PrepararPadrePastaVisuales.Preparar(); Ejecutar("Logs/PadrePastaRitmo", Recorrido); }
+    public static void RunConRecursosDelProyecto() => Ejecutar("Logs/PadrePastaCompases", Recorrido);
     private static T Leer<T>(object o,string n)=>(T)(o.GetType().GetProperty(n,F)?.GetValue(o)??o.GetType().GetField(n,F).GetValue(o));
     private static object Llamar(object o,string n,params object[] a)=>o.GetType().GetMethod(n,F).Invoke(o,a);
     private static void Detener(PadrePasta p){p.StopAllCoroutines();Llamar(p,"LimpiarAtaques");MantenerTeclas();}
@@ -70,8 +71,8 @@ public static class ProbarPadrePastaRitmo
             Check(Leer<int>(movimiento,"saltosAereosRestantes")==0,"Se conserva exactamente un salto aéreo en "+p.name);
             Colocar(jugador,-9f,-4.13f);yield return new WaitForSeconds(.2f);
         }
-        yield return new WaitForSeconds(1f);
-        Check(plataformas[0].transform.position.y<-2.95f,"El ascensor regresa al nivel bajo cuando Mateo lo abandona");
+        yield return Esperar(() => plataformas[0].transform.position.y < -2.95f,
+            "El ascensor vuelve a pasar por el nivel bajo sin pasajero", 7f);
         var sobrecarga=plataformas[2];
         Colocar(jugador,sobrecarga.transform.position.x,sobrecarga.GetComponent<Collider2D>().bounds.max.y+.02f);
         yield return new WaitForSeconds(2.65f);
@@ -118,6 +119,26 @@ public static class ProbarPadrePastaRitmo
         yield return Capturar("Sincopa-baja-alta-baja",1280,720);
         yield return Esperar(()=>!Notas().Any(),"Termina la síncopa completa");
         Check(salud.VidaActual==salud.VidaMaxima,"La secuencia baja-alta-baja se esquiva sin daño, dash ni parry");
+        Detener(padre);
+        salud.Invulnerable = true;
+        Colocar(jugador, -7.5f, -4.13f);
+        padre.StartCoroutine((IEnumerator)Llamar(padre, "RedobleMicrofono"));
+        var notasRedoble = new System.Collections.Generic.HashSet<int>();
+        int rosas = 0;
+        for (float fin = Time.time + 6f; Time.time < fin;)
+        {
+            foreach (var nota in Notas())
+                if (notasRedoble.Add(nota.GetInstanceID()) && nota.EsReflejable) rosas++;
+            if (notasRedoble.Count >= 3) break;
+            yield return null;
+        }
+        Check(notasRedoble.Count == 3 && rosas == 1, "El redoble emite tres notas y solo la última admite parry");
+        Detener(padre); yield return null;
+        padre.StartCoroutine((IEnumerator)Llamar(padre, "ReboteDeBorde"));
+        yield return Esperar(() => Notas().Any(), "El ida y vuelta emite desde el primer borde");
+        float sentido = Mathf.Sign(Notas().First().GetComponent<Rigidbody2D>().linearVelocity.x);
+        yield return Esperar(() => Notas().Any(n => n.GetComponent<Rigidbody2D>().linearVelocity.x * sentido < 0),
+            "El segundo golpe del ida y vuelta sale en sentido opuesto");
         Detener(padre);
     }
 }

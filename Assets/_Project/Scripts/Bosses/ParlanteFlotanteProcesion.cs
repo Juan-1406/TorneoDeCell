@@ -3,6 +3,8 @@ using UnityEngine;
 
 public sealed partial class ParlanteFlotante
 {
+    [SerializeField, Range(1f, 1.45f)] private float amplitudHorizontalProcesion = 1.2f;
+    [SerializeField, Range(.7f, 1.4f)] private float ritmoProcesion = 1.05f;
     private bool modoProcesion, avisoRetirada, ausente, reingresando;
     private int indiceRuta;
     private float relojRuta, mezclaRuta, alfaRuta = 1f;
@@ -13,6 +15,16 @@ public sealed partial class ParlanteFlotante
     internal bool EntrandoProcesion => reingresando;
     internal bool EnRutaProcesion => modoProcesion;
     internal bool PuedeRecibirAtaque => Disponible && !avisoRetirada && !reingresando;
+    internal Vector2 CorredorHorizontalProcesion
+    {
+        get
+        {
+            float centro = indiceRuta == 0 ? -6.8f : indiceRuta == 1 ? -1.9f : 4.2f;
+            float amplitud = amplitudHorizontalProcesion * (indiceRuta == 0 ? .9f : indiceRuta == 1 ? .8f : 1.4f);
+            float actual = Superficie.center.x;
+            return new Vector2(Mathf.Min(actual, centro - amplitud), Mathf.Max(actual, centro + amplitud));
+        }
+    }
 
     internal void ActivarProcesion(int indice)
     {
@@ -28,6 +40,7 @@ public sealed partial class ParlanteFlotante
         entradaRuta = cuerpo.position; mezclaRuta = relojRuta = 0;
         fijadaHasta = 0; segundosOcupada = 0;
         MostrarSobrecarga(false);
+        CrearSombra();
         if (balizaRuta == null)
         {
             balizaRuta = new GameObject("Baliza de retirada y reentrada").AddComponent<SpriteRenderer>();
@@ -42,21 +55,25 @@ public sealed partial class ParlanteFlotante
 
     private Vector2 PuntoRuta()
     {
-        float t = relojRuta;
-        if (indiceRuta == 0) return new Vector2(-6.8f + .9f * Mathf.Sin(t * .9f), -2.65f + .55f * Mathf.Sin(t * 1.1f));
-        if (indiceRuta == 1) return new Vector2(-1.9f + .8f * Mathf.Sin(t * 1.05f + .5f), -2.35f + .55f * Mathf.Cos(t * .78f));
-        return new Vector2(4.2f + 1.4f * Mathf.Cos(t * .85f), -2.4f + .65f * Mathf.Sin(t * 1.2f + 1f));
+        float t = relojRuta * ritmoProcesion;
+        float recorrido = amplitudHorizontalProcesion;
+        // La altura máxima mantiene a Mateo por debajo de la góndola aunque viaje de pie.
+        if (indiceRuta == 0) return new Vector2(-6.8f + recorrido * .9f * Mathf.Sin(t * .9f),
+            -2.65f + .55f * Mathf.Sin(t * 1.1f));
+        if (indiceRuta == 1) return new Vector2(-1.9f + recorrido * .8f * Mathf.Sin(t * 1.05f + .5f),
+            -2.35f + .55f * Mathf.Cos(t * .78f));
+        return new Vector2(4.2f + recorrido * 1.4f * Mathf.Cos(t * .85f),
+            -2.4f + .65f * Mathf.Sin(t * 1.2f + 1f));
     }
 
     private void ActualizarRutaProcesion()
     {
-        if (!combateActivo || MovimientoFijado || SesionJuego.EnPausa || reingresando)
+        if (!combateActivo || MovimientoFijado || SesionJuego.EnPausa || ausente || reingresando)
         { cuerpo.linearVelocity = Vector2.zero; return; }
         relojRuta += Time.fixedDeltaTime;
         mezclaRuta = Mathf.Min(1f, mezclaRuta + Time.fixedDeltaTime / 1.25f);
         Vector2 siguiente = Vector2.Lerp(entradaRuta, PuntoRuta(), Mathf.SmoothStep(0, 1, mezclaRuta));
-        Velocidad = (siguiente - cuerpo.position) / Time.fixedDeltaTime;
-        cuerpo.MovePosition(siguiente);
+        MoverApoyo(siguiente);
     }
 
     internal IEnumerator RetirarseProcesion(System.Action<bool> duranteSalida)

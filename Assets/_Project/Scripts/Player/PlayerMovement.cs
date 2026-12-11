@@ -67,6 +67,9 @@ public class PlayerMovement : MonoBehaviour
     internal bool EnSueloVisual => enSuelo && rb.linearVelocity.y - velocidadApoyo.y >= -.05f && rb.linearVelocity.y - velocidadApoyo.y <= .2f;
     internal ParlanteFlotante PlataformaActual { get; private set; }
     private Vector2 velocidadApoyo;
+    // La animación lee los pasos sobre el apoyo; el Rigidbody conserva el transporte real.
+    internal Vector2 VelocidadVisual => PlataformaActual != null && !haciendoDash && Time.time >= empujeHasta
+        ? rb.linearVelocity - velocidadApoyo : rb.linearVelocity;
     internal float InstanteSalto { get; private set; } = float.NegativeInfinity;
     internal float InstanteDobleSalto { get; private set; } = float.NegativeInfinity;
     public Vector2 DireccionDisparo { get; private set; } = Vector2.right;

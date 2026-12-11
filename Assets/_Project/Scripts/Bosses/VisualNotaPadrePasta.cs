@@ -18,7 +18,7 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
     private Sprite ultimoSprite;
     private Color ultimoColor;
     private bool retirada;
-    private SpriteRenderer silueta, contorno;
+    private SpriteRenderer silueta;
     private SpriteRenderer dibujo;
     private RecursosPadrePastaVisuales arte;
     private CircleCollider2D nucleo;
@@ -40,6 +40,7 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
         silueta = new GameObject("Silueta de contraste de la nota").AddComponent<SpriteRenderer>();
         silueta.transform.SetParent(transform, false);
         silueta.sharedMaterial = material;
+        silueta.sortingLayerID = imagen.sortingLayerID;
         silueta.sortingOrder = imagen.sortingOrder - 2;
         silueta.transform.localScale = Vector3.one * 1.16f;
         silueta.color = new Color(.035f, .025f, .1f, .95f);
@@ -51,23 +52,23 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
             dibujo.sortingLayerID = imagen.sortingLayerID;
             dibujo.sortingOrder = imagen.sortingOrder;
             imagen.forceRenderingOff = true;
-            silueta.enabled = false;
             nota.Finalizo += AlTerminar;
         }
-        var aro = transform.Find("Contorno del proyectil");
-        if (aro != null) contorno = aro.GetComponent<SpriteRenderer>();
         intervaloFragmentos = frecuencia > 0f ? 1f / frecuencia : float.PositiveInfinity;
         siguienteFragmento = Time.time + intervaloFragmentos;
         estela = gameObject.AddComponent<TrailRenderer>();
         estela.sharedMaterial = material;
+        estela.sortingLayerID = imagen.sortingLayerID;
         estela.sortingOrder = imagen.sortingOrder - 1;
-        estela.time = Mathf.Min(duracion, .11f);
+        estela.time = Mathf.Clamp(duracion, .03f, .22f);
         estela.minVertexDistance = .08f;
         estela.startWidth = .08f;
         estela.endWidth = 0f;
         estela.numCapVertices = 2;
-        GuardarVisual();
+        LateUpdate();
     }
+
+    private int Categoria => gameObject.layer == LayerMask.NameToLayer("PlayerBullet") ? 0 : nota.EsReflejable ? 2 : tipo;
 
     private void LateUpdate()
     {
@@ -76,11 +77,13 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
         if (dibujo != null)
         {
             bool devuelta = gameObject.layer == LayerMask.NameToLayer("PlayerBullet");
-            int categoria = devuelta ? 0 : nota.EsReflejable ? 2 : tipo;
+            int categoria = Categoria;
             var cuadros = arte.Notas(categoria);
-            dibujo.sprite = cuadros[Mathf.FloorToInt((Time.time - nacimiento) * 12f) % 4];
+            // Ida y vuelta entre los cuatro dibujos de vuelo para evitar el salto del último al primero.
+            int paso = Mathf.FloorToInt((Time.time - nacimiento) * 18f) % 6;
+            dibujo.sprite = cuadros[paso <= 3 ? paso : 6 - paso];
             float diametro = nucleo.radius * Mathf.Abs(transform.lossyScale.x) * 2f;
-            estela.startWidth = Mathf.Min(.08f, diametro * .2f);
+            estela.startWidth = Mathf.Min(.15f, diametro * (paso % 2 == 0 ? .36f : .29f));
             float anchoNucleo = categoria == 2 ? .82f : .43f;
             dibujo.transform.localScale = Vector3.one * (diametro / anchoNucleo / Mathf.Abs(transform.lossyScale.x));
             float inclinacion = Mathf.Atan2(cuerpo.linearVelocity.y, Mathf.Abs(cuerpo.linearVelocity.x)) * Mathf.Rad2Deg;
@@ -88,11 +91,13 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
             dibujo.transform.rotation = Quaternion.Euler(0, 0, dibujo.flipX ? inclinacion : -inclinacion);
             dibujo.color = devuelta ? new Color(.65f, 1f, .75f) : Color.white;
         }
-        silueta.sprite = imagen.sprite;
-        silueta.flipX = imagen.flipX;
-        silueta.flipY = imagen.flipY;
-        if (contorno != null) contorno.color = new Color(color.r, color.g, color.b, .95f);
-        color.a = .38f;
+        var visible = dibujo != null ? dibujo : imagen;
+        silueta.sprite = visible.sprite;
+        silueta.flipX = visible.flipX;
+        silueta.flipY = visible.flipY;
+        silueta.transform.localRotation = dibujo != null ? dibujo.transform.localRotation : Quaternion.identity;
+        silueta.transform.localScale = (dibujo != null ? dibujo.transform.localScale : Vector3.one) * 1.09f;
+        color.a = .64f;
         estela.startColor = color;
         color.a = 0f;
         estela.endColor = color;
@@ -125,8 +130,8 @@ public sealed class VisualNotaPadrePasta : MonoBehaviour
         go.transform.SetPositionAndRotation(ultimaPosicion, ultimaRotacion);
         Vector3 padreEscala = efectos.transform.lossyScale;
         go.transform.localScale = new Vector3(ultimaEscala.x / padreEscala.x, ultimaEscala.y / padreEscala.y, ultimaEscala.z / padreEscala.z);
-        int categoria = nota.EsReflejable ? 2 : tipo;
-        go.AddComponent<ImpactoNotaPadrePasta>().Configurar(arte.Notas(categoria), dibujo.sharedMaterial, dibujo.sortingOrder, impacto);
+        go.AddComponent<ImpactoNotaPadrePasta>().Configurar(arte.Notas(Categoria), dibujo.sharedMaterial, dibujo.sortingOrder, impacto);
+        if (impacto) efectos.Impacto(ultimaPosicion, nota.EsReflejable ? new Color(1f, .32f, .72f) : imagen.color == Color.white ? colorBase : imagen.color);
     }
 
     private void OnTriggerEnter2D(Collider2D otro)

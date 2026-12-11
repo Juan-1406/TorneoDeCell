@@ -212,8 +212,9 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
             if (destello.enabled) destello.sprite = destellos[indice];
         }
 
-        float horizontalSpeed = body != null ? body.linearVelocity.x : 0f;
-        float verticalSpeed = body != null ? body.linearVelocity.y : 0f;
+        Vector2 velocidad = movimiento != null ? movimiento.VelocidadVisual : body != null ? body.linearVelocity : Vector2.zero;
+        float horizontalSpeed = velocidad.x;
+        float verticalSpeed = velocidad.y;
         float lado = movimiento != null ? movimiento.DireccionMirada :
             Mathf.Abs(horizontalSpeed) > moveThreshold ? Mathf.Sign(horizontalSpeed) : spriteRenderer.flipX ? -1f : 1f;
         Vector2 direccion = movimiento != null ? movimiento.DireccionDisparo : Vector2.right;

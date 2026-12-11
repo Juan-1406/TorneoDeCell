@@ -4,13 +4,15 @@ public sealed partial class ParlanteFlotante
 {
     private SpriteRenderer oportunidad, impactoNota;
     private float oportunidadHasta, impactoHasta, siguienteImpacto;
+    private float refugioHasta;
     private System.Func<float, float> pisoProcesion;
     private BoxCollider2D interceptor;
-    private LineRenderer franjaCobertura, bordeCobertura, marcaDorada;
+    private LineRenderer franjaCobertura, bordeCobertura, marcaDorada, marcaRefugio;
     private LineRenderer[] siluetaRegreso, avisoSalida;
     private readonly System.Collections.Generic.HashSet<int> impactosRegistrados = new System.Collections.Generic.HashSet<int>();
     private readonly System.Collections.Generic.Queue<int> ordenImpactos = new System.Collections.Generic.Queue<int>();
     internal bool VentanaDeAtaque => Time.time < oportunidadHasta && Disponible;
+    internal bool RefugioMarcado => Time.time < refugioHasta && Disponible;
     internal int ProyectilesInterceptados { get; private set; }
     internal void ConfigurarSueloProcesion(System.Func<float, float> piso)
     {
@@ -29,6 +31,8 @@ public sealed partial class ParlanteFlotante
         marcaDorada = TrazoEstado("Diamante de oportunidad", new Vector3(-.9f, .2f), new Vector3(-.79f, .32f), .045f);
         marcaDorada.positionCount = 5; marcaDorada.SetPosition(2, new Vector3(-.9f, .44f));
         marcaDorada.SetPosition(3, new Vector3(-1.01f, .32f)); marcaDorada.SetPosition(4, new Vector3(-.9f, .2f));
+        marcaRefugio = TrazoEstado("Flecha de refugio móvil", new Vector3(-.24f, .43f), new Vector3(0, .20f), .065f);
+        marcaRefugio.positionCount = 3; marcaRefugio.SetPosition(2, new Vector3(.24f, .43f));
         avisoSalida = new LineRenderer[2];
         for (int i = 0; i < 2; i++)
         {
@@ -64,6 +68,11 @@ public sealed partial class ParlanteFlotante
         if (bordeCobertura != null) bordeCobertura.enabled = activo && Disponible;
         if (marcaDorada != null)
         { marcaDorada.enabled = activo && VentanaDeAtaque; marcaDorada.startColor = marcaDorada.endColor = c; }
+        if (marcaRefugio != null)
+        {
+            marcaRefugio.enabled = activo && RefugioMarcado && !VentanaDeAtaque;
+            marcaRefugio.startColor = marcaRefugio.endColor = new Color(.48f, 1f, .92f, .8f + .2f * Mathf.Sin(Time.time * 12f));
+        }
         if (avisoSalida != null) foreach (var l in avisoSalida)
         { l.enabled = activo && avisoRetirada; l.startColor = l.endColor = c; }
         if (siluetaRegreso != null) foreach (var l in siluetaRegreso)
@@ -81,6 +90,8 @@ public sealed partial class ParlanteFlotante
         if (franjaCobertura != null) franjaCobertura.enabled = false;
         if (bordeCobertura != null) bordeCobertura.enabled = false;
         if (marcaDorada != null) marcaDorada.enabled = false;
+        if (marcaRefugio != null) marcaRefugio.enabled = false;
+        refugioHasta = 0f;
         if (siluetaRegreso != null) foreach (var l in siluetaRegreso) l.enabled = false;
         if (avisoSalida != null) foreach (var l in avisoSalida) l.enabled = false;
     }
@@ -94,6 +105,8 @@ public sealed partial class ParlanteFlotante
         oportunidad.sharedMaterial = imagen.sharedMaterial; oportunidad.sortingOrder = imagen.sortingOrder + 3;
         oportunidad.transform.localPosition = new Vector3(0, .12f); oportunidad.transform.localScale = new Vector3(2.3f, .28f, 1);
     }
+
+    internal void DestacarRefugio(float segundos) => refugioHasta = Time.time + segundos;
 
     internal void NotificarIntercepcion(Bullet nota, Vector2 punto)
     {

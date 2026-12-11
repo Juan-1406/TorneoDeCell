@@ -132,9 +132,10 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
         else if (Time.time < salidaDashHasta && movimiento.EnSueloVisual) siguiente = "DashSalida";
         else if (movimiento.Agachado)
             siguiente = Time.time - posturaDesde < .15f ? "Agacharse" :
-                Mathf.Abs(cuerpo.linearVelocity.x) > .1f ? "CaminarAgachado" : "AgachadoReposo";
+                Mathf.Abs(movimiento.VelocidadVisual.x) > .1f ? "CaminarAgachado" : "AgachadoReposo";
         else if (Time.time - posturaDesde < .12f && movimiento.EnSueloVisual) siguiente = "Levantarse";
-        if (siguiente == null && movimiento.EnSueloVisual && cuerpo.linearVelocity.x * lado < -.1f) siguiente="CaminarAtras";
+        if (siguiente == null && movimiento.EnSueloVisual && movimiento.VelocidadVisual.x * lado < -.1f)
+            siguiente = "CaminarAtras";
         if (siguiente == null)
         {
             dibujo.enabled = false;

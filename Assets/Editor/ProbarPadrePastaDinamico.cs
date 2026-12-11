@@ -102,17 +102,19 @@ public static class ProbarPadrePastaDinamico
         float relativo = rb.position.x - movil.transform.position.x;
         float maxError = 0f, minX = movil.transform.position.x, maxX = minX;
         bool apoyoContinuo = true;
-        Vector3 fijo = plataformas[0].transform.position;
+        float minAscensor = plataformas[0].transform.position.y, maxAscensor = minAscensor;
         for (float t = 0f; t < 5f; t += Time.fixedDeltaTime)
         {
             yield return new WaitForFixedUpdate();
             maxError = Mathf.Max(maxError, Mathf.Abs(rb.position.x - movil.transform.position.x - relativo));
             minX = Mathf.Min(minX, movil.transform.position.x); maxX = Mathf.Max(maxX, movil.transform.position.x);
+            minAscensor = Mathf.Min(minAscensor, plataformas[0].transform.position.y);
+            maxAscensor = Mathf.Max(maxAscensor, plataformas[0].transform.position.y);
             apoyoContinuo &= EnSuelo(movimiento) && Mathf.Abs(caja.bounds.min.y - movil.GetComponent<Collider2D>().bounds.max.y) < .07f;
         }
         Check(apoyoContinuo, "El pasajero mantiene apoyo durante todo el desplazamiento");
         Check(maxX - minX > .6f && maxError < .08f, "Mateo viaja con el parlante sin deriva horizontal, incluidos los cambios de sentido");
-        Check(Vector3.Distance(plataformas[0].transform.position, fijo) < .07f, "El ascensor permanece abajo mientras Mateo ocupa otro parlante");
+        Check(maxAscensor - minAscensor > .55f, "El ascensor recorre su ruta incluso mientras Mateo ocupa otro parlante");
         float antesCaminar = rb.position.x - movil.transform.position.x;
         MantenerTeclas(Key.D);
         yield return new WaitForSeconds(.08f);

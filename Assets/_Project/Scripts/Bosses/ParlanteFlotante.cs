@@ -7,9 +7,10 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
 {
     public enum Funcion { Ascensor, Movil, Sobrecarga }
     [SerializeField] private Funcion funcion;
-    [SerializeField, Range(.2f, 1.25f)] private float recorridoHorizontal = .65f;
-    [SerializeField, Min(5f)] private float periodoMovimiento = 8f;
-    [SerializeField, Range(0f, 1f)] private float recorridoVertical = .65f;
+    [SerializeField, Range(.2f, 2f)] private float recorridoHorizontal = .65f;
+    [SerializeField, Min(4f)] private float periodoMovimiento = 8f;
+    [SerializeField, Range(0f, 1.5f)] private float recorridoVertical = .65f;
+    [SerializeField, Range(0f, .5f)] private float elevacionAlSubir = .24f;
     [SerializeField] private Sprite encendido;
     [SerializeField] private Vector2 desplazamientoEntrada = Vector2.left * 12f;
     [SerializeField, Min(0f)] private float retraso = 2f;
@@ -34,7 +35,7 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
     private PlayerMovement jugador;
     private Collider2D cuerpoJugador;
     private bool ignorandoDesdeAbajo;
-    private float segundosOcupada, alturaAscensor, velocidadAscensor;
+    private float segundosOcupada, impulsoAscensor, velocidadAscensor;
 
     private void Awake()
     {
@@ -74,6 +75,12 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
         imagen.sprite = encendido;
         lista = true;
         ActualizarPasoDesdeAbajo();
+        CrearSombra();
+    }
+
+    private void CrearSombra()
+    {
+        if (sombra != null) return;
         sombra = new GameObject("Sombra sobre el muelle").AddComponent<SpriteRenderer>();
         sombra.transform.SetParent(transform, false);
         sombra.sprite = FeedbackCombate.Punto;
@@ -97,28 +104,32 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
             return;
         }
         tiempoMovimiento += Time.fixedDeltaTime;
+        float fase = tiempoMovimiento * 2f * Mathf.PI / Mathf.Max(4f, periodoMovimiento);
+        float avance = (1f - Mathf.Cos(fase)) * .5f;
         Vector2 siguiente;
         if (funcion == Funcion.Ascensor)
         {
-            alturaAscensor = Mathf.SmoothDamp(alturaAscensor, ocupada ? recorridoVertical : 0f,
+            impulsoAscensor = Mathf.SmoothDamp(impulsoAscensor, ocupada ? elevacionAlSubir : 0f,
                 ref velocidadAscensor, .32f, .85f, Time.fixedDeltaTime);
-            siguiente = destino + Vector2.up * alturaAscensor;
+            siguiente = destino + Vector2.up * (recorridoVertical * avance + impulsoAscensor);
         }
         else if (funcion == Funcion.Movil)
         {
-            float fase = tiempoMovimiento * 2f * Mathf.PI / periodoMovimiento;
-            siguiente = destino + new Vector2(recorridoHorizontal * Mathf.Sin(fase),
-                recorridoVertical * (Mathf.Cos(fase) - 1f) * .5f);
+            siguiente = destino + new Vector2(recorridoHorizontal * Mathf.Sin(fase), -recorridoVertical * avance);
         }
         else
         {
-            float viaje = Mathf.PingPong(tiempoMovimiento * 2f / periodoMovimiento, 1f);
-            // Pausas en los extremos para poder abordar y abandonar el apoyo diagonal.
-            float avance = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.12f, .88f, viaje));
             siguiente = destino + new Vector2(recorridoHorizontal, recorridoVertical) * avance;
         }
-        Velocidad = (siguiente - cuerpo.position) / Time.fixedDeltaTime;
-        cuerpo.MovePosition(siguiente);
+        MoverApoyo(siguiente);
+    }
+
+    private void MoverApoyo(Vector2 siguiente)
+    {
+        // Mateo usa este mismo desplazamiento en su paso físico.
+        Vector2 posicion = Vector2.MoveTowards(cuerpo.position, siguiente, 2.8f * Time.fixedDeltaTime);
+        Velocidad = (posicion - cuerpo.position) / Time.fixedDeltaTime;
+        cuerpo.MovePosition(posicion);
     }
 
     // Se detiene antes de anunciar un impacto. Reanuda desde la misma fase, sin saltar de posición.

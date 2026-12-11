@@ -22,6 +22,7 @@ public class Bullet : MonoBehaviour
     private ProyectilRenato proyectilRenato;
     private bool notaMusical;
     private VisualProyectilNeon neon;
+    private bool usaBarridoNeon;
     private bool terminado;
     internal event System.Action<bool> Finalizo;
     internal VueloMocoEspecial Especial { get; set; }
@@ -52,7 +53,8 @@ public class Bullet : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
-        if(gameObject.scene.name=="Level1_Renato") terreno=GameObject.Find("Ground")?.GetComponent<Collider2D>();
+        usaBarridoNeon = gameObject.scene.name == "Level1_Renato";
+        if (usaBarridoNeon) terreno = GameObject.Find("Ground")?.GetComponent<Collider2D>();
     }
 
     public void Disparar(Vector2 direccion)
@@ -74,7 +76,7 @@ public class Bullet : MonoBehaviour
     }
 
     private void FixedUpdate(){
-        if(terminado||neon==null||proyectilRenato!=null)return;
+        if (terminado || neon == null || !usaBarridoNeon || proyectilRenato != null) return;
         Especial?.PrepararPaso();
         if (ContactoSueloProyectil.Barrer(neon.Imagen, rb.linearVelocity * Time.fixedDeltaTime, out var hit))
         {
@@ -176,11 +178,11 @@ public class Bullet : MonoBehaviour
                 recibioDanio = jefe.RecibirDisparoRenato(danio);
             else
                 recibioDanio = vida.RecibirDanio(danio);
-            if (recibioDanio || neon!=null && vida.EsInvulnerable) Terminar(true);
+            if (recibioDanio || usaBarridoNeon && neon != null && vida.EsInvulnerable) Terminar(true);
             return;
         }
 
-        if (neon==null && other.gameObject.layer == LayerMask.NameToLayer("Ground"))
+        if ((!usaBarridoNeon || neon == null) && other.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
             Terminar(true);
         }

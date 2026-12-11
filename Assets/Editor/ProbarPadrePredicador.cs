@@ -19,6 +19,11 @@ public static partial class ProbarPadrePredicador
     public static void Run()
     {
         PrepararPadrePredicadorJugable.Preparar();
+        RunConRecursosDelProyecto();
+    }
+
+    public static void RunConRecursosDelProyecto()
+    {
         existian = claves.Select(PlayerPrefs.HasKey).ToArray(); valores = claves.Select(c => PlayerPrefs.GetInt(c)).ToArray();
         Application.logMessageReceived += RestaurarAnteError;
         Ejecutar("Logs/PadrePredicador", Recorrido);
@@ -219,12 +224,33 @@ public static partial class ProbarPadrePredicador
             "El parry cancela el eco pendiente y muestra la pose del libro al revés");
         yield return Capturar("Parry-libro-al-reves", 1280, 720); Detener(padre); yield return null;
 
+        Poner(padre, "expuestoHasta", -1f);
+        salud.RestaurarVida(salud.VidaMaxima);
+        var refugio = plataformas[0];
+        Colocar(jugador, refugio.transform.position.x, refugio.GetComponent<Collider2D>().bounds.max.y + .02f);
+        yield return new WaitForSeconds(.18f);
+        Vector3 salidaRefugio = refugio.transform.position;
+        padre.StartCoroutine((IEnumerator)Llamar(padre, "PuenteDeSonido"));
+        yield return Esperar(() => Leer<bool>(refugio, "RefugioMarcado"), "El puente marca el parlante que Mateo está usando");
+        yield return Esperar(() => Notas().Length == 3, "El puente dispara la onda y las dos columnas en la misma descarga");
+        Check(Notas().Count(n => n.EsReflejable) == 1, "La columna rosada conserva su oportunidad de parry");
+        yield return Capturar("Puente-de-sonido", 1280, 720);
+        yield return Esperar(() => !Notas().Any(), "La descarga del puente despeja el muelle");
+        Check(salud.VidaActual == salud.VidaMaxima && Leer<ParlanteFlotante>(movimiento, "PlataformaActual") == refugio &&
+            Vector3.Distance(salidaRefugio, refugio.transform.position) > .2f,
+            "Mateo esquiva toda la descarga a bordo del refugio móvil sin invulnerabilidad");
+        Detener(padre); yield return null;
+
         salud.Invulnerable = true; Colocar(jugador, -8.8f, -4.13f); vida.RestaurarVida(350);
-        Poner(padre, "frasesPredicador", 0); Poner(padre, "ultimoPatronPredicador", -1); vida.RestaurarVida(600);
+        Poner(padre, "frasesPredicador", 0); Poner(padre, "ultimoPatronPredicador", -1);
+        Poner(padre, "puentePresentado", false); vida.RestaurarVida(600);
         padre.StartCoroutine((IEnumerator)Llamar(padre, "CombatePredicador"));
         padre.StartCoroutine((IEnumerator)Llamar(padre, "RelevoPlataformas"));
         float hastaDirector = Time.time + 36f; float minJefe = padre.transform.position.x, maxJefe = minJefe;
         int maxAusentes = 0; bool vioRetirada = false, vioReentrada = false;
+        bool preparoConNotasEnVuelo = false;
+        var ataques = padre.transform.Find("Ataques de Padre Pasta");
+        int capaEnemiga = LayerMask.NameToLayer("EnemyBullet");
         var patrones = new System.Collections.Generic.HashSet<string>();
         Time.timeScale = 2.5f; // Solo selección y coordinación; las rutas físicas se probaron a velocidad normal.
         while (Time.time < hastaDirector)
@@ -233,6 +259,8 @@ public static partial class ProbarPadrePredicador
             maxAusentes = Mathf.Max(maxAusentes, plataformas.Count(p => !p.GetComponent<Collider2D>().enabled));
             vioRetirada |= plataformas.Any(p => Leer<bool>(p, "AvisandoRetirada"));
             vioReentrada |= plataformas.Any(p => Leer<bool>(p, "EntrandoProcesion"));
+            if (!preparoConNotasEnVuelo && ataques.GetComponentInChildren<AvisoDisparoPadrePasta>() != null)
+                preparoConNotasEnVuelo = Notas().Any(n => n.gameObject.layer == capaEnemiga);
             patrones.Add(Leer<string>(padre, "PatronPredicadorActual"));
             yield return null;
         }
@@ -241,8 +269,12 @@ public static partial class ProbarPadrePredicador
             "El director real viaja entre estaciones y completa varias frases (recorrido " + (maxJefe - minJefe).ToString("F1") + "; frases " + Leer<int>(padre, "FrasesPredicador") + ")");
         Check(patrones.Contains("PredicaDoble") && patrones.Contains("Cortina") && patrones.Contains("EcosEscalera"),
             "Con la segunda barra llena ya aparecen los tres patrones exclusivos, sin esperar a perder el 30% de vida");
-        Check(maxAusentes <= 1 && vioRetirada && vioReentrada && Leer<int>(padre, "MaximoAmenazas") <= 2,
-            "El director coordina retiradas y regresos de un solo apoyo con un máximo de dos fuentes");
+        Check(patrones.Contains("CoroDelMuelle") && patrones.Contains("LlamadaYRespuesta"),
+            "El director incorpora el coro vertical y la respuesta después del eco");
+        Check(patrones.Contains("PuenteDeSonido") && preparoConNotasEnVuelo,
+            "El director presenta el puente y encadena avisos mientras la tanda anterior sigue en vuelo");
+        Check(maxAusentes <= 1 && vioRetirada && vioReentrada && Leer<int>(padre, "MaximoAmenazas") <= 3,
+            "El director coordina retiradas y regresos de un solo apoyo con hasta tres trayectorias separadas");
         yield return Capturar("Procesion-en-combate", 1280, 720); Detener(padre); yield return null;
 
         // La reserva conserva la etapa y su vida, sin repetir el cambio de traje.

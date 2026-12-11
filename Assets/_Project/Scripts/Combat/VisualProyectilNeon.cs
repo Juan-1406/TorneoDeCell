@@ -4,13 +4,18 @@ public sealed class VisualProyectilNeon : MonoBehaviour {
  private SpriteRenderer original, imagen; private Animator animator; private TrailRenderer trail;
  private RecursosNeon datos; private int tipo; private bool final; private ParticleSystem gotas;
  public bool Finalizado=>final;
+ internal static bool AnimaDisparoMateo(string escena) => escena == "Level1_Renato" || escena == "Level2_PadrePasta";
  public static VisualProyectilNeon Instalar(Bullet bala,int categoria) {
-  if(bala.gameObject.scene.name!="Level1_Renato")return null;
+  string escena = bala.gameObject.scene.name;
+  if (categoria == 0 ? !AnimaDisparoMateo(escena) : escena != "Level1_Renato") return null;
+  var recursos = RecursosNeon.Cargar();
+  if (recursos == null || recursos.controladores == null || categoria < 0 || categoria >= recursos.controladores.Length ||
+      recursos.controladores[categoria] == null) return null;
   var v=bala.GetComponent<VisualProyectilNeon>();if(v==null)v=bala.gameObject.AddComponent<VisualProyectilNeon>();
-  v.Configurar(categoria);return v;
+  v.Configurar(categoria, recursos);return v;
  }
- private void Configurar(int categoria) {
-  datos=RecursosNeon.Cargar();if(datos==null)return;tipo=categoria;
+ private void Configurar(int categoria, RecursosNeon recursos) {
+  datos=recursos;tipo=categoria;
   if(imagen==null){original=GetComponent<SpriteRenderer>();var go=new GameObject("Proyectil por fotogramas");go.transform.SetParent(transform,false);
    imagen=go.AddComponent<SpriteRenderer>();imagen.sharedMaterial=original.sharedMaterial;imagen.sortingLayerID=original.sortingLayerID;imagen.sortingOrder=original.sortingOrder;
    animator=go.AddComponent<Animator>();animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;

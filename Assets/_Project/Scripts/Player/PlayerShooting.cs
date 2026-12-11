@@ -95,8 +95,7 @@ public class PlayerShooting : MonoBehaviour
         Bullet proyectil = bala.GetComponent<Bullet>();
         proyectil.Disparar(direccion);
         if (visual != null) visual.MostrarDisparo(origen, direccion, lado);
-        if(gameObject.scene.name=="Level1_Renato")VisualProyectilNeon.Destello(origen,0,.25f);
-        if(gameObject.scene.name=="Level1_Renato")VisualProyectilNeon.Destello(origen,0,.25f);
+        if (VisualProyectilNeon.AnimaDisparoMateo(gameObject.scene.name)) VisualProyectilNeon.Destello(origen, 0, .25f);
         DisparoCreado?.Invoke(proyectil, origen);
     }
 }
