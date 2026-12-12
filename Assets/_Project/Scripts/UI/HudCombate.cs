@@ -13,6 +13,12 @@ public sealed class HudCombate : MonoBehaviour
     [SerializeField] private Sprite retratoJefe;
     [SerializeField] private Texture muroAfiche;
     private PadrePasta padre;
+    private TMP_Text controles;
+    internal bool ControlesVisibles
+    {
+        get => controles != null && controles.gameObject.activeSelf;
+        set { if (controles != null) controles.gameObject.SetActive(value); }
+    }
 
     internal Sprite RetratoJugador => retratoJugador;
     internal Sprite RetratoJefe => barraJefe.RetratoActual != null ? barraJefe.RetratoActual : retratoJefe;
@@ -36,7 +42,7 @@ public sealed class HudCombate : MonoBehaviour
         }
         PrepararAviso(oleadas, area.Contenido);
         PrepararAviso(recompensas, area.Contenido);
-        var controles = EstiloTorneo.Texto(area.Contenido, "Controles de combate", fuente, 26, .02f, .01f, .96f, .06f, EstiloTorneo.Papel);
+        controles = EstiloTorneo.Texto(area.Contenido, "Controles de combate", fuente, 26, .02f, .01f, .96f, .06f, EstiloTorneo.Papel);
         controles.outlineWidth = .25f;
         controles.outlineColor = EstiloTorneo.Tinta;
         controles.gameObject.AddComponent<IndicacionesControl>().Configurar(

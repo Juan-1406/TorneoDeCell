@@ -76,6 +76,8 @@ public class DirectorOleadas : MonoBehaviour
     private readonly HashSet<GameObject> avisos = new HashSet<GameObject>();
     private int entradasEnCurso;
     private PlayerShooting disparo;
+    private CinematicaRenato cinematica;
+    internal bool EnCinematica => cinematica != null && cinematica.EnCurso;
     public int EntradasEnCurso => entradasEnCurso;
     public int CupoActual => oleadas[Mathf.Clamp(indiceOleada, 0, oleadas.Length - 1)].maximoSimultaneos;
     public EstadoOleadas Estado { get; private set; }
@@ -97,6 +99,8 @@ public class DirectorOleadas : MonoBehaviour
         if (jefe != null) jefe.Invulnerable = true;
         if (barraJefe != null) barraJefe.SetActive(false);
         if (jugador != null) disparo = jugador.GetComponent<PlayerShooting>();
+        if (jefe != null) cinematica = jefe.GetComponent<CinematicaRenato>();
+        if (cinematica != null) cinematica.Vincular(jugador, textoOleadas != null ? textoOleadas.font : null);
         if (jefe != null && jefe.TryGetComponent(out SegundaFaseRenato segundaFase))
             segundaFase.Vincular(this, jugador, textoOleadas != null ? textoOleadas.font : null);
         CambiarEstado(EstadoOleadas.Preparacion);
@@ -160,6 +164,11 @@ public class DirectorOleadas : MonoBehaviour
 
     private IEnumerator EjecutarOleadas()
     {
+        if (indiceOleada == 0 && cinematica != null)
+        {
+            OcultarObjetivo();
+            yield return cinematica.PresentarInicial();
+        }
         yield return Esperar(esperaInicial, EstadoOleadas.Preparacion);
         for (; indiceOleada < oleadas.Length && !detenido; indiceOleada++)
         {
@@ -200,7 +209,13 @@ public class DirectorOleadas : MonoBehaviour
     {
         jefe.Invulnerable = true;
         LimpiarProyectiles();
-        yield return Esperar(esperaAntesJefe, EstadoOleadas.EntradaJefe);
+        if (cinematica == null) yield return Esperar(esperaAntesJefe, EstadoOleadas.EntradaJefe);
+        else CambiarEstado(EstadoOleadas.EntradaJefe);
+        if (!detenido && cinematica != null)
+        {
+            OcultarObjetivo();
+            yield return cinematica.PresentarTrasOleadas();
+        }
         if (!detenido) ActivarJefe();
     }
 
@@ -415,6 +430,7 @@ public class DirectorOleadas : MonoBehaviour
     private void Detener()
     {
         detenido = true;
+        cinematica?.Cancelar();
         StopAllCoroutines();
         RetirarAviso();
         CambiarEstado(EstadoOleadas.Detenido);

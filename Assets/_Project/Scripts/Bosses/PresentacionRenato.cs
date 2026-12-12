@@ -59,6 +59,89 @@ public class PresentacionRenato : MonoBehaviour
     public bool MedioCuerpo => medioCuerpo;
     public float BordePrimerPlanoY => bordePrimerPlanoY;
     public bool Visible => cuerpo != null && cuerpo.enabled;
+    internal bool EnCinematica { get; private set; }
+    private Sprite poseCinematica, spriteAntesCinematica;
+    private Vector3 origenOrientacionCinematica, escalaOrientacionCinematica;
+    private Quaternion rotacionReaccionCinematica;
+    private int signoAntesCinematica;
+    private float elevacionCinematica;
+    private bool cuerpoAntesCinematica, sombraAntesCinematica, animadorAntesCinematica;
+    private Vector2 desplazamientoCinematica;
+    private float perspectivaCinematica = 1f;
+    private Color tonoAntesCinematica, tonoCinematica;
+    private Vector3 posicionCuerpoCinematica, escalaCuerpoCinematica;
+    private Quaternion rotacionCuerpoCinematica;
+    private SpriteMaskInteraction mascaraAntesCinematica;
+
+    internal float PerspectivaActual => perspectivaCinematica;
+
+    internal void IniciarCinematica(float objetivoX)
+    {
+        if (EnCinematica) return;
+        RestaurarApoyoManotazo();
+        origenOrientacionCinematica = orientacion.localPosition;
+        escalaOrientacionCinematica = orientacion.localScale;
+        rotacionReaccionCinematica = reaccion.localRotation;
+        spriteAntesCinematica = cuerpo.sprite;
+        posicionCuerpoCinematica = cuerpo.transform.localPosition;
+        escalaCuerpoCinematica = cuerpo.transform.localScale;
+        rotacionCuerpoCinematica = cuerpo.transform.localRotation;
+        tonoAntesCinematica = tonoCinematica = cuerpo.color;
+        mascaraAntesCinematica = cuerpo.maskInteraction;
+        desplazamientoCinematica = Vector2.zero;
+        perspectivaCinematica = 1f;
+        cuerpoAntesCinematica = cuerpo.enabled;
+        sombraAntesCinematica = sombra.enabled;
+        animadorAntesCinematica = animador.enabled;
+        signoAntesCinematica = signo;
+        signo = objetivoX > transform.position.x ? -1 : 1;
+        poseCinematica = cuerpo.sprite;
+        EnCinematica = true;
+        animador.enabled = false;
+    }
+
+    internal void PoseCinematica(Sprite pose, float elevacion = 0f)
+    {
+        if (pose != null) poseCinematica = pose;
+        elevacionCinematica = elevacion;
+    }
+
+    internal void PerspectivaCinematica(float escala, float desplazamientoX, Color tono)
+    {
+        perspectivaCinematica = escala;
+        desplazamientoCinematica.x = desplazamientoX;
+        tonoCinematica = tono;
+    }
+
+    internal void MuestrearCinematica(AnimationClip clip, float tiempo)
+    {
+        if (!EnCinematica || clip == null) return;
+        clip.SampleAnimation(cuerpo.gameObject, Mathf.Clamp(tiempo, 0f, clip.length));
+        poseCinematica = cuerpo.sprite;
+    }
+
+    internal void TerminarCinematica()
+    {
+        if (!EnCinematica) return;
+        EnCinematica = false;
+        orientacion.localPosition = origenOrientacionCinematica;
+        orientacion.localScale = escalaOrientacionCinematica;
+        reaccion.localRotation = rotacionReaccionCinematica;
+        cuerpo.sprite = spriteAntesCinematica;
+        cuerpo.color = tonoAntesCinematica;
+        cuerpo.maskInteraction = mascaraAntesCinematica;
+        cuerpo.transform.localPosition = posicionCuerpoCinematica;
+        cuerpo.transform.localRotation = rotacionCuerpoCinematica;
+        cuerpo.transform.localScale = escalaCuerpoCinematica;
+        perspectivaCinematica = 1f;
+        desplazamientoCinematica = Vector2.zero;
+        signo = signoAntesCinematica;
+        animador.speed = 1f;
+        Reposo();
+        cuerpo.enabled = cuerpoAntesCinematica;
+        sombra.enabled = sombraAntesCinematica;
+        animador.enabled = animadorAntesCinematica;
+    }
     public Vector2 CentroManotazo => new Vector2(transform.position.x,
         medioCuerpo ? bordePrimerPlanoY : movimiento != null ? movimiento.SueloY : transform.position.y);
 
@@ -75,7 +158,10 @@ public class PresentacionRenato : MonoBehaviour
             var textura = new Texture2D(32, 32, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };
             var pixeles = new Color[1024];
             for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++)
-                pixeles[y * 32 + x] = Vector2.Distance(new Vector2(x, y), Vector2.one * 15.5f) < 15f ? Color.white : Color.clear;
+            {
+                float radio = Vector2.Distance(new Vector2(x, y), Vector2.one * 15.5f) / 15f;
+                pixeles[y * 32 + x] = new Color(1, 1, 1, Mathf.SmoothStep(1f, 0f, Mathf.Clamp01(radio)));
+            }
             textura.SetPixels(pixeles); textura.Apply();
             sombra.sprite = Sprite.Create(textura, new Rect(0, 0, 32, 32), Vector2.one * 0.5f, 32f);
         }
@@ -270,6 +356,19 @@ public class PresentacionRenato : MonoBehaviour
     }
     private void LateUpdate()
     {
+        if (EnCinematica)
+        {
+            // El encuadre magnifica al jefe: su escala no depende del zoom.
+            cuerpo.enabled = true;
+            sombra.enabled = perspectivaCinematica >= .99f;
+            animador.enabled = false;
+            cuerpo.sprite = poseCinematica;
+            cuerpo.color = tonoCinematica;
+            orientacion.localPosition = origenOrientacionCinematica + new Vector3(desplazamientoCinematica.x, elevacionCinematica, 0);
+            orientacion.localScale = new Vector3(signo * Mathf.Abs(escalaOrientacionCinematica.x) * perspectivaCinematica,
+                escalaOrientacionCinematica.y * perspectivaCinematica, escalaOrientacionCinematica.z);
+            return;
+        }
         bool visible = muriendo || (segundaFase != null && (segundaFase.DurantePresentacion || segundaFase.CombateTransformado)) ||
             (controlador != null && controlador.enabled && vida.VidaActual > 0);
         cuerpo.enabled = visible;
@@ -436,7 +535,7 @@ public class PresentacionRenato : MonoBehaviour
         if (auraDorada != null) Destroy(auraDorada.sprite);
         if (texturaAura != null) Destroy(texturaAura);
     }
-    private void FixedUpdate() { if (cuerpo != null) ActualizarGeometria(); }
+    private void FixedUpdate() { if (cuerpo != null && !EnCinematica) ActualizarGeometria(); }
     internal void SincronizarPuntoDisparo()
     {
         animador.Update(0f);

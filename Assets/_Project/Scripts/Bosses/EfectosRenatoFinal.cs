@@ -82,6 +82,23 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
     internal void Preparar() { if (recursos != null) Sonar(recursos.traslado, .28f); }
     internal void Recoger() { if (recursos != null) Sonar(recursos.recogida, .75f, true); }
     internal void Traslado() { if (recursos != null) Sonar(recursos.traslado, .7f); }
+    internal void PolvoEntrada(Vector2 punto)
+    {
+        polvo.Play();
+        for (int i = 0; i < 24; i++)
+            polvo.Emit(new ParticleSystem.EmitParams { position = punto,
+                velocity = new Vector2((i % 2 == 0 ? -1 : 1) * Random.Range(1.4f, 3f), Random.Range(.4f, 1.8f)),
+                startColor = new Color(.73f, .59f, .4f), startSize = Random.Range(.1f, .2f),
+                startLifetime = Random.Range(.25f, .5f) }, 1);
+    }
+    internal void LimpiarPolvoEntrada()
+    {
+        if (polvo != null) polvo.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+    }
+    internal void MezclarMusicaEntrada(float progreso)
+    {
+        if (musica != null) musica.volume = volumenMusica * Mathf.Lerp(.35f, 1f, Mathf.Clamp01(progreso));
+    }
     internal void Transicion()
     {
         if (recursos != null) Sonar(recursos.transformacion, 1f, true);

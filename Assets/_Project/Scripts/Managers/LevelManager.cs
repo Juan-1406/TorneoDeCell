@@ -27,9 +27,11 @@ public class LevelManager : MonoBehaviour
     private GameObject resultados;
     private double ultimoInstante;
     private bool relojIniciado;
+    private DirectorOleadas directorOleadas;
 
     private void Awake()
     {
+        directorOleadas = FindFirstObjectByType<DirectorOleadas>();
         estadisticas = SesionJuego.RestaurarEstadisticas(gameObject.scene.name);
         if (jugador != null) parry = jugador.GetComponent<PlayerParry>();
         if (jefe != null) faseRenato = jefe.GetComponent<SegundaFaseRenato>();
@@ -80,6 +82,7 @@ public class LevelManager : MonoBehaviour
     {
         double ahora = Time.realtimeSinceStartupAsDouble;
         if (relojIniciado && Registrando && !SesionJuego.EnPausa && Time.timeScale > 0f &&
+            (directorOleadas == null || !directorOleadas.EnCinematica) &&
             (faseRenato == null || !faseRenato.EnDialogo) && (fasePadre == null || !fasePadre.EnTransicion))
             estadisticas.Segundos += (float)System.Math.Max(0, ahora - ultimoInstante);
         ultimoInstante = ahora;

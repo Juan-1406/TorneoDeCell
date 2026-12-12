@@ -160,6 +160,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         StopAllCoroutines();
         CancelarAtaques();
         dialogo?.Destruir();
+        if (bloqueado) DevolverControl();
     }
 
     private bool AplazarDerrota()
@@ -189,6 +190,9 @@ public sealed class SegundaFaseRenato : MonoBehaviour
 
     private IEnumerator Transformar()
     {
+        yield return CinematicaRenato.EsperarApoyo(jugador, () => bloqueado);
+        if (!bloqueado) yield break;
+        if (cuerpoJugador != null) cuerpoJugador.simulated = false;
         dialogo ??= new DialogoRenato(this, fuente);
         director.OcultarObjetivo();
         dialogo.Abrir(retratoDorado, false, "¡La pelea sigue!", InstruccionFaseDorada);
@@ -224,10 +228,10 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         // La primera entrada usa las mismas posiciones de escena que los reintentos.
         director.LimpiarProyectiles();
         transform.position = inicioRenato;
-        jugador.transform.position = inicioJugador;
+        jugador.transform.position = CinematicaRenato.PosicionApoyada(jugador, inicioJugador);
         if (cuerpoJugador != null)
         {
-            cuerpoJugador.position = inicioJugador;
+            cuerpoJugador.position = jugador.transform.position;
             cuerpoJugador.linearVelocity = Vector2.zero;
             cuerpoJugador.angularVelocity = 0f;
         }
@@ -489,6 +493,9 @@ public sealed class SegundaFaseRenato : MonoBehaviour
 
     private IEnumerator Despedirse()
     {
+        yield return CinematicaRenato.EsperarApoyo(jugador, () => bloqueado);
+        if (!bloqueado) yield break;
+        if (cuerpoJugador != null) cuerpoJugador.simulated = false;
         presentacion.MostrarAbatido();
         efectos?.Victoria();
         dialogo ??= new DialogoRenato(this, fuente);
@@ -539,7 +546,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         if (movimiento != null) { movimientoPrevio = movimiento.enabled; movimiento.enabled = false; }
         if (parry != null) { parryPrevio = parry.enabled; parry.enabled = false; }
         if (disparo != null) { disparoPrevio = disparo.BloqueadoPorDialogo; disparo.BloqueadoPorDialogo = true; }
-        if (cuerpoJugador != null) { simulacionPrevia = cuerpoJugador.simulated; cuerpoJugador.simulated = false; }
+        if (cuerpoJugador != null) { simulacionPrevia = cuerpoJugador.simulated; }
     }
 
     internal bool EnDialogo => bloqueado;

@@ -212,6 +212,19 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
             if (destello.enabled) destello.sprite = destellos[indice];
         }
 
+        // En las presentaciones de Renato la física ya está apoyada y suspendida.
+        // EnSueloVisual no se actualiza cuando PlayerMovement está deshabilitado.
+        if (gameObject.scene.name == "Level1_Renato" && movimiento != null && !movimiento.enabled &&
+            body != null && !body.simulated && reposo != null && GetComponent<Health>().VidaActual > 0)
+        {
+            if (acciones != null)
+            {
+                acciones.CancelarDefensa();
+                if (acciones.Imagen != null) acciones.Imagen.enabled = false;
+            }
+            MostrarPoseAnclada(reposo, 1f, 0f);
+            return;
+        }
         Vector2 velocidad = movimiento != null ? movimiento.VelocidadVisual : body != null ? body.linearVelocity : Vector2.zero;
         float horizontalSpeed = velocidad.x;
         float verticalSpeed = velocidad.y;

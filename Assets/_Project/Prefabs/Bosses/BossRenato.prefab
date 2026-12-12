@@ -739,6 +739,7 @@ GameObject:
   - component: {fileID: 764901099001}
   - component: {fileID: 5804750967227267542}
   - component: {fileID: 4194270487577371273}
+  - component: {fileID: 7697146974515449091}
   m_Layer: 7
   m_Name: BossRenato
   m_TagString: Boss
@@ -1740,3 +1741,48 @@ MonoBehaviour:
   rebotes: 2
   alturaLluvia: 2.2
   rapidez: 6
+--- !u!114 &7697146974515449091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7395158996645031858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc3ec921df9d8bb44adc30de656430bb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CinematicaRenato
+  retrato: {fileID: -1017320142064479491, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+  dialogosIniciales:
+  - "\xA1JAJAJA! \xBFCrees que puedes vencerme? \xA1Primero tendr\xE1s que derrotar
+    a mis s\xFAbditos!"
+  dialogosEntrada:
+  - "\xA1\xBFQU\xC9?! \xBF\xA1DERROTASTE A TODOS MIS S\xDABDITOS!? \xA1AHORA VER\xC1S
+    MI VERDADERO PODER!"
+  agachado: {fileID: -4964904206351658931, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+  dePie: {fileID: -1017320142064479491, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+  lentes: {fileID: -3071036671043639056, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+  orden: {fileID: -7724717316151885717, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+  grito:
+  - {fileID: -6829174928436568766, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+  - {fileID: 3551567880171397030, guid: dc00e3b40da7001428d24384ae304e3a, type: 3}
+  impactoAterrizaje: {fileID: 8300000, guid: 53761390f3899f341b0943c2119a314d, type: 3}
+  sonidoGrito: {fileID: 0}
+  energia: {fileID: 8300000, guid: a57e3beeb0dcb784cb3edafd193afdd5, type: 3}
+  risotada: {fileID: 0}
+  volumen: 0.24
+  caida: 0.55
+  incorporacion: 0.7
+  duracionGrito: 1.45
+  sacudidaImpacto: 0.055
+  sacudidaGrito: 0.1
+  teclaOmitir: 3
+  risaClip: {fileID: 7400000, guid: 4ffb1c1a1e4e73447b7e2bc06380679e, type: 2}
+  ordenClip: {fileID: 7400000, guid: 33ce05bc68a4ab74cad38bcfa2c54021, type: 2}
+  retiradaClip: {fileID: 7400000, guid: c8a1e5f6ce062fa4e9e3754262e0bd38, type: 2}
+  caidaClip: {fileID: 7400000, guid: 4c8b74c5e9cb95842b42282b044a4b46, type: 2}
+  aterrizajeClip: {fileID: 7400000, guid: 4c9288a4bc9ae8e49b683a7600ce20cb, type: 2}
+  incorporacionClip: {fileID: 7400000, guid: a0f4f8395ac7a3c4fa2f2ea390bcc309, type: 2}
+  gritoClip: {fileID: 7400000, guid: 5051a22fd6a7a4d44870db4b73f7c5c7, type: 2}
+  lentesClip: {fileID: 7400000, guid: 1b7a8de0f24035c4598b8bdc21f0d7cc, type: 2}
