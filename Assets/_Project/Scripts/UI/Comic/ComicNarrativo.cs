@@ -4,6 +4,13 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Torneo/Cómic narrativo")]
 public sealed class ComicNarrativo : ScriptableObject
 {
+    private static readonly System.Collections.Generic.HashSet<string> vistosEnSesion = new System.Collections.Generic.HashSet<string>();
+    // Se ejecuta tambien al entrar en Play con Domain Reload desactivado.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void IniciarSesion() => vistosEnSesion.Clear();
+    public bool DebeReproducir => Application.isEditor
+        ? string.IsNullOrWhiteSpace(identificador) || !vistosEnSesion.Contains(identificador)
+        : !Visto;
     [Serializable]
     public sealed class Vineta
     {
@@ -43,6 +50,7 @@ public sealed class ComicNarrativo : ScriptableObject
     public void MarcarVisto()
     {
         if (string.IsNullOrWhiteSpace(identificador)) return;
+        vistosEnSesion.Add(identificador);
         PlayerPrefs.SetInt(ClaveGuardado, 1);
         PlayerPrefs.Save();
     }
@@ -50,6 +58,7 @@ public sealed class ComicNarrativo : ScriptableObject
     public void ReiniciarVisto()
     {
         if (string.IsNullOrWhiteSpace(identificador)) return;
+        vistosEnSesion.Remove(identificador);
         PlayerPrefs.DeleteKey(ClaveGuardado);
         PlayerPrefs.Save();
     }

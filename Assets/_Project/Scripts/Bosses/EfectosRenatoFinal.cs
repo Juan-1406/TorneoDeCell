@@ -55,7 +55,7 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
             jugador = player.GetComponent<Health>(); parry = player.GetComponent<PlayerParry>();
             impulso = player.GetComponent<CinemachineImpulseSource>();
             if (parry != null) parry.BloqueoConfirmado += AlParry;
-            if (jugador != null) jugador.OnMuerte += Cerrar;
+            if (jugador != null) jugador.OnMuerte += AlMorirJugador;
         }
         if (recursos != null && gameObject.scene.name == "Level1_Renato")
         {
@@ -150,10 +150,11 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
         if (pausa) { sonidos.Pause(); musica.Pause(); ambiente.Pause(); }
         else { sonidos.UnPause(); if (!cerrado) { musica.UnPause(); ambiente.UnPause(); } }
     }
+    private void AlMorirJugador() { if (!jugador.MuerteTemporal) Cerrar(); }
     private void OnDisable()
     {
         if (parry != null) parry.BloqueoConfirmado -= AlParry;
-        if (jugador != null) jugador.OnMuerte -= Cerrar;
+        if (jugador != null) jugador.OnMuerte -= AlMorirJugador;
         if (sonidos != null) sonidos.Stop(); if (musica != null) musica.Stop(); if (ambiente != null) ambiente.Stop();
         if (gotas != null) gotas.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         if (polvo != null) polvo.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);

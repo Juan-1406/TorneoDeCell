@@ -82,9 +82,12 @@ public sealed class CinematicaRenato : MonoBehaviour
     private IEnumerator Ejecutar(bool segunda)
     {
         if (EnCurso || segunda && entradaTerminada || jugador == null || vista == null) yield break;
+        string id = segunda ? "renato.entrada" : "renato.introduccion";
+        if (SesionJuego.CinematicaVista(gameObject.scene.name, id)) yield break;
         // Esperar a Cinemachine antes de guardar su encuadre real al cargar el nivel.
         yield return null;
         if (!isActiveAndEnabled || jugador == null || jugador.VidaActual <= 0) yield break;
+        SesionJuego.RegistrarCinematica(gameObject.scene.name, id);
         Preparar(segunda);
         try
         {
@@ -136,6 +139,11 @@ public sealed class CinematicaRenato : MonoBehaviour
     }
     internal static Vector3 PosicionApoyada(Health actor, Vector3 destino)
     {
+        if (actor.TryGetComponent(out ReaparicionMateo aparicion))
+        {
+            if (aparicion.IntentarBuscarPosicionSegura(destino, out Vector3 validada)) return validada;
+            throw new System.InvalidOperationException("No hay una posicion segura configurada para Mateo en este nivel.");
+        }
         var col = actor.GetComponent<Collider2D>();
         if (col == null) return destino;
         var suelo = Physics2D.Raycast(new Vector2(destino.x, destino.y + 3f), Vector2.down, 50f, LayerMask.GetMask("Ground"));

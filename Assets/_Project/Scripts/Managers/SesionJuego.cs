@@ -1,5 +1,10 @@
 public static class SesionJuego
 {
+    private static readonly System.Collections.Generic.HashSet<string> cinematicas = new System.Collections.Generic.HashSet<string>();
+    public static bool EnReaparicion { get; internal set; }
+    // El identificador es estable y unico dentro de cada escena.
+    public static bool CinematicaVista(string escena, string id) => cinematicas.Contains(escena + ":" + id);
+    public static void RegistrarCinematica(string escena, string id) => cinematicas.Add(escena + ":" + id);
     public const int VidasIniciales = 3;
     public static int VidasExtra = VidasIniciales;
     public static bool EnPausa;
@@ -83,12 +88,14 @@ public static class SesionJuego
 
     public static void Reiniciar()
     {
+        cinematicas.Clear();
         EscenaRepeticion = null;
         ReiniciarIntento();
     }
 
     internal static void ReiniciarIntento()
     {
+        EnReaparicion = false;
         SoltarEntradaDeMenu = false;
         VidasExtra = VidasIniciales;
         EnPausa = false;

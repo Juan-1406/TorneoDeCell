@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Se instala únicamente en Level1_Renato. La muerte no cambia controles ni hitboxes en vida.
+// Presenta la derrota con los sprites originales y permite restaurar el mismo jugador.
 [DisallowMultipleComponent, DefaultExecutionOrder(300)]
 public sealed class DerrotaMateoRenato : MonoBehaviour
 {
@@ -9,20 +9,29 @@ public sealed class DerrotaMateoRenato : MonoBehaviour
     private float sueloY;
     private bool tieneSuelo;
     public bool Reproduciendo { get; private set; }
+    private SpriteRenderer[] imagenes;
+    private bool[] visibles;
+    private Vector3 posicionDibujo;
+    private AnimatorUpdateMode modoAnimador;
     private void Awake() => vida = GetComponent<Health>();
     private void OnEnable() { if (vida != null) vida.OnMuerte += Mostrar; }
     private void OnDisable() { if (vida != null) vida.OnMuerte -= Mostrar; }
     private void Mostrar()
     {
+        imagenes = GetComponentsInChildren<SpriteRenderer>(true);
+        visibles = System.Array.ConvertAll(imagenes, imagen => imagen.enabled);
         var acciones = GetComponent<AnimacionAccionesMateo>();
         if (acciones == null || acciones.Imagen == null) return;
         var visual = GetComponent<MateoSpriteAnimator>();
         if (visual != null) visual.enabled = false;
         acciones.enabled = false;
         original = GetComponent<SpriteRenderer>(); dibujo = acciones.Imagen;
+        posicionDibujo = dibujo.transform.localPosition;
         dibujo.flipX = original.flipX; dibujo.enabled = true; dibujo.color = Color.white;
         original.forceRenderingOff = true;
         var animador = dibujo.GetComponent<Animator>();
+        modoAnimador = animador.updateMode;
+        animador.updateMode = AnimatorUpdateMode.UnscaledTime;
         animador.speed = 1f; animador.Play("DerrotaMateo", 0, 0f); animador.Update(0f);
         var col = GetComponent<Collider2D>();
         Vector2 origen = col != null ? col.bounds.center : transform.position;
@@ -30,6 +39,22 @@ public sealed class DerrotaMateoRenato : MonoBehaviour
         tieneSuelo = suelo.collider != null && suelo.normal.y > .7f;
         sueloY = suelo.point.y + .015f;
         Reproduciendo = true;
+    }
+    internal void Restaurar()
+    {
+        if (!Reproduciendo) return;
+        Reproduciendo = false;
+        for (int i = 0; i < imagenes.Length; i++)
+            if (imagenes[i] != null) imagenes[i].enabled = visibles[i];
+        dibujo.transform.localPosition = posicionDibujo;
+        dibujo.GetComponent<Animator>().updateMode = modoAnimador;
+        dibujo.enabled = false;
+        original.enabled = true;
+        original.forceRenderingOff = false;
+        GetComponent<AnimacionAccionesMateo>().enabled = true;
+        GetComponent<AnimacionAccionesMateo>().RestaurarTrasDerrota();
+        var visual = GetComponent<MateoSpriteAnimator>();
+        if (visual != null) visual.enabled = true;
     }
     private void LateUpdate()
     {

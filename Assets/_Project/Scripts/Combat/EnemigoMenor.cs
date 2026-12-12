@@ -181,10 +181,10 @@ public class EnemigoMenor : MonoBehaviour
             yield return null;
         }
         visual.localScale = Vector3.one; visual.localPosition = Vector3.zero;
-        if (jugador == null || jugador.VidaActual <= 0) yield break;
+        if (jugador == null || jugador.VidaActual <= 0 && !jugador.MuerteTemporal) yield break;
         colision.enabled = true; vida.Invulnerable = false; EstadoActual = EstadoEnemigo.Buscando;
     }
-    private bool PuedeActuar => jugador != null && jugador.VidaActual > 0 && vida.VidaActual > 0 && !eliminado;
+    private bool PuedeActuar => jugador != null && (jugador.VidaActual > 0 || jugador.MuerteTemporal) && vida.VidaActual > 0 && !eliminado;
     private void FixedUpdate()
     {
         if (tipoAtaque == TipoAtaque.Volador)

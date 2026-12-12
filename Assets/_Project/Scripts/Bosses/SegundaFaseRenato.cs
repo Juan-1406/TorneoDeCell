@@ -190,6 +190,14 @@ public sealed class SegundaFaseRenato : MonoBehaviour
 
     private IEnumerator Transformar()
     {
+        if (SesionJuego.CinematicaVista(gameObject.scene.name, "renato.transformacion"))
+        {
+            IniciarSegundaFase();
+            DevolverControl();
+            yield return CombatirTransformado();
+            yield break;
+        }
+        SesionJuego.RegistrarCinematica(gameObject.scene.name, "renato.transformacion");
         yield return CinematicaRenato.EsperarApoyo(jugador, () => bloqueado);
         if (!bloqueado) yield break;
         if (cuerpoJugador != null) cuerpoJugador.simulated = false;
@@ -248,7 +256,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     {
         yield return new WaitForSeconds(.85f);
         var mover = GetComponent<SeguirCamaraX>();
-        while (CombateTransformado && jugador != null && jugador.VidaActual > 0)
+        while (CombateTransformado && jugador != null && (jugador.VidaActual > 0 || jugador.MuerteTemporal))
         {
             var patron = ElegirPatron();
             if (patron == null) { yield return null; continue; }
@@ -528,6 +536,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
 
     private void Interrumpir()
     {
+        if (jugador != null && jugador.MuerteTemporal) return;
         if (!FueraDePrimeraFase) return;
         etapa = Etapa.Interrumpida;
         StopAllCoroutines();

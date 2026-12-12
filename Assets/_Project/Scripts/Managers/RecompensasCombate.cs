@@ -36,15 +36,16 @@ public class RecompensasCombate : MonoBehaviour
     {
         if (disparo != null) disparo.CambioDuracionMejora += ActualizarIndicador;
         if (parry != null) parry.ParryPerfecto += AlParryPerfecto;
-        if (jugador != null) jugador.OnMuerte += Terminar;
+        if (jugador != null) jugador.OnMuerte += AlMorirJugador;
         if (jefe != null) jefe.OnMuerte += Terminar;
     }
 
+    private void AlMorirJugador() { if (!jugador.MuerteTemporal) Terminar(); }
     private void OnDisable()
     {
         if (disparo != null) disparo.CambioDuracionMejora -= ActualizarIndicador;
         if (parry != null) parry.ParryPerfecto -= AlParryPerfecto;
-        if (jugador != null) jugador.OnMuerte -= Terminar;
+        if (jugador != null) jugador.OnMuerte -= AlMorirJugador;
         if (jefe != null) jefe.OnMuerte -= Terminar;
         Terminar();
     }

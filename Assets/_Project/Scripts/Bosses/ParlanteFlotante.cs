@@ -17,7 +17,7 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
     [SerializeField, Min(0.1f)] private float duracionEntrada = 1.2f;
 
     internal Funcion Rol => funcion;
-    internal bool Disponible => lista && isActiveAndEnabled && !AusenteProcesion && !EntrandoProcesion;
+    internal bool Disponible => lista && isActiveAndEnabled && !AusenteProcesion && !EntrandoProcesion && !RetiradaPorReaparicion;
     internal Vector2 Velocidad { get; private set; }
     internal Bounds Superficie => superficie.bounds;
     internal bool AvisandoSobrecarga { get; private set; }
@@ -36,6 +36,41 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
     private Collider2D cuerpoJugador;
     private bool ignorandoDesdeAbajo;
     private float segundosOcupada, impulsoAscensor, velocidadAscensor;
+    public bool RetiradaPorReaparicion { get; private set; }
+    private Bounds zonaAntesDeRetirada;
+    private Vector2 posicionAntesDeRetirada;
+    private bool simulacionAntesDeRetirada;
+    private Renderer[] dibujosRetirados;
+    private bool[] visibilidadAntesDeRetirada;
+
+    internal void RetirarParaReaparicion(Bounds zona)
+    {
+        if (RetiradaPorReaparicion || !Disponible || !superficie.enabled || !cuerpo.simulated ||
+            !superficie.bounds.Intersects(zona)) return;
+        zonaAntesDeRetirada = superficie.bounds;
+        posicionAntesDeRetirada = cuerpo.position;
+        zonaAntesDeRetirada.Expand(.2f);
+        simulacionAntesDeRetirada = cuerpo.simulated;
+        dibujosRetirados = GetComponentsInChildren<Renderer>(true);
+        visibilidadAntesDeRetirada = System.Array.ConvertAll(dibujosRetirados, sr => sr.enabled);
+        RetiradaPorReaparicion = true;
+        cuerpo.linearVelocity = Vector2.zero;
+        cuerpo.simulated = false;
+        Velocidad = Vector2.zero;
+        foreach (var sr in dibujosRetirados) sr.enabled = false;
+    }
+
+    internal void RestaurarTrasReaparicion()
+    {
+        if (!RetiradaPorReaparicion) return;
+        RetiradaPorReaparicion = false;
+        transform.position = new Vector3(posicionAntesDeRetirada.x, posicionAntesDeRetirada.y, transform.position.z);
+        cuerpo.position = posicionAntesDeRetirada;
+        for (int i = 0; i < dibujosRetirados.Length; i++)
+            if (dibujosRetirados[i] != null) dibujosRetirados[i].enabled = visibilidadAntesDeRetirada[i];
+        cuerpo.simulated = simulacionAntesDeRetirada;
+        ActualizarPasoDesdeAbajo();
+    }
 
     private void Awake()
     {
@@ -93,6 +128,7 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
     private void FixedUpdate()
     {
         Velocidad = Vector2.zero;
+        if (RetiradaPorReaparicion) return;
         if (!lista || !isActiveAndEnabled || cuerpo == null) return;
         ActualizarPasoDesdeAbajo();
         if (modoProcesion) { ActualizarRutaProcesion(); return; }
@@ -168,6 +204,14 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (RetiradaPorReaparicion)
+        {
+            if (!SesionJuego.EnReaparicion && cuerpoJugador != null && cuerpoJugador.enabled &&
+                cuerpoJugador.attachedRigidbody != null && cuerpoJugador.attachedRigidbody.simulated &&
+                !cuerpoJugador.bounds.Intersects(zonaAntesDeRetirada)) RestaurarTrasReaparicion();
+            else foreach (var sr in GetComponentsInChildren<Renderer>(true)) sr.enabled = false;
+            return;
+        }
         if (!lista) return;
         if (arte != null && arte.plataformas.Length == 8)
         {
@@ -192,6 +236,7 @@ public sealed partial class ParlanteFlotante : MonoBehaviour
 
     private void OnDisable()
     {
+        RestaurarTrasReaparicion();
         RestaurarCapasProcesion();
         if (ignorandoDesdeAbajo && cuerpoJugador != null && superficie != null)
             Physics2D.IgnoreCollision(cuerpoJugador, superficie, false);

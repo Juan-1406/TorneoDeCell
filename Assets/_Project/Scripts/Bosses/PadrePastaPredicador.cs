@@ -89,6 +89,13 @@ public sealed partial class PadrePasta
 
     private IEnumerator EntradaPredicador()
     {
+        if (SesionJuego.CinematicaVista(gameObject.scene.name, "padre.procesion"))
+        {
+            EntrarEnProcesion(false);
+            DevolverTrasCambio();
+            yield break;
+        }
+        SesionJuego.RegistrarCinematica(gameObject.scene.name, "padre.procesion");
         AvisoPatron?.Invoke("");
         Vector3 desde = transform.position, hasta = new Vector3(ParadaDerechaPredicador, AlturaPredicador, desde.z);
         FeedbackCombate.Emitir(this, new Color(1, .91f, .72f), 12, 2.5f, .045f);
@@ -153,7 +160,7 @@ public sealed partial class PadrePasta
     {
         int siguiente = 0;
         yield return new WaitForSeconds(6f);
-        while (jugador != null && jugador.VidaActual > 0)
+        while (jugador != null && (jugador.VidaActual > 0 || jugador.MuerteTemporal))
         {
             while (fraseEnCurso || Expuesto || HayNotasEnemigas()) yield return null;
             var p = plataformas[siguiente++ % plataformas.Length];
@@ -169,7 +176,7 @@ public sealed partial class PadrePasta
     private IEnumerator CombatePredicador()
     {
         yield return new WaitForSeconds(1f);
-        while (vida.VidaActual > 0 && jugador != null && jugador.VidaActual > 0)
+        while (vida.VidaActual > 0 && jugador != null && (jugador.VidaActual > 0 || jugador.MuerteTemporal))
         {
             while (cambiandoApoyos || Expuesto) yield return null;
             fraseEnCurso = true;
@@ -369,7 +376,7 @@ public sealed partial class PadrePasta
         RestaurarActorDesenlace();
         CerrarArenaPredicador();
         if (vida.AplazarMuerte == AplazarPrimeraBarra) vida.AplazarMuerte = null;
-        if (EnTransicion && jugador != null && jugador.VidaActual > 0) DevolverTrasCambio();
+        if (EnTransicion && jugador != null && (jugador.VidaActual > 0 || jugador.MuerteTemporal)) DevolverTrasCambio();
         if (presentacionProcesion != null)
         { presentacionProcesion.gameObject.SetActive(false); Destroy(presentacionProcesion.gameObject); }
         cambiandoApoyos = fraseEnCurso = false;

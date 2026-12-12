@@ -173,6 +173,7 @@ public sealed partial class PadrePasta : MonoBehaviour
         plataformas = System.Array.FindAll(FindObjectsByType<ParlanteFlotante>(FindObjectsSortMode.None),
             p => p.gameObject.scene == gameObject.scene);
         System.Array.Sort(plataformas, (a, b) => string.CompareOrdinal(a.name, b.name));
+        jugador.GetComponent<ReaparicionMateo>()?.ConfigurarRetiradaPlataformas(plataformas);
 
         materialLineas = new Material(Shader.Find("Sprites/Default"));
         efectos = new GameObject("Ataques de Padre Pasta").transform;

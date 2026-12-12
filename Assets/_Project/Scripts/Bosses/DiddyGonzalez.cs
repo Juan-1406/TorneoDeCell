@@ -144,7 +144,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
         if (vida != null) vida.AplazarMuerte = null;
     }
     private void OnDestroy() { if (material != null) Destroy(material); }
-    private void Detener() => enabled = false;
+    private void Detener() { if (!jugador.MuerteTemporal) enabled = false; }
     private void Mensaje(string texto) { if (aviso != null) HudCombate.MostrarIndicador(aviso, texto); }
     private void Pose(string estado) { poseDelSet = null; cuerpo.transform.localScale = escalaOriginal; animador.speed = 1f; animador.Play(estado, 0, 0f); }
     private void Reaccionar() => reaccionHasta = Time.time + .09f;
@@ -166,11 +166,15 @@ public sealed class DiddyGonzalez : MonoBehaviour
     {
         vida.Invulnerable = true;
         audioMusica.Play();
-        Pose("Selfie");
-        Mensaje("SECRETO EN EL LAGO\nYa po, Mateo, saluda a la cámara.");
-        yield return new WaitForSeconds(2f);
+        if (!SesionJuego.CinematicaVista(gameObject.scene.name, "diddy.introduccion"))
+        {
+            SesionJuego.RegistrarCinematica(gameObject.scene.name, "diddy.introduccion");
+            Pose("Selfie");
+            Mensaje("SECRETO EN EL LAGO\nYa po, Mateo, saluda a la cámara.");
+            yield return new WaitForSeconds(2f);
+        }
         vida.Invulnerable = false;
-        while (vida.VidaActual > 0 && jugador.VidaActual > 0)
+        while (vida.VidaActual > 0 && (jugador.VidaActual > 0 || jugador.MuerteTemporal))
         {
             bool estrenoFinal = false, estrenoSegundo = false;
             if (!SegundaToma && vida.VidaActual <= vida.VidaMaxima * umbralSegundaToma)
@@ -179,12 +183,16 @@ public sealed class DiddyGonzalez : MonoBehaviour
                 bolsaProducciones.Clear();
                 estrenoSegundo = true;
                 vida.Invulnerable = true;
-                Pose("Mojado");
-                Mensaje("ACTO II · SE PRENDIÓ EL SHOW\n¡Oye, la cámara no se moja, po!");
                 LimpiarFlashes();
                 audioMusica.pitch = 1.08f;
-                impulso?.GenerateImpulse(.04f);
-                yield return new WaitForSeconds(1.6f);
+                if (!SesionJuego.CinematicaVista(gameObject.scene.name, "diddy.acto2"))
+                {
+                    SesionJuego.RegistrarCinematica(gameObject.scene.name, "diddy.acto2");
+                    Pose("Mojado");
+                    Mensaje("ACTO II · SE PRENDIÓ EL SHOW\n¡Oye, la cámara no se moja, po!");
+                    impulso?.GenerateImpulse(.04f);
+                    yield return new WaitForSeconds(1.6f);
+                }
                 vida.Invulnerable = false;
             }
             if (!ultimoClip && vida.VidaActual <= vida.VidaMaxima * umbralUltimoClip)
@@ -193,9 +201,13 @@ public sealed class DiddyGonzalez : MonoBehaviour
                 estrenoFinal = true;
                 vida.Invulnerable = true;
                 LimpiarFlashes();
-                Pose("Celebrar");
-                Mensaje("ÚLTIMO CLIP\n¡Esta toma va pa las redes!");
-                yield return new WaitForSeconds(1.2f);
+                if (!SesionJuego.CinematicaVista(gameObject.scene.name, "diddy.ultimo"))
+                {
+                    SesionJuego.RegistrarCinematica(gameObject.scene.name, "diddy.ultimo");
+                    Pose("Celebrar");
+                    Mensaje("ÚLTIMO CLIP\n¡Esta toma va pa las redes!");
+                    yield return new WaitForSeconds(1.2f);
+                }
                 vida.Invulnerable = false;
             }
             var siguiente = estrenoFinal ? Ataque.Ola : estrenoSegundo ? Ataque.Rueda : !tieneUltimo ? Ataque.Rafaga : Elegir();

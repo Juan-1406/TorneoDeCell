@@ -9,6 +9,8 @@ public class Health : MonoBehaviour
 
     private float invulnerableHasta;
     private bool muerteNotificada;
+    internal bool PermiteReaparicion { get; set; }
+    public bool MuerteTemporal { get; private set; }
     internal Func<bool> AplazarMuerte { get; set; }
 
     public int VidaActual { get; private set; }
@@ -37,6 +39,7 @@ public class Health : MonoBehaviour
 
     public void RestaurarVida(int vida)
     {
+        MuerteTemporal = false;
         VidaActual = Mathf.Clamp(vida, 0, vidaMaxima);
         invulnerableHasta = 0f;
         Invulnerable = false;
@@ -76,11 +79,15 @@ public class Health : MonoBehaviour
         return true;
     }
 
+    public void DarInvulnerabilidad(float segundos)
+        => invulnerableHasta = Mathf.Max(invulnerableHasta, Time.time + Mathf.Max(0, segundos));
+
     internal void ConfirmarMuerte()
     {
         if (VidaActual != 0 || muerteNotificada) return;
         muerteNotificada = true;
+        MuerteTemporal = PermiteReaparicion && SesionJuego.VidasExtra > 1;
         OnMuerte?.Invoke();
-        if (destruirAlMorir) Destroy(gameObject);
+        if (destruirAlMorir && !MuerteTemporal) Destroy(gameObject);
     }
 }

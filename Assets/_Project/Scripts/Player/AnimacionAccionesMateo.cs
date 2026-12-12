@@ -21,6 +21,14 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
     public SpriteRenderer Imagen => dibujo;
     public bool Activa => dibujo != null && dibujo.enabled;
 
+    internal void RestaurarTrasDerrota()
+    {
+        estado = null;
+        defensaHasta = dobleHasta = salidaDashHasta = impulsoHasta = 0f;
+        dashAnterior = agachadoAnterior = false;
+        if (dibujo != null) dibujo.enabled = false;
+    }
+
     private void Awake()
     {
         original = GetComponent<SpriteRenderer>();

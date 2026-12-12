@@ -104,7 +104,7 @@ public sealed class AtaqueMocoGiganteRenato : MonoBehaviour
         if (objetivo.VidaActual > 0 && colision != null &&
             Vector2.Distance(colision.ClosestPoint(Destino), Destino) <= radioImpacto)
             objetivo.RecibirDanio(danio);
-        if (objetivo == null || objetivo.VidaActual <= 0 || segundaFase?.CombateTransformado != true)
+        if (objetivo == null || objetivo.VidaActual <= 0 && !objetivo.MuerteTemporal || segundaFase?.CombateTransformado != true)
         { Cancelar(); yield break; }
         salpicadura.transform.position = Destino; salpicadura.transform.rotation = Quaternion.identity;
         salpicadura.transform.localScale = Vector3.one * (radioImpacto * 2f);

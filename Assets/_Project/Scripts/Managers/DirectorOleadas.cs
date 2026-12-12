@@ -437,7 +437,7 @@ public class DirectorOleadas : MonoBehaviour
         foreach (var enemigo in activos) if (enemigo != null) enemigo.enabled = false;
     }
 
-    private void AlMorirJugador() => Detener();
+    private void AlMorirJugador() { if (!jugador.MuerteTemporal) Detener(); }
 
     internal bool RefuerzoComprometido
     {

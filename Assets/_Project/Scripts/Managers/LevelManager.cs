@@ -28,9 +28,16 @@ public class LevelManager : MonoBehaviour
     private double ultimoInstante;
     private bool relojIniciado;
     private DirectorOleadas directorOleadas;
+    private ReaparicionMateo reaparicion;
 
     private void Awake()
     {
+        if (jugador != null)
+        {
+            jugador.PermiteReaparicion = true;
+            reaparicion = jugador.GetComponent<ReaparicionMateo>();
+            if (reaparicion == null) reaparicion = jugador.gameObject.AddComponent<ReaparicionMateo>();
+        }
         directorOleadas = FindFirstObjectByType<DirectorOleadas>();
         estadisticas = SesionJuego.RestaurarEstadisticas(gameObject.scene.name);
         if (jugador != null) parry = jugador.GetComponent<PlayerParry>();
@@ -60,7 +67,7 @@ public class LevelManager : MonoBehaviour
         if (parry != null) parry.BloqueoConfirmado -= ContarParryPerfecto;
     }
 
-    private bool Registrando => !combateFinalizado && !cambiandoEscena;
+    private bool Registrando => !combateFinalizado && !cambiandoEscena && !SesionJuego.EnReaparicion;
 
     private void ContarParryPerfecto(Vector2 contacto, bool perfecto)
     {
@@ -109,6 +116,8 @@ public class LevelManager : MonoBehaviour
         }
         ActualizarTexto();
 
+        if (reaparicion != null && !reaparicion.ValidarAparicionInicial()) return;
+
         if (jefe != null && SesionJuego.IntentarRestaurarVidaJefe(gameObject.scene.name, out int vidaJefe, out int etapaJefe))
         {
             if (fasePadre != null && etapaJefe == 2) fasePadre.RestaurarProcesion(vidaJefe);
@@ -122,24 +131,14 @@ public class LevelManager : MonoBehaviour
 
     private void AlMorirJugador()
     {
-        if (!FinalizarCombate()) return;
-
+        if (combateFinalizado || cambiandoEscena || SesionJuego.EnReaparicion) return;
+        ActualizarReloj();
         SesionJuego.VidasExtra--;
         ActualizarTexto();
-
-        if (SesionJuego.VidasExtra > 0)
-        {
-            SesionJuego.GuardarEstadisticas(gameObject.scene.name, estadisticas);
-            DirectorOleadas director = FindFirstObjectByType<DirectorOleadas>();
-            int vidaGuardada = fasePadre != null ? fasePadre.VidaParaReserva : jefe != null ? jefe.VidaActual : 0;
-            if (jefe != null && vidaGuardada > 0 &&
-                (!jefe.TryGetComponent(out SegundaFaseRenato segundaFase) || !segundaFase.FueraDePrimeraFase) &&
-                (director == null || director.FaseJefeAlcanzada))
-                SesionJuego.GuardarVidaJefe(gameObject.scene.name, vidaGuardada, fasePadre != null ? fasePadre.EtapaParaReserva : 1);
-            Invoke(nameof(RecargarNivel), retardo);
-        }
+        if (jugador.MuerteTemporal) StartCoroutine(reaparicion.Ejecutar(retardo));
         else
         {
+            FinalizarCombate();
             SesionJuego.LimpiarPuntoControlRenato();
             Invoke(nameof(MostrarGameOver), retardo);
         }
@@ -187,6 +186,12 @@ public class LevelManager : MonoBehaviour
 
     private void AlVencerJefe()
     {
+        // Un proyectil ya en contacto puede vencer al jefe en el mismo frame de la baja.
+        if (SesionJuego.EnReaparicion)
+        {
+            StartCoroutine(VictoriaTrasReaparicion());
+            return;
+        }
         if (!FinalizarCombate()) return;
 
         victoria = true;
@@ -214,12 +219,19 @@ public class LevelManager : MonoBehaviour
             record, puntuacion.Clasificar(puntuacionFinal.Total), this);
     }
 
+    private System.Collections.IEnumerator VictoriaTrasReaparicion()
+    {
+        while (SesionJuego.EnReaparicion) yield return null;
+        AlVencerJefe();
+    }
+
     private bool FinalizarCombate()
     {
         // El primer resultado cierra la ronda; se ignoran impactos posteriores.
         if (combateFinalizado) return false;
         ActualizarReloj();
         combateFinalizado = true;
+        if (reaparicion != null) reaparicion.enabled = false;
 
         if (jugador != null)
         {

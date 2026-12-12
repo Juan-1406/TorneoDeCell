@@ -318,6 +318,15 @@ public class PlayerMovement : MonoBehaviour
         CambiarPostura(false);
     }
 
+    internal void RestaurarTrasReaparicion()
+    {
+        empujeHasta = 0f;
+        velocidadEmpujeX = inputHorizontal = 0f;
+        saltosAereosRestantes = saltosAereos;
+        InstanteSalto = InstanteDobleSalto = float.NegativeInfinity;
+        ApuntadoFijo = false;
+    }
+
     private void OnDrawGizmosSelected()
     {
         if (groundCheck == null) return;

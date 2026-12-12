@@ -252,7 +252,7 @@ public sealed class MenuAfiche : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(.14f);
         var comic = ObtenerPrologo();
-        if (comic != null && (prueba || !comic.Visto) && comic.Valido)
+        if (comic != null && (prueba || comic.DebeReproducir) && comic.Valido)
         {
             var lector = ReproductorComic.Crear(transform);
             yield return lector.Reproducir(comic, !prueba);
