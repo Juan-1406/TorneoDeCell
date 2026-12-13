@@ -118,25 +118,19 @@ public static class ProbarPrologoComic
             if (visto) datos.MarcarVisto(); else datos.ReiniciarVisto();
             yield return Menu();
             var menuReal = Object.FindFirstObjectByType<MenuAfiche>();
-            Check(menuReal.VerPrologo != null && menuReal.VerPrologo.IsInteractable(), "Ver prólogo existe en el menú real.");
-            Check(menuReal.Salir.navigation.selectOnDown == menuReal.VerPrologo &&
-                menuReal.VerPrologo.navigation.selectOnDown == menuReal.Jugar, "La navegación incluye Ver prólogo sin perder Jugar ni Salir.");
-            yield return CapturarComicMenu("Menu-Ver-Prologo",1280,720);
-            yield return Clic(RectTransformUtility.WorldToScreenPoint(null,menuReal.VerPrologo.transform.position));
-            yield return Hasta(() => Lector != null && Lector.EnCurso,"Clic en Ver prólogo abre el cómic, visto=" + visto);
-            Check(!menuReal.Jugar.interactable && !menuReal.Salir.interactable && !menuReal.VerPrologo.interactable,
-                "El lector bloquea los tres botones del menú de fondo.");
-            yield return new WaitForSecondsRealtime(.3f);
-            yield return CapturarComicMenu("Ver-Prologo-Real",1280,720);
-            yield return Tecla(Key.Escape);
-            yield return Hasta(() => Lector == null && !menuReal.EnTransicion, "Omitir la repetición devuelve al menú real.");
-            Check(SceneManager.GetActiveScene().name == "MainMenu" && datos.Visto == visto,
-                "Ver prólogo conserva el guardado y no inicia una partida.");
-            Check(menuReal.Jugar.interactable && menuReal.Salir.interactable && menuReal.VerPrologo.interactable,
-                "El menú queda utilizable después de repetir el prólogo.");
+            Check(menuReal.GetComponentsInChildren<Button>(true).Length == 2,
+                "El menú solo contiene Jugar y Salir, visto=" + visto);
+            Check(menuReal.Jugar.navigation.selectOnUp == menuReal.Salir &&
+                menuReal.Jugar.navigation.selectOnDown == menuReal.Salir &&
+                menuReal.Salir.navigation.selectOnUp == menuReal.Jugar &&
+                menuReal.Salir.navigation.selectOnDown == menuReal.Jugar,
+                "La navegación conecta Jugar y Salir en ambas direcciones.");
+            Check(menuReal.Jugar.IsInteractable() && menuReal.Salir.IsInteractable(),
+                "Las dos acciones del menú están disponibles.");
+            yield return CapturarComicMenu("Menu-Solo-Jugar-Salir-" + visto,1280,720);
             yield return Tecla(Key.Escape);
             Check(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject == menuReal.Salir.gameObject,
-                "Escape sigue seleccionando Salir desde el nuevo botón.");
+                "Escape sigue seleccionando Salir desde Jugar.");
         }
         foreach (bool visto in new[] { false, true })
         {
@@ -215,29 +209,29 @@ public static class ProbarPrologoComic
         var menuAutomatico=Object.FindFirstObjectByType<MenuAfiche>();
         yield return Clic(RectTransformUtility.WorldToScreenPoint(null,menuAutomatico.Jugar.transform.position));
         yield return Hasta(() => Lector != null && Lector.EnCurso,"Jugar por clic inicia el prólogo automático real.");
-        var vistos = new List<string>(); float limiteAuto = Time.realtimeSinceStartup + 100;
+        var vistos = new List<string>(); float limiteAuto = Time.realtimeSinceStartup + datos.paginas.Sum(p => p.vinetas.Sum(v => v.segundos)) + 10;
+        float inicioAutomatico = Time.realtimeSinceStartup;
         while (Lector != null && Lector.EnCurso && Time.realtimeSinceStartup < limiteAuto)
         {
             string clave = Lector.PaginaActual + ":" + Lector.VinetaActual;
             if (vistos.Count == 0 || vistos[vistos.Count - 1] != clave) vistos.Add(clave);
             yield return null;
         }
+        Check(Time.realtimeSinceStartup - inicioAutomatico >= datos.paginas.Sum(p => p.vinetas.Sum(v => v.segundos)) - .5f,
+            "El avance automático respeta el tiempo total de lectura ampliado.");
         var esperados = new List<string>();
         for (int p = 0; p < datos.paginas.Length; p++) for (int v = 0; v < datos.paginas[p].vinetas.Length; v++) esperados.Add(p + ":" + v);
-        Check(vistos.SequenceEqual(esperados), "Las 19 viñetas avanzan automáticamente con sus tiempos originales desde el menú real.");
+        Check(vistos.SequenceEqual(esperados), "Las 19 viñetas avanzan automáticamente con sus tiempos de lectura ampliados desde el menú real.");
         yield return Hasta(() => SceneManager.GetActiveScene().name == "LevelSelect" && !TransicionPapelAfiche.EnCurso,
             "El prólogo automático completo llega al destino original de Jugar.");
-        Check(datos.Visto && datos.paginas.SelectMany(p => p.vinetas).All(v => v.segundos >= 2 && v.segundos <= 5),
-            "Se guarda visto y se conservan los tiempos originales.");
+        Check(datos.Visto && datos.paginas.SelectMany(p => p.vinetas).All(v => v.segundos >= 3.75f && v.segundos <= 6.75f),
+            "Se guarda visto y cada viñeta dispone de entre 3,75 y 6,75 segundos.");
         yield return Menu();
-        var menuRepetir=Object.FindFirstObjectByType<MenuAfiche>();
-        yield return Clic(RectTransformUtility.WorldToScreenPoint(null,menuRepetir.VerPrologo.transform.position));
-        yield return Hasta(() => Lector != null && Lector.EnCurso, "La repetición sigue disponible después de completar Jugar.");
-        yield return new WaitForSecondsRealtime(.3f);
-        for (int p = 0; p < datos.paginas.Length; p++)
-            for (int v = 0; v < datos.paginas[p].vinetas.Length; v++) yield return Tecla(Key.Enter);
-        yield return Hasta(() => Lector == null && !menuRepetir.EnTransicion, "Completar Ver prólogo también vuelve al menú.");
-        Check(SceneManager.GetActiveScene().name == "MainMenu" && datos.Visto,"Completar la repetición conserva la partida y la marca de visto.");
+        yield return Tecla(Key.Enter);
+        yield return Hasta(() => SceneManager.GetActiveScene().name == "LevelSelect" && !TransicionPapelAfiche.EnCurso,
+            "Después del avance automático, Jugar vuelve a omitir el prólogo ya visto.");
+        Check(Lector == null, "El prólogo completado automáticamente no se repite.");
+        yield return Menu();
         yield return CapturarComicMenu("Menu-Restaurado",1280,720);
         Check(progresos.Select((k, i) => PlayerPrefs.GetInt(k, -1) == progresoAntes[i]).All(v => v),
             "La marca del cómic no altera logros ni fases guardadas.");

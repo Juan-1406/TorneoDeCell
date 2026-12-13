@@ -33,26 +33,26 @@ public static class PrepararPrologoComic
             V(nombre, segundos, P(0, arriba), P(1672, arriba), P(1672, abajo), P(0, abajo));
         comic.paginas = new[] {
             new ComicNarrativo.Pagina { imagen = Imagen(1), vinetas = new[] {
-                Fila("El torneo clandestino", 4.5f, 0, 342),
-                V("Mateo descubre el torneo", 3f, P(0,342),P(860,342),P(826,633),P(0,633)),
-                V("Bienvenida de JBL", 4f, P(860,342),P(1672,342),P(1672,633),P(826,633)),
-                V("Diddy detrás del negocio", 3f, P(0,633),P(919,633),P(921,941),P(0,941)),
-                V("Mateo a punto de descubrirlo", 2.5f, P(919,633),P(1672,633),P(1672,941),P(921,941)) } },
+                Fila("El torneo clandestino", 6.75f, 0, 342),
+                V("Mateo descubre el torneo", 4.5f, P(0,342),P(860,342),P(826,633),P(0,633)),
+                V("Bienvenida de JBL", 6f, P(860,342),P(1672,342),P(1672,633),P(826,633)),
+                V("Diddy detrás del negocio", 4.5f, P(0,633),P(919,633),P(921,941),P(0,941)),
+                V("Mateo a punto de descubrirlo", 3.75f, P(919,633),P(1672,633),P(1672,941),P(921,941)) } },
             new ComicNarrativo.Pagina { imagen = Imagen(2), vinetas = new[] {
-                Fila("Diddy dirige las apuestas",4.5f,0,255),Fila("Renato mantiene el orden",3f,255,508),
-                Fila("Padre Pasta atrae al público",3f,508,723),Fila("JBL conduce el evento",3f,723,941) } },
+                Fila("Diddy dirige las apuestas",6.75f,0,255),Fila("Renato mantiene el orden",4.5f,255,508),
+                Fila("Padre Pasta atrae al público",4.5f,508,723),Fila("JBL conduce el evento",4.5f,723,941) } },
             new ComicNarrativo.Pagina { imagen = Imagen(3), vinetas = new[] {
-                Fila("La gente apuesta y pierde",3.5f,0,316),
-                V("Más ruido y apuestas",3.5f,P(0,316),P(859,316),P(829,610),P(0,610)),
-                V("Mateo cuestiona el negocio",2.5f,P(859,316),P(1672,316),P(1672,610),P(829,610)),
-                V("La primera barrera: Renato",4.5f,P(0,610),P(941,610),P(888,941),P(0,941)),
-                V("La siguiente barrera: Padre Pasta",2.5f,P(941,610),P(1672,610),P(1672,941),P(888,941)) } },
+                Fila("La gente apuesta y pierde",5.25f,0,316),
+                V("Más ruido y apuestas",5.25f,P(0,316),P(859,316),P(829,610),P(0,610)),
+                V("Mateo cuestiona el negocio",3.75f,P(859,316),P(1672,316),P(1672,610),P(829,610)),
+                V("La primera barrera: Renato",6.75f,P(0,610),P(941,610),P(888,941),P(0,941)),
+                V("La siguiente barrera: Padre Pasta",3.75f,P(941,610),P(1672,610),P(1672,941),P(888,941)) } },
             new ComicNarrativo.Pagina { imagen = Imagen(4), vinetas = new[] {
-                Fila("Diddy desafía a Mateo",4f,0,303),
-                V("Primero Renato Puentes",3.5f,P(0,303),P(885,303),P(854,570),P(0,570)),
-                V("Después Padre Pasta",2.5f,P(885,303),P(1672,303),P(1672,570),P(854,570)),
-                V("La decisión de Mateo",3f,P(0,570),P(630,570),P(606,941),P(0,941)),
-                V("Comienza la misión",4.5f,P(630,570),P(1672,570),P(1672,941),P(606,941)) } }
+                Fila("Diddy desafía a Mateo",6f,0,303),
+                V("Primero Renato Puentes",5.25f,P(0,303),P(885,303),P(854,570),P(0,570)),
+                V("Después Padre Pasta",3.75f,P(885,303),P(1672,303),P(1672,570),P(854,570)),
+                V("La decisión de Mateo",4.5f,P(0,570),P(630,570),P(606,941),P(0,941)),
+                V("Comienza la misión",6.75f,P(630,570),P(1672,570),P(1672,941),P(606,941)) } }
         };
         EditorUtility.SetDirty(comic); AssetDatabase.SaveAssets();
         Debug.Log("Prólogo configurado: cuatro PNG originales, 19 regiones y tiempos individuales. No se modificó ninguna escena.");

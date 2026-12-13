@@ -1,5 +1,4 @@
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -31,8 +30,6 @@ public sealed class MenuAfiche : MonoBehaviour
     private float inicio, ultimoSonido = -1;
     private bool foco = true, cambiando;
     private Material materialTitulo;
-    private Button verPrologo;
-    public Button VerPrologo => verPrologo;
     public bool EnTransicion => cambiando;
     public BotonAfiche Jugar => jugar;
     public BotonAfiche Salir => salir;
@@ -75,7 +72,8 @@ public sealed class MenuAfiche : MonoBehaviour
         efectos.playOnAwake = false; efectos.spatialBlend = 0; efectos.volume = .42f;
         if (musica != null) pista.Play();
         if (papel != null) efectos.PlayOneShot(papel, .18f);
-        CrearBotonPrologo();
+        jugar.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = salir, selectOnDown = salir };
+        salir.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = jugar, selectOnDown = jugar };
         jugar.onClick.AddListener(JugarAhora);
         salir.onClick.AddListener(SalirAhora);
         ActualizarComposicion();
@@ -153,60 +151,9 @@ public sealed class MenuAfiche : MonoBehaviour
         return prologo;
     }
 
-    // Forma parte del menú de producción, tanto en el Editor como en el juego compilado.
-    private void CrearBotonPrologo()
-    {
-        var padre = entradaBotones != null ? entradaBotones.transform : marco;
-        var imagen = EstiloTorneo.Imagen(padre, "Ver prólogo", EstiloTorneo.Azul, .082f, .055f, .25f, .055f);
-        imagen.raycastTarget = true;
-        var borde = imagen.gameObject.AddComponent<Outline>();
-        borde.effectColor = EstiloTorneo.Oro; borde.effectDistance = new Vector2(2, -2);
-        verPrologo = imagen.gameObject.AddComponent<Button>();
-        verPrologo.targetGraphic = imagen;
-        var colores = verPrologo.colors;
-        colores.normalColor = Color.white; colores.highlightedColor = new Color(1.4f,1.4f,1.4f);
-        colores.selectedColor = new Color(1.3f,1.3f,1.3f); colores.pressedColor = new Color(.7f,.7f,.7f);
-        verPrologo.colors = colores;
-        EstiloTorneo.Texto(imagen.transform, "VER PRÓLOGO", TMP_Settings.defaultFontAsset, 28,
-            .02f, .05f, .96f, .90f, EstiloTorneo.Papel);
-        verPrologo.onClick.AddListener(VerPrologoAhora);
-        var eventos = imagen.gameObject.AddComponent<EventTrigger>();
-        var cancelar = new EventTrigger.Entry { eventID = EventTriggerType.Cancel };
-        cancelar.callback.AddListener(_ => SeleccionarSalir()); eventos.triggers.Add(cancelar);
-        var entrar = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-        entrar.callback.AddListener(_ => {
-            if (verPrologo.IsInteractable() && EventSystem.current != null)
-                EventSystem.current.SetSelectedGameObject(verPrologo.gameObject);
-        }); eventos.triggers.Add(entrar);
-        var seleccionar = new EventTrigger.Entry { eventID = EventTriggerType.Select };
-        seleccionar.callback.AddListener(_ => SonarSeleccion()); eventos.triggers.Add(seleccionar);
-        jugar.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = verPrologo, selectOnDown = salir };
-        salir.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = jugar, selectOnDown = verPrologo };
-        verPrologo.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = salir, selectOnDown = jugar };
-        Interactuar(true);
-    }
     private void Interactuar(bool valor)
     {
         jugar.interactable = salir.interactable = valor;
-        var comic = ObtenerPrologo();
-        if (verPrologo != null) verPrologo.interactable = valor && comic != null && comic.Valido;
-    }
-    public void VerPrologoAhora()
-    {
-        if (cambiando) return;
-        var comic = ObtenerPrologo();
-        if (comic == null || !comic.Valido) return;
-        cambiando = true; Interactuar(false);
-        if (confirmar != null) efectos.PlayOneShot(confirmar, .65f);
-        StartCoroutine(RepetirPrologo(comic));
-    }
-    private IEnumerator RepetirPrologo(ComicNarrativo comic)
-    {
-        yield return new WaitForSecondsRealtime(.14f);
-        var lector = ReproductorComic.Crear(transform);
-        yield return lector.Reproducir(comic, false);
-        cambiando = false; Interactuar(true);
-        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(verPrologo.gameObject);
     }
 
     public void SonarSeleccion()
@@ -274,7 +221,6 @@ public sealed class MenuAfiche : MonoBehaviour
     {
         if (jugar != null) jugar.onClick.RemoveListener(JugarAhora);
         if (salir != null) salir.onClick.RemoveListener(SalirAhora);
-        if (verPrologo != null) verPrologo.onClick.RemoveListener(VerPrologoAhora);
         if (materialTitulo != null)
         {
             if (Application.isPlaying) Destroy(materialTitulo);
