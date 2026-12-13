@@ -141,7 +141,7 @@ public class PlayerMovement : MonoBehaviour
     // Convierte la posición del mouse en una de las 8 direcciones (cada 45 grados).
     private void ActualizarApuntado()
     {
-        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado)
+        if (!ConfiguracionCooperativo.UsarAsignacionDeDispositivos)
         {
             bool tecladoActivo = Keyboard.current != null && Keyboard.current.anyKey.isPressed;
             bool ratonActivo = Mouse.current != null &&

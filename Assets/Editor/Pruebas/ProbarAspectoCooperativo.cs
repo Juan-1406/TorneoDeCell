@@ -50,7 +50,7 @@ public static class ProbarAspectoCooperativo
         Check(Convert.ToInt32(Configuracion.GetProperty("LadoTeclado", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null)) == 0 &&
             Convert.ToInt32(Configuracion.GetMethod("ObtenerLadoMando", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { 0 })) == 0,
             "Cada apertura deja teclado y mando en el centro sin elegir personaje automáticamente.");
-        Check(menu.GetComponentsInChildren<CanvasGroup>().All(g => Mathf.Approximately(((RectTransform)g.transform).anchoredPosition.x, 0)),
+        Check(menu.GetComponentsInChildren<CanvasGroup>().Where(g => g.name.StartsWith("Ficha ")).All(g => Mathf.Approximately(((RectTransform)g.transform).anchoredPosition.x, 0)),
             "Las tres fichas de dispositivos aparecen centradas al abrir Elegir lado.");
         Check(menu.GetComponentsInChildren<Graphic>().Count(g => g.GetType().Name == "IconoDispositivo") == 3,
             "Teclado y ambos mandos tienen iconos geométricos independientes de la fuente.");
@@ -60,7 +60,10 @@ public static class ProbarAspectoCooperativo
         Check(textosSelector.Any(t => t.text.Replace("\n", " ") == "MATEO") &&
             textosSelector.Any(t => t.text.Replace("\n", " ") == "LUCAS"),
             "El selector presenta a Mateo y Lucas con sus nombres completos.");
-        Check(new[] { "W", "A", "S", "D" }.All(letra => textosSelector.Count(t => t.text == letra) == 1),
+        var teclasDelIcono = menu.GetComponentsInChildren<Graphic>()
+            .Single(g => g.GetType().Name == "IconoDispositivo" && g.transform.parent.name == "Icono teclado")
+            .GetComponentsInChildren<TMP_Text>();
+        Check(new[] { "W", "A", "S", "D" }.All(letra => teclasDelIcono.Count(t => t.text == letra) == 1),
             "El teclado muestra únicamente las cuatro teclas WASD de la referencia.");
         var vistas = menu.GetComponentsInChildren<Image>().Where(i => i.name.StartsWith("Vista Mateo")).ToArray();
         Check(vistas.Length == 2 && vistas.All(i => i.sprite == aspecto.pose), "Ambos lados muestran la misma identidad y silueta de Mateo.");
@@ -82,11 +85,13 @@ public static class ProbarAspectoCooperativo
             foreach (var vista in vistas)
             {
                 Rect retrato = RectEnPantalla(vista.rectTransform, Camera.main);
-                foreach (var ficha in menu.GetComponentsInChildren<CanvasGroup>())
+                foreach (var ficha in menu.GetComponentsInChildren<CanvasGroup>().Where(g => g.name.StartsWith("Ficha ")))
                     Check(!retrato.Overlaps(RectEnPantalla((RectTransform)ficha.transform, Camera.main)),
                         "Las fichas asignadas dejan visible la apariencia de " + vista.name + ".");
             }
         });
+        yield return Tecla(Key.Enter);
+        Check(menu.gameObject.activeSelf, "Mateo listo espera la confirmación independiente de Lucas.");
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.South));
         yield return Esperar(() => SceneManager.GetActiveScene().name == "Level2_PadrePasta" &&
             GameObject.FindGameObjectsWithTag("Player").Length == 2, "Confirmar inicia un nivel con ambos jugadores.");
@@ -152,8 +157,12 @@ public static class ProbarAspectoCooperativo
         yield return Tecla(Key.LeftArrow);
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.DpadRight));
         yield return Tecla(Key.Escape);
+        Check(menu.gameObject.activeSelf && !grupo.interactable && !grupo.blocksRaycasts &&
+            EventSystem.current.currentSelectedGameObject == menu.gameObject,
+            "El primer Escape libera el lado del teclado y mantiene el bloqueo y el foco dentro del diálogo.");
+        yield return Tecla(Key.Escape);
         Check(!menu.gameObject.activeSelf && grupo.interactable && grupo.blocksRaycasts &&
-            SceneManager.GetActiveScene().name == "LevelSelect", "Escape cierra solo Elegir lado y reactiva el selector.");
+            SceneManager.GetActiveScene().name == "LevelSelect", "Sin personajes elegidos, Escape cierra Elegir lado y reactiva el selector.");
         Check(EventSystem.current.currentSelectedGameObject == focoAnterior,
             "Cancelar devuelve el foco al botón que estaba seleccionado antes de abrir.");
         abrir.Invoke(selector, new object[] { "Level2_PadrePasta" });

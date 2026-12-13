@@ -25,7 +25,8 @@ internal static class EntradaJugador
     }
     internal static Gamepad MandoActivo => mandoActual != null && mandoActual.added && mandoActual.enabled
         ? mandoActual : MandosActivos.Count > 0 ? mandosActivos[0] : null;
-    internal static bool UsaMando => !ConfiguracionCooperativo.TecladoHabilitado || usaMando;
+    internal static bool UsaMando => ConfiguracionCooperativo.AsignacionConfirmada && !ConfiguracionCooperativo.EsCooperativo
+        ? !ConfiguracionCooperativo.UsaTeclado(0) : !ConfiguracionCooperativo.TecladoHabilitado || usaMando;
     internal static event Action DispositivoCambiado;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -63,11 +64,26 @@ internal static class EntradaJugador
     {
         var asset = InputSystem.actions;
         if (asset == null) return;
-        if (ConfiguracionCooperativo.TecladoHabilitado) { RestaurarFiltroDispositivos(); return; }
+        if (ConfiguracionCooperativo.TecladoHabilitado && !ConfiguracionCooperativo.AsignacionConfirmada)
+        { RestaurarFiltroDispositivos(); return; }
         var mandos = MandosActivos;
-        var permitidos = new InputDevice[Mathf.Min(2, mandos.Count)];
-        for (int i = 0; i < permitidos.Length; i++) permitidos[i] = mandos[i];
-        // Filtra Player y UI: tampoco se puede pausar ni pulsar botones con teclado o ratón.
+        var dispositivos = new List<InputDevice>();
+        if (ConfiguracionCooperativo.AsignacionConfirmada)
+        {
+            if (ConfiguracionCooperativo.TecladoHabilitado)
+            {
+                if (Keyboard.current != null) dispositivos.Add(Keyboard.current);
+                if (Mouse.current != null) dispositivos.Add(Mouse.current);
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                var mando = ConfiguracionCooperativo.MandoDe(i);
+                if (mando != null) dispositivos.Add(mando);
+            }
+        }
+        else for (int i = 0; i < Mathf.Min(2, mandos.Count); i++) dispositivos.Add(mandos[i]);
+        var permitidos = dispositivos.ToArray();
+        // Player y UI aceptan solo los dispositivos elegidos, también en partidas individuales.
         Filtrar(asset, permitidos);
         // Las escenas también pueden usar el asset de UI predeterminado de Unity.
         foreach (var modulo in UnityEngine.Object.FindObjectsByType<InputSystemUIInputModule>(FindObjectsInactive.Include, FindObjectsSortMode.None))
@@ -116,7 +132,7 @@ internal static class EntradaJugador
 
     internal static Vector2 MovimientoPara(int indiceJugador)
     {
-        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado) return Movimiento;
+        if (!ConfiguracionCooperativo.UsarAsignacionDeDispositivos) return Movimiento;
         if (ConfiguracionCooperativo.UsaTeclado(indiceJugador) && Keyboard.current != null)
         {
             var k = Keyboard.current;
@@ -135,20 +151,20 @@ internal static class EntradaJugador
 
     internal static Vector2 MiradaPara(int indiceJugador)
     {
-        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado) return Mirada;
+        if (!ConfiguracionCooperativo.UsarAsignacionDeDispositivos) return Mirada;
         Gamepad g = ConfiguracionCooperativo.MandoDe(indiceJugador);
         return g != null ? g.rightStick.ReadValue() : Vector2.zero;
     }
 
     internal static bool MantenidaPara(int indiceJugador, string nombre)
     {
-        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado) return Mantenida(nombre);
+        if (!ConfiguracionCooperativo.UsarAsignacionDeDispositivos) return Mantenida(nombre);
         return LeerAccionDispositivo(indiceJugador, nombre, false);
     }
 
     internal static bool PulsadaPara(int indiceJugador, string nombre)
     {
-        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado) return Pulsada(nombre);
+        if (!ConfiguracionCooperativo.UsarAsignacionDeDispositivos) return Pulsada(nombre);
         return LeerAccionDispositivo(indiceJugador, nombre, true);
     }
 
@@ -202,7 +218,7 @@ internal static class EntradaJugador
                 case "Attack":
                     return LeerBoton(mando.buttonWest, soloEsteFrame) || LeerBoton(mando.rightTrigger, soloEsteFrame);
                 case "Parry":
-                    return LeerBoton(mando.leftTrigger, soloEsteFrame);
+                    return LeerBoton(mando.rightShoulder, soloEsteFrame) || LeerBoton(mando.leftTrigger, soloEsteFrame);
                 case "AimLock":
                     return LeerBoton(mando.leftShoulder, soloEsteFrame);
                 case "Pause":
@@ -246,7 +262,7 @@ internal static class EntradaJugador
         return texto.Replace("{Aceptar}", playstation ? "Cruz" : "A")
             .Replace("{Volver}", playstation ? "Círculo" : "B")
             .Replace("{Ataque}", playstation ? "Cuadrado / R2" : "X / RT")
-            .Replace("{Parry}", "L2")
+            .Replace("{Parry}", playstation ? "R1 / L2" : "RB / LT")
             .Replace("{Dash}", playstation ? "Círculo" : "B")
             .Replace("{Fijar}", playstation ? "L1" : "LB")
             .Replace("{Pausa}", playstation ? "Options" : "Start");

@@ -223,7 +223,7 @@ internal static class EstiloTorneo
     }
 
     private static bool EsControlRedondo(string id) =>
-        id == "PAD_X" || id == "PAD_O" || id == "PAD_TRI" || id == "PAD_SQR" || id == "PAD_L3" || id == "PAD_R3";
+        id == "PAD_X" || id == "PAD_A" || id == "PAD_B" || id == "PAD_O" || id == "PAD_TRI" || id == "PAD_SQR" || id == "PAD_L3" || id == "PAD_R3";
 
     private static bool EsFlechaMando(string id) =>
         id == "PAD_UP" || id == "PAD_DOWN" || id == "PAD_LEFT" || id == "PAD_RIGHT";
@@ -257,6 +257,12 @@ internal static class EstiloTorneo
             texto.fontStyle = FontStyles.Bold;
             texto.fontSizeMin = 10f;
             texto.fontSizeMax = alto * .42f;
+        }
+        else if (id == "PAD_A" || id == "PAD_B")
+        {
+            var letra = Texto(cara.transform, id == "PAD_A" ? "A" : "B", fuente, alto * .62f, .06f, .04f, .88f, .92f,
+                id == "PAD_A" ? new Color32(135, 240, 170, 255) : new Color32(255, 116, 108, 255));
+            letra.fontStyle = FontStyles.Bold;
         }
         else if (id == "PAD_X")
         {
