@@ -20,7 +20,7 @@ public static class PrepararDiddyFase1
     [Serializable] private class Corte { public float x,y,width,height,pivotX,pivotY; }
     [Serializable] private class Recursos { public Hoja[] sheets; }
     public static void Run() { Preparar(); EditorApplication.Exit(0); }
-    public static void Probar() { Preparar(); ProbarDiddyFase1.Run(); }
+    //public static void Probar() { Preparar(); ProbarDiddyFase1.Run(); }
 
     [MenuItem("Torneo de Cell/Diddy/Importar animaciones de fase 1")]
     public static void Preparar()
