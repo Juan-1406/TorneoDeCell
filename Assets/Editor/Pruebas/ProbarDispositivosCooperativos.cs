@@ -375,6 +375,9 @@ public static class ProbarDispositivosCooperativos
         yield return Pulsar(mando1, new GamepadState().WithButton(GamepadButton.DpadLeft));
         Check(LadoMando(0) == -1 && LadoTeclado() == 0 && !Prop<bool>("EsCooperativo"),
             "Elegir solo a Mateo con mando no exige añadir a Lucas ni asignar teclado.");
+        yield return Capturar("Lucas-disponible-opcional", 1280, 720);
+        yield return Capturar("Lucas-opcional-panoramico", 2560, 1080);
+        yield return Capturar("Lucas-opcional-vertical", 1080, 2340);
         yield return Tecla(Key.Enter);
         Check(menu.gameObject.activeSelf && Listos(menu).All(l => !l), "El teclado sin asignar no puede confirmar al Mateo del mando.");
         yield return Pulsar(mando1, new GamepadState().WithButton(GamepadButton.South));

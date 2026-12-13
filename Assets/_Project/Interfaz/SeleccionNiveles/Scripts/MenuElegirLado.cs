@@ -18,6 +18,7 @@ internal sealed class MenuElegirLado : MonoBehaviour
     private TMP_Text etiquetaModo;
     private CanvasGroup grupoLucas;
     private GameObject bloqueoLucas;
+    private GameObject invitacionLucas;
     private readonly TMP_Text[] estadosListo = new TMP_Text[2];
     private readonly InputDevice[] dispositivosElegidos = new InputDevice[2];
     private readonly bool[] listos = new bool[2];
@@ -128,7 +129,32 @@ internal sealed class MenuElegirLado : MonoBehaviour
         EstiloTorneo.Texto(vacio.transform, "Sin dispositivo", fuente, 22, .04f, .05f, .92f, .90f, EstiloTorneo.Foco);
         sinDispositivo[jugador] = vacio.gameObject;
         CrearAyudaListo(panel.transform, jugador, fuente);
-        if (segundo) CrearBloqueoLucas(panel.transform, fuente, candado);
+        if (segundo)
+        {
+            CrearBloqueoLucas(panel.transform, fuente, candado);
+            CrearInvitacionLucas(panel.transform, fuente);
+        }
+    }
+
+    private void CrearInvitacionLucas(Transform panel, TMP_FontAsset fuente)
+    {
+        var invitacion = EstiloTorneo.Caja(panel, "Invitación opcional de Lucas");
+        invitacionLucas = invitacion.gameObject;
+
+        var estado = PlacaCombate.Crear(invitacion, "Lucas disponible", new Color32(16, 43, 52, 255),
+            Color.clear, 0, 7);
+        EstiloTorneo.Ubicar(estado.rectTransform, .08f, .345f, .84f, .07f);
+        EstiloTorneo.Texto(estado.transform, "DISPONIBLE", fuente, 24, .04f, .04f, .92f, .92f, EstiloTorneo.Energia);
+
+        var mensaje = PlacaCombate.Crear(invitacion, "Cómo unirse al cooperativo", EstiloTorneo.Tinta, EstiloTorneo.Acero, 2, 12);
+        EstiloTorneo.Ubicar(mensaje.rectTransform, .08f, .045f, .84f, .275f);
+        EstiloTorneo.Texto(mensaje.transform, "SEGUNDO JUGADOR OPCIONAL", fuente, 22,
+            .04f, .72f, .92f, .21f, EstiloTorneo.Foco);
+        var ayuda = EstiloTorneo.Texto(mensaje.transform, "Mueve otro dispositivo\na la derecha para unirte.", fuente, 22,
+            .05f, .29f, .90f, .37f, EstiloTorneo.Papel);
+        ayuda.fontStyle = FontStyles.Normal;
+        EstiloTorneo.Texto(mensaje.transform, "Puedes jugar solo con Mateo.", fuente, 20,
+            .04f, .06f, .92f, .18f, EstiloTorneo.Foco).fontStyle = FontStyles.Normal;
     }
 
     private void CrearBloqueoLucas(Transform panel, TMP_FontAsset fuente, Sprite candado)
@@ -391,6 +417,7 @@ internal sealed class MenuElegirLado : MonoBehaviour
         bool mateoElegido = ConfiguracionCooperativo.TieneJugadorEn(LadoJugador.Mateo);
         grupoLucas.alpha = mateoElegido ? 1f : .22f;
         bloqueoLucas.SetActive(!mateoElegido);
+        invitacionLucas.SetActive(mateoElegido && dispositivosElegidos[1] == null);
         for (int i = 0; i < estadosListo.Length; i++)
         {
             bool asignado = dispositivosElegidos[i] != null;
@@ -398,8 +425,8 @@ internal sealed class MenuElegirLado : MonoBehaviour
                 : i == 0 ? "SIN ASIGNAR" : mateoElegido ? "JUGADOR OPCIONAL" : "ELIGE A MATEO PRIMERO";
             estadosListo[i].color = listos[i] ? new Color32(135, 240, 170, 255) : EstiloTorneo.Papel;
             fondosEstado[i].color = listos[i] ? new Color32(20, 52, 44, 255) : EstiloTorneo.Tinta;
-            fondosEstado[i].gameObject.SetActive(i == 0 || mateoElegido);
-            ranurasDispositivo[i].gameObject.SetActive(i == 0 || mateoElegido);
+            fondosEstado[i].gameObject.SetActive(i == 0 || asignado);
+            ranurasDispositivo[i].gameObject.SetActive(i == 0 || asignado);
             sinDispositivo[i].SetActive(!asignado);
             ayudasListo[i].gameObject.SetActive(asignado);
             ayudasListo[i].color = listos[i] ? new Color32(20, 52, 44, 255) : EstiloTorneo.Tinta;
