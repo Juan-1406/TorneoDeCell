@@ -12,6 +12,14 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(-10)]
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Cooperativo")]
+    [SerializeField] private int indiceJugador = 0;
+    internal int IndiceJugador
+    {
+        get => indiceJugador;
+        set => indiceJugador = Mathf.Clamp(value, 0, 1);
+    }
+
     [Header("Movimiento")]
     [SerializeField] private float velocidad = 6f;
     [SerializeField, Range(.2f, .8f)] private float velocidadAgachado = .45f;
@@ -109,20 +117,20 @@ public class PlayerMovement : MonoBehaviour
     {
         if (SesionJuego.EnPausa || Time.timeScale == 0f) return;
         bool ocupado = haciendoDash || Time.time < empujeHasta;
-        bool abajo = !SesionJuego.SoltarEntradaDeMenu && EntradaJugador.Mantenida("Crouch");
+        bool abajo = !SesionJuego.SoltarEntradaDeMenu && EntradaJugador.MantenidaPara(indiceJugador, "Crouch");
         CambiarPostura(!ocupado && EnSueloVisual && abajo);
-        float horizontal = EntradaJugador.Movimiento.x;
-        ApuntadoFijo = EntradaJugador.Mantenida("AimLock");
+        float horizontal = EntradaJugador.MovimientoPara(indiceJugador).x;
+        ApuntadoFijo = EntradaJugador.MantenidaPara(indiceJugador, "AimLock");
         inputHorizontal = ApuntadoFijo ? 0f : horizontal;
 
         ActualizarApuntado();
 
         if (ocupado) return;
 
-        if (!SesionJuego.SoltarEntradaDeMenu && EntradaJugador.Pulsada("Jump")) Saltar();
+        if (!SesionJuego.SoltarEntradaDeMenu && EntradaJugador.PulsadaPara(indiceJugador, "Jump")) Saltar();
 
-        // Espacio inicia el dash. Se ignora justo después de pulsar un botón del menú de pausa.
-        if (!SesionJuego.SoltarEntradaDeMenu && EntradaJugador.Pulsada("Dash") && dashDisponible)
+        // Espacio / Círculo inicia el dash. Se ignora justo después de pulsar un botón del menú de pausa.
+        if (!SesionJuego.SoltarEntradaDeMenu && EntradaJugador.PulsadaPara(indiceJugador, "Dash") && dashDisponible)
         {
             // El dash sigue la tecla de movimiento pulsada; sin tecla, va hacia donde mira el personaje.
             direccionDash = horizontal != 0f ? Mathf.Sign(horizontal) : direccionMirada;
@@ -133,9 +141,18 @@ public class PlayerMovement : MonoBehaviour
     // Convierte la posición del mouse en una de las 8 direcciones (cada 45 grados).
     private void ActualizarApuntado()
     {
-        if (EntradaJugador.UsaMando)
+        if (!ConfiguracionCooperativo.EsCooperativo)
         {
-            Vector2 mirada = EntradaJugador.Mirada;
+            bool tecladoActivo = Keyboard.current != null && Keyboard.current.anyKey.isPressed;
+            bool ratonActivo = Mouse.current != null &&
+                (Mouse.current.leftButton.isPressed || Mouse.current.rightButton.isPressed ||
+                 Mouse.current.delta.ReadValue().sqrMagnitude > .5f);
+            if (tecladoActivo || ratonActivo) EntradaJugador.ForzarModoTeclado();
+        }
+
+        if (ConfiguracionCooperativo.UsaMandoJugador(indiceJugador))
+        {
+            Vector2 mirada = EntradaJugador.MiradaPara(indiceJugador);
             if (mirada.sqrMagnitude >= .04f) apuntado = AjustarDireccion(mirada);
             else if (!ApuntadoFijo && Mathf.Abs(inputHorizontal) > .15f)
                 apuntado = Vector2.right * Mathf.Sign(inputHorizontal);
@@ -144,9 +161,10 @@ public class PlayerMovement : MonoBehaviour
         {
             if (camara == null) camara = Camera.main;
             if (camara == null) return;
-            Vector2 mouse = camara.ScreenToWorldPoint(EntradaJugador.Puntero);
+            Vector2 pantalla = Mouse.current != null ? Mouse.current.position.ReadValue() : EntradaJugador.Puntero;
+            Vector3 mundo = camara.ScreenToWorldPoint(new Vector3(pantalla.x, pantalla.y, Mathf.Abs(camara.transform.position.z)));
             Vector2 centro = sprite != null ? (Vector2)sprite.bounds.center : (Vector2)transform.position;
-            Vector2 delta = mouse - centro;
+            Vector2 delta = (Vector2)mundo - centro;
             if (delta.sqrMagnitude >= zonaMuertaMouse * zonaMuertaMouse)
             {
                 apuntado = AjustarDireccion(delta);

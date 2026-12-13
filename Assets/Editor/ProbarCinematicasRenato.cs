@@ -119,7 +119,7 @@ public static class ProbarCinematicasRenato
             "Confirmar Continuar en la pausa no consume también el diálogo.");
         yield return Capturar("Dialogo-entrada", 1280, 720);
         yield return Tecla(Key.Enter);
-        yield return Hasta(() => cine.Etapa == CinematicaRenato.Momento.Nombre, "Cartel RENÉ PUENTE después del diálogo.");
+        yield return Hasta(() => cine.Etapa == CinematicaRenato.Momento.Nombre, "Cartel RENATO PUENTE después del diálogo.");
         yield return new WaitForSeconds(.25f);
         yield return Capturar("Nombre-jefe", 1280, 720);
         yield return Hasta(() => director.JefeActivo && !cine.EnCurso, "Primera fase habilitada sólo al terminar el regreso de cámara.");

@@ -128,7 +128,7 @@ public static class ProbarProgresoJuego
     static void VolverDesdePausa()
     {
         Button boton = GameObject.Find("PanelPausa").GetComponentsInChildren<Button>()
-            .Single(b => b.GetComponentInChildren<TMPro.TMP_Text>().text == "Elegir nivel");
+            .Single(b => b.GetComponentInChildren<TMPro.TMP_Text>().text == "Volver al menú de niveles");
         boton.onClick.Invoke();
     }
 
@@ -170,12 +170,12 @@ public static class ProbarProgresoJuego
         Check(Entradas()[1].estado.text == "Disponible" &&
             Entradas()[1].requisito.text == "" && !Entradas()[1].selloCandado.activeSelf,
             "Padre Pasta aparece disponible, sin candado ni requisito de derrotar a Renato");
-        Check(Entradas()[2].estado.text == "Disponible" && Entradas()[3].estado.text == "Por estrenar",
-            "El selector conserva Diddy disponible y JBL La Voz como Por estrenar");
+        Check(Entradas()[2].estado.text == "Disponible" && Entradas()[3].estado.text == "En memoria",
+            "El selector conserva Diddy disponible y JBL La Voz como En memoria");
         Check(Entradas()[0].boton.interactable && Entradas()[1].boton.interactable,
             "Una partida nueva permite jugar tanto Renato como Padre Pasta");
-        Check(Entradas()[2].boton.interactable && !Entradas()[3].boton.interactable,
-            "Diddy mantiene su acceso actual y el nivel por estrenar sigue bloqueado");
+        Check(Entradas()[2].boton.interactable && Entradas()[3].boton.interactable,
+            "Diddy mantiene su acceso actual y la carta conmemorativa de JBL La Voz es interactiva");
         Check(!ProgresoJuego.JefeDerrotado(0), "La prueba entra con Renato sin derrotar");
         Entradas()[1].boton.onClick.Invoke();
         yield return null; yield return null;
@@ -201,8 +201,8 @@ public static class ProbarProgresoJuego
         for (int i = 0; i < 4; i++)
         {
             ProgresoJuego.MarcarDerrotado(i);
-            Check(ProgresoJuego.PuedeJugarNivel(i) == (i == 1 || i == 2),
-                "El jefe " + i + " conserva la política actual de repetición de Padre Pasta y Diddy");
+            Check(!ProgresoJuego.PuedeJugarNivel(i),
+                "El jefe " + i + " queda completado y requiere reiniciar el progreso para repetir");
         }
         ProgresoJuego.MarcarPadrePastaFaseUnoSuperada();
         PulsarReinicio();
@@ -351,9 +351,10 @@ public static class ProbarProgresoJuego
         Gestor().VolverASeleccion();
         yield return null;
         yield return null;
-        Check(SceneManager.GetActiveScene().name == "LevelSelect" && Entradas()[1].boton.interactable,
-            "Padre Pasta sigue disponible también después de completarlo");
-        Check(Entradas()[1].estado.text == "COMPLETADO", "El selector muestra el combate de Padre Pasta completado");
+        Check(SceneManager.GetActiveScene().name == "LevelSelect" && !Entradas()[1].boton.interactable,
+            "Padre Pasta queda bloqueado después de completarlo hasta reiniciar el progreso");
+        Check(Entradas()[1].estado.text == "COMPLETADO" && Entradas()[1].requisito.text.Contains("Reinicia"),
+            "El selector muestra el combate de Padre Pasta completado con el aviso de reinicio");
         Terminar(null);
     }
 
@@ -560,14 +561,12 @@ public static class ProbarProgresoJuego
             "Las victorias de ambos niveles sobreviven al cierre y reapertura de Unity");
         Check(PlayerPrefs.GetInt(RecordRenato) > 0 && PlayerPrefs.GetInt(RecordPadrePasta) == 6000,
             "Los dos récords sobreviven al cierre y reapertura de Unity");
-        Check(!Entradas()[0].boton.interactable && Entradas()[1].boton.interactable,
-            "Al abrir el juego Padre Pasta sigue libre y Renato conserva su progreso");
+        Check(!Entradas()[0].boton.interactable && !Entradas()[1].boton.interactable,
+            "Al abrir el juego Padre Pasta y Renato conservan su bloqueo de completado");
         SceneManager.LoadScene("Level2_PadrePasta");
         yield return null;
         yield return null;
-        Check(SceneManager.GetActiveScene().name == "Level2_PadrePasta", "La entrada directa a Padre Pasta completado sigue permitida");
-        Gestor().VolverASeleccion();
-        yield return null; yield return null;
+        Check(SceneManager.GetActiveScene().name == "LevelSelect", "La entrada directa a Padre Pasta completado vuelve al selector");
         PrepararSesion();
         PulsarReinicio();
         ComprobarReinicio();

@@ -144,7 +144,10 @@ public sealed class DiddyGonzalez : MonoBehaviour
         if (vida != null) vida.AplazarMuerte = null;
     }
     private void OnDestroy() { if (material != null) Destroy(material); }
-    private void Detener() { if (!jugador.MuerteTemporal) enabled = false; }
+    private void Detener()
+    {
+        if (!jugador.MuerteTemporal && !ConfiguracionCooperativo.HayOtroJugadorVivo(jugador)) enabled = false;
+    }
     private void Mensaje(string texto) { if (aviso != null) HudCombate.MostrarIndicador(aviso, texto); }
     private void Pose(string estado) { poseDelSet = null; cuerpo.transform.localScale = escalaOriginal; animador.speed = 1f; animador.Play(estado, 0, 0f); }
     private void Reaccionar() => reaccionHasta = Time.time + .09f;
@@ -174,8 +177,17 @@ public sealed class DiddyGonzalez : MonoBehaviour
             yield return new WaitForSeconds(2f);
         }
         vida.Invulnerable = false;
-        while (vida.VidaActual > 0 && (jugador.VidaActual > 0 || jugador.MuerteTemporal))
+        while (vida.VidaActual > 0 && (jugador.VidaActual > 0 || jugador.MuerteTemporal || ConfiguracionCooperativo.HayOtroJugadorVivo(jugador)))
         {
+            if (jugador == null || !jugador.gameObject.activeInHierarchy || jugador.VidaActual <= 0)
+            {
+                Health activo = ConfiguracionCooperativo.ObtenerSaludActiva(jugador);
+                if (activo != null && activo != jugador)
+                {
+                    jugador = activo;
+                    colisionJugador = jugador.GetComponent<Collider2D>();
+                }
+            }
             bool estrenoFinal = false, estrenoSegundo = false;
             if (!SegundaToma && vida.VidaActual <= vida.VidaMaxima * umbralSegundaToma)
             {

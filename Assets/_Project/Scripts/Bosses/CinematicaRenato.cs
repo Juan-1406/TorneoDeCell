@@ -349,7 +349,7 @@ public sealed class CinematicaRenato : MonoBehaviour
             if (!Continuar) break;
             if (string.IsNullOrWhiteSpace(linea)) continue;
             Etapa = Momento.Dialogo; enDialogo = true;
-            dialogo.AbrirPresentacion(retrato != null ? retrato : dePie, "René Puente", linea,
+            dialogo.AbrirPresentacion(retrato != null ? retrato : dePie, "Renato Puente", linea,
                 "Clic en el cuadro / Confirmar · Tab: omitir");
             // ClicDentro evita consumir la pulsación del cuadro anterior.
             while (Continuar)
@@ -380,7 +380,7 @@ public sealed class CinematicaRenato : MonoBehaviour
 
     private void CrearInterfaz()
     {
-        interfaz = new GameObject("Presentación de René", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        interfaz = new GameObject("Presentación de Renato", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         interfaz.transform.SetParent(transform, false);
         var canvas = interfaz.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 40;
         var escala = interfaz.GetComponent<CanvasScaler>(); escala.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -398,7 +398,7 @@ public sealed class CinematicaRenato : MonoBehaviour
         var cartel = EstiloTorneo.Caja(area.Contenido, "Nombre del jefe");
         EstiloTorneo.Anclar(cartel, new Vector2(.5f, .5f), new Vector2(0, -150), new Vector2(920, 150));
         var fondo = PlacaCombate.Crear(cartel, "Afiche del jefe", EstiloTorneo.Tinta, EstiloTorneo.Oro, 4, 25);
-        nombre = EstiloTorneo.Texto(fondo.transform, "RENÉ PUENTE", fuente, 90, .03f, .08f, .94f, .84f, EstiloTorneo.Oro);
+        nombre = EstiloTorneo.Texto(fondo.transform, "RENATO PUENTE", fuente, 90, .03f, .08f, .94f, .84f, EstiloTorneo.Oro);
         nombre.fontStyle |= FontStyles.Italic;
         cartelNombre = cartel.gameObject;
         cartel.gameObject.SetActive(false);
@@ -410,7 +410,7 @@ public sealed class CinematicaRenato : MonoBehaviour
         Bounds limites = vista.Cuerpo.bounds;
         for (int i = 0; i < lineasImpacto.Length; i++)
         {
-            var go = new GameObject("Línea de impacto de René"); go.transform.SetParent(transform, false);
+            var go = new GameObject("Línea de impacto de Renato"); go.transform.SetParent(transform, false);
             var linea = go.AddComponent<LineRenderer>(); lineasImpacto[i] = linea;
             linea.sharedMaterial = materialLineas; linea.positionCount = 2;
             linea.sortingLayerID = vista.Cuerpo.sortingLayerID; linea.sortingOrder = vista.Cuerpo.sortingOrder - 1;

@@ -8,6 +8,17 @@ internal static class EntradaJugador
 {
     private static InputActionMap acciones;
     private static Gamepad mandoActual;
+    private static readonly System.Collections.Generic.List<Gamepad> mandosActivos = new System.Collections.Generic.List<Gamepad>();
+    internal static System.Collections.Generic.IReadOnlyList<Gamepad> MandosActivos
+    {
+        get
+        {
+            for (int i = mandosActivos.Count - 1; i >= 0; i--)
+                if (mandosActivos[i] == null || !mandosActivos[i].added) mandosActivos.RemoveAt(i);
+            return mandosActivos;
+        }
+    }
+    internal static Gamepad MandoActivo => mandoActual ?? (mandosActivos.Count > 0 ? mandosActivos[0] : null);
     internal static bool UsaMando { get; private set; }
     internal static event Action DispositivoCambiado;
 
@@ -19,6 +30,7 @@ internal static class EntradaJugador
         acciones = null;
         UsaMando = false;
         mandoActual = null;
+        mandosActivos.Clear();
         DispositivoCambiado = null;
     }
 
@@ -45,12 +57,123 @@ internal static class EntradaJugador
     internal static bool BotonCombateMantenido => Mantenida("Attack") || Mantenida("Parry") ||
         Mantenida("Jump") || Mantenida("Dash") || Mantenida("Crouch") || Mantenida("Pause");
 
+    internal static Vector2 MovimientoPara(int indiceJugador)
+    {
+        if (!ConfiguracionCooperativo.EsCooperativo) return Movimiento;
+        if (ConfiguracionCooperativo.UsaTeclado(indiceJugador) && Keyboard.current != null)
+        {
+            var k = Keyboard.current;
+            float x = (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1f : 0f) -
+                      (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1f : 0f);
+            float y = (k.wKey.isPressed || k.upArrowKey.isPressed ? 1f : 0f) -
+                      (k.sKey.isPressed || k.downArrowKey.isPressed ? 1f : 0f);
+            return new Vector2(x, y);
+        }
+        Gamepad g = ConfiguracionCooperativo.MandoDe(indiceJugador);
+        if (g == null) return Vector2.zero;
+        Vector2 stick = g.leftStick.ReadValue();
+        Vector2 pad = g.dpad.ReadValue();
+        return pad.sqrMagnitude > stick.sqrMagnitude ? pad : stick;
+    }
+
+    internal static Vector2 MiradaPara(int indiceJugador)
+    {
+        if (!ConfiguracionCooperativo.EsCooperativo) return Mirada;
+        Gamepad g = ConfiguracionCooperativo.MandoDe(indiceJugador);
+        return g != null ? g.rightStick.ReadValue() : Vector2.zero;
+    }
+
+    internal static bool MantenidaPara(int indiceJugador, string nombre)
+    {
+        if (!ConfiguracionCooperativo.EsCooperativo) return Mantenida(nombre);
+        return LeerAccionDispositivo(indiceJugador, nombre, false);
+    }
+
+    internal static bool PulsadaPara(int indiceJugador, string nombre)
+    {
+        if (!ConfiguracionCooperativo.EsCooperativo) return Pulsada(nombre);
+        return LeerAccionDispositivo(indiceJugador, nombre, true);
+    }
+
+    internal static bool BotonCombateMantenidoPara(int indiceJugador) =>
+        MantenidaPara(indiceJugador, "Attack") || MantenidaPara(indiceJugador, "Parry") ||
+        MantenidaPara(indiceJugador, "Jump") || MantenidaPara(indiceJugador, "Dash") ||
+        MantenidaPara(indiceJugador, "Crouch") || MantenidaPara(indiceJugador, "Pause");
+
+    private static bool LeerAccionDispositivo(int indiceJugador, string nombre, bool soloEsteFrame)
+    {
+        bool teclado = ConfiguracionCooperativo.UsaTeclado(indiceJugador);
+        Gamepad mando = ConfiguracionCooperativo.MandoDe(indiceJugador);
+
+        if (teclado)
+        {
+            var k = Keyboard.current;
+            var m = Mouse.current;
+            switch (nombre)
+            {
+                case "Jump":
+                    return LeerTecla(k?.wKey, soloEsteFrame) || LeerTecla(k?.upArrowKey, soloEsteFrame);
+                case "Crouch":
+                    return LeerTecla(k?.sKey, soloEsteFrame) || LeerTecla(k?.downArrowKey, soloEsteFrame) ||
+                           LeerTecla(k?.cKey, soloEsteFrame);
+                case "Dash":
+                    return LeerTecla(k?.spaceKey, soloEsteFrame);
+                case "Attack":
+                    return LeerBoton(m?.leftButton, soloEsteFrame) || LeerTecla(k?.leftCtrlKey, soloEsteFrame) ||
+                           LeerTecla(k?.eKey, soloEsteFrame) || LeerTecla(k?.enterKey, soloEsteFrame);
+                case "Parry":
+                    return LeerBoton(m?.rightButton, soloEsteFrame) || LeerTecla(k?.qKey, soloEsteFrame);
+                case "AimLock":
+                    return LeerTecla(k?.leftShiftKey, soloEsteFrame) || LeerTecla(k?.rightShiftKey, soloEsteFrame);
+                case "Pause":
+                    return LeerTecla(k?.escapeKey, soloEsteFrame);
+            }
+            return false;
+        }
+
+        if (mando != null)
+        {
+            switch (nombre)
+            {
+                case "Jump":
+                    return LeerBoton(mando.buttonSouth, soloEsteFrame) || LeerBoton(mando.leftStickButton, soloEsteFrame);
+                case "Crouch":
+                    return LeerBoton(mando.dpad.down, soloEsteFrame) ||
+                           (!soloEsteFrame && mando.leftStick.down.isPressed);
+                case "Dash":
+                    return LeerBoton(mando.buttonEast, soloEsteFrame);
+                case "Attack":
+                    return LeerBoton(mando.buttonWest, soloEsteFrame) || LeerBoton(mando.rightTrigger, soloEsteFrame);
+                case "Parry":
+                    return LeerBoton(mando.leftTrigger, soloEsteFrame);
+                case "AimLock":
+                    return LeerBoton(mando.leftShoulder, soloEsteFrame);
+                case "Pause":
+                    return LeerBoton(mando.startButton, soloEsteFrame);
+            }
+        }
+        return false;
+    }
+
+    private static bool LeerTecla(UnityEngine.InputSystem.Controls.KeyControl tecla, bool soloEsteFrame) =>
+        tecla != null && (soloEsteFrame ? tecla.wasPressedThisFrame : tecla.isPressed);
+
+    private static bool LeerBoton(UnityEngine.InputSystem.Controls.ButtonControl boton, bool soloEsteFrame) =>
+        boton != null && (soloEsteFrame ? boton.wasPressedThisFrame : boton.isPressed);
+
     private static void AlCambiarAccion(object objeto, InputActionChange cambio)
     {
         if (cambio != InputActionChange.ActionPerformed || !(objeto is InputAction accion)) return;
         var dispositivo = accion.activeControl?.device;
         if (dispositivo is Gamepad mando)
         {
+            if (accion.activeControl is UnityEngine.InputSystem.Controls.StickControl stick &&
+                stick.ReadValue().sqrMagnitude < .25f) return;
+            if (accion.activeControl is UnityEngine.InputSystem.Controls.AxisControl eje &&
+                !(accion.activeControl is UnityEngine.InputSystem.Controls.ButtonControl) &&
+                Mathf.Abs(eje.ReadValue()) < .45f) return;
+
+            if (!mandosActivos.Contains(mando)) mandosActivos.Add(mando);
             bool cambioMando = mandoActual != mando;
             mandoActual = mando;
             if (UsaMando && cambioMando) DispositivoCambiado?.Invoke();
@@ -67,17 +190,24 @@ internal static class EntradaJugador
         return texto.Replace("{Aceptar}", playstation ? "Cruz" : "A")
             .Replace("{Volver}", playstation ? "Círculo" : "B")
             .Replace("{Ataque}", playstation ? "Cuadrado / R2" : "X / RT")
-            .Replace("{Parry}", playstation ? "R1" : "RB")
-            .Replace("{Dash}", playstation ? "L1" : "LB")
-            .Replace("{Fijar}", playstation ? "L2" : "LT")
+            .Replace("{Parry}", "L2")
+            .Replace("{Dash}", playstation ? "Círculo" : "B")
+            .Replace("{Fijar}", playstation ? "L1" : "LB")
             .Replace("{Pausa}", playstation ? "Options" : "Start");
     }
 
     private static void AlCambiarDispositivo(InputDevice dispositivo, InputDeviceChange cambio)
     {
-        if (dispositivo is Gamepad && (cambio == InputDeviceChange.Disconnected || cambio == InputDeviceChange.Removed))
-            CambiarModo(false);
+        if (dispositivo is Gamepad mando &&
+            (cambio == InputDeviceChange.Disconnected || cambio == InputDeviceChange.Removed))
+        {
+            mandosActivos.Remove(mando);
+            if (mandoActual == mando) mandoActual = mandosActivos.Count > 0 ? mandosActivos[0] : null;
+            if (mandosActivos.Count == 0) CambiarModo(false);
+        }
     }
+
+    internal static void ForzarModoTeclado() => CambiarModo(false);
 
     private static void CambiarModo(bool mando)
     {

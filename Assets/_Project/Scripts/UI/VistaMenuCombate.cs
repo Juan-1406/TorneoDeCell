@@ -8,6 +8,10 @@ using UnityEngine.UI;
 internal sealed class VistaMenuCombate : MonoBehaviour
 {
     private GameObject principal;
+    private GameObject marcoPrincipal;
+    private GameObject panelControles;
+    private Button botonControles;
+    private Button botonVolverControles;
     private bool derrota;
     private CanvasGroup cabecera;
     private HudCombate arte;
@@ -34,7 +38,9 @@ internal sealed class VistaMenuCombate : MonoBehaviour
         arte = GetComponentInParent<HudCombate>(true);
         var area = AreaSeguraCombate.Crear(transform, derrota ? "Área segura de derrota" : "Área segura de pausa");
         var marco = EstiloTorneo.Caja(area.Contenido, derrota ? "Marco de derrota" : "Marco de pausa");
-        float alto = 98 + 154 + botones.Length * 12 + 100 + (botones.Length - 1) * 76;
+        marcoPrincipal = marco.gameObject;
+        int cantidadOpciones = botones.Length + (esDerrota ? 0 : 1);
+        float alto = 98 + 154 + cantidadOpciones * 12 + 100 + (cantidadOpciones - 1) * 76;
         EstiloTorneo.Anclar(marco, new Vector2(.5f, .5f), Vector2.zero, new Vector2(792, alto));
         var sombra = PlacaCombate.Crear(marco, "Sombra", new Color32(3, 6, 12, 205), Color.clear, 0, 25);
         sombra.rectTransform.anchoredPosition = new Vector2(0, -10);
@@ -48,25 +54,208 @@ internal sealed class VistaMenuCombate : MonoBehaviour
         lista.childControlWidth = lista.childControlHeight = true;
         lista.childForceExpandHeight = false;
 
-        ComponerCabecera(columna, titulo, acento);
-        for (int i = 0; i < botones.Length; i++)
+        TMP_FontAsset fuente = botones[0].GetComponentInChildren<TMP_Text>(true).font;
+        Button[] listaBotones = botones;
+        if (!derrota)
         {
-            Button boton = botones[i];
+            botonControles = CrearBotonControles(columna, fuente);
+            listaBotones = new Button[botones.Length + 1];
+            listaBotones[0] = botones[0];
+            listaBotones[1] = botones[1];
+            listaBotones[2] = botonControles;
+            for (int i = 2; i < botones.Length; i++) listaBotones[i + 1] = botones[i];
+
+            TMP_Text textoVolver = botones[botones.Length - 1].GetComponentInChildren<TMP_Text>(true);
+            if (textoVolver != null && textoVolver.text == "Elegir nivel")
+                textoVolver.text = "Volver al menú de niveles";
+        }
+
+        ComponerCabecera(columna, titulo, acento);
+        for (int i = 0; i < listaBotones.Length; i++)
+        {
+            Button boton = listaBotones[i];
             boton.transform.SetParent(columna, false);
+            boton.transform.SetAsLastSibling();
             ComponerOpcion(boton, boton.gameObject == principal);
             boton.navigation = new Navigation
             {
                 mode = Navigation.Mode.Explicit,
-                selectOnUp = i > 0 ? botones[i - 1] : null,
-                selectOnDown = i + 1 < botones.Length ? botones[i + 1] : null
+                selectOnUp = i > 0 ? listaBotones[i - 1] : null,
+                selectOnDown = i + 1 < listaBotones.Length ? listaBotones[i + 1] : null
             };
         }
-        TMP_FontAsset fuente = botones[0].GetComponentInChildren<TMP_Text>(true).font;
-        var ayuda = EstiloTorneo.Texto(columna, "Controles del menú", fuente, 27, 0, 0, 1, 1, EstiloTorneo.Foco);
-        ayuda.gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
-        ayuda.gameObject.AddComponent<IndicacionesControl>().Configurar(
-            derrota ? "Flechas: elegir  ·  Enter: confirmar" : "Flechas: elegir  ·  Enter: confirmar  ·  Esc: continuar",
-            derrota ? "Stick / cruceta: elegir  ·  {Aceptar}: confirmar" : "{Aceptar}: confirmar  ·  {Volver} / {Pausa}: continuar");
+        RectTransform barraAyuda = derrota
+            ? EstiloTorneo.BarraControlesAuto(columna, "Controles del menú", fuente, 36f, 24f, EstiloTorneo.Foco,
+                new[] { (new[] { "↑", "↓" }, "Elegir"), (new[] { "ENTER" }, "Confirmar") },
+                new[] { (new[] { "PAD_UP", "PAD_DOWN" }, "Elegir"), (new[] { "PAD_X" }, "Confirmar") })
+            : EstiloTorneo.BarraControlesAuto(columna, "Controles del menú", fuente, 36f, 24f, EstiloTorneo.Foco,
+                new[] { (new[] { "↑", "↓" }, "Elegir"), (new[] { "ENTER" }, "Confirmar"), (new[] { "Esc" }, "Continuar") },
+                new[] { (new[] { "PAD_UP", "PAD_DOWN" }, "Elegir"), (new[] { "PAD_X" }, "Confirmar"), (new[] { "PAD_O" }, "Continuar") });
+        barraAyuda.gameObject.AddComponent<LayoutElement>().preferredHeight = 46;
+
+        if (!derrota) ComponerPanelControles(area.Contenido, fuente);
+    }
+
+    internal bool CerrarControlesSiAbierto()
+    {
+        if (panelControles == null || !panelControles.activeSelf) return false;
+        CerrarControles();
+        return true;
+    }
+
+    private Button CrearBotonControles(RectTransform columna, TMP_FontAsset fuente)
+    {
+        var go = new GameObject("BotonControles", typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(columna, false);
+        var boton = go.GetComponent<Button>();
+        EstiloTorneo.Texto(go.transform, "Controles", fuente, 36, 0, 0, 1, 1, EstiloTorneo.Papel);
+        boton.onClick.AddListener(AbrirControles);
+        return boton;
+    }
+
+    private void AbrirControles()
+    {
+        if (panelControles == null) return;
+        marcoPrincipal.SetActive(false);
+        panelControles.SetActive(true);
+        if (EventSystem.current != null && botonVolverControles != null)
+            EventSystem.current.SetSelectedGameObject(botonVolverControles.gameObject);
+    }
+
+    private void CerrarControles()
+    {
+        if (panelControles == null) return;
+        panelControles.SetActive(false);
+        marcoPrincipal.SetActive(true);
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(botonControles != null ? botonControles.gameObject : principal);
+    }
+
+    private void ComponerPanelControles(RectTransform contenido, TMP_FontAsset fuente)
+    {
+        var marco = EstiloTorneo.Caja(contenido, "Marco de controles");
+        EstiloTorneo.Anclar(marco, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1340, 770));
+        var sombra = PlacaCombate.Crear(marco, "Sombra controles", new Color32(3, 6, 12, 205), Color.clear, 0, 25);
+        sombra.rectTransform.anchoredPosition = new Vector2(0, -10);
+        var placa = PlacaCombate.Crear(marco, "Cartel controles", EstiloTorneo.Tinta, EstiloTorneo.Oro, 4, 26);
+
+        var columna = EstiloTorneo.Caja(placa.transform, "Contenido controles");
+        var layout = columna.gameObject.AddComponent<VerticalLayoutGroup>();
+        layout.padding = new RectOffset(26, 26, 20, 20);
+        layout.spacing = 10;
+        layout.childAlignment = TextAnchor.UpperCenter;
+        layout.childControlWidth = layout.childControlHeight = true;
+        layout.childForceExpandHeight = false;
+
+        var titulo = EstiloTorneo.Texto(columna, "CONTROLES", fuente, 50, 0, 0, 1, 1, EstiloTorneo.Oro);
+        titulo.fontStyle = FontStyles.Bold | FontStyles.Italic;
+        titulo.gameObject.AddComponent<LayoutElement>().preferredHeight = 56;
+
+        var columnas = EstiloTorneo.Caja(columna, "Columnas controles");
+        columnas.gameObject.AddComponent<LayoutElement>().preferredHeight = 580;
+        var filaCols = columnas.gameObject.AddComponent<HorizontalLayoutGroup>();
+        filaCols.spacing = 22;
+        filaCols.childAlignment = TextAnchor.UpperCenter;
+        filaCols.childControlWidth = filaCols.childControlHeight = true;
+        filaCols.childForceExpandWidth = filaCols.childForceExpandHeight = true;
+
+        RectTransform colTeclado = CrearSeccionControles(columnas, "TECLADO Y RATÓN", fuente);
+        AgregarFilaControl(colTeclado, fuente, "Moverse a la izquierda", ("A", 36), ("←", 36));
+        AgregarFilaControl(colTeclado, fuente, "Moverse a la derecha", ("D", 36), ("→", 36));
+        AgregarFilaControl(colTeclado, fuente, "Saltar (doble salto)", ("W", 36), ("↑", 36));
+        AgregarFilaControl(colTeclado, fuente, "Agacharse (en suelo)", ("S", 36), ("↓", 36), ("C", 36));
+        AgregarFilaControl(colTeclado, fuente, "Dash (esquiva rápida)", ("Space", 76));
+        AgregarFilaControl(colTeclado, fuente, "Disparar", ("Clic Izq", 80), ("Ctrl", 52), ("E", 34));
+        AgregarFilaControl(colTeclado, fuente, "Parry (devolver balas)", ("Clic Der", 82), ("Q", 34));
+        AgregarFilaControl(colTeclado, fuente, "Fijar apuntado", ("Shift", 66));
+        AgregarFilaControl(colTeclado, fuente, "Apuntar (8 direcciones)", ("Mouse", 76));
+        AgregarFilaControl(colTeclado, fuente, "Pausar / Volver", ("Esc", 50));
+
+        RectTransform colMando = CrearSeccionControles(columnas, "MANDO", fuente);
+        AgregarFilaControl(colMando, fuente, "Moverse a la izquierda", ("PAD_L3", 36), ("PAD_LEFT", 36));
+        AgregarFilaControl(colMando, fuente, "Moverse a la derecha", ("PAD_L3", 36), ("PAD_RIGHT", 36));
+        AgregarFilaControl(colMando, fuente, "Saltar (doble salto)", ("PAD_X", 36), ("PAD_L3", 36));
+        AgregarFilaControl(colMando, fuente, "Agacharse (en suelo)", ("PAD_L3", 36), ("PAD_DOWN", 36));
+        AgregarFilaControl(colMando, fuente, "Dash (esquiva rápida)", ("PAD_O", 36));
+        AgregarFilaControl(colMando, fuente, "Disparar", ("PAD_SQR", 36), ("R2", 46));
+        AgregarFilaControl(colMando, fuente, "Parry (devolver balas)", ("L2", 46));
+        AgregarFilaControl(colMando, fuente, "Fijar apuntado", ("L1", 46));
+        AgregarFilaControl(colMando, fuente, "Apuntar (8 direcciones)", ("PAD_R3", 36));
+        AgregarFilaControl(colMando, fuente, "Pausar / Volver", ("Options", 80));
+
+        var volverObj = new GameObject("BotonVolverControles", typeof(RectTransform), typeof(Image), typeof(Button));
+        volverObj.transform.SetParent(columna, false);
+        botonVolverControles = volverObj.GetComponent<Button>();
+        EstiloTorneo.Texto(volverObj.transform, "Volver", fuente, 34, 0, 0, 1, 1, EstiloTorneo.Oro);
+        ComponerOpcion(botonVolverControles, true);
+        botonVolverControles.GetComponent<LayoutElement>().preferredHeight = 62;
+        botonVolverControles.navigation = new Navigation { mode = Navigation.Mode.None };
+        botonVolverControles.onClick.AddListener(CerrarControles);
+
+        panelControles = marco.gameObject;
+        panelControles.SetActive(false);
+    }
+
+    private static RectTransform CrearSeccionControles(RectTransform padre, string tituloSeccion, TMP_FontAsset fuente)
+    {
+        var caja = EstiloTorneo.Caja(padre, "Seccion " + tituloSeccion);
+        var placa = PlacaCombate.Crear(caja, "Fondo seccion", new Color32(14, 21, 35, 255), EstiloTorneo.Acero, 2, 16);
+        var lista = EstiloTorneo.Caja(placa.transform, "Lista " + tituloSeccion);
+        var layout = lista.gameObject.AddComponent<VerticalLayoutGroup>();
+        layout.padding = new RectOffset(14, 14, 12, 12);
+        layout.spacing = 6;
+        layout.childAlignment = TextAnchor.UpperCenter;
+        layout.childControlWidth = layout.childControlHeight = true;
+        layout.childForceExpandHeight = false;
+
+        var subtitulo = EstiloTorneo.Texto(lista, tituloSeccion, fuente, 26, 0, 0, 1, 1, EstiloTorneo.Oro);
+        subtitulo.gameObject.AddComponent<LayoutElement>().preferredHeight = 32;
+
+        var cabecera = EstiloTorneo.Caja(lista, "Cabecera");
+        cabecera.gameObject.AddComponent<LayoutElement>().preferredHeight = 24;
+        var colBoton = EstiloTorneo.Texto(cabecera, "Botón", fuente, 20, .015f, 0, .40f, 1, EstiloTorneo.Foco);
+        colBoton.alignment = TextAlignmentOptions.MidlineLeft;
+        var colFuncion = EstiloTorneo.Texto(cabecera, "Función", fuente, 20, .44f, 0, .55f, 1, EstiloTorneo.Foco);
+        colFuncion.alignment = TextAlignmentOptions.MidlineLeft;
+
+        var sep = PlacaCombate.Crear(lista, "Linea", EstiloTorneo.Acero, Color.clear, 0, 1);
+        sep.gameObject.AddComponent<LayoutElement>().preferredHeight = 2;
+        return lista;
+    }
+
+    private static void AgregarFilaControl(RectTransform padre, TMP_FontAsset fuente, string funcion,
+        params (string texto, float ancho)[] teclas)
+    {
+        var fila = EstiloTorneo.Caja(padre, "Fila " + funcion);
+        fila.gameObject.AddComponent<LayoutElement>().preferredHeight = 42;
+
+        var fondo = EstiloTorneo.Imagen(fila, "Fondo fila", new Color32(20, 30, 48, 225), 0, 0, 1, 1);
+        fondo.raycastTarget = false;
+
+        var zonaTeclas = EstiloTorneo.Caja(fila, "Teclas");
+        EstiloTorneo.Ubicar(zonaTeclas, .015f, .06f, .42f, .88f);
+        var grupo = zonaTeclas.gameObject.AddComponent<HorizontalLayoutGroup>();
+        grupo.spacing = 5;
+        grupo.childAlignment = TextAnchor.MiddleLeft;
+        grupo.childControlWidth = grupo.childControlHeight = false;
+        grupo.childForceExpandWidth = grupo.childForceExpandHeight = false;
+
+        for (int i = 0; i < teclas.Length; i++)
+        {
+            if (i > 0)
+            {
+                var sep = EstiloTorneo.Texto(zonaTeclas, "/", fuente, 18, 0, 0, 0, 0, EstiloTorneo.Acero);
+                sep.rectTransform.sizeDelta = new Vector2(12, 34);
+                sep.fontStyle = FontStyles.Normal;
+            }
+            EstiloTorneo.CrearControlVisual(zonaTeclas, teclas[i].texto, fuente, teclas[i].ancho, 34f);
+        }
+
+        var descripcion = EstiloTorneo.Texto(fila, funcion, fuente, 21, .45f, .04f, .535f, .92f, EstiloTorneo.Papel);
+        descripcion.alignment = TextAlignmentOptions.MidlineLeft;
+        descripcion.fontStyle = FontStyles.Normal;
+        descripcion.fontSizeMin = 14;
+        descripcion.fontSizeMax = 21;
     }
 
     private void ComponerCabecera(RectTransform columna, TMP_Text titulo, Color acento)
@@ -153,6 +342,8 @@ internal sealed class VistaMenuCombate : MonoBehaviour
     private void OnEnable()
     {
         if (principal == null) return;
+        if (panelControles != null) panelControles.SetActive(false);
+        if (marcoPrincipal != null) marcoPrincipal.SetActive(true);
         transform.SetAsLastSibling();
         eventos = EventSystem.current;
         if (eventos != null)

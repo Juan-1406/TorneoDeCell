@@ -125,6 +125,16 @@ public class BossController : MonoBehaviour
 
     private void Update()
     {
+        if (objetivo == null || !objetivo.gameObject.activeInHierarchy || vidaObjetivo == null || vidaObjetivo.VidaActual <= 0)
+        {
+            Transform nuevo = ConfiguracionCooperativo.ObtenerObjetivoActivo(objetivo);
+            if (nuevo != null && nuevo != objetivo)
+            {
+                objetivo = nuevo;
+                vidaObjetivo = objetivo.GetComponent<Health>();
+                cuerpoObjetivo = objetivo.GetComponent<Collider2D>();
+            }
+        }
         if (presentacion == null || cuerpoObjetivo == null || sueloObservado == null ||
             vidaObjetivo == null || vidaObjetivo.VidaActual <= 0 || SesionJuego.EnPausa || Time.timeScale == 0f) return;
         if (segundaFase != null && segundaFase.FueraDePrimeraFase && !segundaFase.CombateTransformado) return;

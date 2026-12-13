@@ -256,8 +256,19 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     {
         yield return new WaitForSeconds(.85f);
         var mover = GetComponent<SeguirCamaraX>();
-        while (CombateTransformado && jugador != null && (jugador.VidaActual > 0 || jugador.MuerteTemporal))
+        while (CombateTransformado && jugador != null &&
+               (jugador.VidaActual > 0 || jugador.MuerteTemporal || ConfiguracionCooperativo.HayOtroJugadorVivo(jugador)))
         {
+            if (!jugador.gameObject.activeInHierarchy || jugador.VidaActual <= 0)
+            {
+                Health activo = ConfiguracionCooperativo.ObtenerSaludActiva(jugador);
+                if (activo != null && activo != jugador)
+                {
+                    jugador = activo;
+                    CuerpoMateo = jugador.GetComponent<Collider2D>();
+                    cuerpoJugador = jugador.GetComponent<Rigidbody2D>();
+                }
+            }
             var patron = ElegirPatron();
             if (patron == null) { yield return null; continue; }
             penultimoPatron = ultimoPatron;

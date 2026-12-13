@@ -86,8 +86,8 @@ public static class ProbarMenuPausa
         EventSystem.current.SetSelectedGameObject(controlPrevio.gameObject);
         yield return Tecla(Key.Escape);
         var botones = BotonesDePausa();
-        Check(SesionJuego.EnPausa && Time.timeScale == 0f && botones.Length == 3,
-            "Escape abre la pausa y detiene el combate con las tres opciones.");
+        Check(SesionJuego.EnPausa && Time.timeScale == 0f && botones.Length == 4,
+            "Escape abre la pausa y detiene el combate con las cuatro opciones.");
         ComprobarFoco(botones[0], "Continuar recibe el foco con un solo rombo.");
         yield return Capturar("Renato-Continuar", 1280, 720, () => ComprobarTamano(1280, 720));
         yield return Capturar("Renato-Continuar", 1920, 1080, () => ComprobarTamano(1920, 1080));
@@ -96,25 +96,31 @@ public static class ProbarMenuPausa
         ComprobarFoco(botones[1], "Flecha abajo pasa a Reintentar.");
         yield return Capturar("Renato-Reintentar", 2560, 1080, () => ComprobarTamano(2560, 1080));
         yield return Tecla(Key.S);
-        Check(botones[2].GetComponentInChildren<TMP_Text>().text == "Elegir nivel",
-            "Renato usa la etiqueta Elegir nivel.");
-        ComprobarFoco(botones[2], "S pasa a Elegir nivel.");
+        Check(botones[2].GetComponentInChildren<TMP_Text>().text == "Controles",
+            "Renato incluye el botón Controles.");
+        ComprobarFoco(botones[2], "S pasa a Controles.");
+        yield return Tecla(Key.S);
+        Check(botones[3].GetComponentInChildren<TMP_Text>().text == "Volver al menú de niveles",
+            "Renato usa la etiqueta Volver al menú de niveles.");
+        ComprobarFoco(botones[3], "S pasa a Volver al menú de niveles.");
         yield return Capturar("Renato-Volver", 1080, 2340, () => ComprobarTamano(1080, 2340));
         yield return Tecla(Key.DownArrow);
         yield return Tecla(Key.LeftArrow);
-        ComprobarFoco(botones[2], "La navegación se detiene en los límites de la pausa.");
+        ComprobarFoco(botones[3], "La navegación se detiene en los límites de la pausa.");
 
         yield return Clic(new Vector2(8f, 8f));
-        ComprobarFoco(botones[2], "El clic en el fondo conserva el foco.");
+        ComprobarFoco(botones[3], "El clic en el fondo conserva el foco.");
         Check(clicsDeFondo == 0, "El panel bloquea clics sobre controles detrás de la pausa.");
         Vector2 centro = RectTransformUtility.WorldToScreenPoint(null, botones[0].transform.position);
         InputSystem.QueueStateEvent(raton, new MouseState { position = centro });
         yield return null;
         yield return null;
-        ComprobarFoco(botones[2], "Pasar el ratón por Continuar conserva la selección de teclado.");
+        ComprobarFoco(botones[3], "Pasar el ratón por Continuar conserva la selección de teclado.");
         Check(botones[0].targetGraphic.canvasRenderer.GetColor() == botones[0].colors.highlightedColor,
             "El resaltado del puntero tiene un estado propio.");
 
+        yield return Tecla(Key.W);
+        ComprobarFoco(botones[2], "W sube a Controles.");
         yield return Tecla(Key.W);
         ComprobarFoco(botones[1], "W sube a Reintentar.");
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.DpadUp));
@@ -152,9 +158,10 @@ public static class ProbarMenuPausa
         yield return Tecla(Key.Escape);
         yield return Tecla(Key.S);
         yield return Tecla(Key.S);
+        yield return Tecla(Key.S);
         yield return Tecla(Key.Enter);
         Check(SceneManager.GetActiveScene().name == "LevelSelect" && !SesionJuego.EnPausa,
-            "Elegir nivel abre LevelSelect desde Renato.");
+            "Volver al menú de niveles abre LevelSelect desde Renato.");
 
         PermitirReintento("Level2_PadrePasta");
         SceneManager.LoadScene("Level2_PadrePasta");
@@ -172,13 +179,14 @@ public static class ProbarMenuPausa
         botones = BotonesDePausa();
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.DpadDown));
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.DpadDown));
-        Check(botones[2].GetComponentInChildren<TMP_Text>().text == "Elegir nivel",
-            "Padre Pasta usa la misma etiqueta Elegir nivel.");
-        ComprobarFoco(botones[2], "La cruceta selecciona Elegir nivel.");
+        yield return EstadoMando(new GamepadState().WithButton(GamepadButton.DpadDown));
+        Check(botones[3].GetComponentInChildren<TMP_Text>().text == "Volver al menú de niveles",
+            "Padre Pasta usa la misma etiqueta Volver al menú de niveles.");
+        ComprobarFoco(botones[3], "La cruceta selecciona Volver al menú de niveles.");
         yield return Capturar("PadrePasta-Volver", 1920, 1080, () => ComprobarTamano(1920, 1080));
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.South));
         Check(SceneManager.GetActiveScene().name == "LevelSelect" && !SesionJuego.EnPausa,
-            "Confirmar Elegir nivel carga LevelSelect.");
+            "Confirmar Volver al menú de niveles carga LevelSelect.");
         yield return ProbarSelector();
     }
 

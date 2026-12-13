@@ -17,7 +17,14 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
     private TrailRenderer estelaImpulso;
     private Material materialImpulso;
     private float impulsoHasta;
+    private Color tinteJugador = Color.white;
     public string EstadoActual => estado;
+
+    internal void AplicarTinte(Color tinte)
+    {
+        tinteJugador = tinte;
+        if (dibujo != null) dibujo.color = tinte;
+    }
     public SpriteRenderer Imagen => dibujo;
     public bool Activa => dibujo != null && dibujo.enabled;
 
@@ -42,6 +49,7 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
         dibujo.sharedMaterial = original.sharedMaterial;
         dibujo.sortingLayerID = original.sortingLayerID;
         dibujo.sortingOrder = original.sortingOrder;
+        dibujo.color = tinteJugador;
         dibujo.enabled = false;
         animador = objeto.GetComponent<Animator>();
         animador.runtimeAnimatorController = recursos.mateo;

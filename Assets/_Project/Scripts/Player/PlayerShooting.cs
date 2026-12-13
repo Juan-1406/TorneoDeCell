@@ -8,6 +8,8 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private float cadencia = 0.2f;
 
     internal static bool EntradaDisparoActiva => EntradaJugador.Mantenida("Attack");
+    private int IndiceJugador => movimiento != null ? movimiento.IndiceJugador : 0;
+    private bool EntradaDisparoPropia => EntradaJugador.MantenidaPara(IndiceJugador, "Attack");
 
     private PlayerMovement movimiento;
     private MateoSpriteAnimator visual;
@@ -64,7 +66,7 @@ public class PlayerShooting : MonoBehaviour
         if (SesionJuego.EnPausa || Time.timeScale == 0f || BloqueadoPorDialogo || DialogoRenato.ConsumioClic) return;
         if (SesionJuego.SoltarEntradaDeMenu)
         {
-            if (EntradaJugador.BotonCombateMantenido) return;
+            if (EntradaJugador.BotonCombateMantenidoPara(IndiceJugador)) return;
             SesionJuego.SoltarEntradaDeMenu = false;
             return;
         }
@@ -77,7 +79,7 @@ public class PlayerShooting : MonoBehaviour
     private void LateUpdate()
     {
         if (!entradaPermitida || SesionJuego.EnPausa || Time.timeScale == 0f || BloqueadoPorDialogo || DialogoRenato.ConsumioClic) return;
-        if (EntradaDisparoActiva && Time.time >= siguienteDisparo)
+        if (EntradaDisparoPropia && Time.time >= siguienteDisparo)
         {
             Disparar();
             siguienteDisparo = Time.time + CadenciaActual;

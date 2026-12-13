@@ -21,7 +21,9 @@ public class PlayerParry : MonoBehaviour
     private VisualParryMateo visual;
     private bool esperandoSoltarMenu;
 
-    private static bool BotonParryMantenido => EntradaJugador.Mantenida("Parry");
+    private PlayerMovement movimientoCache;
+    private int IndiceJugador => movimientoCache != null ? movimientoCache.IndiceJugador : 0;
+    private bool BotonParryMantenido => EntradaJugador.MantenidaPara(IndiceJugador, "Parry");
 
     private void OnEnable() => esperandoSoltarMenu = BotonParryMantenido;
 
@@ -29,6 +31,7 @@ public class PlayerParry : MonoBehaviour
 
     private void Awake()
     {
+        movimientoCache = GetComponent<PlayerMovement>();
         if (escudo != null) escudo.SetActive(false);
         visual = GetComponent<VisualParryMateo>();
         if (visual == null) visual = gameObject.AddComponent<VisualParryMateo>();
@@ -56,7 +59,7 @@ public class PlayerParry : MonoBehaviour
             if (esperandoSoltarMenu) return;
         }
         // Ignora las entradas que cerraron el menú, tanto con ratón como con mando.
-        if (EntradaJugador.Pulsada("Parry") && Time.time >= siguienteParry)
+        if (EntradaJugador.PulsadaPara(IndiceJugador, "Parry") && Time.time >= siguienteParry)
         {
             StartCoroutine(Parry());
         }
@@ -96,7 +99,7 @@ public class PlayerParry : MonoBehaviour
         Vector2 direccion = Vector2.zero;
         if (bala.EsProyectilRenato)
         {
-            if (EntradaJugador.UsaMando && TryGetComponent(out PlayerMovement movimiento))
+            if (ConfiguracionCooperativo.UsaMandoJugador(IndiceJugador) && TryGetComponent(out PlayerMovement movimiento))
                 direccion = movimiento.DireccionParry;
             else if (Camera.main != null)
                 direccion = (Vector2)Camera.main.ScreenToWorldPoint(EntradaJugador.Puntero) - (Vector2)bala.transform.position;

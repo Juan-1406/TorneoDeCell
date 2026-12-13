@@ -60,7 +60,7 @@ public static class PrepararMenuAfiche
         fondo.rectTransform.sizeDelta = new Vector2(1706, 960);
 
         // Coordenadas del afiche elegido, de arriba hacia abajo; las UV mantienen los dibujos originales.
-        var renato = Recorte("01 · René Puente", marco, fuente, P(
+        var renato = Recorte("01 · Renato Puente", marco, fuente, P(
             706,97, 814,58, 885,87, 966,91, 1037,113, 1120,104, 1210,147,
             1174,181, 1158,236, 1144,282, 1128,323, 1110,366, 1100,416, 1083,460,
             1077,488, 1062,527, 1001,540, 950,543, 907,531, 855,540, 805,538,

@@ -215,6 +215,16 @@ public sealed partial class PadrePasta : MonoBehaviour
 
     private void Update()
     {
+        if (jugador == null || !jugador.gameObject.activeInHierarchy || jugador.VidaActual <= 0)
+        {
+            Health activo = ConfiguracionCooperativo.ObtenerSaludActiva(jugador);
+            if (activo != null && activo != jugador)
+            {
+                jugador = activo;
+                cuerpoJugador = jugador.GetComponent<Collider2D>();
+                movimientoJugador = jugador.GetComponent<PlayerMovement>();
+            }
+        }
         if (cuerpoJugador != null && !SesionJuego.EnPausa && Time.timeScale > 0f)
         {
             bool elevado = cuerpoJugador.bounds.min.y > alturaMuelle + .8f;

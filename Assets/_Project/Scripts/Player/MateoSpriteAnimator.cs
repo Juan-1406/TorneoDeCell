@@ -48,6 +48,17 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
     private PuntosDisparoMateo puntosDisparo;
     [SerializeField] private Transform firePoint;
 
+    private Color tinteJugador = Color.white;
+
+    internal void AplicarTinteJugador(Color tinte)
+    {
+        tinteJugador = tinte;
+        if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null) spriteRenderer.color = tinte;
+        if (acciones == null) acciones = GetComponent<AnimacionAccionesMateo>();
+        acciones?.AplicarTinte(tinte);
+    }
+
     internal void ConfirmarParry(bool perfecto)
     {
         acciones?.Confirmar(perfecto);

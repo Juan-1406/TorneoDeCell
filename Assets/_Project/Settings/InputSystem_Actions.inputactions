@@ -432,6 +432,17 @@
                 },
                 {
                     "name": "",
+                    "id": "9f2a31b4-7c8d-4e5f-a123-4b5c6d7e8f90",
+                    "path": "<Gamepad>/leftStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "603f3daf-40bd-4854-8724-93e8017f59e3",
                     "path": "<XRController>/secondaryButton",
                     "interactions": "",
@@ -488,7 +499,7 @@
                 {
                     "name": "",
                     "id": "4f4649ac-64a8-4a73-af11-b3faef356a4d",
-                    "path": "<Gamepad>/buttonEast",
+                    "path": "<Gamepad>/leftStick/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
@@ -620,7 +631,7 @@
                 {
                     "name": "",
                     "id": "e0e20cbc-51de-483f-a053-41c36724ca15",
-                    "path": "<Gamepad>/rightShoulder",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
@@ -642,7 +653,7 @@
                 {
                     "name": "",
                     "id": "22d0f9f9-b239-4ab9-83e6-3d5aa335c551",
-                    "path": "<Gamepad>/leftShoulder",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
@@ -697,7 +708,7 @@
                 {
                     "name": "",
                     "id": "ed529e6a-2bc6-47c5-b9a7-891ed5433816",
-                    "path": "<Gamepad>/leftTrigger",
+                    "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",

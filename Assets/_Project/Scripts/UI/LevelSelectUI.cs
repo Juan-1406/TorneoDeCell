@@ -30,6 +30,10 @@ public class LevelSelectUI : MonoBehaviour
     [SerializeField] private TMP_FontAsset fuenteTitulo;
     [SerializeField] private TMP_FontAsset fuenteTexto;
     private Button botonProgreso;
+    private GameObject cartaConmemorativa;
+    private Button botonCerrarCarta;
+    private Button botonConmemoracion;
+    private MenuElegirLado menuElegirLado;
     private static readonly Color AceroSuave = new Color32(106, 123, 146, 255);
     private static readonly Color Marfil = new Color32(247, 241, 226, 255);
     private static readonly Color Estado = new Color32(211, 222, 235, 255);
@@ -43,8 +47,16 @@ public class LevelSelectUI : MonoBehaviour
         Componer();
         foreach (NivelEntrada nivel in niveles)
         {
-            string escena = nivel.escena;
-            nivel.boton.onClick.AddListener(() => ElegirNivel(escena));
+            if (EsConmemoracion(nivel))
+            {
+                botonConmemoracion = nivel.boton;
+                nivel.boton.onClick.AddListener(AbrirCartaConmemorativa);
+            }
+            else
+            {
+                string escena = nivel.escena;
+                nivel.boton.onClick.AddListener(() => ElegirNivel(escena));
+            }
         }
 
         if (EventSystem.current != null &&
@@ -55,7 +67,16 @@ public class LevelSelectUI : MonoBehaviour
 
     private void Update()
     {
-        if (InputSystem.actions.FindAction("UI/Cancel", true).WasPressedThisFrame()) botonVolver.onClick.Invoke();
+        if (InputSystem.actions.FindAction("UI/Cancel", true).WasPressedThisFrame())
+        {
+            if (menuElegirLado != null && menuElegirLado.gameObject.activeSelf) return;
+            if (cartaConmemorativa != null && cartaConmemorativa.activeSelf)
+            {
+                CerrarCartaConmemorativa();
+                return;
+            }
+            botonVolver.onClick.Invoke();
+        }
     }
 
     private void Componer()
@@ -110,10 +131,15 @@ public class LevelSelectUI : MonoBehaviour
 
         ComponerAccion(botonVolver, afiche, .065f);
         ComponerAccion(botonProgreso, afiche, .735f);
-        var ayuda = EstiloTorneo.Texto(afiche, "Controles del selector", fuenteTexto != null ? fuenteTexto : titulo.font,
-            30, .15f, .015f, .70f, .045f, EstiloTorneo.Papel);
-        ayuda.gameObject.AddComponent<IndicacionesControl>().Configurar("Flechas: elegir  ·  Enter: jugar",
-            "Stick / cruceta: elegir  ·  {Aceptar}: jugar  ·  {Volver}: volver");
+        TMP_FontAsset fuenteAyuda = fuenteTexto != null ? fuenteTexto : titulo.font;
+        RectTransform ayuda = EstiloTorneo.BarraControlesAuto(afiche, "Controles del selector", fuenteAyuda, 44f, 30f, EstiloTorneo.Papel,
+            new[] { (new[] { "←", "→" }, "Elegir"), (new[] { "ENTER" }, "Jugar"), (new[] { "Esc" }, "Volver") },
+            new[] { (new[] { "PAD_LEFT", "PAD_RIGHT" }, "Elegir"), (new[] { "PAD_X" }, "Jugar"), (new[] { "PAD_O" }, "Volver") });
+        EstiloTorneo.Ubicar(ayuda, .10f, .008f, .80f, .055f);
+
+        ComponerCartaConmemorativa(raiz, area, titulo.font);
+        menuElegirLado = MenuElegirLado.Crear(raiz, area, fuenteTitulo, fuenteTexto, CargarNivelConfirmado,
+            () => Actualizar());
     }
 
     private void ComponerNivel(NivelEntrada nivel, RectTransform afiche, float x)
@@ -175,11 +201,22 @@ public class LevelSelectUI : MonoBehaviour
         nivel.requisito = EstiloTorneo.Texto(boton, "", fuenteBase, 26, .06f, .032f, .88f, .078f, Estado);
         nivel.requisito.name = "Requisito del nivel";
         nivel.requisito.fontStyle = FontStyles.Normal;
-        var jugar = PlacaCombate.Crear(boton, "Acción Jugar", EstiloTorneo.Oro, OroClaro, 3, 16, true);
-        jugar.Degradar(OroOscuro, new Color32(255, 190, 49, 255));
-        EstiloTorneo.Ubicar(jugar.rectTransform, .08f, .064f, .84f, .145f);
-        AgregarIconoJugar(jugar.transform);
-        EstiloTorneo.Texto(jugar.transform, "Jugar", fuenteBase, 48, .29f, .02f, .60f, .96f, EstiloTorneo.Tinta);
+        bool conmemoracion = EsConmemoracion(nivel);
+        var jugar = PlacaCombate.Crear(boton, "Acción Jugar", conmemoracion ? EstiloTorneo.Azul : EstiloTorneo.Oro,
+            conmemoracion ? EstiloTorneo.Oro : OroClaro, 3, 16, true);
+        if (conmemoracion)
+        {
+            jugar.Degradar(new Color32(36, 51, 78, 255), EstiloTorneo.Tinta);
+            EstiloTorneo.Ubicar(jugar.rectTransform, .08f, .064f, .84f, .145f);
+            EstiloTorneo.Texto(jugar.transform, "Leer carta", fuenteBase, 40, .06f, .04f, .88f, .92f, Marfil);
+        }
+        else
+        {
+            jugar.Degradar(OroOscuro, new Color32(255, 190, 49, 255));
+            EstiloTorneo.Ubicar(jugar.rectTransform, .08f, .064f, .84f, .145f);
+            AgregarIconoJugar(jugar.transform);
+            EstiloTorneo.Texto(jugar.transform, "Jugar", fuenteBase, 48, .29f, .02f, .60f, .96f, EstiloTorneo.Tinta);
+        }
         nivel.boton.gameObject.AddComponent<FocoOpcionCombate>().Configurar(seleccionado =>
         {
             realce.gameObject.SetActive(seleccionado);
@@ -270,6 +307,17 @@ public class LevelSelectUI : MonoBehaviour
 
     private void ElegirNivel(string escena)
     {
+        if (!ConfiguracionCooperativo.HayMandoConectado)
+        {
+            ConfiguracionCooperativo.ReiniciarPorDefecto();
+            CargarNivelConfirmado(escena);
+            return;
+        }
+        menuElegirLado?.Abrir(escena);
+    }
+
+    private void CargarNivelConfirmado(string escena)
+    {
         if (!cargador.IntentarCargarEscena(escena)) return;
 
         foreach (NivelEntrada nivel in niveles)
@@ -289,6 +337,30 @@ public class LevelSelectUI : MonoBehaviour
         for (int i = 0; i < niveles.Length; i++)
         {
             NivelEntrada nivel = niveles[i];
+            if (EsConmemoracion(nivel))
+            {
+                nivel.boton.interactable = true;
+                nivel.boton.GetComponent<Image>().raycastTarget = true;
+                nivel.selloCandado.SetActive(false);
+                nivel.imagenEscenario.color = nivel.escenario == null ? EstiloTorneo.Azul : new Color32(158, 170, 190, 255);
+                nivel.imagenRetrato.color = new Color32(225, 230, 238, 255);
+                nivel.estado.text = "En memoria";
+                nivel.estado.color = OroClaro;
+                nivel.requisito.text = "JB The Voice\nCarta de respeto";
+
+                Button botonMemorial = nivel.boton;
+                botonMemorial.navigation = Enlaces(izquierda: anterior, abajo: i < niveles.Length / 2 ? botonVolver : botonProgreso);
+                if (anterior != null)
+                {
+                    Navigation navegacion = anterior.navigation;
+                    navegacion.selectOnRight = botonMemorial;
+                    anterior.navigation = navegacion;
+                }
+                primero ??= botonMemorial;
+                anterior = botonMemorial;
+                continue;
+            }
+
             bool existe = Application.CanStreamedLevelBeLoaded(nivel.escena);
             bool desbloqueado = ProgresoJuego.NivelDesbloqueado(i);
             bool completado = ProgresoJuego.NivelCompletado(i);
@@ -305,7 +377,7 @@ public class LevelSelectUI : MonoBehaviour
                 : bloqueado ? "Bloqueado" : existe ? "Disponible" : "Por estrenar";
             nivel.estado.color = bloqueado ? OroClaro : !existe && !completado ? EstiloTorneo.Foco : Estado;
             nivel.requisito.text = completado && !disponible ? "Reinicia el progreso\npara repetir" : bloqueado
-                ? (i == 1 ? "Derrota a Renato" : "Vence a los tres\njefes anteriores") : "";
+                ? (i == 1 ? "Derrota a Renato" : "Derrota a Renato\ny Padre Pasta") : "";
 
             if (!disponible)
             {
@@ -328,6 +400,93 @@ public class LevelSelectUI : MonoBehaviour
         botonProgreso.navigation = Enlaces(arriba: anterior, izquierda: botonVolver);
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject((primero ?? botonVolver).gameObject);
+    }
+
+    private static bool EsConmemoracion(NivelEntrada nivel) =>
+        nivel != null && (nivel.escena == "Level4_JBL" ||
+        (!string.IsNullOrEmpty(nivel.nombre) && nivel.nombre.IndexOf("JBL", StringComparison.OrdinalIgnoreCase) >= 0));
+
+    private void ComponerCartaConmemorativa(Transform raiz, AreaSeguraCombate area, TMP_FontAsset fuenteReserva)
+    {
+        TMP_FontAsset fuente = fuenteTexto != null ? fuenteTexto : fuenteReserva;
+        var velo = EstiloTorneo.Imagen(raiz, "Carta conmemorativa", new Color32(6, 9, 15, 236), 0, 0, 1, 1);
+        velo.raycastTarget = true;
+
+        var contenedor = EstiloTorneo.Caja(velo.transform, "Contenedor de carta");
+        EstiloTorneo.Anclar(contenedor, new Vector2(.5f, .5f), Vector2.zero, Formato);
+        void AjustarCarta(Vector2 disponible) =>
+            contenedor.localScale = Vector3.one * Mathf.Min(disponible.x / Formato.x, disponible.y / Formato.y);
+        area.CambioDeTamano += AjustarCarta;
+        AjustarCarta(area.Contenido.rect.size);
+
+        var tarjeta = EstiloTorneo.Caja(contenedor, "Carta de respeto");
+        EstiloTorneo.Anclar(tarjeta, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1180, 860));
+
+        var placa = PlacaCombate.Crear(tarjeta, "Fondo de carta", new Color32(16, 23, 37, 255), EstiloTorneo.Oro, 3, 24, true);
+        placa.Degradar(new Color32(22, 31, 49, 255), new Color32(11, 16, 27, 255));
+
+        var detalle = PlacaCombate.Crear(tarjeta, "Línea superior", EstiloTorneo.Oro, Color.clear, 0, 2, true);
+        EstiloTorneo.Ubicar(detalle.rectTransform, .12f, .885f, .76f, .004f);
+
+        var encabezado = EstiloTorneo.Texto(tarjeta, "En memoria de JB The Voice", fuenteTitulo != null ? fuenteTitulo : fuente,
+            52, .08f, .895f, .84f, .075f, Marfil);
+        encabezado.fontStyle = fuenteTitulo != null ? FontStyles.Italic : FontStyles.Bold;
+
+        var subtitulo = EstiloTorneo.Texto(tarjeta, "Juan Basso Silva  ·  † 3 de noviembre de 2026", fuente,
+            28, .08f, .825f, .84f, .05f, OroClaro);
+        subtitulo.fontStyle = FontStyles.Normal;
+
+        const string textoCarta =
+            "Queridos jugadores, comunidad y familia de Juan Basso Silva:\n\n" +
+            "Al comenzar este semestre, ideamos el personaje de JBL La Voz inspirados en la figura pública de JB The Voice, cantante, compositor y creador de contenido chileno de música urbana.\n\n" +
+            "Lamentamos profundamente su fallecimiento ocurrido el 3 de noviembre de 2026. Por respeto a su memoria, a su obra y a sus seres queridos, decidimos no desarrollar su nivel, ya que nuestro juego nació desde la parodia y el combate entre figuras públicas de internet.\n\n" +
+            "Dejamos este espacio como una carta de respeto en su honor, recordándolo con gratitud y cariño.\n\n" +
+            "Descansa en paz, JB The Voice.";
+
+        var cuerpo = EstiloTorneo.Texto(tarjeta, textoCarta, fuente, 28, .085f, .17f, .83f, .62f, Estado);
+        cuerpo.alignment = TextAlignmentOptions.TopLeft;
+        cuerpo.fontStyle = FontStyles.Normal;
+        cuerpo.textWrappingMode = TextWrappingModes.Normal;
+        cuerpo.enableAutoSizing = true;
+        cuerpo.fontSizeMin = 20;
+        cuerpo.fontSizeMax = 28;
+        cuerpo.lineSpacing = 8f;
+
+        var cerrarObj = new GameObject("BotonCerrarCarta", typeof(RectTransform), typeof(Image), typeof(Button));
+        cerrarObj.transform.SetParent(tarjeta, false);
+        EstiloTorneo.Ubicar((RectTransform)cerrarObj.transform, .37f, .055f, .26f, .082f);
+        botonCerrarCarta = cerrarObj.GetComponent<Button>();
+        PrepararBorde(botonCerrarCarta, 15);
+        var placaCerrar = PlacaCombate.Crear(botonCerrarCarta.transform, "Placa cerrar", EstiloTorneo.Azul, Color.clear, 0, 12);
+        placaCerrar.rectTransform.offsetMin = Vector2.one * 3;
+        placaCerrar.rectTransform.offsetMax = -Vector2.one * 3;
+        var textoCerrar = EstiloTorneo.Texto(placaCerrar.transform, "Cerrar", fuente, 32, .13f, .04f, .8f, .92f, Marfil);
+        Formatear(textoCerrar, 32, fuenteTexto != null ? FontStyles.Normal : FontStyles.Bold);
+        ConfigurarRombo(botonCerrarCarta, placaCerrar, textoCerrar, 24);
+        botonCerrarCarta.navigation = new Navigation { mode = Navigation.Mode.None };
+        botonCerrarCarta.onClick.AddListener(CerrarCartaConmemorativa);
+
+        cartaConmemorativa = velo.gameObject;
+        cartaConmemorativa.SetActive(false);
+    }
+
+    public void AbrirCartaConmemorativa()
+    {
+        if (cartaConmemorativa == null) return;
+        cartaConmemorativa.SetActive(true);
+        if (EventSystem.current != null && botonCerrarCarta != null)
+            EventSystem.current.SetSelectedGameObject(botonCerrarCarta.gameObject);
+    }
+
+    public void CerrarCartaConmemorativa()
+    {
+        if (cartaConmemorativa == null) return;
+        cartaConmemorativa.SetActive(false);
+        if (EventSystem.current != null)
+        {
+            Button destino = botonConmemoracion != null && botonConmemoracion.interactable ? botonConmemoracion : botonVolver;
+            if (destino != null) EventSystem.current.SetSelectedGameObject(destino.gameObject);
+        }
     }
 
     private static Navigation Enlaces(Button izquierda = null, Button derecha = null,

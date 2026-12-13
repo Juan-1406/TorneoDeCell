@@ -29,6 +29,8 @@ public class LevelManager : MonoBehaviour
     private bool relojIniciado;
     private DirectorOleadas directorOleadas;
     private ReaparicionMateo reaparicion;
+    private Health jugador2;
+    private PlayerParry parry2;
 
     private void Awake()
     {
@@ -63,8 +65,14 @@ public class LevelManager : MonoBehaviour
             jugador.OnMuerte -= AlMorirJugador;
             jugador.DanioAplicado -= ContarDanio;
         }
+        if (jugador2 != null)
+        {
+            jugador2.OnMuerte -= AlMorirJugador2;
+            jugador2.DanioAplicado -= ContarDanio;
+        }
         if (jefe != null) jefe.OnMuerte -= AlVencerJefe;
         if (parry != null) parry.BloqueoConfirmado -= ContarParryPerfecto;
+        if (parry2 != null) parry2.BloqueoConfirmado -= ContarParryPerfecto;
     }
 
     private bool Registrando => !combateFinalizado && !cambiandoEscena && !SesionJuego.EnReaparicion;
@@ -118,6 +126,9 @@ public class LevelManager : MonoBehaviour
 
         if (reaparicion != null && !reaparicion.ValidarAparicionInicial()) return;
 
+        if (ConfiguracionCooperativo.EsCooperativo && jugador != null)
+            IniciarMateo2();
+
         if (jefe != null && SesionJuego.IntentarRestaurarVidaJefe(gameObject.scene.name, out int vidaJefe, out int etapaJefe))
         {
             if (fasePadre != null && etapaJefe == 2) fasePadre.RestaurarProcesion(vidaJefe);
@@ -129,9 +140,31 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    private void IniciarMateo2()
+    {
+        ConfiguracionCooperativo.ActualizarLucesMandos();
+        var copia = Instantiate(jugador.gameObject, jugador.transform.position + Vector3.right * 1.15f, Quaternion.identity);
+        copia.name = "Mateo 2";
+        jugador2 = copia.GetComponent<Health>();
+        jugador2.PermiteReaparicion = true;
+        if (copia.TryGetComponent(out PlayerMovement mov2)) mov2.IndiceJugador = 1;
+        if (copia.TryGetComponent(out MateoSpriteAnimator anim2))
+            anim2.AplicarTinteJugador(new Color(.42f, .76f, 1f, 1f));
+        parry2 = copia.GetComponent<PlayerParry>();
+        jugador2.OnMuerte += AlMorirJugador2;
+        jugador2.DanioAplicado += ContarDanio;
+        if (parry2 != null) parry2.BloqueoConfirmado += ContarParryPerfecto;
+        FindFirstObjectByType<HudCombate>()?.ActivarModoCooperativo(jugador2);
+    }
+
     private void AlMorirJugador()
     {
         if (combateFinalizado || cambiandoEscena || SesionJuego.EnReaparicion) return;
+        if (jugador2 != null)
+        {
+            AlMorirEnCooperativo(jugador, jugador2);
+            return;
+        }
         ActualizarReloj();
         SesionJuego.VidasExtra--;
         ActualizarTexto();
@@ -142,6 +175,49 @@ public class LevelManager : MonoBehaviour
             SesionJuego.LimpiarPuntoControlRenato();
             Invoke(nameof(MostrarGameOver), retardo);
         }
+    }
+
+    private void AlMorirJugador2()
+    {
+        if (combateFinalizado || cambiandoEscena || SesionJuego.EnReaparicion) return;
+        AlMorirEnCooperativo(jugador2, jugador);
+    }
+
+    private void AlMorirEnCooperativo(Health caido, Health companero)
+    {
+        ActualizarReloj();
+        SesionJuego.VidasExtra--;
+        ActualizarTexto();
+        bool companeroVivo = companero != null && companero.gameObject.activeInHierarchy && companero.VidaActual > 0;
+        if (SesionJuego.VidasExtra > 0)
+        {
+            if (companeroVivo) StartCoroutine(ReaparecerJuntoACompanero(caido, companero));
+            else StartCoroutine(reaparicion.Ejecutar(retardo));
+        }
+        else if (companeroVivo)
+        {
+            caido.gameObject.SetActive(false);
+        }
+        else
+        {
+            FinalizarCombate();
+            SesionJuego.LimpiarPuntoControlRenato();
+            Invoke(nameof(MostrarGameOver), retardo);
+        }
+    }
+
+    private System.Collections.IEnumerator ReaparecerJuntoACompanero(Health caido, Health companero)
+    {
+        caido.gameObject.SetActive(false);
+        yield return new WaitForSeconds(retardo);
+        if (combateFinalizado || caido == null) yield break;
+        Vector3 destino = companero != null && companero.gameObject.activeInHierarchy
+            ? companero.transform.position + Vector3.up * .4f
+            : caido.transform.position;
+        caido.transform.position = destino;
+        caido.gameObject.SetActive(true);
+        caido.RestaurarVida(caido.VidaMaxima);
+        caido.DarInvulnerabilidad(2f);
     }
 
     private void MostrarGameOver()
@@ -233,14 +309,15 @@ public class LevelManager : MonoBehaviour
         combateFinalizado = true;
         if (reaparicion != null) reaparicion.enabled = false;
 
-        if (jugador != null)
+        foreach (Health objetivoJugador in new[] { jugador, jugador2 })
         {
-            DetenerComponente(jugador.GetComponent<PlayerMovement>());
-            DetenerComponente(jugador.GetComponent<PlayerShooting>());
-            DetenerComponente(jugador.GetComponent<PlayerParry>());
-            jugador.Invulnerable = true;
+            if (objetivoJugador == null) continue;
+            DetenerComponente(objetivoJugador.GetComponent<PlayerMovement>());
+            DetenerComponente(objetivoJugador.GetComponent<PlayerShooting>());
+            DetenerComponente(objetivoJugador.GetComponent<PlayerParry>());
+            objetivoJugador.Invulnerable = true;
 
-            if (jugador.TryGetComponent(out Rigidbody2D cuerpo))
+            if (objetivoJugador.TryGetComponent(out Rigidbody2D cuerpo))
             {
                 cuerpo.linearVelocity = Vector2.zero;
                 cuerpo.simulated = false;

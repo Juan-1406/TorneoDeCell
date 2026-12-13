@@ -11,6 +11,7 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private SceneLoader cargador;
 
     private Button[] botones;
+    private VistaMenuCombate vistaMenu;
     private bool saliendo;
     private InputSystemUIInputModule entradaUI;
 
@@ -18,7 +19,8 @@ public class PauseManager : MonoBehaviour
     {
         panelPausa.SetActive(false);
         botones = panelPausa.GetComponentsInChildren<Button>(true);
-        panelPausa.AddComponent<VistaMenuCombate>().Componer(botones, primerBoton, false);
+        vistaMenu = panelPausa.AddComponent<VistaMenuCombate>();
+        vistaMenu.Componer(botones, primerBoton, false);
         SesionJuego.EnPausa = false;
     }
 
@@ -32,6 +34,8 @@ public class PauseManager : MonoBehaviour
     {
         bool cancelarUI = entradaUI?.cancel?.action?.WasPerformedThisFrame() == true;
         if (!EntradaJugador.Pulsada("Pause") && !(SesionJuego.EnPausa && cancelarUI)) return;
+
+        if (SesionJuego.EnPausa && vistaMenu != null && vistaMenu.CerrarControlesSiAbierto()) return;
 
         if (SesionJuego.EnPausa) Reanudar();
         else Pausar();

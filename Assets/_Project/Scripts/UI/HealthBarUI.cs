@@ -26,6 +26,27 @@ public class HealthBarUI : MonoBehaviour
 
     internal Sprite RetratoActual => ilustracion != null ? ilustracion.sprite : null;
 
+    internal void ConfigurarJugador2(Health nuevoObjetivo, Transform padre, Sprite retrato, TMP_FontAsset fuente)
+    {
+        if (objetivo != null) objetivo.OnVidaCambiada -= Actualizar;
+        objetivo = nuevoObjetivo;
+        Componer(padre, "Mateo 2", retrato, fuente, null);
+        esJugador = true;
+        if (ilustracion != null) ilustracion.color = ConfiguracionCooperativo.ColorMateo2;
+        if (estado != null)
+        {
+            estado.text = "JUGADOR 2";
+            estado.color = ConfiguracionCooperativo.ColorMateo2;
+        }
+        if (relleno != null) relleno.color = ConfiguracionCooperativo.ColorMateo2;
+        if (objetivo != null)
+        {
+            objetivo.OnVidaCambiada -= Actualizar;
+            objetivo.OnVidaCambiada += Actualizar;
+            Actualizar(objetivo.VidaActual, objetivo.VidaMaxima);
+        }
+    }
+
     internal void Componer(Transform padre, string nombre, Sprite retrato, TMP_FontAsset fuente, TMP_Text vidas)
     {
         esJugador = vidas != null;

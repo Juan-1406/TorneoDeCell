@@ -46,10 +46,8 @@ public static class ProgresoJuego
 
     public static bool PuedeJugarNivel(int id)
     {
-        if (RegistroMandoFisico.Activo) return id == 0 || id == 1;
-        // Padre Pasta es jugable y repetible sin exigir victorias previas ni un asset de pruebas.
-        return id >= 0 && id < TotalJefes && (id == 1 || id == 2 ||
-            (NivelDesbloqueado(id) && !NivelCompletado(id)));
+        if (RegistroMandoFisico.Activo) return (id == 0 || id == 1) && !NivelCompletado(id);
+        return id >= 0 && id < TotalJefes && NivelDesbloqueado(id) && !NivelCompletado(id);
     }
 
     public static bool PuedeCargarEscena(string escena)
@@ -68,14 +66,10 @@ public static class ProgresoJuego
 
     public static bool NivelDesbloqueado(int id)
     {
-        if (id == 1) return true;
-        if (id < TotalJefes - 1) return true;
-
-        for (int i = 0; i < TotalJefes - 1; i++)
-        {
-            if (!JefeDerrotado(i)) return false;
-        }
-        return true;
+        if (id == 0) return true;
+        if (id == 1) return JefeDerrotado(0);
+        if (id == 2) return JefeDerrotado(0) && JefeDerrotado(1);
+        return false;
     }
 
     public static void Borrar()
@@ -85,6 +79,8 @@ public static class ProgresoJuego
         {
             PlayerPrefs.DeleteKey(Prefijo + i);
         }
+        foreach (string escena in new[] { "Level1_Renato", "Level2_PadrePasta", "Level3_Diddy", "Level4_Diddy", "Level3_JBL", "Level4_JBL" })
+            PlayerPrefs.DeleteKey(PrefijoRecord + escena);
         PlayerPrefs.Save();
         SesionJuego.Reiniciar();
     }

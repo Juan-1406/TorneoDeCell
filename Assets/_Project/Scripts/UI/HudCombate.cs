@@ -14,6 +14,8 @@ public sealed class HudCombate : MonoBehaviour
     [SerializeField] private Texture muroAfiche;
     private PadrePasta padre;
     private TMP_Text controles;
+    private HealthBarUI barraJugador2;
+    private RectTransform contenidoArea;
     internal bool ControlesVisibles
     {
         get => controles != null && controles.gameObject.activeSelf;
@@ -27,6 +29,7 @@ public sealed class HudCombate : MonoBehaviour
     private void Awake()
     {
         var area = AreaSeguraCombate.Crear(transform, "HUD del combate");
+        contenidoArea = area.Contenido;
         area.transform.SetAsFirstSibling();
         TMP_FontAsset fuente = vidas.font;
         barraJugador.Componer(area.Contenido, "Mateo", retratoJugador, fuente, vidas);
@@ -48,6 +51,7 @@ public sealed class HudCombate : MonoBehaviour
         controles.gameObject.AddComponent<IndicacionesControl>().Configurar(
             "A/D: mover · W: salto · S: agacharse · Espacio: dash\nClic: disparar · Clic derecho/Q: parry · Esc: pausa",
             "Stick izq.: mover · {Aceptar}: salto · {Volver}: agacharse · {Dash}: dash\n{Ataque}: disparar · {Parry}: parry · Stick der.: apuntar · {Pausa}: pausa");
+        controles.gameObject.SetActive(false);
         area.CambioDeTamano += Distribuir;
         Distribuir(area.Contenido.rect.size);
     }
@@ -92,6 +96,9 @@ public sealed class HudCombate : MonoBehaviour
         float anchoJefe = Mathf.Min(582f, disponible - anchoJugador);
         EstiloTorneo.Anclar((RectTransform)barraJugador.transform, new Vector2(0, 1),
             new Vector2(margen, -24), new Vector2(anchoJugador, 124));
+        if (barraJugador2 != null)
+            EstiloTorneo.Anclar((RectTransform)barraJugador2.transform, new Vector2(0, 1),
+                new Vector2(margen, -156), new Vector2(anchoJugador * .86f, 108));
         EstiloTorneo.Anclar((RectTransform)barraJefe.transform, Vector2.one,
             new Vector2(-margen, -24), new Vector2(anchoJefe, 124));
 
@@ -105,5 +112,15 @@ public sealed class HudCombate : MonoBehaviour
             EstiloTorneo.Anclar((RectTransform)oleadas.transform.parent, arriba, new Vector2(0, y), new Vector2(anchoAviso, 96));
         if (recompensas != null)
             EstiloTorneo.Anclar((RectTransform)recompensas.transform.parent, arriba, new Vector2(0, y - 102), new Vector2(anchoAviso, 74));
+    }
+
+    internal void ActivarModoCooperativo(Health vidaMateo2)
+    {
+        if (barraJugador == null || vidaMateo2 == null || barraJugador2 != null) return;
+        var copia = Instantiate(barraJugador.gameObject, contenidoArea);
+        copia.name = "Barra Mateo 2";
+        barraJugador2 = copia.GetComponent<HealthBarUI>();
+        barraJugador2.ConfigurarJugador2(vidaMateo2, contenidoArea, retratoJugador, vidas.font);
+        Distribuir(contenidoArea.rect.size);
     }
 }
