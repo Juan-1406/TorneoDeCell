@@ -434,7 +434,7 @@ public sealed class CinematicaRenato : MonoBehaviour
         if (interfaz != null) interfaz.SetActive(!pausa);
         if (enDialogo) dialogo.VisibleDurantePausa(!pausa);
         if (audioEntrada != null) { if (pausa) audioEntrada.Pause(); else audioEntrada.UnPause(); }
-        if (!pausa && (Keyboard.current != null && Keyboard.current[teclaOmitir].wasPressedThisFrame ||
+        if (!pausa && (ConfiguracionCooperativo.TecladoHabilitado && Keyboard.current != null && Keyboard.current[teclaOmitir].wasPressedThisFrame ||
             Gamepad.current != null && Gamepad.current.selectButton.wasPressedThisFrame)) Omitir();
     }
     private void LateUpdate()

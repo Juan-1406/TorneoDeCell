@@ -101,7 +101,7 @@ public class PlayerParry : MonoBehaviour
         {
             if (ConfiguracionCooperativo.UsaMandoJugador(IndiceJugador) && TryGetComponent(out PlayerMovement movimiento))
                 direccion = movimiento.DireccionParry;
-            else if (Camera.main != null)
+            else if (ConfiguracionCooperativo.UsaTeclado(IndiceJugador) && Camera.main != null)
                 direccion = (Vector2)Camera.main.ScreenToWorldPoint(EntradaJugador.Puntero) - (Vector2)bala.transform.position;
         }
         bool perfecto = Time.time - inicioParry <= Mathf.Min(ventanaPerfecta, ventanaParry);

@@ -222,7 +222,7 @@ public static class ProbarInterfazCombate
                     $"{tamano.x}×{tamano.y} muestra «{texto.text}» entero a {pixeles:F1} px.");
             }
             TMP_Text cantidad = Texto(barra, "Vida numérica");
-            TMP_Text nombre = textos.Single(t => t.text == "MATEO" || t.text == "PADRE PASTA" || t.text == "RENATO PUENTE");
+            TMP_Text nombre = textos.Single(t => t.text == IdentidadJugadores.Principal.ToUpperInvariant() || t.text == "PADRE PASTA" || t.text == "RENATO PUENTE");
             ComprobarSeparacion(nombre, cantidad, camara, tamano);
             if (barra == jugador)
                 ComprobarSeparacion(Texto(barra, "Estado"), textos.Single(t => t.text.StartsWith("Vidas extra")), camara, tamano);

@@ -133,7 +133,9 @@ public sealed class ReproductorComic : MonoBehaviour
             region.color = new Color(1, 1, 1, comic.fundido <= 0 ? 1 : Mathf.Clamp01((Time.unscaledTime - reveladaDesde) / comic.fundido));
         }
         if (Time.frameCount <= cuadroApertura) return;
-        var teclado = Keyboard.current; var raton = Mouse.current; var mando = Gamepad.current;
+        var teclado = ConfiguracionCooperativo.TecladoHabilitado ? Keyboard.current : null;
+        var raton = ConfiguracionCooperativo.TecladoHabilitado ? Mouse.current : null;
+        var mando = Gamepad.current;
         if (teclado != null && teclado.escapeKey.wasPressedThisFrame) { Saltar(); return; }
         bool mantenida = teclado != null && (teclado.enterKey.isPressed || teclado.numpadEnterKey.isPressed) ||
             raton != null && raton.leftButton.isPressed || mando != null && mando.buttonSouth.isPressed;

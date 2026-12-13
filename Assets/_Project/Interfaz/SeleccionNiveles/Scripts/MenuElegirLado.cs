@@ -1,11 +1,12 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// Pantalla estilo "Elegir Lado" para asignar Teclado y Mandos a MATEO (rojo) o MATEO 2 (azul).
+/// Asigna teclado y mandos a Mateo (rojo) o Lucas (azul).
 /// </summary>
 internal sealed class MenuElegirLado : MonoBehaviour
 {
@@ -19,8 +20,11 @@ internal sealed class MenuElegirLado : MonoBehaviour
     private RectTransform[] filasMando = new RectTransform[2];
     private PlacaCombate[] fondosDispositivo = new PlacaCombate[3];
     private TMP_Text[] etiquetasDispositivo = new TMP_Text[3];
-    private CanvasGroup grupoMando2;
+    private CanvasGroup grupoMando2, grupoTeclado;
+    private int cantidadMandos = -1;
     private float[] cooldownStick = new float[2];
+    private int cuadroApertura;
+    private bool esperarSoltarConfirmacion;
 
     internal static MenuElegirLado Crear(Transform raiz, AreaSeguraCombate area, TMP_FontAsset fuenteTitulo,
         TMP_FontAsset fuenteTexto, Action<string> onConfirmar, Action onCancelar)
@@ -60,23 +64,26 @@ internal sealed class MenuElegirLado : MonoBehaviour
         // Paneles laterales: MATEO (rojo) y MATEO 2 (azul)
         var ladoIzq = PlacaCombate.Crear(tarjeta, "Lado MATEO", new Color32(58, 18, 26, 230), ConfiguracionCooperativo.ColorMateo, 3, 18);
         EstiloTorneo.Ubicar(ladoIzq.rectTransform, .03f, .22f, .24f, .62f);
-        var txtMateo = EstiloTorneo.Texto(ladoIzq.transform, "MATEO", fuenteTitulo != null ? fuenteTitulo : fuente,
-            44, .06f, .55f, .88f, .35f, new Color32(255, 215, 215, 255));
+        var txtMateo = EstiloTorneo.Texto(ladoIzq.transform, IdentidadJugadores.Principal.ToUpperInvariant(), fuenteTitulo != null ? fuenteTitulo : fuente,
+            38, .06f, .87f, .88f, .11f, new Color32(255, 215, 215, 255));
         txtMateo.fontStyle = FontStyles.Bold;
-        EstiloTorneo.Texto(ladoIzq.transform, "JUGADOR 1\nRojo", fuente, 24, .08f, .18f, .84f, .30f, EstiloTorneo.Papel)
+        CrearVistaJugador(ladoIzq.transform, false);
+        EstiloTorneo.Texto(ladoIzq.transform, "JUGADOR 1 · ROJO", fuente, 20, .04f, .51f, .92f, .08f, EstiloTorneo.Papel)
             .fontStyle = FontStyles.Normal;
 
         var ladoDer = PlacaCombate.Crear(tarjeta, "Lado MATEO 2", new Color32(16, 36, 68, 230), ConfiguracionCooperativo.ColorMateo2, 3, 18);
         EstiloTorneo.Ubicar(ladoDer.rectTransform, .73f, .22f, .24f, .62f);
-        var txtMateo2 = EstiloTorneo.Texto(ladoDer.transform, "MATEO 2", fuenteTitulo != null ? fuenteTitulo : fuente,
-            44, .06f, .55f, .88f, .35f, new Color32(210, 234, 255, 255));
+        var txtMateo2 = EstiloTorneo.Texto(ladoDer.transform, IdentidadJugadores.Cooperativo.ToUpperInvariant(), fuenteTitulo != null ? fuenteTitulo : fuente,
+            38, .06f, .87f, .88f, .11f, new Color32(210, 234, 255, 255));
         txtMateo2.fontStyle = FontStyles.Bold;
-        EstiloTorneo.Texto(ladoDer.transform, "JUGADOR 2\nAzul", fuente, 24, .08f, .18f, .84f, .30f, EstiloTorneo.Papel)
+        CrearVistaJugador(ladoDer.transform, true);
+        EstiloTorneo.Texto(ladoDer.transform, "JUGADOR 2 · AZUL", fuente, 20, .04f, .51f, .92f, .08f, EstiloTorneo.Papel)
             .fontStyle = FontStyles.Normal;
 
         // Zona central con los 3 carriles (Teclado, Mando 1, Mando 2)
         var centro = EstiloTorneo.Imagen(tarjeta, "Zona central", new Color32(12, 17, 29, 210), .285f, .22f, .43f, .62f);
         filaTeclado = CrearCarrilDispositivo(tarjeta, 0, "TECLADO", .68f, fuente);
+        grupoTeclado = filaTeclado.GetComponent<CanvasGroup>();
         filasMando[0] = CrearCarrilDispositivo(tarjeta, 1, "MANDO 1", .48f, fuente);
         filasMando[1] = CrearCarrilDispositivo(tarjeta, 2, "MANDO 2", .28f, fuente);
         grupoMando2 = filasMando[1].GetComponent<CanvasGroup>();
@@ -93,39 +100,72 @@ internal sealed class MenuElegirLado : MonoBehaviour
     private RectTransform CrearCarrilDispositivo(RectTransform tarjeta, int indice, string titulo, float y, TMP_FontAsset fuente)
     {
         var ficha = EstiloTorneo.Caja(tarjeta, "Ficha " + titulo);
-        EstiloTorneo.Anclar(ficha, new Vector2(.5f, 0f), Vector2.zero, new Vector2(210, 108));
+        EstiloTorneo.Anclar(ficha, new Vector2(.5f, 0f), Vector2.zero, new Vector2(240, 108));
         ficha.anchorMin = ficha.anchorMax = new Vector2(.5f, y);
         ficha.gameObject.AddComponent<CanvasGroup>();
 
         var fondo = PlacaCombate.Crear(ficha, "Fondo dispositivo", ConfiguracionCooperativo.ColorNeutral, EstiloTorneo.Papel, 3, 14);
         fondosDispositivo[indice] = fondo;
 
-        var icono = EstiloTorneo.Texto(fondo.transform, indice == 0 ? "⌨" : "🎮", fuente, 34, .06f, .44f, .88f, .48f, Color.white);
-        icono.fontStyle = FontStyles.Bold;
-        var label = EstiloTorneo.Texto(fondo.transform, titulo, fuente, 22, .06f, .08f, .88f, .38f, Color.white);
+        IconoDispositivo.Crear(fondo.transform, indice != 0, fuente);
+        var label = EstiloTorneo.Texto(fondo.transform, titulo, fuente, 22, .555f, .13f, .405f, .74f, Color.white);
         etiquetasDispositivo[indice] = label;
         return ficha;
     }
 
+    private static void CrearVistaJugador(Transform padre, bool segundo)
+    {
+        var aspecto = AspectoCooperativo.Cargar();
+        if (aspecto == null || aspecto.pose == null) return;
+        var imagen = EstiloTorneo.Imagen(padre, segundo ? "Vista Mateo 2" : "Vista Mateo",
+            Color.white, .16f, .60f, .68f, .25f);
+        imagen.sprite = aspecto.pose;
+        imagen.preserveAspect = true;
+        if (segundo)
+        {
+            imagen.material = aspecto.azul;
+            imagen.rectTransform.localScale = new Vector3(-1, 1, 1);
+        }
+    }
+
     internal void Abrir(string escena)
     {
+        if (gameObject.activeSelf) return;
         escenaPendiente = escena;
+        cuadroApertura = Time.frameCount;
+        esperarSoltarConfirmacion = true;
         ConfiguracionCooperativo.PrepararParaSelector();
         aviso.text = "";
         gameObject.SetActive(true);
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(gameObject);
         RefrescarVisual();
     }
 
     internal void Cerrar()
     {
+        if (!gameObject.activeSelf) return;
         gameObject.SetActive(false);
         alCancelar?.Invoke();
     }
 
+    private void OnEnable() => EntradaJugador.DispositivoCambiado += RevisarDispositivos;
+    private void OnDisable() => EntradaJugador.DispositivoCambiado -= RevisarDispositivos;
+    private void RevisarDispositivos()
+    {
+        if (filaTeclado == null || cantidadMandos == ConfiguracionCooperativo.MandosConectados.Count) return;
+        aviso.text = "";
+        RefrescarVisual();
+    }
+
     private void Update()
     {
+        if (Time.frameCount <= cuadroApertura) return;
         bool cambio = false;
-        var k = Keyboard.current;
+        var k = ConfiguracionCooperativo.TecladoHabilitado ? Keyboard.current : null;
+        bool confirmarMantenido = k != null && (k.enterKey.isPressed || k.numpadEnterKey.isPressed);
+        foreach (var mando in ConfiguracionCooperativo.MandosConectados)
+            confirmarMantenido |= mando.buttonSouth.isPressed;
+        if (!confirmarMantenido) esperarSoltarConfirmacion = false;
         if (k != null)
         {
             if (k.aKey.wasPressedThisFrame || k.leftArrowKey.wasPressedThisFrame)
@@ -138,7 +178,7 @@ internal sealed class MenuElegirLado : MonoBehaviour
                 ConfiguracionCooperativo.MoverTeclado(1);
                 cambio = true;
             }
-            if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)
+            if (!esperarSoltarConfirmacion && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame))
             {
                 IntentarIniciar();
                 return;
@@ -166,7 +206,7 @@ internal sealed class MenuElegirLado : MonoBehaviour
                 }
             }
 
-            if (g.buttonSouth.wasPressedThisFrame)
+            if (!esperarSoltarConfirmacion && g.buttonSouth.wasPressedThisFrame)
             {
                 IntentarIniciar();
                 return;
@@ -189,39 +229,48 @@ internal sealed class MenuElegirLado : MonoBehaviour
     {
         if (!ConfiguracionCooperativo.TieneJugadorEn(LadoJugador.Mateo))
         {
-            aviso.text = "Asigna al menos un dispositivo en el lado de MATEO.";
+            aviso.text = $"Asigna al menos un dispositivo a {IdentidadJugadores.Principal}.";
             return;
         }
         string escena = escenaPendiente;
+        ConfiguracionCooperativo.ConfirmarAsignacion();
         gameObject.SetActive(false);
         alConfirmar?.Invoke(escena);
     }
 
     private void RefrescarVisual()
     {
-        UbicarFicha(filaTeclado, fondosDispositivo[0], ConfiguracionCooperativo.LadoTeclado);
-        etiquetasDispositivo[0].text = "TECLADO";
+        cantidadMandos = ConfiguracionCooperativo.MandosConectados.Count;
+        bool tecladoHabilitado = ConfiguracionCooperativo.TecladoHabilitado;
+        UbicarFicha(filaTeclado, fondosDispositivo[0], ConfiguracionCooperativo.LadoTeclado, 0);
+        etiquetasDispositivo[0].text = tecladoHabilitado ? "TECLADO" : "TECLADO\n(Desactivado)";
+        grupoTeclado.alpha = tecladoHabilitado ? 1f : .25f;
+        if (!tecladoHabilitado && string.IsNullOrEmpty(aviso.text))
+            aviso.text = "Teclado desactivado: dos mandos conectados.";
 
         for (int i = 0; i < 2; i++)
         {
             bool conectado = i < ConfiguracionCooperativo.MandosConectados.Count;
             LadoJugador lado = conectado ? ConfiguracionCooperativo.ObtenerLadoMando(i) : LadoJugador.Ninguno;
-            UbicarFicha(filasMando[i], fondosDispositivo[i + 1], lado);
+            UbicarFicha(filasMando[i], fondosDispositivo[i + 1], lado, i + 1);
             etiquetasDispositivo[i + 1].text = conectado ? $"MANDO {i + 1}" : $"MANDO {i + 1}\n(Sin conectar)";
         }
         if (grupoMando2 != null) grupoMando2.alpha = ConfiguracionCooperativo.HayDosMandos ? 1f : .40f;
 
         if (ConfiguracionCooperativo.EsCooperativo)
-            etiquetaModo.text = "MODO COOPERATIVO: MATEO (Rojo) + MATEO 2 (Azul)";
+            etiquetaModo.text = $"COOPERATIVO: {IdentidadJugadores.Principal} + {IdentidadJugadores.Cooperativo}";
         else if (ConfiguracionCooperativo.TieneJugadorEn(LadoJugador.Mateo))
-            etiquetaModo.text = "MODO 1 JUGADOR: MATEO";
+            etiquetaModo.text = $"1 JUGADOR: {IdentidadJugadores.Principal}";
         else
-            etiquetaModo.text = "Mueve un dispositivo hacia MATEO para comenzar";
+            etiquetaModo.text = $"Mueve un {(tecladoHabilitado ? "dispositivo" : "mando")} hacia {IdentidadJugadores.Principal} para comenzar";
     }
 
-    private static void UbicarFicha(RectTransform ficha, PlacaCombate fondo, LadoJugador lado)
+    private static void UbicarFicha(RectTransform ficha, PlacaCombate fondo, LadoJugador lado, int indice)
     {
         float x = lado == LadoJugador.Mateo ? -430f : lado == LadoJugador.Mateo2 ? 430f : 0f;
+        float y = lado == LadoJugador.Ninguno ? .68f - indice * .20f : .43f - indice * .10f;
+        ficha.anchorMin = ficha.anchorMax = new Vector2(.5f, y);
+        ficha.sizeDelta = new Vector2(240, lado == LadoJugador.Ninguno ? 108 : 76);
         ficha.anchoredPosition = new Vector2(x, 0f);
         if (fondo != null)
         {
