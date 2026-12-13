@@ -26,6 +26,10 @@ public sealed class AnimacionAccionesMateo : MonoBehaviour
         if (dibujo != null) dibujo.color = tinte;
     }
     public SpriteRenderer Imagen => dibujo;
+    internal void AplicarMaterial(Material material)
+    {
+        if (dibujo != null) dibujo.sharedMaterial = material;
+    }
     public bool Activa => dibujo != null && dibujo.enabled;
 
     internal void RestaurarTrasDerrota()

@@ -59,6 +59,17 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
         acciones?.AplicarTinte(tinte);
     }
 
+    internal void AplicarAspectoCooperativo()
+    {
+        var aspecto = AspectoCooperativo.Cargar();
+        if (aspecto == null || aspecto.azul == null) return;
+        AplicarTinteJugador(Color.white);
+        spriteRenderer.sharedMaterial = aspecto.azul;
+        acciones?.AplicarMaterial(aspecto.azul);
+        if (respiracion != null) respiracion.sharedMaterial = aspecto.azul;
+        GetComponent<VisualDashMateo>()?.AplicarMaterial(aspecto.azul);
+    }
+
     internal void ConfirmarParry(bool perfecto)
     {
         acciones?.Confirmar(perfecto);

@@ -38,6 +38,10 @@ public class LevelSelectUI : MonoBehaviour
     private Button botonCerrarCarta;
     private Button botonConmemoracion;
     private MenuElegirLado menuElegirLado;
+    private CanvasGroup interaccionNiveles;
+    private GameObject focoAntesDeLado;
+    private int cuadroCierreLado = -1;
+    private bool EligiendoLado => menuElegirLado != null && menuElegirLado.gameObject.activeSelf;
     private static readonly Color AceroSuave = new Color32(106, 123, 146, 255);
     private static readonly Color Marfil = new Color32(247, 241, 226, 255);
     private static readonly Color Estado = new Color32(211, 222, 235, 255);
@@ -80,9 +84,10 @@ public class LevelSelectUI : MonoBehaviour
             if (!mostrarBotonesPruebas) ProgresoJuego.EstablecerDesbloqueoPruebas(false);
             Actualizar();
         }
+        // El mismo Cancel puede cerrar el diálogo durante este cuadro; no debe volver al inicio.
+        if (EligiendoLado || Time.frameCount == cuadroCierreLado) return;
         if (InputSystem.actions.FindAction("UI/Cancel", true).WasPressedThisFrame())
         {
-            if (menuElegirLado != null && menuElegirLado.gameObject.activeSelf) return;
             if (cartaConmemorativa != null && cartaConmemorativa.activeSelf)
             {
                 CerrarCartaConmemorativa();
@@ -116,6 +121,7 @@ public class LevelSelectUI : MonoBehaviour
 
         var area = AreaSeguraCombate.Crear(raiz, "Área segura del selector");
         var afiche = EstiloTorneo.Caja(area.Contenido, "Afiche de niveles");
+        interaccionNiveles = afiche.gameObject.AddComponent<CanvasGroup>();
         EstiloTorneo.Anclar(afiche, new Vector2(.5f, .5f), Vector2.zero, Formato);
         void Ajustar(Vector2 disponible) =>
             afiche.localScale = Vector3.one * Mathf.Min(disponible.x / Formato.x, disponible.y / Formato.y);
@@ -156,7 +162,7 @@ public class LevelSelectUI : MonoBehaviour
 
         ComponerCartaConmemorativa(raiz, area, titulo.font);
         menuElegirLado = MenuElegirLado.Crear(raiz, area, fuenteTitulo, fuenteTexto, CargarNivelConfirmado,
-            () => Actualizar());
+            RestaurarSelector);
     }
 
     private void ComponerNivel(NivelEntrada nivel, RectTransform afiche, float x)
@@ -341,18 +347,39 @@ public class LevelSelectUI : MonoBehaviour
 
     private void ElegirNivel(string escena)
     {
+        if (EligiendoLado || Time.frameCount == cuadroCierreLado) return;
         if (!ConfiguracionCooperativo.HayMandoConectado)
         {
             ConfiguracionCooperativo.ReiniciarPorDefecto();
             CargarNivelConfirmado(escena);
             return;
         }
-        menuElegirLado?.Abrir(escena);
+        if (menuElegirLado == null) return;
+        focoAntesDeLado = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+        interaccionNiveles.interactable = interaccionNiveles.blocksRaycasts = false;
+        menuElegirLado.Abrir(escena);
+    }
+
+    private void RestaurarSelector()
+    {
+        cuadroCierreLado = Time.frameCount;
+        interaccionNiveles.interactable = interaccionNiveles.blocksRaycasts = true;
+        if (focoAntesDeLado != null && focoAntesDeLado.TryGetComponent(out Selectable anterior) &&
+            anterior.IsActive() && anterior.IsInteractable())
+        {
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(focoAntesDeLado);
+        }
+        else Actualizar();
+        focoAntesDeLado = null;
     }
 
     private void CargarNivelConfirmado(string escena)
     {
-        if (!cargador.IntentarCargarEscena(escena)) return;
+        if (!cargador.IntentarCargarEscena(escena))
+        {
+            RestaurarSelector();
+            return;
+        }
 
         foreach (NivelEntrada nivel in niveles)
             nivel.boton.interactable = false;
@@ -361,6 +388,7 @@ public class LevelSelectUI : MonoBehaviour
 
     public void ReiniciarProgreso()
     {
+        if (EligiendoLado || Time.frameCount == cuadroCierreLado) return;
         ProgresoJuego.Borrar();
         Actualizar();
     }
@@ -535,6 +563,7 @@ public class LevelSelectUI : MonoBehaviour
 
     public void AbrirCartaConmemorativa()
     {
+        if (EligiendoLado || Time.frameCount == cuadroCierreLado) return;
         if (cartaConmemorativa == null) return;
         cartaConmemorativa.SetActive(true);
         if (EventSystem.current != null && botonCerrarCarta != null)

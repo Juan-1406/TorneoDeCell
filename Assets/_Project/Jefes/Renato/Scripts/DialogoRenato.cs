@@ -107,10 +107,10 @@ internal sealed class DialogoRenato
         var modulo = EventSystem.current != null ? EventSystem.current.currentInputModule as InputSystemUIInputModule : null;
         if (esperandoSoltar)
         {
-            if (Input.GetMouseButton(0) || modulo?.submit?.action?.IsPressed() == true) return false;
+            if (ConfiguracionCooperativo.TecladoHabilitado && Input.GetMouseButton(0) || modulo?.submit?.action?.IsPressed() == true) return false;
             esperandoSoltar = false;
         }
-        bool clic = Input.GetMouseButtonDown(0) && RectTransformUtility.RectangleContainsScreenPoint(
+        bool clic = ConfiguracionCooperativo.TecladoHabilitado && Input.GetMouseButtonDown(0) && RectTransformUtility.RectangleContainsScreenPoint(
             areaClic, Input.mousePosition, canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera);
         if (!clic && modulo?.submit?.action?.WasPressedThisFrame() != true) return false;
 

@@ -18,6 +18,7 @@ public class HealthBarUI : MonoBehaviour
     private PadrePasta fasePadre;
     private TMP_Text identidad;
     private bool esJugador;
+    private bool esSegundoJugador;
     private float proporcion;
     private float inicioRastro;
     private Coroutine impacto;
@@ -30,15 +31,14 @@ public class HealthBarUI : MonoBehaviour
     {
         if (objetivo != null) objetivo.OnVidaCambiada -= Actualizar;
         objetivo = nuevoObjetivo;
-        Componer(padre, "Mateo 2", retrato, fuente, null);
-        esJugador = true;
-        if (ilustracion != null) ilustracion.color = ConfiguracionCooperativo.ColorMateo2;
-        if (estado != null)
+        esSegundoJugador = true;
+        Componer(padre, IdentidadJugadores.Cooperativo, retrato, fuente, null);
+        if (ilustracion != null)
         {
-            estado.text = "JUGADOR 2";
-            estado.color = ConfiguracionCooperativo.ColorMateo2;
+            ilustracion.color = Color.white;
+            var aspecto = AspectoCooperativo.Cargar();
+            if (aspecto != null) ilustracion.material = aspecto.azul;
         }
-        if (relleno != null) relleno.color = ConfiguracionCooperativo.ColorMateo2;
         if (objetivo != null)
         {
             objetivo.OnVidaCambiada -= Actualizar;
@@ -49,7 +49,7 @@ public class HealthBarUI : MonoBehaviour
 
     internal void Componer(Transform padre, string nombre, Sprite retrato, TMP_FontAsset fuente, TMP_Text vidas)
     {
-        esJugador = vidas != null;
+        esJugador = vidas != null || esSegundoJugador;
         var rect = (RectTransform)transform;
         rect.SetParent(padre, false);
         // El director de oleadas sigue mostrando u ocultando el mismo objeto de barra.
@@ -58,10 +58,12 @@ public class HealthBarUI : MonoBehaviour
         slider.interactable = false;
         slider.navigation = new Navigation { mode = Navigation.Mode.None };
 
-        Color acento = esJugador ? EstiloTorneo.Energia : EstiloTorneo.Coral;
+        Color acento = esSegundoJugador ? ConfiguracionCooperativo.ColorMateo2 :
+            esJugador ? EstiloTorneo.Energia : EstiloTorneo.Coral;
         var placa = PlacaCombate.Crear(rect, "Placa de vida", EstiloTorneo.Tinta, EstiloTorneo.Acero, 2.5f, 16);
         var foto = EstiloTorneo.Imagen(placa.transform, "Medallón", esJugador
-            ? new Color32(31, 81, 85, 255) : new Color32(104, 53, 51, 255), 0, 0, 1, 1);
+            ? esSegundoJugador ? new Color32(23, 52, 96, 255) : new Color32(31, 81, 85, 255)
+            : new Color32(104, 53, 51, 255), 0, 0, 1, 1);
         EstiloTorneo.Anclar(foto.rectTransform, new Vector2(esJugador ? 0 : 1, .5f),
             new Vector2(esJugador ? 13 : -13, 0), new Vector2(esJugador ? 80 : 94, 94));
         ilustracion = EstiloTorneo.Retrato(foto.rectTransform, retrato, 1.38f);
@@ -97,7 +99,7 @@ public class HealthBarUI : MonoBehaviour
             0, .015f, .43f, .30f, acento);
         estado.name = "Estado";
         estado.alignment = TextAlignmentOptions.MidlineLeft;
-        if (esJugador)
+        if (esJugador && vidas != null)
         {
             vidas.rectTransform.SetParent(cuerpo, false);
             EstiloTorneo.Ubicar(vidas.rectTransform, .46f, .015f, .54f, .30f);
@@ -149,9 +151,9 @@ public class HealthBarUI : MonoBehaviour
         if (esJugador)
         {
             bool critica = actual > 0 && actual <= Mathf.Max(1, maxima / 3);
-            estado.text = critica ? "¡CRÍTICA!" : "JUGADOR";
-            estado.color = critica ? EstiloTorneo.Oro : EstiloTorneo.Energia;
-            relleno.color = critica ? EstiloTorneo.Oro : EstiloTorneo.Energia;
+            estado.text = critica ? "¡CRÍTICA!" : esSegundoJugador ? "JUGADOR 2" : "JUGADOR";
+            Color acento = esSegundoJugador ? ConfiguracionCooperativo.ColorMateo2 : EstiloTorneo.Energia;
+            estado.color = relleno.color = critica ? EstiloTorneo.Oro : acento;
         }
         else if (fasePadre != null && fasePadre.ProcesionAlcanzada && !fasePadre.EnTransicion)
         {

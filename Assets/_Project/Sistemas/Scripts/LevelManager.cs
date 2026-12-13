@@ -144,12 +144,12 @@ public class LevelManager : MonoBehaviour
     {
         ConfiguracionCooperativo.ActualizarLucesMandos();
         var copia = Instantiate(jugador.gameObject, jugador.transform.position + Vector3.right * 1.15f, Quaternion.identity);
-        copia.name = "Mateo 2";
+        copia.name = IdentidadJugadores.Cooperativo;
         jugador2 = copia.GetComponent<Health>();
         jugador2.PermiteReaparicion = true;
         if (copia.TryGetComponent(out PlayerMovement mov2)) mov2.IndiceJugador = 1;
         if (copia.TryGetComponent(out MateoSpriteAnimator anim2))
-            anim2.AplicarTinteJugador(new Color(.42f, .76f, 1f, 1f));
+            anim2.AplicarAspectoCooperativo();
         parry2 = copia.GetComponent<PlayerParry>();
         jugador2.OnMuerte += AlMorirJugador2;
         jugador2.DanioAplicado += ContarDanio;

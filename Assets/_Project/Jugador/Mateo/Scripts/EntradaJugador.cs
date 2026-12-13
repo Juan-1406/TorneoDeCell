@@ -1,25 +1,31 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
 
 // Las entradas de combate comparten el asset de acciones del proyecto con teclado y mando.
 internal static class EntradaJugador
 {
     private static InputActionMap acciones;
     private static Gamepad mandoActual;
+    private static bool usaMando;
+    private static readonly Dictionary<InputActionAsset, InputDevice[]> filtrosAnteriores = new Dictionary<InputActionAsset, InputDevice[]>();
     private static readonly System.Collections.Generic.List<Gamepad> mandosActivos = new System.Collections.Generic.List<Gamepad>();
     internal static System.Collections.Generic.IReadOnlyList<Gamepad> MandosActivos
     {
         get
         {
             for (int i = mandosActivos.Count - 1; i >= 0; i--)
-                if (mandosActivos[i] == null || !mandosActivos[i].added) mandosActivos.RemoveAt(i);
+                if (mandosActivos[i] == null || !mandosActivos[i].added || !mandosActivos[i].enabled) mandosActivos.RemoveAt(i);
             return mandosActivos;
         }
     }
-    internal static Gamepad MandoActivo => mandoActual ?? (mandosActivos.Count > 0 ? mandosActivos[0] : null);
-    internal static bool UsaMando { get; private set; }
+    internal static Gamepad MandoActivo => mandoActual != null && mandoActual.added && mandoActual.enabled
+        ? mandoActual : MandosActivos.Count > 0 ? mandosActivos[0] : null;
+    internal static bool UsaMando => !ConfiguracionCooperativo.TecladoHabilitado || usaMando;
     internal static event Action DispositivoCambiado;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -27,8 +33,10 @@ internal static class EntradaJugador
     {
         InputSystem.onActionChange -= AlCambiarAccion;
         InputSystem.onDeviceChange -= AlCambiarDispositivo;
+        SceneManager.sceneLoaded -= AlCargarEscena;
+        RestaurarFiltroDispositivos();
         acciones = null;
-        UsaMando = false;
+        usaMando = false;
         mandoActual = null;
         mandosActivos.Clear();
         DispositivoCambiado = null;
@@ -39,8 +47,57 @@ internal static class EntradaJugador
     {
         acciones = InputSystem.actions.FindActionMap("Player", true);
         acciones.Enable();
+        InputSystem.onActionChange -= AlCambiarAccion;
+        InputSystem.onDeviceChange -= AlCambiarDispositivo;
         InputSystem.onActionChange += AlCambiarAccion;
         InputSystem.onDeviceChange += AlCambiarDispositivo;
+        SceneManager.sceneLoaded -= AlCargarEscena;
+        SceneManager.sceneLoaded += AlCargarEscena;
+        foreach (var mando in Gamepad.all)
+            if (mando.added && mando.enabled && !mandosActivos.Contains(mando)) mandosActivos.Add(mando);
+        ConfiguracionCooperativo.ActualizarDispositivos();
+        ActualizarFiltroDispositivos();
+    }
+
+    internal static void ActualizarFiltroDispositivos()
+    {
+        var asset = InputSystem.actions;
+        if (asset == null) return;
+        if (ConfiguracionCooperativo.TecladoHabilitado) { RestaurarFiltroDispositivos(); return; }
+        var mandos = MandosActivos;
+        var permitidos = new InputDevice[Mathf.Min(2, mandos.Count)];
+        for (int i = 0; i < permitidos.Length; i++) permitidos[i] = mandos[i];
+        // Filtra Player y UI: tampoco se puede pausar ni pulsar botones con teclado o ratón.
+        Filtrar(asset, permitidos);
+        // Las escenas también pueden usar el asset de UI predeterminado de Unity.
+        foreach (var modulo in UnityEngine.Object.FindObjectsByType<InputSystemUIInputModule>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            Filtrar(modulo.actionsAsset, permitidos);
+    }
+
+    private static void Filtrar(InputActionAsset asset, InputDevice[] permitidos)
+    {
+        if (asset == null) return;
+        if (!filtrosAnteriores.ContainsKey(asset)) filtrosAnteriores.Add(asset, asset.devices?.ToArray());
+        asset.devices = permitidos;
+    }
+
+    private static void AlCargarEscena(Scene escena, LoadSceneMode modo)
+    {
+        if (escena.name == "LevelSelect") ConfiguracionCooperativo.PrepararParaSelector();
+        else if (escena.name == "MainMenu") ConfiguracionCooperativo.ReiniciarPorDefecto();
+        else ActualizarFiltroDispositivos();
+    }
+
+    private static void RestaurarFiltroDispositivos()
+    {
+        foreach (var filtro in filtrosAnteriores)
+            if (filtro.Key != null)
+            {
+                // null significa todos los dispositivos; convertir un array null produciría un filtro vacío.
+                if (filtro.Value == null) filtro.Key.devices = null;
+                else filtro.Key.devices = filtro.Value;
+            }
+        filtrosAnteriores.Clear();
     }
 
     private static InputAction Accion(string nombre)
@@ -59,7 +116,7 @@ internal static class EntradaJugador
 
     internal static Vector2 MovimientoPara(int indiceJugador)
     {
-        if (!ConfiguracionCooperativo.EsCooperativo) return Movimiento;
+        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado) return Movimiento;
         if (ConfiguracionCooperativo.UsaTeclado(indiceJugador) && Keyboard.current != null)
         {
             var k = Keyboard.current;
@@ -78,20 +135,20 @@ internal static class EntradaJugador
 
     internal static Vector2 MiradaPara(int indiceJugador)
     {
-        if (!ConfiguracionCooperativo.EsCooperativo) return Mirada;
+        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado) return Mirada;
         Gamepad g = ConfiguracionCooperativo.MandoDe(indiceJugador);
         return g != null ? g.rightStick.ReadValue() : Vector2.zero;
     }
 
     internal static bool MantenidaPara(int indiceJugador, string nombre)
     {
-        if (!ConfiguracionCooperativo.EsCooperativo) return Mantenida(nombre);
+        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado) return Mantenida(nombre);
         return LeerAccionDispositivo(indiceJugador, nombre, false);
     }
 
     internal static bool PulsadaPara(int indiceJugador, string nombre)
     {
-        if (!ConfiguracionCooperativo.EsCooperativo) return Pulsada(nombre);
+        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado) return Pulsada(nombre);
         return LeerAccionDispositivo(indiceJugador, nombre, true);
     }
 
@@ -173,7 +230,6 @@ internal static class EntradaJugador
                 !(accion.activeControl is UnityEngine.InputSystem.Controls.ButtonControl) &&
                 Mathf.Abs(eje.ReadValue()) < .45f) return;
 
-            if (!mandosActivos.Contains(mando)) mandosActivos.Add(mando);
             bool cambioMando = mandoActual != mando;
             mandoActual = mando;
             if (UsaMando && cambioMando) DispositivoCambiado?.Invoke();
@@ -198,21 +254,30 @@ internal static class EntradaJugador
 
     private static void AlCambiarDispositivo(InputDevice dispositivo, InputDeviceChange cambio)
     {
-        if (dispositivo is Gamepad mando &&
-            (cambio == InputDeviceChange.Disconnected || cambio == InputDeviceChange.Removed))
+        if (!(dispositivo is Gamepad mando)) return;
+        if (cambio == InputDeviceChange.Added || cambio == InputDeviceChange.Reconnected || cambio == InputDeviceChange.Enabled)
+        {
+            if (mando.added && mando.enabled && !mandosActivos.Contains(mando)) mandosActivos.Add(mando);
+        }
+        else if (cambio == InputDeviceChange.Disconnected || cambio == InputDeviceChange.Removed || cambio == InputDeviceChange.Disabled)
         {
             mandosActivos.Remove(mando);
             if (mandoActual == mando) mandoActual = mandosActivos.Count > 0 ? mandosActivos[0] : null;
             if (mandosActivos.Count == 0) CambiarModo(false);
         }
+        else return;
+        ConfiguracionCooperativo.ActualizarDispositivos();
+        ActualizarFiltroDispositivos();
+        DispositivoCambiado?.Invoke();
     }
 
     internal static void ForzarModoTeclado() => CambiarModo(false);
 
     private static void CambiarModo(bool mando)
     {
-        if (UsaMando == mando) return;
-        UsaMando = mando;
+        if (!mando && !ConfiguracionCooperativo.TecladoHabilitado) return;
+        if (usaMando == mando) return;
+        usaMando = mando;
         DispositivoCambiado?.Invoke();
     }
 }

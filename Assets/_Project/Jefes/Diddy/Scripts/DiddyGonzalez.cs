@@ -175,7 +175,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         {
             SesionJuego.RegistrarCinematica(gameObject.scene.name, "diddy.introduccion");
             Pose("Selfie");
-            Mensaje("SECRETO EN EL LAGO\nYa po, Mateo, saluda a la cámara.");
+            Mensaje($"SECRETO EN EL LAGO\nYa po, {IdentidadJugadores.Principal}, saluda a la cámara.");
             yield return new WaitForSeconds(2f);
         }
         vida.Invulnerable = false;

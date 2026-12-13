@@ -20,6 +20,12 @@ public sealed class VisualDashMateo : MonoBehaviour
     private float proximo;
     private int indice;
 
+    internal void AplicarMaterial(Material aspecto)
+    {
+        foreach (var residuo in residuos)
+            if (residuo != null) residuo.sharedMaterial = aspecto;
+    }
+
     private void Awake()
     {
         movimiento = GetComponent<PlayerMovement>();

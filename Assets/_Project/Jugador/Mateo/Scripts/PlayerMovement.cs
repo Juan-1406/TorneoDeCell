@@ -141,7 +141,7 @@ public class PlayerMovement : MonoBehaviour
     // Convierte la posición del mouse en una de las 8 direcciones (cada 45 grados).
     private void ActualizarApuntado()
     {
-        if (!ConfiguracionCooperativo.EsCooperativo)
+        if (!ConfiguracionCooperativo.EsCooperativo && ConfiguracionCooperativo.TecladoHabilitado)
         {
             bool tecladoActivo = Keyboard.current != null && Keyboard.current.anyKey.isPressed;
             bool ratonActivo = Mouse.current != null &&
@@ -157,7 +157,7 @@ public class PlayerMovement : MonoBehaviour
             else if (!ApuntadoFijo && Mathf.Abs(inputHorizontal) > .15f)
                 apuntado = Vector2.right * Mathf.Sign(inputHorizontal);
         }
-        else
+        else if (ConfiguracionCooperativo.UsaTeclado(indiceJugador))
         {
             if (camara == null) camara = Camera.main;
             if (camara == null) return;

@@ -32,7 +32,7 @@ public sealed class HudCombate : MonoBehaviour
         contenidoArea = area.Contenido;
         area.transform.SetAsFirstSibling();
         TMP_FontAsset fuente = vidas.font;
-        barraJugador.Componer(area.Contenido, "Mateo", retratoJugador, fuente, vidas);
+        barraJugador.Componer(area.Contenido, IdentidadJugadores.Principal, retratoJugador, fuente, vidas);
         barraJefe.Componer(area.Contenido, nombreJefe, retratoJefe, fuente, null);
         if (oleadas == null)
         {
@@ -118,7 +118,7 @@ public sealed class HudCombate : MonoBehaviour
     {
         if (barraJugador == null || vidaMateo2 == null || barraJugador2 != null) return;
         var copia = Instantiate(barraJugador.gameObject, contenidoArea);
-        copia.name = "Barra Mateo 2";
+        copia.name = "Barra " + IdentidadJugadores.Cooperativo;
         barraJugador2 = copia.GetComponent<HealthBarUI>();
         barraJugador2.ConfigurarJugador2(vidaMateo2, contenidoArea, retratoJugador, vidas.font);
         Distribuir(contenidoArea.rect.size);
