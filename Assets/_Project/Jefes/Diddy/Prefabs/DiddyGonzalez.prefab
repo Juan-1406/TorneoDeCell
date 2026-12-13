@@ -127,6 +127,57 @@ MonoBehaviour:
   - {fileID: 1300603444, guid: 63a16c6d7efc3e745ae0e49d2beb64d0, type: 3}
   - {fileID: 2090010064, guid: 63a16c6d7efc3e745ae0e49d2beb64d0, type: 3}
   salpicadura: {fileID: 8300000, guid: d6b7e33160d1e7a448b9ed57e630b893, type: 3}
+  fase1FlotadorFX:
+  - {fileID: 21300000, guid: a89cd7ea6c015bf2a6354ca6d47e0585, type: 3}
+  - {fileID: 21300001, guid: a89cd7ea6c015bf2a6354ca6d47e0585, type: 3}
+  - {fileID: 21300002, guid: a89cd7ea6c015bf2a6354ca6d47e0585, type: 3}
+  - {fileID: 21300003, guid: a89cd7ea6c015bf2a6354ca6d47e0585, type: 3}
+  - {fileID: 21300004, guid: a89cd7ea6c015bf2a6354ca6d47e0585, type: 3}
+  - {fileID: 21300005, guid: a89cd7ea6c015bf2a6354ca6d47e0585, type: 3}
+  - {fileID: 21300006, guid: a89cd7ea6c015bf2a6354ca6d47e0585, type: 3}
+  - {fileID: 21300007, guid: a89cd7ea6c015bf2a6354ca6d47e0585, type: 3}
+  fase1AguaFX:
+  - {fileID: 21300000, guid: fc6c2b708d8a5ab5b73cc29e42d40a17, type: 3}
+  - {fileID: 21300001, guid: fc6c2b708d8a5ab5b73cc29e42d40a17, type: 3}
+  - {fileID: 21300002, guid: fc6c2b708d8a5ab5b73cc29e42d40a17, type: 3}
+  - {fileID: 21300003, guid: fc6c2b708d8a5ab5b73cc29e42d40a17, type: 3}
+  - {fileID: 21300004, guid: fc6c2b708d8a5ab5b73cc29e42d40a17, type: 3}
+  - {fileID: 21300005, guid: fc6c2b708d8a5ab5b73cc29e42d40a17, type: 3}
+  fase1SalpicaduraFX:
+  - {fileID: 21300000, guid: 251c570da97b58eb85f9c4941299964c, type: 3}
+  - {fileID: 21300001, guid: 251c570da97b58eb85f9c4941299964c, type: 3}
+  - {fileID: 21300002, guid: 251c570da97b58eb85f9c4941299964c, type: 3}
+  - {fileID: 21300003, guid: 251c570da97b58eb85f9c4941299964c, type: 3}
+  - {fileID: 21300004, guid: 251c570da97b58eb85f9c4941299964c, type: 3}
+  - {fileID: 21300005, guid: 251c570da97b58eb85f9c4941299964c, type: 3}
+  fase1SalpicaduraSuaveFX:
+  - {fileID: 21300000, guid: 1a93805ab9a254519e50265cbff3208a, type: 3}
+  - {fileID: 21300001, guid: 1a93805ab9a254519e50265cbff3208a, type: 3}
+  - {fileID: 21300002, guid: 1a93805ab9a254519e50265cbff3208a, type: 3}
+  - {fileID: 21300003, guid: 1a93805ab9a254519e50265cbff3208a, type: 3}
+  - {fileID: 21300004, guid: 1a93805ab9a254519e50265cbff3208a, type: 3}
+  - {fileID: 21300005, guid: 1a93805ab9a254519e50265cbff3208a, type: 3}
+  fase1OlaFX:
+  - {fileID: 21300000, guid: 29c081e72fe15a21a51d245f015c967d, type: 3}
+  - {fileID: 21300001, guid: 29c081e72fe15a21a51d245f015c967d, type: 3}
+  - {fileID: 21300002, guid: 29c081e72fe15a21a51d245f015c967d, type: 3}
+  - {fileID: 21300003, guid: 29c081e72fe15a21a51d245f015c967d, type: 3}
+  - {fileID: 21300004, guid: 29c081e72fe15a21a51d245f015c967d, type: 3}
+  - {fileID: 21300005, guid: 29c081e72fe15a21a51d245f015c967d, type: 3}
+  - {fileID: 21300006, guid: 29c081e72fe15a21a51d245f015c967d, type: 3}
+  - {fileID: 21300007, guid: 29c081e72fe15a21a51d245f015c967d, type: 3}
+  fase1FlashFX:
+  - {fileID: 21300000, guid: 1fe920d342e050c68bf5e491c8ff0b7d, type: 3}
+  - {fileID: 21300001, guid: 1fe920d342e050c68bf5e491c8ff0b7d, type: 3}
+  - {fileID: 21300002, guid: 1fe920d342e050c68bf5e491c8ff0b7d, type: 3}
+  - {fileID: 21300003, guid: 1fe920d342e050c68bf5e491c8ff0b7d, type: 3}
+  fase1ReticulaFX:
+  - {fileID: 21300000, guid: a7f0bc20c8cc5a0ea301a0fdcae7ee11, type: 3}
+  - {fileID: 21300001, guid: a7f0bc20c8cc5a0ea301a0fdcae7ee11, type: 3}
+  - {fileID: 21300002, guid: a7f0bc20c8cc5a0ea301a0fdcae7ee11, type: 3}
+  - {fileID: 21300003, guid: a7f0bc20c8cc5a0ea301a0fdcae7ee11, type: 3}
+  - {fileID: 21300004, guid: a7f0bc20c8cc5a0ea301a0fdcae7ee11, type: 3}
+  - {fileID: 21300005, guid: a7f0bc20c8cc5a0ea301a0fdcae7ee11, type: 3}
   preparacion: 0.7
   descanso: 0.4
   rapidezFlash: 8

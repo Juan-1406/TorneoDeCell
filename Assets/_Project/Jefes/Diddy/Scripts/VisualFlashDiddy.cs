@@ -11,6 +11,21 @@ public sealed class VisualFlashDiddy : MonoBehaviour
     private ContactFilter2D suelo;
     private readonly RaycastHit2D[] contactos = new RaycastHit2D[4];
     private Sprite[] cuadros;
+    private Sprite[] impactoAdjunto;
+    private bool adjunto;
+    public void AnimarAdjunto(Sprite[] dibujos, Sprite[] impacto, float ancho)
+    {
+        if (dibujos == null || dibujos.Length == 0) return;
+        float radio = colision.radius*Mathf.Abs(transform.lossyScale.x);
+        transform.localScale = Vector3.one*(ancho/dibujos[0].bounds.size.x);
+        colision.radius = radio/Mathf.Abs(transform.lossyScale.x);
+        cuadros = dibujos;
+        impactoAdjunto = impacto;
+        adjunto = true;
+        nacimiento = Time.time;
+        imagen.sprite = dibujos[0];
+        imagen.sharedMaterial = material;
+    }
     private float nacimiento;
     private Sprite objeto, rotura;
     private Sprite[] secuencia;
@@ -88,7 +103,7 @@ public sealed class VisualFlashDiddy : MonoBehaviour
         if (cuadros != null && cuadros.Length > 0)
         {
             imagen.sprite = cuadros[Mathf.FloorToInt((Time.time-nacimiento)*12f)%cuadros.Length];
-            imagen.color = bala.EsReflejable ? Color.white : color;
+            imagen.color = adjunto ? (devuelto ? Color.cyan : bala.EsReflejable ? new Color(1f,.65f,.85f) : Color.white) : bala.EsReflejable ? Color.white : color;
             transform.rotation = Quaternion.identity;
             if (devuelto) cuerpo.gravityScale = 0f;
         }
@@ -122,6 +137,7 @@ public sealed class VisualFlashDiddy : MonoBehaviour
     private void Despedir(bool impacto)
     {
         if (imagen == null) return;
+        if (impacto && impactoAdjunto != null) ImpactoSpriteDiddy.Crear(transform.position,impactoAdjunto,imagen.sortingOrder,12f);
         if (impacto && secuencia != null && secuencia.Length > cuadrosVuelo)
             ImpactoSpriteDiddy.Crear(transform.position,secuencia,imagen.sortingOrder,fpsSecuencia,cuadrosVuelo);
         if (impacto && secuencia == null && rotura != null)

@@ -6,7 +6,7 @@ public sealed class ImpactoSpriteDiddy : MonoBehaviour
     private SpriteRenderer imagen;
     private float inicio, fps;
     private int primerCuadro;
-    public static void Crear(Vector3 punto, Sprite[] cuadros, int orden, float fps, int primerCuadro = 0)
+    public static void Crear(Vector3 punto, Sprite[] cuadros, int orden, float fps, int primerCuadro = 0, float ancho = .95f)
     {
         if (cuadros == null || primerCuadro >= cuadros.Length) return;
         fps = Mathf.Max(1f,fps);
@@ -20,7 +20,10 @@ public sealed class ImpactoSpriteDiddy : MonoBehaviour
         efecto.imagen = go.AddComponent<SpriteRenderer>();
         efecto.imagen.sortingOrder = orden;
         efecto.imagen.sprite = cuadros[primerCuadro];
-        go.transform.localScale = Vector3.one*(.95f/cuadros[primerCuadro].bounds.size.x);
+        float anchoDibujo = cuadros[primerCuadro].bounds.size.x;
+        if (cuadros[primerCuadro].name.Contains("FX_"))
+            foreach (var cuadro in cuadros) anchoDibujo = Mathf.Max(anchoDibujo,cuadro.bounds.size.x);
+        go.transform.localScale = Vector3.one*(ancho/anchoDibujo);
         Destroy(go,(cuadros.Length-primerCuadro)/fps);
     }
     private void Update()

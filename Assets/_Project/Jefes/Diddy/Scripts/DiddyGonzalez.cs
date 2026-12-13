@@ -5,7 +5,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public sealed class DiddyGonzalez : MonoBehaviour
+public sealed partial class DiddyGonzalez : MonoBehaviour
 {
     public enum Ataque { Rafaga, Abanico, Encuadre, Corte, Flotador, Ola, Cortina, Rueda, Eliminacion, Catapulta, Huevos, Almohada, Algoritmo, Productor, Produccion }
     [Header("Referencias")]
@@ -99,7 +99,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
             if (bala.gameObject.scene == gameObject.scene && bala.gameObject.layer == LayerMask.NameToLayer("EnemyBullet")) cantidad++;
         return cantidad;
     }
-    public Vector2 Origen => cuerpo.transform.TransformPoint(new Vector3(cuerpo.flipX ? -.95f : .95f, 1.5f));
+    public Vector2 Origen => cuerpo.transform.TransformPoint(new Vector3(cuerpo.flipX ? -.95f : .95f, Fase1Activa ? 2.4f : 1.5f));
 
     private void Awake()
     {
@@ -109,6 +109,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
         hurtbox = GetComponent<Collider2D>();
         colisionJugador = jugador.GetComponent<Collider2D>();
         suelo = GameObject.Find("Ground").GetComponent<Collider2D>().bounds.max.y;
+        PrepararVisualFase1();
         material = new Material(Shader.Find("Sprites/Default"));
         marca = new GameObject("Encuadre anunciado").AddComponent<LineRenderer>();
         marca.transform.SetParent(transform, false);
@@ -149,11 +150,12 @@ public sealed class DiddyGonzalez : MonoBehaviour
         if (!jugador.MuerteTemporal && !ConfiguracionCooperativo.HayOtroJugadorVivo(jugador)) enabled = false;
     }
     private void Mensaje(string texto) { if (aviso != null) HudCombate.MostrarIndicador(aviso, texto); }
-    private void Pose(string estado) { poseDelSet = null; cuerpo.transform.localScale = escalaOriginal; animador.speed = 1f; animador.Play(estado, 0, 0f); }
-    private void Reaccionar() => reaccionHasta = Time.time + .09f;
+    private void Pose(string estado) { if (PoseFase1(estado)) return; poseDelSet = null; cuerpo.transform.localScale = escalaOriginal; animador.speed = 1f; animador.Play(estado, 0, 0f); }
+    private void Reaccionar() { reaccionHasta = Time.time + .09f; ReaccionFase1(); }
     private void LateUpdate()
     {
-        if (poseDelSet != null) cuerpo.sprite = poseDelSet;
+        if (Fase1Activa) ActualizarVisualFase1();
+        else if (poseDelSet != null) cuerpo.sprite = poseDelSet;
         cuerpo.color = Time.time < reaccionHasta ? new Color(1f,.72f,.68f) : Color.white;
     }
     private void Update()
@@ -192,6 +194,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
             if (!SegundaToma && vida.VidaActual <= vida.VidaMaxima * umbralSegundaToma)
             {
                 SegundaToma = true;
+                OcultarReticula();
                 bolsaProducciones.Clear();
                 estrenoSegundo = true;
                 vida.Invulnerable = true;
@@ -226,7 +229,8 @@ public sealed class DiddyGonzalez : MonoBehaviour
             AtaqueActual = siguiente;
             tieneUltimo = true;
             ultimo = siguiente;
-            cuerpo.flipX = jugador.transform.position.x < transform.position.x;
+            accionFase1EnCurso = Fase1Activa;
+            cuerpo.flipX = !Fase1Activa && jugador.transform.position.x < transform.position.x;
             switch (siguiente)
             {
                 case Ataque.Produccion: yield return Producir(); break;
@@ -242,6 +246,8 @@ public sealed class DiddyGonzalez : MonoBehaviour
                 default: yield return Flashes(siguiente == Ataque.Abanico); break;
             }
             AtaquesCompletados++;
+            if (Fase1Activa) yield return TerminarVisualFase1();
+            accionFase1EnCurso = false;
             Pose("Reposo");
             if (siguiente == Ataque.Flotador)
                 Mensaje("DIDDY\n¡Devuélvelo con estilo, po!");
@@ -287,13 +293,21 @@ public sealed class DiddyGonzalez : MonoBehaviour
 
     private IEnumerator Apuntar(Vector2 blanco)
     {
+        if (Fase1Activa && fotoFase1Sostenida)
+        {
+            RecuperarFotoFase1();
+            yield return new WaitForSeconds(.3f);
+        }
         Pose("Apuntar");
+        if (Fase1Activa) MostrarReticula(colisionJugador.bounds);
         marca.enabled = true;
         Vector3 desde = Origen, hasta = desde + ((Vector3)blanco-desde).normalized*27f;
         marca.SetPositions(new[]{desde,hasta,hasta,hasta,hasta});
         marca.startColor = marca.endColor = new Color(1f,.65f,.3f,.5f);
-        yield return new WaitForSeconds(.24f);
+        yield return new WaitForSeconds(Fase1Activa ? .5f : .24f);
+        if (Fase1Activa) SostenerFotoFase1();
         marca.enabled = false;
+        OcultarReticula();
     }
 
     private IEnumerator Flashes(bool abanico)
@@ -343,7 +357,8 @@ public sealed class DiddyGonzalez : MonoBehaviour
         var bala = Instantiate(flashPrefab, salida, Quaternion.identity);
         bala.DispararNota(flash, rumbo, rapidez, danio, vidaFlash);
         bala.PermiteParry = parry;
-        bala.gameObject.AddComponent<VisualFlashDiddy>();
+        var visual = bala.gameObject.AddComponent<VisualFlashDiddy>();
+        if (Fase1Activa) visual.AnimarAdjunto(fase1FlashFX, null, .65f);
         disparos++;
         MaximoProyectilesObservados = Mathf.Max(MaximoProyectilesObservados, FlashesEnVuelo());
         return bala;
@@ -356,6 +371,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
             siguienteDestello = Time.time + .1f;
             if (obturador != null) audioEfectos.PlayOneShot(obturador);
             DestelloDiddy.Emitir(Origen, new Color(1f,.75f,.35f), 5);
+            DestelloFase1();
         }
     }
 
@@ -373,7 +389,9 @@ public sealed class DiddyGonzalez : MonoBehaviour
         var refugio = new Bounds(new Vector3(CentroRefugio,suelo+4.5f),new Vector3(anchoRefugio,9f,1f));
         marca.enabled = true;
         DibujarZona(refugio,new Color(.3f,1f,.55f,.75f));
-        yield return new WaitForSeconds(Mathf.Max(.8f,preparacion));
+        if (Fase1Activa) yield return PrepararFotografiaFase1(Mathf.Max(.8f,preparacion));
+        else yield return new WaitForSeconds(Mathf.Max(.8f,preparacion));
+        if (Fase1Activa) SostenerFotoFase1();
         Pose("Disparar");
         poseDelSet = posesStrike[2];
         int columnas = Mathf.Clamp(columnasCortina,7,15);
@@ -398,12 +416,13 @@ public sealed class DiddyGonzalez : MonoBehaviour
     {
         var bala = EmitirDesde(origen, velocidad.normalized, velocidad.magnitude, rosa);
         if (bala == null) return null;
-        var sprite = utileria[dibujo];
+        var sprite = Fase1Activa ? fase1AguaFX[0] : utileria[dibujo];
         float escala = ancho / sprite.bounds.size.x;
         bala.transform.localScale = Vector3.one * escala;
         bala.GetComponent<CircleCollider2D>().radius = ancho * .38f / escala;
         bala.GetComponent<Rigidbody2D>().gravityScale = gravedad / Mathf.Max(.01f, Mathf.Abs(Physics2D.gravity.y));
-        bala.GetComponent<VisualFlashDiddy>().Vestir(sprite, dibujo == 3 ? utileria[7] : null);
+        if (Fase1Activa) bala.GetComponent<VisualFlashDiddy>().AnimarAdjunto(fase1AguaFX, fase1SalpicaduraFX, ancho);
+        else bala.GetComponent<VisualFlashDiddy>().Vestir(sprite, dibujo == 3 ? utileria[7] : null);
         return bala;
     }
 
@@ -416,11 +435,12 @@ public sealed class DiddyGonzalez : MonoBehaviour
         panel.transform.SetParent(marca.transform,false);
         panel.transform.position = zona.center;
         panel.sortingOrder = 8;
-        panel.sprite = utileria[1];
+        panel.sprite = Fase1Activa ? fase1ReticulaFX[0] : utileria[1];
         poseDelSet = posesSobre[1];
         marca.enabled = true;
         for (float t=0; t<avisoPuerta; t+=Time.deltaTime)
         {
+            if (Fase1Activa && t >= avisoPuerta-.5f && estadoFase1 == "Idle") IniciarVisualFase1("Fotografia");
             float u=t/avisoPuerta;
             poseDelSet = posesSobre[Mathf.Min(3,(int)(u*4))];
             panel.color = new Color(1,1,1,.13f+u*.32f);
@@ -438,6 +458,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
 
     private void DibujarActor(Produccion produccion, int cuadro)
     {
+        if (Fase1Activa) return;
         animador.speed = 0f;
         poseDelSet = produccion.actores[Mathf.Clamp(cuadro,0,produccion.actores.Length-1)];
         // Uniform size preserves the drawing's proportions and keeps the feet planted.
@@ -475,7 +496,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
             (variante == 0 ? "\n¡Atento a la preparación!" : variante == 1 ? "\n¡Va en abanico!" : "\n¡Doble toma!"));
         yield return AnimarActor(produccion,0,2);
         Vector2 blanco = colisionJugador.bounds.center;
-        Vector2 origen = Origen;
+        Vector2 origen = Fase1Activa ? SalidaAguaFase1 : Origen;
         Vector2 direccion = (blanco-origen).normalized;
         bool puerta = produccion.categoria == 1 || produccion.categoria == 8;
         if (produccion.categoria == 0)
@@ -488,6 +509,8 @@ public sealed class DiddyGonzalez : MonoBehaviour
         marca.enabled = true;
         for (float t=0;t<advertenciaProduccion;t+=Time.deltaTime)
         {
+            if (Fase1Activa && t >= advertenciaProduccion-.5f+(puerta ? fase1ReticulaFX.Length/2*.07f : 0f) && estadoFase1 == "Idle")
+                IniciarVisualFase1(produccion.categoria == 2 || produccion.categoria == 3 ? "Balde" : "Fotografia");
             float intensidad=.25f+.65f*t/advertenciaProduccion;
             if (puerta) DibujarZona(zona,new Color(1f,.3f,.5f,intensidad));
             else
@@ -507,12 +530,14 @@ public sealed class DiddyGonzalez : MonoBehaviour
             panel.transform.position=zona.center;
             panel.sortingOrder=9;
             // Animated panels share the exact marked damage area.
-            for (int i=0;i<produccion.objetos.Length;i++)
+            var dibujosPanel = Fase1Activa ? fase1ReticulaFX : produccion.objetos;
+            for (int i=0;i<dibujosPanel.Length;i++)
             {
-                panel.sprite=produccion.objetos[i];
+                panel.sprite=dibujosPanel[i];
                 panel.transform.localScale=Vector3.one*(zona.size.y/panel.sprite.bounds.size.y);
-                if (i==produccion.objetos.Length/2)
+                if (i==dibujosPanel.Length/2)
                 {
+                    DestelloFase1();
                     DibujarActor(produccion,4);
                     if (zona.Intersects(colisionJugador.bounds)) jugador.RecibirDanio(danio);
                     impulso?.GenerateImpulse(.025f);
@@ -555,7 +580,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
                     var bala=Objeto(salida,velocidad,Mathf.Min(produccion.categoria,6),
                         (j+ronda)%3==0,gravedad,produccion.categoria==2 ? .95f : .65f);
                     if (bala!=null)
-                        bala.GetComponent<VisualFlashDiddy>().Secuencia(produccion.objetos,cuadrosPorSegundo);
+                        if (!Fase1Activa) bala.GetComponent<VisualFlashDiddy>().Secuencia(produccion.objetos,cuadrosPorSegundo);
                 }
                 if (produccion.categoria == 11) impulso?.GenerateImpulse(.035f);
                 DestelloDiddy.Emitir(origen,new Color(1f,.7f,.3f),5);
@@ -588,10 +613,11 @@ public sealed class DiddyGonzalez : MonoBehaviour
         for (int i=0; i<tandas; i++)
         {
             Vector2 blanco=colisionJugador.bounds.center;
-            Vector2 origen=Origen;
+            Vector2 origen=Fase1Activa ? SalidaAguaFase1 : Origen;
             Vector2 direccion=(blanco-origen).normalized;
             poseDelSet=poses[2];
-            yield return new WaitForSeconds(i==0 ? .4f : .23f);
+            if (Fase1Activa) IniciarVisualFase1("Balde");
+            yield return new WaitForSeconds(Fase1Activa ? .5f : i==0 ? .4f : .23f);
             poseDelSet=poses[3];
             if (tipo==Ataque.Catapulta || tipo==Ataque.Huevos)
             {
@@ -676,6 +702,8 @@ public sealed class DiddyGonzalez : MonoBehaviour
         float duracion = preparacion * (SegundaToma ? .85f : 1.2f);
         for (float t = 0; t < duracion; t += Time.deltaTime)
         {
+            if (Fase1Activa && t >= duracion-.5f && estadoFase1 == "Idle") IniciarVisualFase1("Fotografia");
+            if (Fase1Activa) MostrarReticula(zona);
             float u = Mathf.Clamp01(t/duracion);
             DibujarZona(zona, new Color(1f,.55f,.12f,.3f+.6f*u));
             yield return null;
@@ -690,6 +718,8 @@ public sealed class DiddyGonzalez : MonoBehaviour
     private void Impactar(Bounds zona)
     {
         Pose("Disparar");
+        OcultarReticula();
+        DestelloFase1();
         DibujarZona(zona,Color.white);
         impulso?.GenerateImpulse(.035f);
         if (obturador != null) audioEfectos.PlayOneShot(obturador);
@@ -698,6 +728,7 @@ public sealed class DiddyGonzalez : MonoBehaviour
     }
     private IEnumerator Trasladar()
     {
+        if (Fase1Activa) yield break;
         Mensaje("CAMBIO DE LADO\n¡Acá está mi mejor perfil!");
         Pose("Recuperar");
         Vector3 inicio = transform.position;
@@ -743,18 +774,19 @@ public sealed class DiddyGonzalez : MonoBehaviour
         Pose("LanzarFlotador");
         Vector2 salida = new Vector2(transform.position.x + (cuerpo.flipX ? -2f : 2f), suelo + 2.4f);
         Vector2 blanco = colisionJugador.bounds.center;
-        yield return new WaitForSeconds(.65f);
+        yield return new WaitForSeconds(Fase1Activa ? 5f/12f : .65f);
         float vuelo = Mathf.Max(.8f,Vector2.Distance(salida,blanco)/6.5f);
         const float gravedad = 2.5f;
         Vector2 velocidad = (blanco-salida)/vuelo + Vector2.up * (.5f*gravedad*vuelo);
         if (FlashesEnVuelo() >= maximoProyectiles) yield break;
         var bala = Instantiate(flashPrefab,salida,Quaternion.identity);
-        bala.DispararNota(flotador[0],velocidad,velocidad.magnitude,danio,6f);
-        float escala = 1.05f/flotador[0].bounds.size.x;
+        var dibujosFlotador = Fase1Activa ? fase1FlotadorFX : flotador;
+        bala.DispararNota(dibujosFlotador[0],velocidad,velocidad.magnitude,danio,6f);
+        float escala = 1.05f/dibujosFlotador[0].bounds.size.x;
         bala.transform.localScale = Vector3.one * escala;
         bala.GetComponent<CircleCollider2D>().radius = .41f/escala;
         bala.GetComponent<Rigidbody2D>().gravityScale = gravedad/Mathf.Abs(Physics2D.gravity.y);
-        bala.gameObject.AddComponent<VisualFlashDiddy>().AnimarFlotador(flotador);
+        bala.gameObject.AddComponent<VisualFlashDiddy>().AnimarFlotador(dibujosFlotador);
         disparos++;
         MaximoProyectilesObservados = Mathf.Max(MaximoProyectilesObservados,FlashesEnVuelo());
         if (salpicadura != null) audioEfectos.PlayOneShot(salpicadura,.5f);
@@ -768,19 +800,20 @@ public sealed class DiddyGonzalez : MonoBehaviour
     private IEnumerator Piscinazo()
     {
         Mensaje("¡AL AGUA, PO!\nSalta la ola azul; el flotador rosa se devuelve.");
-        Pose("Cubetazo");
+        if (!Fase1Activa) Pose("Cubetazo");
         float sentido = transform.position.x > 0 ? -1f : 1f;
         var zona = new Bounds(new Vector3(transform.position.x + sentido*2f,suelo+.2f),new Vector3(2f,.4f,1f));
         marca.enabled = true;
         for(float t=0;t<avisoOla;t+=Time.deltaTime)
         {
+            if (Fase1Activa && t >= avisoOla-.4f && estadoFase1 == "Idle") IniciarVisualFase1("InvocarOla");
             DibujarZona(zona,new Color(.1f,.8f,1f,.3f+.6f*t/avisoOla));
             yield return null;
         }
         marca.enabled = false;
         var go = new GameObject("Ola de la piscina");
         var efecto = go.AddComponent<OlaPiscinaDiddy>();
-        efecto.Iniciar(this,jugador,ola,new Vector2(transform.position.x+sentido*2f,suelo),
+        efecto.Iniciar(this,jugador,Fase1Activa ? fase1OlaFX : ola,new Vector2(transform.position.x+sentido*2f,suelo),
             sentido*rapidezOla,alturaOla,danio);
         olasActivas.Add(efecto);
         if(salpicadura!=null)audioEfectos.PlayOneShot(salpicadura);

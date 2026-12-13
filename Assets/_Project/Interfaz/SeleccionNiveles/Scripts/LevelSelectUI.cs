@@ -29,6 +29,10 @@ public class LevelSelectUI : MonoBehaviour
     [SerializeField] private Sprite candado;
     [SerializeField] private TMP_FontAsset fuenteTitulo;
     [SerializeField] private TMP_FontAsset fuenteTexto;
+    [Header("Herramientas temporales de pruebas")]
+    [Tooltip("Desmarcar para ocultar ambos botones y utilizar la progresión normal en la versión final.")]
+    [SerializeField] private bool mostrarBotonesPruebas = true;
+    private Button botonDesbloquearPruebas, botonRestaurarProgresion;
     private Button botonProgreso;
     private GameObject cartaConmemorativa;
     private Button botonCerrarCarta;
@@ -44,7 +48,9 @@ public class LevelSelectUI : MonoBehaviour
 
     private void Start()
     {
+        if (!mostrarBotonesPruebas) ProgresoJuego.EstablecerDesbloqueoPruebas(false);
         Componer();
+        ProgresoJuego.AlCambiarDesbloqueoPruebas += Actualizar;
         foreach (NivelEntrada nivel in niveles)
         {
             if (EsConmemoracion(nivel))
@@ -65,8 +71,15 @@ public class LevelSelectUI : MonoBehaviour
         Actualizar();
     }
 
+    private void OnDestroy() => ProgresoJuego.AlCambiarDesbloqueoPruebas -= Actualizar;
+
     private void Update()
     {
+        if (botonDesbloquearPruebas != null && botonDesbloquearPruebas.gameObject.activeSelf != mostrarBotonesPruebas)
+        {
+            if (!mostrarBotonesPruebas) ProgresoJuego.EstablecerDesbloqueoPruebas(false);
+            Actualizar();
+        }
         if (InputSystem.actions.FindAction("UI/Cancel", true).WasPressedThisFrame())
         {
             if (menuElegirLado != null && menuElegirLado.gameObject.activeSelf) return;
@@ -131,6 +144,10 @@ public class LevelSelectUI : MonoBehaviour
 
         ComponerAccion(botonVolver, afiche, .065f);
         ComponerAccion(botonProgreso, afiche, .735f);
+        botonDesbloquearPruebas = CrearAccionPruebas(afiche, "BotonDesbloquearPruebas",
+            "Desbloquear todos (Pruebas)", .065f, () => ProgresoJuego.EstablecerDesbloqueoPruebas(true));
+        botonRestaurarProgresion = CrearAccionPruebas(afiche, "BotonRestaurarProgresion",
+            "Restaurar progresión normal", .53f, () => ProgresoJuego.EstablecerDesbloqueoPruebas(false));
         TMP_FontAsset fuenteAyuda = fuenteTexto != null ? fuenteTexto : titulo.font;
         RectTransform ayuda = EstiloTorneo.BarraControlesAuto(afiche, "Controles del selector", fuenteAyuda, 44f, 30f, EstiloTorneo.Papel,
             new[] { (new[] { "←", "→" }, "Elegir"), (new[] { "ENTER" }, "Jugar"), (new[] { "Esc" }, "Volver") },
@@ -260,6 +277,23 @@ public class LevelSelectUI : MonoBehaviour
         ConfigurarRombo(boton, interior, etiqueta, 26);
     }
 
+    private Button CrearAccionPruebas(RectTransform afiche, string nombre, string texto, float x,
+        UnityEngine.Events.UnityAction accion)
+    {
+        var objeto = new GameObject(nombre, typeof(RectTransform), typeof(Image), typeof(Button));
+        objeto.transform.SetParent(afiche, false);
+        var etiqueta = EstiloTorneo.Texto(objeto.transform, texto,
+            fuenteTexto != null ? fuenteTexto : botonVolver.GetComponentInChildren<TMP_Text>().font,
+            28, 0, 0, 1, 1, Marfil);
+        var boton = objeto.GetComponent<Button>();
+        ComponerAccion(boton, afiche, x);
+        EstiloTorneo.Ubicar((RectTransform)objeto.transform, x, .155f, .405f, .044f);
+        Formatear(etiqueta, 28, fuenteTexto != null ? FontStyles.Normal : FontStyles.Bold);
+        boton.onClick.AddListener(accion);
+        objeto.SetActive(mostrarBotonesPruebas);
+        return boton;
+    }
+
     private static void PrepararBorde(Button boton, float corte, bool cuatroEsquinas = false)
     {
         boton.GetComponent<Image>().color = Color.clear;
@@ -333,6 +367,12 @@ public class LevelSelectUI : MonoBehaviour
 
     private void Actualizar()
     {
+        bool pruebas = ProgresoJuego.DesbloqueoPruebasActivo;
+        botonDesbloquearPruebas.gameObject.SetActive(mostrarBotonesPruebas);
+        botonRestaurarProgresion.gameObject.SetActive(mostrarBotonesPruebas);
+        botonDesbloquearPruebas.interactable = !pruebas;
+        botonRestaurarProgresion.interactable = pruebas;
+        botonProgreso.interactable = !pruebas;
         Button primero = null, anterior = null;
         for (int i = 0; i < niveles.Length; i++)
         {
@@ -378,6 +418,11 @@ public class LevelSelectUI : MonoBehaviour
             nivel.estado.color = bloqueado ? OroClaro : !existe && !completado ? EstiloTorneo.Foco : Estado;
             nivel.requisito.text = completado && !disponible ? "Reinicia el progreso\npara repetir" : bloqueado
                 ? (i == 1 ? "Derrota a Renato" : "Derrota a Renato\ny Padre Pasta") : "";
+            if (pruebas && disponible)
+            {
+                nivel.estado.text = "Disponible (Pruebas)";
+                nivel.requisito.text = "Progreso guardado intacto";
+            }
 
             if (!disponible)
             {
@@ -398,6 +443,24 @@ public class LevelSelectUI : MonoBehaviour
         }
         botonVolver.navigation = Enlaces(arriba: primero, derecha: botonProgreso);
         botonProgreso.navigation = Enlaces(arriba: anterior, izquierda: botonVolver);
+        if (mostrarBotonesPruebas)
+        {
+            Button accionPruebas = pruebas ? botonRestaurarProgresion : botonDesbloquearPruebas;
+            foreach (var nivel in niveles)
+            {
+                if (!nivel.boton.interactable) continue;
+                var enlaces = nivel.boton.navigation;
+                enlaces.selectOnDown = accionPruebas;
+                nivel.boton.navigation = enlaces;
+            }
+            botonVolver.navigation = Enlaces(arriba: primero, derecha: accionPruebas);
+            accionPruebas.navigation = Enlaces(arriba: primero, izquierda: botonVolver,
+                derecha: pruebas ? botonVolver : botonProgreso, abajo: botonVolver);
+            botonProgreso.navigation = pruebas ? new Navigation { mode = Navigation.Mode.None } :
+                Enlaces(arriba: anterior, izquierda: accionPruebas);
+            (pruebas ? botonDesbloquearPruebas : botonRestaurarProgresion).navigation =
+                new Navigation { mode = Navigation.Mode.None };
+        }
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject((primero ?? botonVolver).gameObject);
     }

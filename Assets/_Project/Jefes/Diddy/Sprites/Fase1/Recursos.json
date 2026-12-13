@@ -1,0 +1,1044 @@
+{
+  "sheets": [
+    {
+      "name": "Idle",
+      "source": "Animación idle del fotógrafo con cámara.png",
+      "sha256": "57c97bc2cc53c0d952009521e67b92d7caec180df11d1944258e18a6bfa43948",
+      "columns": 3,
+      "rows": 2,
+      "count": 6,
+      "fps": 6,
+      "actor": true,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "cuts": [
+        {
+          "x": 202,
+          "y": 528,
+          "width": 221,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 848,
+          "y": 528,
+          "width": 215,
+          "height": 408,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1486,
+          "y": 528,
+          "width": 221,
+          "height": 414,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 207,
+          "y": 16,
+          "width": 222,
+          "height": 407,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 843,
+          "y": 16,
+          "width": 222,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1483,
+          "y": 16,
+          "width": 222,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Flotador",
+      "source": "89d29328-acf5-42f4-b04f-f08297695764.png",
+      "sha256": "214d76fdc4f5ce607e697636ed48cd04efbd27ab9d7eb350a0fdccfcb65c4839",
+      "columns": 4,
+      "rows": 2,
+      "count": 8,
+      "fps": 12,
+      "actor": true,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "cuts": [
+        {
+          "x": 203,
+          "y": 528,
+          "width": 254,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 852,
+          "y": 528,
+          "width": 256,
+          "height": 351,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1426,
+          "y": 528,
+          "width": 299,
+          "height": 382,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2078,
+          "y": 528,
+          "width": 321,
+          "height": 376,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 194,
+          "y": 16,
+          "width": 361,
+          "height": 370,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 824,
+          "y": 16,
+          "width": 330,
+          "height": 371,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1474,
+          "y": 16,
+          "width": 294,
+          "height": 357,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2118,
+          "y": 16,
+          "width": 237,
+          "height": 389,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Balde",
+      "source": "35101d29-5f49-4c32-b4bf-068f9fe5125b.png",
+      "sha256": "d9f474ad49d03a239fbf06db87072a85c849108f4c1d34eb1644f70b9e9462c4",
+      "columns": 4,
+      "rows": 2,
+      "count": 8,
+      "fps": 12,
+      "actor": true,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "cuts": [
+        {
+          "x": 219,
+          "y": 528,
+          "width": 208,
+          "height": 396,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 827,
+          "y": 528,
+          "width": 249,
+          "height": 368,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1483,
+          "y": 528,
+          "width": 252,
+          "height": 383,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2094,
+          "y": 528,
+          "width": 269,
+          "height": 381,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 158,
+          "y": 16,
+          "width": 356,
+          "height": 385,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 797,
+          "y": 16,
+          "width": 430,
+          "height": 385,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1433,
+          "y": 16,
+          "width": 364,
+          "height": 380,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2131,
+          "y": 16,
+          "width": 222,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "InvocarOla",
+      "source": "e5d8c21c-a112-433f-a355-00dd80d3b35d.png",
+      "sha256": "0d9abaf8d9ecb3c364a93156fdd163efc1943cf5feee46d3fd2109c0dcb01a79",
+      "columns": 4,
+      "rows": 2,
+      "count": 8,
+      "fps": 10,
+      "actor": true,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "cuts": [
+        {
+          "x": 184,
+          "y": 528,
+          "width": 263,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 840,
+          "y": 528,
+          "width": 248,
+          "height": 377,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1468,
+          "y": 528,
+          "width": 260,
+          "height": 337,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2118,
+          "y": 528,
+          "width": 264,
+          "height": 413,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 122,
+          "y": 16,
+          "width": 379,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 793,
+          "y": 16,
+          "width": 391,
+          "height": 382,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1434,
+          "y": 16,
+          "width": 396,
+          "height": 330,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2111,
+          "y": 16,
+          "width": 263,
+          "height": 391,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Fotografia",
+      "source": "51fc3894-58d6-40a2-b4a5-c0f91bfeaaa9.png",
+      "sha256": "46bf2e28fed5a668890a32b0cb765e76bfa6d237b0be092272c647f730cfdd95",
+      "columns": 4,
+      "rows": 2,
+      "count": 8,
+      "fps": 10,
+      "actor": true,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "cuts": [
+        {
+          "x": 187,
+          "y": 528,
+          "width": 263,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 840,
+          "y": 528,
+          "width": 252,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1481,
+          "y": 528,
+          "width": 252,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2117,
+          "y": 528,
+          "width": 265,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 175,
+          "y": 16,
+          "width": 300,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 820,
+          "y": 16,
+          "width": 280,
+          "height": 383,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1480,
+          "y": 16,
+          "width": 245,
+          "height": 395,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2108,
+          "y": 16,
+          "width": 271,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Risa",
+      "source": "e91709ba-0776-430a-8ad4-078e88f7f764.png",
+      "sha256": "07be06afb60f6eaa7620bd437578ae67a919c815783cd1af28d3b8f4207eb263",
+      "columns": 3,
+      "rows": 2,
+      "count": 6,
+      "fps": 8,
+      "actor": true,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "cuts": [
+        {
+          "x": 213,
+          "y": 528,
+          "width": 226,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 846,
+          "y": 528,
+          "width": 228,
+          "height": 406,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1470,
+          "y": 528,
+          "width": 256,
+          "height": 402,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 200,
+          "y": 16,
+          "width": 340,
+          "height": 377,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 830,
+          "y": 16,
+          "width": 254,
+          "height": 394,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1488,
+          "y": 16,
+          "width": 232,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Danio",
+      "source": "caccc8fd-0df2-4164-8a18-56717bf2cae0.png",
+      "sha256": "e2cbd537e1edda0c44a3d6d4a8aa6fee9d3d5fa9752e830345383fb1d983058b",
+      "columns": 2,
+      "rows": 2,
+      "count": 4,
+      "fps": 12,
+      "actor": true,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "cuts": [
+        {
+          "x": 197,
+          "y": 528,
+          "width": 320,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 814,
+          "y": 528,
+          "width": 286,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 200,
+          "y": 16,
+          "width": 300,
+          "height": 391,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 812,
+          "y": 16,
+          "width": 303,
+          "height": 394,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Enfado",
+      "source": "97269b9f-5ac5-4026-a1c0-bcbe6f30db92.png",
+      "sha256": "3867d80385548130210bc2dbbfe3b0e3cd0602e62e085ef262c8effd026f5f45",
+      "columns": 4,
+      "rows": 2,
+      "count": 8,
+      "fps": 10,
+      "actor": true,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "cuts": [
+        {
+          "x": 199,
+          "y": 528,
+          "width": 241,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 840,
+          "y": 528,
+          "width": 247,
+          "height": 386,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1466,
+          "y": 528,
+          "width": 262,
+          "height": 358,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2094,
+          "y": 528,
+          "width": 287,
+          "height": 394,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 158,
+          "y": 16,
+          "width": 298,
+          "height": 401,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 810,
+          "y": 16,
+          "width": 381,
+          "height": 383,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1457,
+          "y": 16,
+          "width": 285,
+          "height": 375,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2080,
+          "y": 16,
+          "width": 311,
+          "height": 382,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "FlotadorFX",
+      "source": "1ffd6354-ad75-4c38-9d67-a2fc13d1f6fe.png",
+      "sha256": "ce0fd03349a078996c7320c72ba4c1956648d73c9a5c1b0cc8de91216fcb817e",
+      "columns": 4,
+      "rows": 2,
+      "count": 8,
+      "fps": 12,
+      "actor": false,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "cuts": [
+        {
+          "x": 149,
+          "y": 593,
+          "width": 342,
+          "height": 350,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 818,
+          "y": 589,
+          "width": 284,
+          "height": 358,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1526,
+          "y": 587,
+          "width": 148,
+          "height": 362,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2110,
+          "y": 589,
+          "width": 259,
+          "height": 358,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 147,
+          "y": 79,
+          "width": 346,
+          "height": 354,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 822,
+          "y": 77,
+          "width": 276,
+          "height": 357,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1528,
+          "y": 77,
+          "width": 144,
+          "height": 359,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 2090,
+          "y": 79,
+          "width": 300,
+          "height": 354,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "AguaFX",
+      "source": "0273cd36-b9ad-48b6-b4dc-2d2ac58637e9.png",
+      "sha256": "56c045194cc6100008b25286d7a50830f1a664dde53fd9de6a851d70d0031686",
+      "columns": 3,
+      "rows": 2,
+      "count": 6,
+      "fps": 12,
+      "actor": false,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "cuts": [
+        {
+          "x": 188,
+          "y": 681,
+          "width": 264,
+          "height": 173,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 769,
+          "y": 676,
+          "width": 382,
+          "height": 184,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1386,
+          "y": 647,
+          "width": 429,
+          "height": 243,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 121,
+          "y": 161,
+          "width": 398,
+          "height": 190,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 753,
+          "y": 155,
+          "width": 414,
+          "height": 202,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1444,
+          "y": 165,
+          "width": 311,
+          "height": 181,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "SalpicaduraFX",
+      "source": "472ea02e-156e-41cc-ac69-c212b1921a27.png",
+      "sha256": "b43ab9c7fc4216b6e3f129ced01cb6019d95df50d3e2d1be0674c4aa156a8891",
+      "columns": 3,
+      "rows": 2,
+      "count": 6,
+      "fps": 12,
+      "actor": false,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "cuts": [
+        {
+          "x": 220,
+          "y": 711,
+          "width": 201,
+          "height": 114,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 842,
+          "y": 658,
+          "width": 237,
+          "height": 220,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1383,
+          "y": 619,
+          "width": 434,
+          "height": 297,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 104,
+          "y": 88,
+          "width": 433,
+          "height": 336,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 744,
+          "y": 92,
+          "width": 432,
+          "height": 328,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1408,
+          "y": 128,
+          "width": 384,
+          "height": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "SalpicaduraSuaveFX",
+      "source": "fce3e701-389b-46ec-9509-cc7836687b9e.png",
+      "sha256": "b3ea28b31b0166d26a55d3acee072f4168bcf1a2da8e83dc5afa6d5800787cc2",
+      "columns": 3,
+      "rows": 2,
+      "count": 6,
+      "fps": 12,
+      "actor": false,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "cuts": [
+        {
+          "x": 220,
+          "y": 713,
+          "width": 199,
+          "height": 110,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 842,
+          "y": 659,
+          "width": 235,
+          "height": 217,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1384,
+          "y": 621,
+          "width": 433,
+          "height": 295,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 104,
+          "y": 89,
+          "width": 431,
+          "height": 333,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 745,
+          "y": 93,
+          "width": 430,
+          "height": 326,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1411,
+          "y": 129,
+          "width": 378,
+          "height": 254,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "OlaFX",
+      "source": "d3a472dd-0ed5-40d3-a2be-5c7a57c42bff.png",
+      "sha256": "7f59204aeaabe4ed845daa631f5a411cd72cfae2254342d5c27c296118adecfe",
+      "columns": 4,
+      "rows": 2,
+      "count": 8,
+      "fps": 12,
+      "actor": false,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "cuts": [
+        {
+          "x": 112,
+          "y": 528,
+          "width": 417,
+          "height": 92,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 752,
+          "y": 528,
+          "width": 417,
+          "height": 152,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 1391,
+          "y": 528,
+          "width": 418,
+          "height": 232,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 2030,
+          "y": 528,
+          "width": 421,
+          "height": 271,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 110,
+          "y": 16,
+          "width": 421,
+          "height": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 748,
+          "y": 16,
+          "width": 423,
+          "height": 201,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 1388,
+          "y": 16,
+          "width": 424,
+          "height": 121,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 2028,
+          "y": 16,
+          "width": 423,
+          "height": 75,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        }
+      ]
+    },
+    {
+      "name": "FlashFX",
+      "source": "55d52d81-719b-4eae-be4c-e155514ca251.png",
+      "sha256": "d39caa6da704986c27061cb1ceecdffbddd01db4454d6ba587cdfd745b4b999a",
+      "columns": 2,
+      "rows": 2,
+      "count": 4,
+      "fps": 12,
+      "actor": false,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "cuts": [
+        {
+          "x": 271,
+          "y": 719,
+          "width": 98,
+          "height": 98,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 720,
+          "y": 533,
+          "width": 480,
+          "height": 469,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 184,
+          "y": 121,
+          "width": 271,
+          "height": 270,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 859,
+          "y": 153,
+          "width": 201,
+          "height": 207,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    },
+    {
+      "name": "ReticulaFX",
+      "source": "Retícula roja de enfoque en seis fases.png",
+      "sha256": "da4678fcb3a870ee39d51405e79256e48c4afe1fc3a5996f6b238b1ccc5f93cf",
+      "columns": 3,
+      "rows": 2,
+      "count": 6,
+      "fps": 10,
+      "actor": false,
+      "cellWidth": 640,
+      "cellHeight": 512,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "cuts": [
+        {
+          "x": 122,
+          "y": 631,
+          "width": 396,
+          "height": 275,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 790,
+          "y": 654,
+          "width": 339,
+          "height": 228,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1444,
+          "y": 665,
+          "width": 312,
+          "height": 205,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 162,
+          "y": 151,
+          "width": 317,
+          "height": 211,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 801,
+          "y": 150,
+          "width": 318,
+          "height": 212,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        },
+        {
+          "x": 1441,
+          "y": 151,
+          "width": 318,
+          "height": 211,
+          "pivotX": 0.5,
+          "pivotY": 0.5
+        }
+      ]
+    }
+  ]
+}

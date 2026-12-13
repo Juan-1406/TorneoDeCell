@@ -19,8 +19,12 @@ public sealed class OlaPiscinaDiddy : MonoBehaviour
         imagen=gameObject.AddComponent<SpriteRenderer>();
         imagen.sortingOrder=23;
         imagen.sprite=cuadros[0];
-        transform.localScale=Vector3.one*(alto/imagen.sprite.bounds.size.y);
-        imagen.flipX=velocidad>0;
+        float altoDibujo = imagen.sprite.bounds.size.y;
+        if (cuadros[0].name.StartsWith("OlaFX_"))
+            foreach (var cuadro in cuadros) altoDibujo = Mathf.Max(altoDibujo,cuadro.bounds.size.y);
+        transform.localScale=Vector3.one*(alto/altoDibujo);
+        // New sheets travel right natively; retain the orientation of the old sheet.
+        imagen.flipX=cuadros[0].name.StartsWith("OlaFX_") ? velocidad<0 : velocidad>0;
         transform.position=posicion;
         filtro.SetLayerMask(1<<jugador.gameObject.layer);
         filtro.useTriggers=true;
@@ -36,6 +40,7 @@ public sealed class OlaPiscinaDiddy : MonoBehaviour
             if(contactos[i].collider.GetComponent<Health>()!=jugador)continue;
             jugador.RecibirDanio(danio);
             resuelta=true;
+            propietario.SalpicarFase1(contactos[i].point);
             DestelloDiddy.Emitir(contactos[i].point,new Color(.15f,.8f,1f),8);
             Destroy(gameObject);
             return;
