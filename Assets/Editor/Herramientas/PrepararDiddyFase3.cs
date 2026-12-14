@@ -14,7 +14,7 @@ public static class PrepararDiddyFase3
         public int columns,rows,count,fps,cellWidth,cellHeight;
         public bool actor;
         public float pivotX,pivotY;
-        public Vector2[] lenses,hands;
+        public Vector2[] lenses,hands,launchers,slots,cabins;
     }
     [Serializable] private class Manifest {public Hoja[] sheets;}
     public static void Run(){Preparar();EditorApplication.Exit(0);}
@@ -59,9 +59,11 @@ public static class PrepararDiddyFase3
                 var h=datos.sheets[i];var item=array.GetArrayElementAtIndex(i);item.FindPropertyRelative("nombre").stringValue=h.name;
                 var sprites=Cargar(h.path);var dibujos=item.FindPropertyRelative("cuadros");dibujos.arraySize=sprites.Length;
                 for(int j=0;j<sprites.Length;j++)dibujos.GetArrayElementAtIndex(j).objectReferenceValue=sprites[j];
-                foreach(string prop in new[]{"lentes","manos"})
+                foreach(string prop in new[]{"lentes","manos","lanzadores","rodillos","cabinas"})
                 {
-                    var puntos=prop=="lentes"?h.lenses:h.hands;var vector=item.FindPropertyRelative(prop);vector.arraySize=puntos.Length;
+                    var puntos=prop=="lentes"?h.lenses:prop=="manos"?h.hands:prop=="lanzadores"?h.launchers:prop=="rodillos"?h.slots:h.cabins;
+                    if(puntos==null)puntos=Array.Empty<Vector2>();
+                    var vector=item.FindPropertyRelative(prop);vector.arraySize=puntos.Length;
                     for(int j=0;j<puntos.Length;j++)vector.GetArrayElementAtIndex(j).vector2Value=puntos[j];
                 }
             }

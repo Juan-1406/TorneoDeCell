@@ -1,3 +1,7 @@
+ACTUALIZACIÓN: el diseño y las plataformas actuales se describen en
+RobotNuevo/Integracion.txt. El informe siguiente corresponde a la integración
+original anterior al reemplazo de las animaciones.
+
 TORNEO DE CELL — DIDDY GONZÁLEZ, FASE 3
 
 Estado de entrega

@@ -30,6 +30,10 @@ public sealed class ProyectilRobotDiddy : MonoBehaviour
         }
     }
     private void DestruirMisil()=>bala.Terminar(true);
+    internal void CancelarLanzador(DiddyGonzalez propietario)
+    {
+        if(jefe==propietario&&misil&&bala!=null)bala.Terminar(false);
+    }
     private void FixedUpdate()
     {
         if(bala==null||rb==null||SesionJuego.EnPausa) return;

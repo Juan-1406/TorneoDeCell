@@ -120,7 +120,7 @@ NativeFormatImporter:
   assetBundleVariant:
 ''')
         if f'  m_Name: {clip_name}\n' not in controller:
-            state_id = 8300000000000000000+len(sprite_refs)
+            state_id = 8301000000000000000+int(uuid.uuid5(NAMESPACE,clip_name).hex[:12],16)
             state = re.sub(r'--- !u!1102 &-?\d+',f'--- !u!1102 &{state_id}',state_template,count=1)
             state = re.sub(r'  m_Name: \w+', '  m_Name: '+clip_name,state,count=1)
             state = re.sub(r'  m_Motion: .*',f'  m_Motion: {{fileID: 7400000, guid: {clip_guid}, type: 2}}',state)
@@ -143,8 +143,8 @@ NativeFormatImporter:
     data='  recursosFase3:\n'
     for h in sheets:
         data+='  - nombre: '+h['name']+'\n    cuadros:\n'+''.join('    - '+r+'\n' for r in sprite_refs[h['name']])
-        for prop in ('lentes','manos'):
-            data+='    '+prop+':\n'+''.join('    - {x: '+str(v['x'])+', y: '+str(v['y'])+'}\n' for v in h['lenses' if prop=='lentes' else 'hands'])
+        for prop,key in (('lentes','lenses'),('manos','hands'),('lanzadores','launchers'),('rodillos','slots'),('cabinas','cabins')):
+            data+='    '+prop+':\n'+''.join('    - {x: '+str(v['x'])+', y: '+str(v['y'])+'}\n' for v in h.get(key,[]))
     prefab=prefab.replace('  preparacion: ',data+'  preparacion: ',1)
     write(prefab_path,prefab)
     for p in [BASE/'Fase3',*list((BASE/'Fase3').rglob('*')),
@@ -153,7 +153,7 @@ NativeFormatImporter:
         meta=Path(str(p)+'.meta')
         if not meta.exists():
             write(meta,'fileFormatVersion: 2\nguid: '+guid(p)+'\n'+('folderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n' if p.is_dir() else ''))
-    print('Prepared phase 3 references and 15 robot clips; updated the existing controller and prefab.')
+    print('Prepared phase 3 references and',sum(h['actor'] for h in sheets),'robot clips; updated the existing controller and prefab.')
 
 
 if __name__ == '__main__':

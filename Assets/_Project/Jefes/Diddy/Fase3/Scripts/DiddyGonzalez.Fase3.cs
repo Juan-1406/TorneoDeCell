@@ -9,7 +9,7 @@ public sealed partial class DiddyGonzalez
     {
         public string nombre;
         public Sprite[] cuadros;
-        public Vector2[] lentes, manos;
+        public Vector2[] lentes, manos, lanzadores, rodillos, cabinas;
     }
     [Header("Ultima apuesta - recursos")]
     [SerializeField] private RecursoRobot[] recursosFase3;
@@ -56,6 +56,7 @@ public sealed partial class DiddyGonzalez
     private bool jackpotPresentado3;
     private string poseRobot3="Idle";
     private float inicioPoseRobot3,velocidadPoseRobot3=1f;
+    private float finReaccionRobot3,proximaReaccionRobot3;
     private int ultimoAtaqueRobot3=-1;
     private float anguloRayoRobot3,largoRayoRobot3,grosorRayoRobot3;
     private sealed class ControlRobot3
@@ -77,21 +78,24 @@ public sealed partial class DiddyGonzalez
     internal Sprite[] DibujosFase3(string nombre)=>nombre=="DronDestruccion"?DibujosFase2(nombre):Recurso3(nombre).cuadros;
     private void Pose3(string nombre,float duracion=0)
     {
+        if(nombre!="Danio")finReaccionRobot3=0;
         poseRobot3=nombre;inicioPoseRobot3=Time.time;poseDelSet=null;
         cuerpo.transform.localScale=Vector3.one*escalaRobot3;cuerpo.flipX=false;
         velocidadPoseRobot3=duracion>0?DibujosFase3(nombre).Length/(12f*duracion):1f;
         animador.speed=velocidadPoseRobot3;animador.Play("Fase3"+nombre,0,0);
     }
-    private Vector2 AnclaRobot3(bool mano)
+    private Vector2 AnclaRobot3(int tipo)
     {
         var r=Recurso3(poseRobot3);var estado=animador.GetCurrentAnimatorStateInfo(0);
         float progreso=estado.IsName("Fase3"+poseRobot3)?estado.normalizedTime:(Time.time-inicioPoseRobot3)*12f*velocidadPoseRobot3/r.cuadros.Length;
         if(poseRobot3=="Idle"||poseRobot3=="Averiado"||poseRobot3=="Critico")progreso=Mathf.Repeat(progreso,1f);
         int frame=Mathf.Clamp(Mathf.FloorToInt(progreso*r.cuadros.Length),0,r.cuadros.Length-1);
-        return cuerpo.transform.TransformPoint(mano?r.manos[frame]:r.lentes[frame]);
+        var puntos=tipo==1?r.manos:tipo==2?r.lanzadores:tipo==3?r.rodillos:tipo==4?r.cabinas:r.lentes;
+        return cuerpo.transform.TransformPoint(puntos[frame]);
     }
-    private Vector2 LenteRobot3=>AnclaRobot3(false);
-    private Vector2 ManoRobot3=>AnclaRobot3(true);
+    private Vector2 LenteRobot3=>AnclaRobot3(0);
+    private Vector2 ManoRobot3=>AnclaRobot3(1);
+    private Vector2 LanzadorRobot3=>AnclaRobot3(2);
     private bool ParteViva3(int i)=>i<partesRobot3.Count&&!partesRobot3[i].Destruido;
     private string IdleRobot3=>EtapaRobot3==1?"Idle":EtapaRobot3==2?"Averiado":"Critico";
     private void ActualizarObjetivoRobot3()
@@ -182,10 +186,13 @@ public sealed partial class DiddyGonzalez
         {
             var reap=h.GetComponent<ReaparicionMateo>();if(reap!=null){reap.ConfigurarPuntoSeguro(puntoSeguro3,ground);reap.ValidarAparicionInicial();}
         }
-        Plataforma3(5.5f,1.6f,3.2f);Plataforma3(1.2f,3.5f,3f);Plataforma3(-2.2f,5.3f,2.8f);
+        Plataforma3(4.8f,2.2f,3.2f);Plataforma3(.8f,4.6f,3f);
         var baseRobot=new GameObject("Base mecanica solida");baseRobot.layer=LayerMask.NameToLayer("Ground");baseRobot.transform.SetParent(transform,false);
         baseRobot.transform.localPosition=Vector3.up*.275f;var apoyo=baseRobot.AddComponent<BoxCollider2D>();apoyo.size=new Vector2(6.6f,.55f);
-        lanzadorRobot3=Visual3("Lanzador integrado al hombro",(Vector2)transform.position+new Vector2(1.55f,6.9f),DibujosFase3("Lanzador")[0],2.4f,cuerpo.sortingOrder-1);
+        // The new body sheet already contains the launcher. Only its destroyed
+        // overlay is separate; never draw the old independent launcher on top.
+        lanzadorRobot3=Visual3("Lanzador integrado averiado",LanzadorRobot3,DibujosFase3("LanzadorIntegradoRoto")[0],1.65f,cuerpo.sortingOrder+4);
+        lanzadorRobot3.enabled=false;
         lanzadorRobot3.transform.SetParent(azotea3,true);
         int[] vidas={vidaLanzador3,vidaRodillos3,vidaNucleo3,vidaCabina3};
         string[] nombres={"Lanzamisiles","Tragamonedas","Nucleo fotografico","Cabina protegida"};
@@ -193,7 +200,7 @@ public sealed partial class DiddyGonzalez
         {
             var go=new GameObject(nombres[i]);go.layer=LayerMask.NameToLayer("Enemy");go.transform.SetParent(transform,false);
             go.AddComponent<Health>();var caja=go.AddComponent<BoxCollider2D>();caja.isTrigger=true;
-            caja.size=i==0?new Vector2(1.7f,1.5f):i==1?new Vector2(1.9f,1.2f):i==2?new Vector2(1.45f,1.45f):new Vector2(1.8f,1.6f);
+            caja.size=i==0?new Vector2(1.65f,1.5f):i==1?new Vector2(2.25f,1.1f):i==2?new Vector2(1.45f,1.45f):new Vector2(1.9f,1.9f);
             var marcaParte=Visual3("Componente identificable",Vector2.zero,DibujosFase3("AnilloNucleo")[0],i==0?1.8f:1.55f,cuerpo.sortingOrder+2);
             marcaParte.transform.SetParent(go.transform,false);marcaParte.transform.localPosition=Vector3.zero;
             marcaParte.gameObject.AddComponent<AnimadorSpriteDiddy>().Configurar(marcaParte,DibujosFase3("AnilloNucleo"),6f);
@@ -221,16 +228,19 @@ public sealed partial class DiddyGonzalez
         visual.sprite=s;visual.sortingOrder=7;visual.transform.localScale=Vector3.one*factor;Destroy(r);
         var col=go.AddComponent<BoxCollider2D>();col.size=new Vector2(ancho,.2f);col.offset=new Vector2(0,alto*.5f-.1f);col.usedByEffector=true;
         var ef=go.AddComponent<PlatformEffector2D>();ef.useOneWay=true;ef.useOneWayGrouping=true;ef.surfaceArc=165f;
+        go.AddComponent<PlataformaRobotDiddy>().Configurar(col);
     }
     private void ActualizarPuntosRobot3()
     {
         if(!Fase3Activa||partesRobot3.Count<4) return;
+        if(finReaccionRobot3>0&&Time.time>=finReaccionRobot3&&!enAtaqueRobot3&&!terminando)Pose3(IdleRobot3);
         if(humoGlobalRobot3!=null)humoGlobalRobot3.enabled=EtapaRobot3>1&&!terminando;
         Vector2 lente=LenteRobot3;
-        partesRobot3[0].transform.position=lanzadorRobot3.transform.position+Vector3.down*.35f;
-        partesRobot3[1].transform.position=lente+new Vector2(-.12f,1.5f);
+        partesRobot3[0].transform.position=LanzadorRobot3;
+        lanzadorRobot3.transform.position=LanzadorRobot3;
+        partesRobot3[1].transform.position=AnclaRobot3(3);
         partesRobot3[2].transform.position=lente;
-        partesRobot3[3].transform.position=lente+new Vector2(-.35f,4.25f);
+        partesRobot3[3].transform.position=AnclaRobot3(4);
         if(cargaRobot3!=null)cargaRobot3.transform.position=lente;
         if(rayoRobot3!=null) FijarRayo3(lente);
         for(int i=0;i<3;i++) if(simbolosRobot3[i]!=null) simbolosRobot3[i].transform.position=(Vector2)partesRobot3[1].transform.position+Vector2.right*((i-1)*.52f);
@@ -241,19 +251,25 @@ public sealed partial class DiddyGonzalez
         vida.RecibirDanio(cantidad);
         float porcentaje=(float)vida.VidaActual/vida.VidaMaxima;
         EtapaRobot3=Mathf.Max(EtapaRobot3,porcentaje<=.3f?3:porcentaje<=.7f?2:1);
-        if(!enAtaqueRobot3&&!transicionRobot3&&vida.VidaActual>0)Pose3("Danio",.45f);
+        if(!enAtaqueRobot3&&!transicionRobot3&&EstadoRobot3=="Idle"&&Time.time>=proximaReaccionRobot3&&vida.VidaActual>0)
+        {
+            Pose3("Danio",.45f);finReaccionRobot3=Time.time+.45f;proximaReaccionRobot3=Time.time+1.2f;
+        }
     }
     internal void ComponenteDestruido3(int indice,Vector2 punto)
     {
         Fx3("ExplosionHumo",punto,2.5f);Fx3("Restos",punto,2f);impulso?.GenerateImpulse(.035f);
         if(indice==0&&lanzadorRobot3!=null)
         {
-            float basePrevia=lanzadorRobot3.bounds.min.y;
-            var rotos=DibujosFase3("LanzadorRoto");lanzadorRobot3.sprite=rotos[rotos.Length-1];
-            lanzadorRobot3.transform.localScale=Vector3.one*(2.4f/lanzadorRobot3.sprite.bounds.size.x);
-            lanzadorRobot3.transform.position+=Vector3.up*(basePrevia-lanzadorRobot3.bounds.min.y);
+            lanzadorRobot3.enabled=true;lanzadorRobot3.color=new Color(.4f,.36f,.4f);
+            foreach(var misil in FindObjectsByType<ProyectilRobotDiddy>(FindObjectsSortMode.None))misil.CancelarLanzador(this);
         }
         if(indice==1)foreach(var s in simbolosRobot3)if(s!=null)s.enabled=false;
+        if(indice==2)
+        {
+            if(cargaRobot3!=null)cargaRobot3.enabled=false;
+            if(rayoRobot3!=null)rayoRobot3.enabled=false;
+        }
         if(indice==1||indice==2)
         {
             var roto=Visual3("Pieza destruida permanente",punto,DibujosFase3(indice==1?"RodillosRotos":"NucleoRoto")[0],indice==1?2.2f:1.8f,cuerpo.sortingOrder+4);
@@ -312,7 +328,7 @@ public sealed partial class DiddyGonzalez
         foreach(var a in avisosRobot3)if(a!=null){a.enabled=false;Destroy(a.gameObject);}avisosRobot3.Clear();
         if(cargaRobot3!=null)Destroy(cargaRobot3.gameObject);if(rayoRobot3!=null)Destroy(rayoRobot3.gameObject);
         cargaRobot3=rayoRobot3=null;
-        if(lanzadorRobot3!=null&&ParteViva3(0))lanzadorRobot3.sprite=DibujosFase3("Lanzador")[0];
+        if(lanzadorRobot3!=null)lanzadorRobot3.enabled=!ParteViva3(0)&&!terminando;
         foreach(var s in simbolosRobot3)if(s!=null)s.enabled=false;
     }
     private void CancelarRobot3()

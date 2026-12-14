@@ -59,20 +59,20 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator AbrirLanzador3()
     {
-        Pose3("Misiles",.7f);
-        var cuadros=DibujosFase3("Lanzador");
-        for(float t=0;t<.65f&&ParteViva3(0);t+=Time.deltaTime)
-        {lanzadorRobot3.sprite=cuadros[Mathf.Min(cuadros.Length-1,Mathf.FloorToInt(t/.65f*cuadros.Length))];yield return null;}
+        Pose3("AbrirLanzador",.65f);
+        for(float t=0;t<.65f&&ParteViva3(0);t+=Time.deltaTime)yield return null;
+        if(ParteViva3(0))
+        {
+            Pose3("Misiles");animador.Play("Fase3Misiles",0,2f/6f);animador.speed=0f;
+        }
     }
     private IEnumerator CerrarLanzador3()
     {
         if(!ParteViva3(0))yield break;
-        var cuadros=DibujosFase3("Lanzador");
-        for(float t=0;t<.45f&&ParteViva3(0);t+=Time.deltaTime)
-        {lanzadorRobot3.sprite=cuadros[Mathf.Clamp(cuadros.Length-1-Mathf.FloorToInt(t/.45f*cuadros.Length),0,cuadros.Length-1)];yield return null;}
-        if(ParteViva3(0))lanzadorRobot3.sprite=cuadros[0];
+        Pose3("CerrarLanzador",.45f);
+        for(float t=0;t<.45f&&ParteViva3(0);t+=Time.deltaTime)yield return null;
     }
-    private Vector2 SalidaMisil3(int puerto)=>new Vector2(lanzadorRobot3.bounds.center.x+(puerto%3-1)*.28f,lanzadorRobot3.bounds.max.y-.12f);
+    private Vector2 SalidaMisil3(int puerto)=>LanzadorRobot3+Vector2.right*((puerto%3-1)*.22f);
     private IEnumerator LluviaRobot3()
     {
         if(!ParteViva3(0))yield break;
@@ -92,9 +92,8 @@ public sealed partial class DiddyGonzalez
         for(int i=0;i<cantidad&&columnas.Count>0;i++)
         {
             int indice=Random.Range(0,columnas.Count);float x=-.5f+columnas[indice]*1.9f;columnas.RemoveAt(indice);destinos.Add(x);
-            var superficie=Physics2D.Raycast(new Vector2(x,12f),Vector2.down,25f,LayerMask.GetMask("Ground"));
-            float y=superficie.collider!=null?superficie.point.y:suelo;
-            marcas.Add(AdvertenciaRobot3("Caida anunciada",new Vector2(x,y+.12f),1.7f));
+            // Projectiles pass through these platforms and impact the main floor.
+            marcas.Add(AdvertenciaRobot3("Caida anunciada",new Vector2(x,suelo+.12f),1.7f));
         }
         for(float t=0;t<advertenciaMisiles3&&ParteViva3(0);t+=Time.deltaTime)yield return null;
         foreach(var a in marcas)RetirarAvisoRobot3(a);
@@ -156,9 +155,10 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator FichasRobot3()
     {
-        Mensaje("FICHAS DE LA CASA\nDeja espacio para esquivar.");Pose3("Fichas",1.1f);
+        int patron=Random.Range(0,3);
+        Mensaje("FICHAS DE LA CASA\nDeja espacio para esquivar.");Pose3("Fichas",patron==0?1.1f:1.85f);
         yield return new WaitForSeconds(.45f);EstadoRobot3="Fichas";
-        int patron=Random.Range(0,3);Vector2 rumbo=(ObjetivoFase3-ManoRobot3).normalized;
+        Vector2 rumbo=(ObjetivoFase3-ManoRobot3).normalized;
         string[] fichas={"FichaCereza","FichaDiamante","FichaPica"};
         int n=patron==0?7:6;
         for(int i=0;i<n;i++)
@@ -171,8 +171,12 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator PunioRobot3()
     {
-        Mensaje("¡PUÑO MECÁNICO!\nAléjate del brazo o cambia de altura.");Pose3(IdleRobot3);
-        var aviso=AdvertenciaRobot3("Aviso de alcance del brazo",new Vector2(-3.5f,suelo+.1f),3f);
+        Mensaje("¡PUÑO MECÁNICO!\nAléjate del brazo o cambia de altura.");Pose3("PrepararPunio",preparacionPunio3);
+        Vector2 extremo=cuerpo.transform.TransformPoint(Recurso3("Punio").manos[3]);
+        Vector2 hombro=new Vector2(transform.position.x+1.7f,extremo.y);
+        float alcance=Mathf.Max(1f,extremo.x-hombro.x+1f);
+        var aviso=AdvertenciaRobot3("Aviso de alcance del brazo",(hombro+extremo)*.5f,alcance);
+        aviso.transform.localScale=new Vector3(aviso.transform.localScale.x,aviso.transform.localScale.y/alcance,1);
         yield return new WaitForSeconds(preparacionPunio3);RetirarAvisoRobot3(aviso);
         Pose3("Punio",1.05f);EstadoRobot3="Punio";
         for(float t=0;t<1.05f;t+=Time.deltaTime)
@@ -278,7 +282,7 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator RafagaElectricaRobot3()
     {
-        Pose3("Sobrecarga",1.3f);Mensaje("DIAMANTES ELÉCTRICOS\nEsquiva los huecos del abanico.");
+        Pose3("Manos",1.3f);Mensaje("DIAMANTES ELÉCTRICOS\nEsquiva los huecos del abanico.");
         yield return new WaitForSeconds(.75f);
         Vector2 rumbo=(ObjetivoFase3-ManoRobot3).normalized;
         for(int i=0;i<7;i++)EmitirRobot3("Electricidad",ManoRobot3,Quaternion.Euler(0,0,-54+i*18)*rumbo,5f,4f,.55f,i==3,false,false,false,0);

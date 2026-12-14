@@ -1,0 +1,128 @@
+TORNEO DE CELL — ROBOT NUEVO, FASE 3
+
+Cambios realizados
+Se integraron las 17 hojas suministradas de Animaciones Robot nuevas. Los archivos
+fuente se conservaron sin modificar en Originales, con hashes en Recursos.json.
+Se conservaron también los originales y atlas anteriores de la fase 3.
+El Animator existente usa ahora el nuevo diseño en todos los estados del robot.
+No se creó un segundo controlador ni otro prefab de jefe.
+
+Hay 19 clips: reposo, encendido, preparación de puño, puño, manos, misiles,
+carga, disparo, recuperación, tragamonedas, fichas, drones, daño, sobrecarga,
+averiado, crítico, destrucción y apertura/cierre del lanzador. Estos últimos
+dos clips separan cuadros de la hoja de misiles, sin inventar dibujos nuevos.
+Destrucción utiliza sus diez cuadros, en orden, durante los tres segundos
+existentes antes de confirmar la victoria. No hay una hoja exclusiva de Jackpot:
+se conservan su secuencia de ataques y símbolos, usando la nueva sobrecarga.
+
+Problemas encontrados y correcciones
+El recorte anterior dependía de celdas y de cuantiles de color dorado para escalar
+el cuerpo: los cambios de postura alteraban la referencia. Ahora cada cuadro
+se extrae por su silueta, buscando fuera de la celda nominal cuando un brazo
+se extiende; se documentan rectángulos, base, escala y desplazamientos por cuadro.
+Se limpian ruido alfa y fragmentos desconectados. La base mecánica se alinea
+a un mismo ancho y pivote, con margen para brazos; no se escala por el tamaño
+de la silueta completa. Las variaciones de dibujo que ya traen las hojas no
+equivalen a errores de recorte y requieren observación final en movimiento.
+
+El brillo del núcleo cambiaba de forma y desplazaba el origen estimado del rayo.
+Se prepararon anclas por cuadro para lente, mano, lanzador, tragamonedas y cabina.
+Se usa la geometría del aro y la luz central; el lanzador tiene posiciones
+revisadas en sus cuadros de apertura. Los colliders y símbolos siguen esas anclas.
+La máscara de deterioro del núcleo/tragamonedas procede del nuevo diseño.
+
+El cuerpo nuevo ya incorpora el lanzador; se quitó la superposición del lanzador
+antiguo. Su apertura, posición de disparo y cierre usan ahora el cuerpo nuevo.
+La pieza rota conserva una superposición del mismo diseño y no se restaura al
+cambiar de pose. Al destruir el lanzador se cancelan sus misiles activos.
+Al destruir el núcleo se ocultan carga/rayo y su corrutina deja de causar daño.
+La cabina sigue protegida hasta destruir las otras tres piezas; se mantiene
+Health como sistema de daño y la barra general como suma de los componentes.
+
+Las reacciones de daño podían reiniciarse con cada impacto durante recuperación.
+Ahora solo se activan en reposo, con un intervalo, y regresan a reposo al terminar.
+No interrumpen ni reinician ataques. Se agregó la preparación de puño y el disparo
+desde la mano; la duración visual de fichas acompaña las salvas existentes.
+El aviso del puño se sitúa sobre su alcance/altura, en vez de una posición fija.
+
+Plataformas
+Se sustituyó la distribución de tres plataformas por dos:
+  x=4,8; altura sobre suelo=2,2; ancho=3,2.
+  x=0,8; altura sobre suelo=4,6; ancho=3,0.
+Conservan el efecto de apoyo en una sola dirección y dejan libre el spawn derecho.
+Los desniveles 2,2 y 2,4 son menores que la altura teórica del doble salto actual
+(3,075). Esto es una comprobación geométrica, no una prueba de saltos jugando.
+
+Los proyectiles terminaban al tocar cualquier collider Ground, incluidas las
+plataformas. PlataformaRobotDiddy ignora únicamente las parejas de colisión entre
+estas dos plataformas y los colliders de Bullet de esta escena. Incluye disparos
+de Mateo, proyectiles enemigos y blindaje de misiles. No cambia capas ni matriz
+global y conserva el contacto con el suelo principal. Rayo y puño ya usan áreas
+de daño que no son bloqueadas por plataformas. Los dados conservan sus rebotes
+intencionales sobre superficies. Los avisos de lluvia ahora se dibujan sobre el
+suelo principal, donde caen los misiles que atraviesan las plataformas.
+
+Calidad de importación
+Los atlas nuevos conservan el detalle disponible y normalizan ligeramente el pie
+para evitar cambios de tamaño entre hojas. No se reduce todo el atlas al importarlo:
+Max Size 4096, sin compresión, sin mipmaps ni reducción NPOT, Clamp, Bilinear,
+canal alfa con transparencia y 120 PPU. Escala del cuerpo 2,5, como antes.
+El mayor atlas nuevo cabe en ese límite. Son dibujos pintados, por lo que se
+mantiene Bilinear; Point produciría escalones al cambiar de resolución.
+No se cambiaron cámara, ajustes globales de renderizado, personajes ni otros niveles.
+La estimación RGBA sin compresión de todos los recursos referenciados es 262,81 MiB;
+no es una medición de memoria ni de rendimiento en ejecución. Falta perfilar.
+
+Validación completada
+Compilación C# de juego y Editor con referencias de Unity 6000.3.26f1 correcta.
+Compilación adicional sin UNITY_EDITOR correcta; depuración excluida del jugador.
+Validador estático: 69 originales anteriores y 17 nuevos verificados por hash;
+58 recursos, 332 cuadros y 19 clips; referencias/IDs únicos y pivotes/anclas
+completos. Volver a integrar no cambia el resultado del prefab ni el Animator.
+Encuadre opaco comprobado con la cámara por defecto 16:9 y revisión de composición
+estática sobre el fondo actual. No se presenta como captura de Play Mode.
+Sin cambios en controles, escenas, fases 1/2, niveles de René/Padre Pasta ni
+recursos anteriores. Se mantienen los nueve ataques, Jackpot, valores de vida,
+daño, velocidades, cadencias, reaparición y victoria existentes.
+El modo de depuración J/K/L/I/U/O se conserva; su prueba se actualizó a dos plataformas.
+
+Pruebas pendientes
+NO SE REALIZARON PRUEBAS EN PLAY MODE. Se intentó ejecutar ProbarDiddyFase3.Run una
+vez; Unity quedó bloqueado en la inicialización de licencia, con rechazo del
+canal LicenseClient y aserciones WMI. Se detuvo únicamente ese proceso de prueba
+tras 45 segundos, sin seguir intentando arrancar indefinidamente.
+Registro: C:/workspace/diddy-robot-v2/playmode.log.
+Se ampliaron las pruebas preparadas para colisiones locales de proyectiles de
+ambos bandos y cancelación de misiles al romper el lanzador; aún no se ejecutaron.
+En el Editor funcionando hay que verificar nitidez/rostro, secuencias completas,
+anclas durante cada ataque, avisos y hitboxes, paso de disparos por plataformas,
+alcance de todas las piezas, estados rotos persistentes, saltos, reaparición,
+destrucción final y depuración. También comprobar FPS/memoria y otras resoluciones.
+
+Reproducción de la preparación
+Ejecutar Tools/actualizar_robot_diddy.py con la carpeta suministrada, después
+Tools/integrar_diddy_fase3.py y Tools/validar_diddy_fase3.py.
+La opción existente de Unity Importar recursos de tercera fase lee el manifiesto
+actual y conserva las cinco clases de anclas. No volver a preparar el ZIP antiguo
+si se quiere conservar esta sustitución.
+
+Rama pruebas-benja. Cambios locales anteriores conservados. Sin commit ni push.
+
+MAPEO DE FUENTES NUEVAS
+Idle -> 5ff6c184-499e-4de7-85c7-bb0f6e1c1594.png
+Encendido -> cba0be4a-e2b4-44ed-94c5-0ef74a0404a2.png
+PrepararPunio -> 5d3bf4ab-87c7-40f7-aadd-966fab7449c8.png
+Punio -> a319e360-af89-4c08-b823-e73026dd7840.png
+Manos -> c1bde71b-9eba-434c-b189-db1865989d26.png
+Misiles -> 6c2f4ddc-222d-427b-a3cd-6bdb11a6e5cf.png
+Cargar -> ad706584-67b5-4557-a18d-86d87c9fce36.png
+Disparar -> b6958d34-c715-455c-9e95-aee93a75b684.png
+Recuperar -> 20e19189-0bd6-4456-8e0d-51079b3d5413.png
+Tragamonedas -> 2877b4ed-d6f3-4ddc-899b-d7343fa7d59d.png
+Fichas -> 99ef1276-ce12-475b-8604-323d4e4c6c96.png
+Drones -> 9b2e98eb-afe2-41d6-bb2f-44da6841c94e.png
+Danio -> a22487b8-c47e-421d-a219-96047b788aa4.png
+Sobrecarga -> b48e6b81-2cd5-4b28-8931-51892f6a661c.png
+Averiado -> b0dbb42f-150d-4191-b193-91ea5a0ad34a.png
+Critico -> 074f4081-c5d5-4cee-9c23-69fb6327ffbb.png
+Destruccion -> bdd44cce-b506-4267-943d-7bbcc89f15d1.png
