@@ -17,6 +17,7 @@ public class LevelSelectUI : MonoBehaviour
         public TMP_Text etiqueta;
         public Sprite retrato;
         public Sprite escenario;
+        public Sprite ilustracion;
         [NonSerialized] public GameObject selloCandado;
         [NonSerialized] public Image imagenEscenario, imagenRetrato;
         [NonSerialized] public TMP_Text estado, requisito;
@@ -188,16 +189,17 @@ public class LevelSelectUI : MonoBehaviour
         EstiloTorneo.Ubicar(arte, .038f, .358f, .924f, .613f);
         arte.gameObject.AddComponent<RectMask2D>();
         nivel.imagenEscenario = EstiloTorneo.Imagen(arte, "Escenario", EstiloTorneo.Azul, 0, 0, 1, 1);
-        nivel.imagenEscenario.sprite = nivel.escenario;
-        if (nivel.escenario != null)
+        Sprite arteNivel = nivel.ilustracion != null ? nivel.ilustracion : nivel.escenario;
+        nivel.imagenEscenario.sprite = arteNivel;
+        if (arteNivel != null)
         {
             var ajuste = nivel.imagenEscenario.gameObject.AddComponent<AspectRatioFitter>();
-            ajuste.aspectRatio = nivel.escenario.rect.width / nivel.escenario.rect.height;
+            ajuste.aspectRatio = arteNivel.rect.width / arteNivel.rect.height;
             ajuste.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
         }
         nivel.imagenRetrato = EstiloTorneo.Imagen(arte, "Retrato", Color.white, .065f, .02f, .87f, .96f);
         nivel.imagenRetrato.sprite = nivel.retrato;
-        nivel.imagenRetrato.enabled = nivel.retrato != null;
+        nivel.imagenRetrato.enabled = nivel.ilustracion == null && nivel.retrato != null;
         nivel.imagenRetrato.preserveAspect = true;
 
         var sello = PlacaCombate.Crear(arte, "Sello de bloqueo", EstiloTorneo.Tinta, EstiloTorneo.Acero, 2, 9);
@@ -437,7 +439,7 @@ public class LevelSelectUI : MonoBehaviour
             nivel.boton.interactable = disponible;
             nivel.boton.GetComponent<Image>().raycastTarget = disponible;
             nivel.selloCandado.SetActive(bloqueado && candado != null);
-            nivel.imagenEscenario.color = nivel.escenario == null ? EstiloTorneo.Azul :
+            nivel.imagenEscenario.color = nivel.escenario == null && nivel.ilustracion == null ? EstiloTorneo.Azul :
                 disponible ? Color.white : new Color32(181, 189, 203, 255);
             nivel.imagenRetrato.color = disponible ? Color.white : new Color32(210, 217, 227, 255);
             nivel.estado.text = completado
