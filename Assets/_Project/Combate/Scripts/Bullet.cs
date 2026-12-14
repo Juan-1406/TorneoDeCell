@@ -25,6 +25,8 @@ public class Bullet : MonoBehaviour
     private bool usaBarridoNeon;
     private bool terminado;
     internal event System.Action<bool> Finalizo;
+    internal event System.Action<Bullet, bool> ParryConfirmado;
+    internal void NotificarParry(bool perfecto) => ParryConfirmado?.Invoke(this, perfecto);
     internal VueloMocoEspecial Especial { get; set; }
     private Collider2D terreno;
     internal bool EsProyectilRenato => proyectilRenato != null;

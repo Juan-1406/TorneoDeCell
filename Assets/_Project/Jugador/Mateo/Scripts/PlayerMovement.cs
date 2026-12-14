@@ -345,6 +345,12 @@ public class PlayerMovement : MonoBehaviour
         ApuntadoFijo = false;
     }
 
+    internal void OrientarEntrada(float lado)
+    {
+        direccionMirada = lado < 0 ? -1 : 1;
+        apuntado = DireccionDisparo = Vector2.right * direccionMirada;
+    }
+
     private void OnDrawGizmosSelected()
     {
         if (groundCheck == null) return;

@@ -25,6 +25,10 @@ public sealed class HudCombate : MonoBehaviour
     internal Sprite RetratoJugador => retratoJugador;
     internal Sprite RetratoJefe => barraJefe.RetratoActual != null ? barraJefe.RetratoActual : retratoJefe;
     internal Texture Muro => muroAfiche;
+    internal RectTransform Contenido => contenidoArea;
+    internal TMP_FontAsset Fuente => vidas.font;
+    internal float YDetalleJefe { get; private set; } = -156f;
+    internal event System.Action DistribucionCambiada;
 
     private void Awake()
     {
@@ -105,13 +109,15 @@ public sealed class HudCombate : MonoBehaviour
         // En pantallas estrechas, los avisos de oleada tienen una fila propia.
         float huecoCentral = tamano.x - 2 * (margen + Mathf.Max(anchoJugador, anchoJefe) + 12);
         bool estrecho = huecoCentral < 465;
-        float y = estrecho ? -158f : -24f;
+        float y = estrecho ? (barraJugador2 != null ? -280f : -158f) : -24f;
+        YDetalleJefe = estrecho ? y - 192f : -156f;
         float anchoAviso = Mathf.Min(590f, estrecho ? disponible : huecoCentral);
         var arriba = new Vector2(.5f, 1f);
         if (oleadas != null)
             EstiloTorneo.Anclar((RectTransform)oleadas.transform.parent, arriba, new Vector2(0, y), new Vector2(anchoAviso, 96));
         if (recompensas != null)
             EstiloTorneo.Anclar((RectTransform)recompensas.transform.parent, arriba, new Vector2(0, y - 102), new Vector2(anchoAviso, 74));
+        DistribucionCambiada?.Invoke();
     }
 
     internal void ActivarModoCooperativo(Health vidaMateo2)

@@ -34,12 +34,7 @@ public sealed partial class DiddyGonzalez
     private readonly List<SpriteRenderer> efectosFase2 = new List<SpriteRenderer>();
     private readonly List<SpriteRenderer> focosFase2 = new List<SpriteRenderer>();
     private Transform centroApuestas, checkpointFase2;
-    private Image fundidoFase2;
-    private PlayerMovement movimientoTransicion;
-    private PlayerShooting disparoTransicion;
-    private bool movimientoPrevio, bloqueoPrevio, invulnerablePrevio, transicionFase2;
-    private Rigidbody2D rbTransicion;
-    private bool simulacionPrevia;
+    private bool transicionFase2;
     private float izquierdaFase2, derechaFase2, inicioPoseFase2;
     private string poseFase2 = "Idle";
     private int ultimoAtaqueFase2 = -1;
@@ -70,6 +65,10 @@ public sealed partial class DiddyGonzalez
     private void Mirar2() => cuerpo.flipX = jugador.transform.position.x < transform.position.x;
     private void ComenzarFase2()
     {
+        if (Fase2Activa || Fase3Activa || CambiandoDeFase || terminando) return;
+        transicionFase2 = true;
+        RecuperarCorazonTransicion(1);
+        aturdidoPorFlotador1 = false;
         StopAllCoroutines(); LimpiarFlashes(); OcultarReticula(); marca.enabled = false;
         foreach (Transform panel in marca.transform) Destroy(panel.gameObject);
         Fase2Activa = true; SegundaToma = true; ultimoClip = false;
@@ -79,49 +78,21 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator TransicionFase2()
     {
-        transicionFase2 = true;
-        movimientoTransicion = jugador.GetComponent<PlayerMovement>();
-        disparoTransicion = jugador.GetComponent<PlayerShooting>();
-        rbTransicion = jugador.GetComponent<Rigidbody2D>();
-        movimientoPrevio = movimientoTransicion != null && movimientoTransicion.enabled;
-        bloqueoPrevio = disparoTransicion != null && disparoTransicion.BloqueadoPorDialogo;
-        invulnerablePrevio = jugador.Invulnerable;
-        if (movimientoTransicion != null) movimientoTransicion.enabled = false;
-        if (disparoTransicion != null) disparoTransicion.BloqueadoPorDialogo = true;
-        if (rbTransicion != null) { simulacionPrevia = rbTransicion.simulated; rbTransicion.linearVelocity = Vector2.zero; rbTransicion.simulated = false; }
-        jugador.Invulnerable = true;
-        var velo = new GameObject("Fundido entre arenas",typeof(Canvas));
-        var canvas = velo.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 180;
-        fundidoFase2 = new GameObject("Negro",typeof(RectTransform),typeof(Image)).GetComponent<Image>();
-        fundidoFase2.transform.SetParent(velo.transform,false);
-        fundidoFase2.rectTransform.anchorMin = Vector2.zero; fundidoFase2.rectTransform.anchorMax = Vector2.one;
-        fundidoFase2.rectTransform.offsetMin = fundidoFase2.rectTransform.offsetMax = Vector2.zero;
-        fundidoFase2.raycastTarget = false;
-        yield return Fundir2(0,1);
+        while (SesionJuego.EnReaparicion) yield return null;
+        BuscarParticipanteActivo();
+        PresentacionCambio(2);
+        yield return vistaTransicion.Cerrar();
         PrepararArenaFase2();
         Pose2("Idle");
+        yield return vistaTransicion.Presentar();
+        StartCoroutine(VolumenCambio(1, 1.1f));
+        yield return vistaTransicion.Abrir();
+        yield return new WaitForSeconds(.5f);
+        yield return vistaTransicion.Terminar();
         Mensaje("CENTRO DE APUESTAS\nAhora la apuesta es entre tú y yo, po.");
-        yield return Fundir2(1,0);
-        LiberarTransicionFase2();
+        FinalizarCambio();
         hurtbox.enabled = true; vida.Invulnerable = false;
-        jugador.DarInvulnerabilidad(1.5f);
         StartCoroutine(CombateFase2());
-    }
-    private IEnumerator Fundir2(float desde,float hasta)
-    {
-        for (float t=0;t<.45f;t+=Time.deltaTime)
-        { fundidoFase2.color = new Color(0,0,0,Mathf.Lerp(desde,hasta,t/.45f)); yield return null; }
-        fundidoFase2.color = new Color(0,0,0,hasta);
-    }
-    private void LiberarTransicionFase2()
-    {
-        if (fundidoFase2 != null) Destroy(fundidoFase2.transform.parent.gameObject);
-        if (!transicionFase2) return;
-        transicionFase2 = false;
-        if (movimientoTransicion != null) movimientoTransicion.enabled = movimientoPrevio;
-        if (disparoTransicion != null) disparoTransicion.BloqueadoPorDialogo = bloqueoPrevio;
-        if (rbTransicion != null) rbTransicion.simulated = simulacionPrevia;
-        if (jugador != null) jugador.Invulnerable = invulnerablePrevio;
     }
     private void PrepararArenaFase2()
     {
@@ -150,9 +121,7 @@ public sealed partial class DiddyGonzalez
         checkpointFase2.position = new Vector3(izquierdaFase2+2f,suelo+1f,0);
         foreach (var salud in FindObjectsByType<Health>(FindObjectsSortMode.None))
         {
-            if (!salud.CompareTag("Player")) continue;
-            var reap = salud.GetComponent<ReaparicionMateo>();
-            if (reap != null) { reap.ConfigurarPuntoSeguro(checkpointFase2,ground); reap.ValidarAparicionInicial(); }
+            ConfigurarEntradaParticipante(salud, checkpointFase2, ground, 1);
         }
         for (int i=0;i<4;i++)
         {
@@ -166,11 +135,13 @@ public sealed partial class DiddyGonzalez
         Pose2("Idle"); yield return new WaitForSeconds(1f);
         while (!terminando && vida.VidaActual > 0)
         {
+            BuscarParticipanteActivo();
             if (jugador.VidaActual<=0 || SesionJuego.EnReaparicion) { yield return null; continue; }
             Mirar2();
             if (bolsaFase2.Count==0)
             {
                 bolsaFase2.AddRange(new[]{0,1,2,3,4});
+                if (IntensidadFase2 > 0) bolsaFase2.Add(5);
                 if (IntensidadFase2==2) bolsaFase2.Add(2);
             }
             int indice = UnityEngine.Random.Range(0,bolsaFase2.Count);
@@ -185,6 +156,7 @@ public sealed partial class DiddyGonzalez
                 case 2: yield return Rayo2(); break;
                 case 3: yield return Embestida2(); break;
                 case 4: yield return Fotografia2(); break;
+                case 5: yield return ComboLucesEmbestida2(); break;
             }
             AtaquesCompletados++;
             Pose2("Idle");
@@ -234,24 +206,42 @@ public sealed partial class DiddyGonzalez
         yield return new WaitForSeconds(.5f);
         int seguro = UnityEngine.Random.Range(0,4);
         var activos = new List<int>();
-        for(int paso=1;paso<4 && activos.Count<1+IntensidadFase2;paso++) activos.Add((seguro+paso)%4);
+        for(int paso=1;paso<4 && activos.Count<1+IntensidadFase2;paso++)
+        {
+            int foco = (seguro + paso) % 4;
+            if (FocoDisponible2(foco) && (!comboFase2 || !refugiosCombo2.Contains(foco))) activos.Add(foco);
+        }
         var haces = new List<SpriteRenderer>();
+        var permitidos = new bool[activos.Count];
         foreach(int i in activos)
         {
             var r=CrearVisual2("Advertencia amarilla",DibujosFase2("Amarillo")[0],new Vector2(-9f+i*6f,suelo+5.5f),1,18);
             efectosFase2.Add(r); haces.Add(r);
+            permitidos[haces.Count - 1] = true;
         }
         for(float t=0;t<avisoFocoFase2;t+=Time.deltaTime)
         {
-            foreach(var r in haces) AjustarHaz2(r,"Amarillo",t/avisoFocoFase2);
-            foreach(int i in activos) focosFase2[i].sprite=DibujosFase2("Foco")[Mathf.Min(5,Mathf.FloorToInt(t*5f))];
+            for (int j = 0; j < haces.Count; j++)
+            {
+                permitidos[j] &= FocoDisponible2(activos[j]);
+                haces[j].enabled = permitidos[j];
+                if (permitidos[j])
+                {
+                    AjustarHaz2(haces[j], "Amarillo", t / avisoFocoFase2);
+                    focosFase2[activos[j]].sprite = DibujosFase2("Foco")[Mathf.Min(5, Mathf.FloorToInt(t * 5f))];
+                }
+            }
             yield return null;
         }
         Sonido2(.45f);
         for(float t=0;t<duracionFocoFase2;t+=Time.deltaTime)
         {
-            foreach(var r in haces)
+            for(int j = 0; j < haces.Count; j++)
             {
+                var r = haces[j];
+                permitidos[j] &= FocoDisponible2(activos[j]);
+                r.enabled = permitidos[j];
+                if (!permitidos[j]) continue;
                 AjustarHaz2(r,"Rojo",.4f+.6f*Mathf.PingPong(t*4f,1f));
                 // Cone widens linearly towards the floor; leave broad gaps between beams.
                 foreach(var salud in Jugadores2())
@@ -327,13 +317,25 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator Fotografia2()
     {
-        Mensaje("¡SONRÍE!\nEsquiva cuando el marco se detenga."); Mirar2(); Pose2("Fotografia",1.45f);
-        Bounds zona=new Bounds(colisionJugador.bounds.center,new Vector3(3.3f,3.5f,1));
+        Health objetivo = ElegirObjetivoFoto2();
+        if (objetivo == null) yield break;
+        int indice = IndiceParticipante(objetivo);
+        string nombre = indice == 0 ? IdentidadJugadores.Principal : IdentidadJugadores.Cooperativo;
+        Color colorObjetivo = indice == 0 ? ConfiguracionCooperativo.ColorMateo : ConfiguracionCooperativo.ColorMateo2;
+        var cajaObjetivo = objetivo.GetComponent<Collider2D>();
+        Mensaje("¡SONRÍE, " + nombre.ToUpperInvariant() + "! · J" + (indice + 1) + "\nEsquiva cuando el marco se detenga.");
+        vistaMejoras?.Avisar("FOTOGRAFÍA · " + nombre.ToUpperInvariant() + " (J" + (indice + 1) + ")", colorObjetivo, 1.5f);
+        cuerpo.flipX = objetivo.transform.position.x < transform.position.x; Pose2("Fotografia",1.45f);
+        Bounds zona=new Bounds(cajaObjetivo.bounds.center,new Vector3(3.3f,3.5f,1));
         marca.enabled=true;
         for(float t=0;t<.65f;t+=Time.deltaTime)
-        { zona.center=colisionJugador.bounds.center; DibujarZona(zona,new Color(1,.8f,.2f,.75f)); yield return null; }
-        DibujarZona(zona,new Color(1,.3f,.2f,.9f));
+        {
+            if (objetivo == null || objetivo.VidaActual <= 0 || !objetivo.gameObject.activeInHierarchy) { marca.enabled = false; yield break; }
+            zona.center=cajaObjetivo.bounds.center; DibujarZona(zona, Color.Lerp(colorObjetivo, Color.white, .25f)); yield return null;
+        }
+        DibujarZona(zona,colorObjetivo);
         yield return new WaitForSeconds(.55f);
+        if (objetivo == null || objetivo.VidaActual <= 0 || !objetivo.gameObject.activeInHierarchy) { marca.enabled = false; yield break; }
         DibujarZona(zona,Color.white); DanioZona2(zona); Sonido2(1f);
         DestelloDiddy.Emitir(LenteFase2,Color.white,5);
         yield return new WaitForSeconds(.12f); marca.enabled=false;
@@ -360,6 +362,7 @@ public sealed partial class DiddyGonzalez
     private void RetirarEfecto2(SpriteRenderer r) { efectosFase2.Remove(r); if(r!=null) { r.enabled=false; Destroy(r.gameObject); } }
     private void LimpiarFase2()
     {
+        comboFase2 = false; refugiosCombo2.Clear();
         foreach(var r in efectosFase2) if(r!=null) { r.enabled=false; Destroy(r.gameObject); }
         efectosFase2.Clear();
         foreach(var d in dronesFase2) if(d!=null) { d.gameObject.SetActive(false); Destroy(d.gameObject); }

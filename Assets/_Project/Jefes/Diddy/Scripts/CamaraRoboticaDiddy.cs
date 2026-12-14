@@ -38,6 +38,7 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
         if(imagen!=null) imagen.color=Time.time<reaccionHasta?new Color(1f,.5f,.5f):Color.white;
         if(destruida || jefe==null) return;
         if(fase3&&jefe.JugadorFase3Actual!=null)jugador=jefe.JugadorFase3Actual;
+        else if (!fase3 && jefe.JugadorFase2Actual != null) jugador = jefe.JugadorFase2Actual;
         Vector2 blanco=destino+new Vector2(Mathf.Sin((Time.time-inicio)*.7f+indice)*1.4f,Mathf.Sin((Time.time-inicio)*2f)*.3f);
         transform.position=Vector2.MoveTowards(transform.position,blanco,Time.deltaTime*2.7f);
         imagen.flipX=jugador.transform.position.x<transform.position.x;
@@ -54,7 +55,7 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
         while(!destruida && jefe!=null && jefe.isActiveAndEnabled)
         {
             yield return Animar("DronDisparo",.65f,false);
-            if(jugador.VidaActual>0)
+            if(jugador != null && jugador.VidaActual>0 && (fase3 || !jefe.DronesEnEspera2))
             {
                 Vector2 blanco=jugador.GetComponent<Collider2D>().bounds.center;
                 if(fase3)jefe.DispararDron3(transform.position,blanco);else jefe.DispararDron2(transform.position,blanco);
@@ -65,6 +66,7 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
     private void Morir()
     {
         if(destruida) return;
+        if (!fase3 && jefe != null) jefe.CamaraDestruida2(transform.position);
         destruida=true; GetComponent<Collider2D>().enabled=false; StopAllCoroutines(); StartCoroutine(Destruir());
     }
     private IEnumerator Destruir()

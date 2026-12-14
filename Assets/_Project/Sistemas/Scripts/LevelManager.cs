@@ -25,6 +25,7 @@ public class LevelManager : MonoBehaviour
     private PlayerParry parry;
     private SegundaFaseRenato faseRenato;
     private PadrePasta fasePadre;
+    private DiddyGonzalez faseDiddy;
     private GameObject resultados;
     private double ultimoInstante;
     private bool relojIniciado;
@@ -46,6 +47,7 @@ public class LevelManager : MonoBehaviour
         if (jugador != null) parry = jugador.GetComponent<PlayerParry>();
         if (jefe != null) faseRenato = jefe.GetComponent<SegundaFaseRenato>();
         if (jefe != null) fasePadre = jefe.GetComponent<PadrePasta>();
+        if (jefe != null) faseDiddy = jefe.GetComponent<DiddyGonzalez>();
     }
 
     private void OnEnable()
@@ -99,7 +101,8 @@ public class LevelManager : MonoBehaviour
         double ahora = Time.realtimeSinceStartupAsDouble;
         if (relojIniciado && Registrando && !SesionJuego.EnPausa && Time.timeScale > 0f &&
             (directorOleadas == null || !directorOleadas.EnCinematica) &&
-            (faseRenato == null || !faseRenato.EnDialogo) && (fasePadre == null || !fasePadre.EnTransicion))
+            (faseRenato == null || !faseRenato.EnDialogo) && (fasePadre == null || !fasePadre.EnTransicion) &&
+            (faseDiddy == null || !faseDiddy.CambiandoDeFase))
             estadisticas.Segundos += (float)System.Math.Max(0, ahora - ultimoInstante);
         ultimoInstante = ahora;
     }

@@ -106,6 +106,7 @@ public class PlayerParry : MonoBehaviour
         }
         bool perfecto = Time.time - inicioParry <= Mathf.Min(ventanaPerfecta, ventanaParry);
         bala.Reflejar(direccion);
+        bala.NotificarParry(perfecto);
         if (perfecto && bala.TryGetComponent(out ProyectilRenato moco)) moco.PausaPerfecta();
         BloqueoConfirmado?.Invoke(contacto, perfecto);
         visual.Mostrar(contacto, perfecto);

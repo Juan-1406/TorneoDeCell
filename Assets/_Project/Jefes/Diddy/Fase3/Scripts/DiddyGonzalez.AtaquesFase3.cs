@@ -291,22 +291,29 @@ public sealed partial class DiddyGonzalez
     private IEnumerator JackpotRobot3()
     {
         JackpotEnCurso3=true;jackpotPresentado3=true;
+        string ultimoPaso = ParteViva3(2) ? "RAYO" : ParteViva3(0) ? "MISILES" : "PUÑO";
+        MostrarPasoJackpot(0, ultimoPaso);
         Mensaje("JACKPOT: LA ÚLTIMA APUESTA\n¡Una secuencia, una oportunidad!");EstadoRobot3="Jackpot";Pose3("Sobrecarga",1.2f);
         if(ParteViva3(1))foreach(var s in simbolosRobot3){s.sprite=DibujosFase3("Siete")[0];s.enabled=true;}
         yield return new WaitForSeconds(1.2f);
         // Deliberately sequential: no full-screen missile/laser/dice stack.
         yield return FichasRobot3();yield return new WaitForSeconds(.65f);
+        MostrarPasoJackpot(1, ultimoPaso);
         yield return SobrecargaRobot3();yield return new WaitForSeconds(.7f);
+        MostrarPasoJackpot(2, ultimoPaso);
         yield return DadosRobot3();yield return new WaitForSeconds(1.2f);
         float limiteDados=Time.time+5f;
         while(dadosRobot3.Exists(d=>d!=null)&&Time.time<limiteDados)yield return null;
         dadosRobot3.RemoveAll(d=>d==null);
+        ultimoPaso = ParteViva3(2) ? "RAYO" : ParteViva3(0) ? "MISILES" : "PUÑO";
+        MostrarPasoJackpot(3, ultimoPaso);
         if(ParteViva3(2))yield return RayoRobot3();
         else if(ParteViva3(0))yield return TeledirigidosRobot3();
         else yield return PunioRobot3();
         foreach(var s in simbolosRobot3)if(s!=null)s.enabled=false;
         Mensaje("RECUPERACIÓN\n¡Ahora es tu oportunidad!");
         JackpotEnCurso3=false;
+        MostrarPasoJackpot(-1, "");
     }
     private Bullet EmitirRobot3(string dibujo,Vector2 punto,Vector2 rumbo,float rapidez,float duracion,float ancho,bool parry,bool misil,bool seguir,bool onda,float orientacion)
     {
