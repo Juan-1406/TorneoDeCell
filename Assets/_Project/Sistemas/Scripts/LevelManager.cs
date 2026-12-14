@@ -20,6 +20,7 @@ public class LevelManager : MonoBehaviour
     private bool combateFinalizado;
     private bool cambiandoEscena;
     private bool victoria;
+    internal bool VictoriaFinalDiddy => victoria && jefe != null && jefe.TryGetComponent(out DiddyGonzalez diddy) && diddy.Fase3Activa;
     private EstadisticasNivel estadisticas;
     private PlayerParry parry;
     private SegundaFaseRenato faseRenato;
@@ -255,6 +256,24 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(gameObject.scene.buildIndex);
     }
 
+#if UNITY_EDITOR
+    // Only the editor shortcut calls this; the normal life/respawn flow is unchanged.
+    internal bool RestaurarMateoPruebasDiddy(bool restaurarSalud, int vidas)
+    {
+        if (SesionJuego.EnReaparicion || combateFinalizado || cambiandoEscena ||
+            jugador == null || jugador.VidaActual <= 0 ||
+            (jugador2 != null && (!jugador2.gameObject.activeInHierarchy || jugador2.VidaActual <= 0))) return false;
+        SesionJuego.VidasExtra = Mathf.Max(1, vidas);
+        if (restaurarSalud)
+        {
+            jugador.Curar(jugador.VidaMaxima);
+            if (jugador2 != null) jugador2.Curar(jugador2.VidaMaxima);
+        }
+        ActualizarTexto();
+        return true;
+    }
+#endif
+
     private void ActualizarTexto()
     {
         if (textoVidas != null) textoVidas.text = "Vidas extra: " + SesionJuego.VidasExtra;
@@ -291,7 +310,7 @@ public class LevelManager : MonoBehaviour
             !string.IsNullOrWhiteSpace(nombreJefeResultados) ? nombreJefeResultados :
             padrePasta ? "Padre Pasta" : "Renato Puente";
         resultados = ResultadosCombate.Mostrar(canvas, textoVidas.font, poseVictoriaMateo, nombre,
-            "Combate superado", estadisticas, puntuacionFinal,
+            VictoriaFinalDiddy ? "Torneo superado" : "Combate superado", estadisticas, puntuacionFinal,
             record, puntuacion.Clasificar(puntuacionFinal.Total), this);
     }
 
@@ -371,5 +390,15 @@ public class LevelManager : MonoBehaviour
         Time.timeScale = 1f;
         SesionJuego.Reiniciar();
         SceneManager.LoadScene("LevelSelect");
+    }
+
+    public void VolverAlMenuPrincipal()
+    {
+        if (cambiandoEscena) return;
+        cambiandoEscena = true;
+        if (resultados != null) resultados.SetActive(false);
+        Time.timeScale = 1f;
+        SesionJuego.Reiniciar();
+        SceneManager.LoadScene("MainMenu");
     }
 }

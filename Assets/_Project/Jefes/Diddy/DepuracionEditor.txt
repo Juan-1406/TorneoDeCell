@@ -1,0 +1,112 @@
+Torneo de Cell — Depuración de Diddy en Unity Editor
+
+Uso
+Entrar al combate de Diddy en Play Mode y enfocar la pestaña Game.
+J: empezar/reiniciar fase 1; K: fase 2; L: fase 3.
+I: alternar invulnerabilidad de pruebas; U: salud y vidas completas.
+O: reiniciar la fase actual. Un recuadro inferior indica fase, protección y teclas.
+Estos atajos y el indicador se compilan exclusivamente con UNITY_EDITOR.
+No hay componente serializado de depuración en el prefab ni en las escenas.
+
+Implementación
+Los cambios de fase reutilizan SceneLoader para recargar la escena actual.
+Una solicitud temporal, en memoria, selecciona la fase al arrancar Diddy.
+Tras aceptar la carga, se desactiva el jefe anterior: su OnDisable detiene las
+corrutinas y limpia los ataques. La descarga retira también efectos sin padre,
+enemigos, plataformas, componentes Health, puntos seguros y estado previo del HUD.
+El siguiente jefe se inicializa con las rutinas de arena y combate existentes,
+sin ejecutar los fundidos, la presentación narrativa ni el encendido del robot.
+No se mantienen dos jefes ni una segunda implementación de sus ataques.
+
+Cambiar o reiniciar conserva la salud positiva y las vidas restantes de Mateo.
+Si ya estaba muerto, comienza vivo; si no quedaban vidas, dispone de una.
+U restaura las tres vidas iniciales y la salud máxima. Si hay muerte,
+reaparición o resultado final en curso, U recarga la fase para recuperar
+también controles y física sin interrumpir a medias el sistema de reaparición.
+En cooperativo se restaura la salud de ambos participantes y las vidas compartidas.
+
+La fase elegida empieza con toda la vida del jefe y sus posiciones iniciales.
+La fase 3 crea cuatro componentes nuevos con sus vidas configuradas, cabina
+protegida, etapa inicial, bolsas de ataques nuevas y tres plataformas nuevas.
+Las barras reciben las notificaciones Health existentes; las vidas se actualizan
+mediante LevelManager. I se conserva entre los cambios realizados con atajos.
+Su protección es independiente de las banderas temporales del dash/reaparición.
+Al salir del combate deja de proteger; al salir de Play Mode se reinicia.
+
+Alcance
+No se modificaron controles de Mateo, ataques, dificultad, clips, prefab ni escenas.
+Las funciones J/K/L/I/U/O no tenían asignaciones en las acciones existentes ni usos
+de teclado en los scripts del juego revisados. Unity/Windows pueden reservar
+teclas fuera de la pestaña Game; enfocar Game para usar estos atajos.
+La progresión sigue usando el sistema existente: para evitar guardar resultados
+al ganar una prueba, puede usarse el desbloqueo de pruebas ya existente del menú.
+No se introdujo ningún cambio adicional al sistema de progresión.
+
+Archivos
+Creados:
+Scripts/DepuracionDiddyEditor.cs — teclado, indicador y solicitud temporal.
+Scripts/DiddyGonzalez.PruebasEditor.cs — entrada directa a rutinas existentes.
+Assets/Editor/Pruebas/ProbarDepuracionDiddy.cs — recorrido de pruebas preparado.
+Este documento y los metadatos de los archivos nuevos.
+Modificados, con bloques UNITY_EDITOR:
+Scripts/DiddyGonzalez.cs — enganche de arranque.
+Assets/_Project/Combate/Scripts/Health.cs — consulta de protección I.
+Assets/_Project/Sistemas/Scripts/LevelManager.cs — curación/vidas y refresco del HUD.
+Rama: pruebas-benja. Cambios locales anteriores conservados. Sin commit ni push.
+
+Validación
+Compilación C# con referencias de Unity 6000.3.26f1: juego y Editor correctos.
+Compilación adicional sin UNITY_EDITOR: correcta; los tipos/métodos de depuración
+no aparecen en la DLL resultante. Esto no constituye un build completo del juego.
+En esta corrección se comprobaron por hashes los cambios: únicamente los dos
+scripts de depuración existentes, su prueba automatizada y este documento.
+Health, LevelManager, combate normal, escenas, controles y recursos se conservaron.
+git diff --check correcto.
+
+Prueba preparada: ProbarDepuracionDiddy.Run (batchmode), basada en el ejecutor
+de pruebas existente. Incluye teclas reales J/K/L/I/U/O, ida y vuelta entre fases,
+reinicio de cada fase, destrucción y recreación de piezas del robot, regreso
+de sus ataques, invulnerabilidad, salud/vidas/HUD y cambio durante transición.
+
+NO SE EJECUTARON LAS PRUEBAS EN PLAY MODE.
+El intento de inicio de Unity quedó sin completar la inicialización de licencia,
+con errores de canal del cliente de licencia/aserciones WMI en este entorno.
+El último intento de esta corrección terminó con código 1 antes de Play Mode.
+Registro: C:/workspace/diddy-letters-playmode.log.
+Quedan pendientes ejecutar el recorrido, revisar visualmente el indicador y
+confirmar cambios de fase, limpieza de peligros, posiciones, HUD, I/U y
+restauración/ataques de las cuatro partes del robot dentro del Editor funcionando.
+
+Corrección de entrada de depuración
+Se revisó la activación anterior: dependía únicamente de Diddy.Start, sin
+recuperación si faltaba el componente o estaba desactivado después de recompilar
+o usar opciones de entrada a Play sin recarga de escena. No se pudo reproducir
+el fallo comunicado en Play Mode, así que no se atribuye a una causa confirmada.
+Ahora el mismo controlador se asegura de forma idempotente al cargar una escena
+y mediante una revisión del Editor durante Play. No se duplica el componente
+ni se reactiva el controlador de combate si ya terminó la pelea.
+Las seis letras se comprobaron libres en scripts y asignaciones de entrada.
+Se utiliza un mapa local del Input System con callbacks de pulsación: detecta
+la entrada y la encola para ejecutar acciones en Update, fuera del callback.
+No depende de Keyboard.current ni del filtro de dispositivos de Player/UI.
+No cambia la configuración de entrada ni las asignaciones de otros niveles.
+La consola muestra controlador activo/reactivado, letra detectada, fase cargando
+y lista, invulnerabilidad y salud/vidas restauradas. También avisa si la fase
+no está configurada o se pulsa mientras todavía carga.
+
+Prueba manual preparada
+1. Abrir Diddy en Play, enfocar Game: aparece indicador con J/K/L/I/U/O y un
+   mensaje [Diddy pruebas] Controlador activo en la consola.
+2. Pulsar J, K y L, también en orden inverso. Deben aparecer los mensajes de
+   tecla detectada, carga y fase lista; comprobar vida, posición y escenario.
+3. En L destruir piezas y pulsar O, o volver con K y L: comprobar cuatro
+   piezas sanas, cabina protegida y ataques de lanzador/tragamonedas disponibles.
+4. Pulsar I: consola ACTIVADA, los impactos no bajan vida. Pulsar otra vez:
+   DESACTIVADA; esperar cualquier protección normal del dash/respawn y probar daño.
+5. Perder salud/vidas y pulsar U: ambas completas y HUD actualizado.
+6. Repetir tras recargar escena y recompilar en Play; comprobar un solo componente
+   DepuracionDiddyEditor activo. Si no detecta la letra, comprobar foco de Game y
+   errores de compilación. Si detecta pero no cambia, leer el siguiente aviso.
+
+Se actualizaron las pruebas automatizadas a estas letras. Play Mode sigue
+pendiente de validación por el arranque bloqueado de Unity/licencia/WMI.

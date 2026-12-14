@@ -131,7 +131,13 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     }
 
     private void OnEnable() { jugador.OnMuerte += Detener; vida.OnDanioRecibido += Reaccionar; }
-    private void Start() => StartCoroutine(Combate());
+    private void Start()
+    {
+#if UNITY_EDITOR
+        if (PrepararDepuracionEditor()) return;
+#endif
+        StartCoroutine(Combate());
+    }
     private void OnDisable()
     {
         jugador.OnMuerte -= Detener;
@@ -139,6 +145,9 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         poseDelSet = null;
         StopAllCoroutines();
         if (marca != null) { marca.enabled = false; foreach (Transform panel in marca.transform) Destroy(panel.gameObject); }
+        CancelarRobot3();
+        LimpiarFase2();
+        LiberarTransicionFase2();
         LimpiarFlashes();
         if (audioMusica != null) audioMusica.Stop();
         foreach (var activa in olasActivas) if (activa != null) Destroy(activa.gameObject);
@@ -147,6 +156,8 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     private void OnDestroy() { if (material != null) Destroy(material); }
     private void Detener()
     {
+        if (Fase3Activa && jugador.MuerteTemporal) { ReanudarRobot3(); return; }
+        if (Fase2Activa && jugador.MuerteTemporal) { ReanudarFase2TrasMuerte(); return; }
         if (!jugador.MuerteTemporal && !ConfiguracionCooperativo.HayOtroJugadorVivo(jugador)) enabled = false;
     }
     private void Mensaje(string texto) { if (aviso != null) HudCombate.MostrarIndicador(aviso, texto); }
@@ -157,10 +168,14 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         if (Fase1Activa) ActualizarVisualFase1();
         else if (poseDelSet != null) cuerpo.sprite = poseDelSet;
         cuerpo.color = Time.time < reaccionHasta ? new Color(1f,.72f,.68f) : Color.white;
+        if (Fase3Activa) ActualizarPuntosRobot3();
     }
     private void Update()
     {
         bool pausa = SesionJuego.EnPausa || Time.timeScale == 0f;
+        // The phase-three fade must not cover the existing pause menu.
+        if (Fase3Activa && fundidoFase2 != null && fundidoFase2.canvas != null)
+            fundidoFase2.canvas.enabled = !SesionJuego.EnPausa;
         if (pausa == audioPausado) return;
         audioPausado = pausa;
         if (pausa) { audioMusica.Pause(); audioEfectos.Pause(); }
@@ -191,7 +206,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
                 }
             }
             bool estrenoFinal = false, estrenoSegundo = false;
-            if (!SegundaToma && vida.VidaActual <= vida.VidaMaxima * umbralSegundaToma)
+            if (!Fase2Preparada && !SegundaToma && vida.VidaActual <= vida.VidaMaxima * umbralSegundaToma)
             {
                 SegundaToma = true;
                 OcultarReticula();
@@ -210,7 +225,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
                 }
                 vida.Invulnerable = false;
             }
-            if (!ultimoClip && vida.VidaActual <= vida.VidaMaxima * umbralUltimoClip)
+            if (!Fase2Preparada && !ultimoClip && vida.VidaActual <= vida.VidaMaxima * umbralUltimoClip)
             {
                 ultimoClip = true;
                 estrenoFinal = true;
@@ -742,14 +757,18 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     }
     private bool Despedida()
     {
+        if (Fase2Activa && !Fase3Activa && Fase3Preparada) { ComenzarFase3(); return true; }
+        if (Fase3Activa) { DestruirRobot3(); return true; }
+        if (!Fase2Activa && Fase2Preparada) { ComenzarFase2(); return true; }
         if (terminando) return true;
         terminando = true;
         StopAllCoroutines();
+        LimpiarFase2();
         marca.enabled = false;
         foreach (Transform panel in marca.transform) Destroy(panel.gameObject);
         hurtbox.enabled = false;
         LimpiarFlashes();
-        Pose("Derrota");
+        if (Fase2Activa) Pose2("Idle"); else Pose("Derrota");
         Mensaje("¡YA, CORTA EL VIDEO!\nEsa parte no la subai, po…");
         StartCoroutine(Terminar());
         return true;

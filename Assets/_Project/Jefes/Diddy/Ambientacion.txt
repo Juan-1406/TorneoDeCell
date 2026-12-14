@@ -1,0 +1,48 @@
+AMBIENTACION DE DIDDY - FASES 1 Y 2
+
+Cambios de esta tarea
+
+- Scripts/AmbientacionEscenario.cs: componente compartido con 16 zonas en Secreto en el Lago y 28 en el centro de apuestas. Lee los estados existentes de Diddy para sus reacciones visuales. No escribe vida, ataques, controles, posiciones ni colisiones.
+- Materiales/AmbientacionEscenario.shader: refraccion localizada, animacion de pixeles originales, luces y polvo en un shader de sprites.
+- Resources/AmbienteDiddy.mat: material referenciado por el prefab, disponible tambien para configuracion manual.
+- Prefabs/DiddyGonzalez.prefab: un componente visual agregado, con las zonas y parametros expuestos en Inspector. Se conservaron todos los campos anteriores del jefe.
+- Scripts/AmbienteCabanaDiddy.cs: conserva al invitado y su brindis; se retiraron los doce reflejos rectangulares antiguos, sustituidos por el movimiento localizado del agua original.
+- Assets/Editor/Pruebas/ProbarAmbientacionDiddy.cs: validador de recursos y recorrido de Play Mode.
+- Tools/integrar_ambientacion_diddy.py: instalacion reproducible del componente y sus referencias, sin cambios en escenas ni logica de combate.
+
+Elementos implementados
+
+Primera fase: ondulacion y causticas de la piscina pequena, movimiento de reflejos del lago, flotacion muy leve del flamenco, brisa localizada en follaje, desplazamiento sutil de nubes, guirnaldas, focos decorativos, actividad de la pantalla del reality y motas discretas. Los ataques de agua aumentan temporalmente sus ondas. Las mascaras corresponden al fondo SecretoEnElLago.png que utiliza realmente la escena, no a la imagen alternativa CabanaPiscina.png.
+
+Segunda fase: pulsacion del letrero original, destellos dorados, seis tragamonedas con tiempos distintos, rodillos que reutilizan sietes/cerezas/corona del propio dibujo, variacion de cuotas, refresco y movimiento leve de graficos, ondas de audio, indicadores REC, vigilancia sutil de camaras decorativas, vibracion leve de parlantes y cabezas de espectadores. Se suman reflejos sobre el suelo, luz violeta amplia y tenue y un campo fijo de motas/humo en el fondo. Los efectos ambientales solo modifican los pixeles de los fondos; personajes y proyectiles mantienen su presentacion.
+
+Reacciones: invocacion de drones activa indicadores; la carga del rayo atenúa el fondo; el disparo anade luz azul/violeta; la fotografia produce reflejos breves; la carrera provoca movimiento algo mayor del publico; por debajo del 25% de salud aparecen variaciones suaves de pantallas y neon. Las reacciones se suavizan al terminar el estado correspondiente. No se agregaron eventos a los ataques ni se consumen numeros aleatorios del sistema de combate.
+
+Reutilizacion y ajustes
+
+AmbientacionEscenario permite asignar un SpriteRenderer y regiones en pixeles (origen superior izquierdo), tipo de efecto, intensidad, velocidad, desfase, inclinacion y activacion. Para otro nivel se desactiva seguirFasesDiddy y se configuran fondo y zonasPersonalizadas. La API Reaccionar permite activar reacciones temporales desde eventos de otro sistema. No se ha aplicado a ningun otro nivel.
+
+En el prefab de Diddy se pueden modificar intensidad global, velocidad, particulas, las dos listas de zonas y los recortes de simbolos. El menu contextual Aplicar cambios de zonas actualiza la configuracion sin crear materiales cada cuadro. EfectosActivos permite apagar y encender los efectos. Se reutilizan el orden de dibujo y la franja de primer plano existentes. No se modifica el pipeline ni se agregan luces de Unity, colliders o movimiento de camara/suelo.
+
+Se crean como maximo dos materiales por componente, una vez al descubrir cada fondo. Los efectos no crean objetos durante la animacion. El reloj usa tiempo escalado y se congela durante pausa. La fase inactiva deja de actualizarse; desactivar o destruir el componente restaura sus materiales originales. Las zonas tienen un limite de 32 por escenario. No se fuerza parallax porque la camara actual no aporta un desplazamiento util para ello.
+
+Validacion realizada
+
+- Scripts de juego y Editor compilados con Roslyn y las referencias de Unity 6000.3.26f1, sin errores.
+- Funciones HLSL de vertices y fragmentos compiladas con Direct3D 11, sin errores ni advertencias. Esta comprobacion usa una sustitucion minima de UnityObjectToClipPos para validar el HLSL; no sustituye la importacion del shader dentro de Unity.
+- 44 regiones dentro de los limites de las imagenes, un solo componente ambiental, IDs del prefab unicos y referencias de script/material/shader verificadas.
+- 190 archivos revisados de escenas, jugabilidad, animaciones y recursos originales conservan exactamente su hash anterior a esta tarea.
+- Instalador ejecutado repetidamente sin duplicar el componente ni las zonas. git diff --check sin errores.
+- Sin commit ni push. Cambios locales preexistentes conservados.
+
+Pruebas pendientes
+
+Se intento ejecutar ProbarAmbientacionDiddy.Run dentro de Unity. Unity termino con codigo 1 durante el arranque: conexion al cliente de licencias rechazada y errores WMI (wmiOpened / SUCCEEDED(hr)). El recorrido de Play Mode no llego a ejecutarse; no se considera verificado visualmente el resultado ni medido el rendimiento.
+
+El recorrido preparado comprueba materiales, pausa, transicion, tres minutos simulados de combate, reaparicion, ausencia de duplicados y reactivacion. Debe ejecutarse desde Unity en batchmode con -executeMethod ProbarAmbientacionDiddy.Run. Las capturas y resultados se generan en Logs/Diddy-Ambiente. El menu Torneo de Cell / Diddy / Validar recursos de ambientacion comprueba el shader importado y las referencias.
+
+Tambien queda pendiente la revision manual de perspectiva, legibilidad de simbolos y numeros, movimiento natural del agua, sincronizacion visual, pausa/reintento y rendimiento real en ambas fases. Si es necesario, ajustar intensidades y mascaras en Inspector despues de observarlas en juego.
+
+Recursos adicionales para una version mas expresiva
+
+Las imagenes completas no tienen capas independientes. El movimiento de espectadores, camaras, vegetacion y nubes es una deformacion local muy pequena de los pixeles existentes, no una animacion corporal nueva. Para conversaciones, gestos de brazos o vigilancia amplia sin deformacion harian falta recortes limpios, cuadros adicionales y fondos reconstruidos detras de esos elementos. Un atlas dedicado de rodillos permitiria mas simbolos y transiciones mas elaboradas. No se implementaron salpicaduras ambientales independientes ni sincronizacion con el espectro de la musica; pueden incorporarse posteriormente con recursos separados. Ninguno de estos recursos adicionales es una dependencia de esta implementacion.

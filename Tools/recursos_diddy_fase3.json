@@ -1,0 +1,281 @@
+[
+  {
+    "name": "unused-reference-outside-zip"
+  },
+  {
+    "name": "1ceb503d-3cc2-440e-a8c7-b6b218ac8b6b.png",
+    "sha256": "afdd21fa344218b3e46a47bc6ae5eb4c2077aaf7e4222c1d1107d47769fdd91d"
+  },
+  {
+    "name": "319cc5b1-ea51-4278-8a2e-70adf9219fbb.png",
+    "sha256": "623ebfdcfef7698ef0ca5026213a1a53fd02eee4bcde1242f6c5d1dc28d0a896"
+  },
+  {
+    "name": "355d70f8-8a67-4516-9626-bdbdf6b8cc4e.png",
+    "sha256": "1e9f5c515c2b445bacaa21c9e03ae6cfceeb3788f8c86d6da6ee89902f758dd0"
+  },
+  {
+    "name": "95c545dd-c732-4456-bba6-83941adeca6e.png",
+    "sha256": "e1c24293662ba94156054620c824f38b3dfef443a4985009676113cc83a40f83"
+  },
+  {
+    "name": "a4f7b672-ccbe-41f0-af7c-281d5c295954.png",
+    "sha256": "2445894ea73ae90487762f6984aac02b9251b12172fbe4ab6394e9c185b94160"
+  },
+  {
+    "name": "Animación mecánica de robot de casino.png",
+    "sha256": "d610ea0563c91ca4729d9c7771aeee027028a21c3a1833563cc736cfe733294f"
+  },
+  {
+    "name": "Desmontaje final del robot casino.png",
+    "sha256": "94c64c0813ef279376ae6a8209334f92fb7a5437635e3cde58882e84717c6fe1"
+  },
+  {
+    "name": "Encendido del robot casino.png",
+    "sha256": "508321930198145806bd1084a6047d0d1431e80db005016b2520274afd360d3e"
+  },
+  {
+    "name": "fc1504dd-6246-4480-a356-fdab24ceaf27.png",
+    "sha256": "239aaf1a7d31365141220d6d788ae6deaf499830fc533f1b7180eb782cf60532"
+  },
+  {
+    "name": "Robot casino invoca drones cámara.png",
+    "sha256": "ca046bcee94d6bbfbee14a7f89eb8e346d5a99ddef5ede94b9719dbee1c895c8"
+  },
+  {
+    "name": "Robot casino_ reacción al daño.png",
+    "sha256": "792b1f6928717c5e7a24530043caa13122a034708af9c024d0e1f3f5d0b59195"
+  },
+  {
+    "name": "Robot de casino dañado en reposo.png",
+    "sha256": "e750e6d7d233adb95b9688f8f773e62931315e1e996db68aa26d05169d4c9c0e"
+  },
+  {
+    "name": "Robot de casino dañado_ bucle de espera.png",
+    "sha256": "887741f1dae76c0dd8df1f952972a5fb551bb06df82a460c02989db1e0e0448c"
+  },
+  {
+    "name": "Robot de casino dispara su rayo.png",
+    "sha256": "4c0b30a1897e2fe96e9be37b88fd8d6f1e4e52e1b5a62a33292ec39ce863bce3"
+  },
+  {
+    "name": "Robot de casino en sobrecarga eléctrica.png",
+    "sha256": "5b25c2784693ae351dd7522527323dccdb9906de0e6fd4523184ac9b4b0ca158"
+  },
+  {
+    "name": "Robot de casino_ carga del pecho.png",
+    "sha256": "74e7ee9855a52435f12e29f809f7ea027bf24c8863cc77a82434d8057360c14a"
+  },
+  {
+    "name": "Robot de casino_ lanzamiento de fichas.png",
+    "sha256": "4beade6af75e2fd467163168073bcb093b97496e773358fba74493396783ea2c"
+  },
+  {
+    "name": "Robot de casino_ recuperación tras el rayo.png",
+    "sha256": "965610276e3194326a5f3878ec43b6f0d768fbf24fe2ab8df65b515e36083b16"
+  },
+  {
+    "name": "2772be0e-3c17-46fc-830b-18d4ecad518b.png",
+    "sha256": "eb1b02e67bb770e46cf3361e7f8fedfb64166700d397d79cf357ac4fff40d6cc"
+  },
+  {
+    "name": "38b98bb3-d787-4cc9-ae9d-548510c2499a.png",
+    "sha256": "c9c6b962142c572dd91c508e1403d6c7d103ea89b1d5dc1c02e479d0f949cc76"
+  },
+  {
+    "name": "6b14fd26-1d8b-4c50-a1f4-ba810c963be7.png",
+    "sha256": "d0e93869dd2c982451568b85d37fa04be2b84cbb8dc7938b8c7f0b2e8187a73f"
+  },
+  {
+    "name": "73aa974e-6d7f-4d0c-a753-3c52f5f7f788.png",
+    "sha256": "091ebcce1989d8acbc0855827f2f73d10c5ac4b352c9cf26067bca277a995232"
+  },
+  {
+    "name": "7770a8b0-0de5-4aed-b03a-c12c874dbb2b.png",
+    "sha256": "9cf60997dbaf5188f956925a0d2ee17e3e9ece5140e2da409e7b3c37fbef62cb"
+  },
+  {
+    "name": "8a94cae5-bc30-4722-a414-b716331b1e03.png",
+    "sha256": "c86fcd309dcabcb3ae2a7b1585baee3ab080f476f53cf52d126ccb8ba9165c1b"
+  },
+  {
+    "name": "b224fce3-8687-4f0d-9b00-bdfb78316f61.png",
+    "sha256": "a84931361812b3c6da1dab3eed35750bf7e2bfa00d83ed2ac6c75ac3501cf933"
+  },
+  {
+    "name": "c3017f61-b742-47d8-a002-2501981b9ecc.png",
+    "sha256": "626ec1c1efb35d00fec684ac1cf52c9d4cedf7f8a797bdb513578bb94f62adfb"
+  },
+  {
+    "name": "c6d48c40-24da-4205-8847-1e6e1baa4090.png",
+    "sha256": "447e99cd06cec528463fd6179c4e836b3997aa5ba2b5e25abe081455bab68ba1"
+  },
+  {
+    "name": "d13c11ca-f49c-485b-91a3-65b0d8ea813e.png",
+    "sha256": "b81c1eaec725df3243d18c53efed58f0b063fa7724f8636e2ab19ac304830e88"
+  },
+  {
+    "name": "dad62b04-e24f-4645-b469-5123bfd5106d.png",
+    "sha256": "54e5aca90ddd23d0f807d79e0f57ea3ea8d854c9847f5ced5b7c4019340877b4"
+  },
+  {
+    "name": "fc498d78-fb8a-43ed-9da7-0400dfb22b92.png",
+    "sha256": "edcedddf53a9eeb663814810384a9e5085b106e8091b06feb0383b025e6dc2e2"
+  },
+  {
+    "name": "0007a587-708b-441b-a2c0-bcb12d227e86.png",
+    "sha256": "bdb9e47c0e5782e234e2d4eb2a1d0dbad02de5eb370bd5485b918537741b96e4"
+  },
+  {
+    "name": "1aab180f-fc97-4d8e-bf90-4aa51f5a7fe8.png",
+    "sha256": "9826be52cf93f4db15ee0ee30a1ac17b75f972425ec6c746a0286ce8e3d1e5d6"
+  },
+  {
+    "name": "1bf55b08-a547-47f8-b386-3d980ba963f4.png",
+    "sha256": "5c7850ca75749d97a8bf6ca51370b488635f886a1b3195c3d2313553e3d47435"
+  },
+  {
+    "name": "27ab7316-1b9a-40ef-832a-e5f414fd45e1.png",
+    "sha256": "47840c3e99d220385b2fde946476793850cc79ce2bba50c1d11e4f038b46cc86"
+  },
+  {
+    "name": "2d7ddf8c-6021-4bcb-8c32-6251212266ab.png",
+    "sha256": "9d88fe83c6efd59fa234fa59f2d27504ce59b8a8139d6af7141c27005722b7e6"
+  },
+  {
+    "name": "33f80e3f-a346-44e1-83b8-1655eef23fcf.png",
+    "sha256": "8fdeca95e5ee3de174196d9c5d8f3f7b9d56ee276bbe28ebe2b4337f6ddaa6a4"
+  },
+  {
+    "name": "3f53f7d6-fd8a-433e-90f6-5ebb53053104.png",
+    "sha256": "83c00b8b916ef7ddcb378a11469fd408a2a1090ba92ed497fed12261eea0831e"
+  },
+  {
+    "name": "46ab62ed-96ef-43cf-98f1-ebfdb343255d.png",
+    "sha256": "fd0bd1bafff7944eee0bc8f5e3485d3245e19e2ae63a637031eb4ad4bf7243e2"
+  },
+  {
+    "name": "54ee6760-f301-4729-b8b4-1cc780a99504.png",
+    "sha256": "dcac123e1ffb67cd6c4ef3aaf7ff4647487e9d0d8594b5cd045a6a9ade17e650"
+  },
+  {
+    "name": "5f07d5bc-4cbb-4ea6-ae44-6bbb33001947.png",
+    "sha256": "491a46f24618f863cc13231856ba367639922e8141119e737e6710d6c4115686"
+  },
+  {
+    "name": "5fc3e316-bb8f-4e12-a6ae-f5f907331487.png",
+    "sha256": "2d57645eb0ac96ca25710ad8fc319ef1465732f194170826b7591e7ad21d81e1"
+  },
+  {
+    "name": "6b28aa17-196c-4c80-9b2e-91218f21e465.png",
+    "sha256": "c80c3bbacdb239f319404fc9f9aeb3fe9483ef1d1381b105f9a3448305e044e2"
+  },
+  {
+    "name": "6d091062-e85f-41da-8dec-9288ff041991.png",
+    "sha256": "50d617c64d81feb7b69df8ba3cec42d6c1e90ed6f2aacceec235f2c484f12080"
+  },
+  {
+    "name": "7b8b4a56-9b94-4ecf-bef7-10931f2eda6f.png",
+    "sha256": "db9769e28b3a96ee3c9eb8dd18d10a6c0bd6df53a89f0ab205cb9db396034261"
+  },
+  {
+    "name": "7be49f24-131d-48d3-aef0-13ab5862aec9.png",
+    "sha256": "f2d0ec9f6c099c54857334d45e341ab05168930900f61fff6d833fcd5da4510f"
+  },
+  {
+    "name": "81db8b74-9b7d-47ba-b252-45444dfe560e.png",
+    "sha256": "8075c53b52c8488f4d96d7bb7a4c49c8f49931f61f99cdaa9d70c0bc54219483"
+  },
+  {
+    "name": "844ab757-ca14-4bee-b871-f2f9743c97b9.png",
+    "sha256": "de98237d5b113c4c7eef9be0f0a36ec3baa92db353d768de0214baa922819460"
+  },
+  {
+    "name": "868873fe-fe12-4cd9-9bd5-56ad34877684.png",
+    "sha256": "6a5e967e6d400c94abe8b6dc74ea413bce043f33d647e08c64d83b5a4f088030"
+  },
+  {
+    "name": "8fef93a1-4f9f-48ca-b7c5-3868a441561f.png",
+    "sha256": "413be7802e54ed3354c99270a7d0e03114b2458272af86d17821d119f069564e"
+  },
+  {
+    "name": "9516e0e4-fad2-4cfe-910a-82e64fac6f73.png",
+    "sha256": "8b2d8f8be039b9bb0383bdb380a941cc46d7da7bccc399940fee6cb66f7c229e"
+  },
+  {
+    "name": "aaabbd90-a9f1-4ea1-ab24-892e0a1eae4d.png",
+    "sha256": "cd6b40efd32b32893d807ea586169fb9004de467a2c4b3cc508b93e6d728db9d"
+  },
+  {
+    "name": "ad706584-67b5-4557-a18d-86d87c9fce36.png",
+    "sha256": "a5b54359a4a0b1921af417c1e013b76f6aa6c7cef04ebc62c92126f6838cdf8d"
+  },
+  {
+    "name": "af6744fb-c3a5-44f6-8696-dfb403273cae.png",
+    "sha256": "30e209f15d2e20066224c6d1b01d45eef9626af3b5c845bf06c7e443ee9bc0f5"
+  },
+  {
+    "name": "Anillo de impacto pulsante rojo violeta.png",
+    "sha256": "3968ba18986bce5914bd8b44d85e462e089386dee7ab27a8a85d70eec5c0f162"
+  },
+  {
+    "name": "b0d59d9e-6482-4ea3-9ab0-6cbec188f1fe.png",
+    "sha256": "fcbe3eb95dd45936beaea6719a2b908b3b86d97b80626e4b49512ae04bb80b33"
+  },
+  {
+    "name": "b4e28fe6-f074-41d5-aa06-5b797d3d8b33.png",
+    "sha256": "1d187266237dfce1b366fd4ee697942be476ea3cb40c58735bb7b8a7ec60b0c4"
+  },
+  {
+    "name": "b78aca1e-fdda-461f-a0c1-d814412714fe.png",
+    "sha256": "cdba0b4d8d9b0780e11316fe27ca722a0e8a3cc3a82b21235927eaa3ff014375"
+  },
+  {
+    "name": "c5058e2f-49db-4a88-8e12-48a67ceb5274.png",
+    "sha256": "8d1c34298032da6c53d7c720a46c4a7c367c2bb55a19c4288d26b7258fc98b14"
+  },
+  {
+    "name": "c639a2ee-cb77-4d91-9e4b-d75f1e1f4211.png",
+    "sha256": "6e9a22805f0f38596ffd9e9bf6e4de1aa7b0a4e015ef8123726d5527a1b26f9b"
+  },
+  {
+    "name": "ce6e1ff0-4169-4826-90f1-88324beacb85.png",
+    "sha256": "68306da2fcfcbcfb7af0e5408d1f75fb14894258732aa1b1a3aee312b3edf720"
+  },
+  {
+    "name": "d8c55b4b-f5a0-4959-b215-1c49ffafb134.png",
+    "sha256": "0c4ec751ba4273a6d1bf3de2411b953ed23a1a951f2f6da844afecad4b31c1fa"
+  },
+  {
+    "name": "d9ce2f90-035e-425c-ae96-6dfe55ca922d.png",
+    "sha256": "0f6322dbfa41140152da702f18a9639aebec36b95cb2a5e9a2eafe7e6e9b81ad"
+  },
+  {
+    "name": "e6592230-7a97-4524-be59-83d08854172a.png",
+    "sha256": "8dd6750e20e6c9e19d1afd9b43741cea9ef4618c8731f1e908773234c996daa1"
+  },
+  {
+    "name": "ed11bc5d-391d-4db6-8f94-98e6c29cff1c.png",
+    "sha256": "a6a4711213ce517e30d1082885995c86f58676b56678d935fbe4ae40417c5ab3"
+  },
+  {
+    "name": "Explosión dorada con humo gris.png",
+    "sha256": "5513b0943603352adbceff08660dbdc2b055f883c817c39e277719a8c8ed4ab7"
+  },
+  {
+    "name": "f32c3512-81fc-43ea-8ec9-7c6bfcdcf0e0.png",
+    "sha256": "ad89b74a0bdffd6b8b701a42e1559c0e1d6623150859a79e01a72502b20a855f"
+  },
+  {
+    "name": "ff53beb6-3426-4aaf-8f05-a1d8265ff831.png",
+    "sha256": "48cb30ceae314623d833f018b2f81a6416cb6f2c4f64d974da88a66b3e117cb3"
+  },
+  {
+    "name": "Partículas residuales de rayo.png",
+    "sha256": "a269b99fdaba744b2cb69765bd2340daa69177a0f670798b92b55e3e8b6fdb98"
+  },
+  {
+    "name": "Seis lanzadores mecánicos con fondo transparente.png",
+    "sha256": "bbbf57f12d18da11c3285bc3899acd67a52014f5059f79717442fdf0248d57a2"
+  }
+]

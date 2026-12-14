@@ -24,6 +24,14 @@ public sealed class ReaparicionMateo : MonoBehaviour
 
     public void ConfigurarRetiradaPlataformas(ParlanteFlotante[] plataformas) => plataformasRetirables = plataformas;
 
+    // New arenas in the same scene can move the checkpoint without resetting lives.
+    public void ConfigurarPuntoSeguro(Transform punto, Collider2D superficie)
+    {
+        puntoAparicion = punto;
+        sueloSeguro = superficie;
+        puntosSeguros = null;
+    }
+
     private void Awake()
     {
         inicio = transform.position;

@@ -1,0 +1,391 @@
+TORNEO DE CELL — DIDDY GONZÁLEZ, FASE 3
+
+Estado de entrega
+Implementación integrada al jefe y prefab existentes. Compilación de código de juego
+y Editor con el compilador y referencias de Unity 6000.3.26f1: correcta.
+No se ejecutaron las pruebas en Play Mode: Unity no consiguió completar el arranque
+por errores de conexión del cliente de licencia y aserciones WMI. Esta entrega no
+acredita balance, rendimiento ni funcionamiento visual verificados jugando.
+Sin commit ni push. Se conservaron los cambios locales anteriores.
+
+Combate y escenario
+La derrota de la fase 2 activa la fase 3 dentro del mismo encuentro, mediante
+fundido, sin dar victoria anticipada. Mateo continúa a pie. Robot anclado a la
+izquierda, fondo completo de azotea nocturna y tres plataformas industriales
+con colisión de una dirección. El punto de reaparición queda a la derecha.
+Se reutilizan el movimiento, disparo, parry, Health, pausa y reaparición existentes.
+
+Controles reales conservados
+A/D: movimiento. W/flecha arriba: salto y doble salto. Espacio: dash.
+E/clic izquierdo/Ctrl izquierdo/Enter: disparar. Q/clic derecho: parry.
+Shift: fijar apuntado. Ratón: dirección de apuntado. Esc: pausa.
+La tabla propuesta no coincidía con las acciones del proyecto; no se reasignaron.
+
+Partes y vida
+Lanzamisiles: 500; tragamonedas: 650; núcleo fotográfico: 900; cabina: 600.
+Total inicial: 2650. Cada parte usa Health y transfiere una sola vez el daño
+aplicado a la vida general. La cabina permanece protegida hasta destruir las
+otras tres partes. El collider general no recibe daño duplicado.
+Las piezas destruidas muestran daños persistentes y dejan de habilitar ataques.
+Etapas: más de 70%, entre 70% y 30%, y 30% o menos. No retroceden al reaparecer.
+
+Ataques implementados
+1. Lluvia de 3–5 misiles: ascenso, avisos sobre superficies y caída; columna segura.
+2. Misiles perseguidores destructibles: giro, velocidad y duración limitados.
+3. Láser del núcleo: carga, advertencia y daño solo durante el rayo visible.
+4. Fichas: abanico, disparos dirigidos y ondas; algunas admiten el parry existente.
+5. Puñetazo telescópico: posición de impacto vinculada a los cuadros de animación.
+6. Cámaras/drones: reutilización del comportamiento de cámaras de la fase 2.
+7. Tragamonedas: cereza/fichas, campana/lluvia si queda lanzador,
+   diamante/descarga y 777/Jackpot, con anuncio visual previo.
+8. Dados: rebotes, aviso antes de explotar y proyectiles secundarios.
+9. Sobrecarga eléctrica: zonas de suelo anunciadas con espacio seguro.
+Jackpot: secuencia de ataques y recuperación; se prioriza al entrar en la etapa
+final. Espera a terminar los dados antes del siguiente ataque fuerte y dispone
+de variante de emergencia cuando las tragamonedas ya están destruidas.
+La selección comprueba qué piezas siguen vivas; no restaura piezas rotas.
+Daños, velocidades, tiempos y vida se exponen en los componentes correspondientes.
+
+Reaparición y final
+Perder una vida limpia proyectiles, drones, dados, avisos y rayo. Mantiene fase,
+vida restante, partes destruidas y etapa; espera la reaparición existente antes
+de reanudar con un margen seguro. No repite la entrada de la fase.
+Se contempla cambiar de objetivo al compañero activo en cooperativo.
+La cabina derrotada inicia destrucción y explosiones; después se confirma la
+muerte mediante el flujo de victoria/progresión existente. El resultado final
+muestra victoria final y permite volver al menú principal o pedir revancha.
+
+Recursos y organización
+Se conservaron las 69 imágenes originales del ZIP sin modificar sus bytes.
+Se utilizan 51 originales; 18 alternativas quedan conservadas sin referencia.
+Preparación: 53 atlas, 310 cuadros (incluye un cuadro final vacío intencional
+de cenizas), 15 clips del robot en el Animator existente. Sin imágenes nuevas.
+Las categorías son Robot, Lanzamisiles, Proyectiles, Drones, Efectos,
+Tragamonedas y Escenario. Recursos.json registra origen, hash, uso y motivo
+de cada alternativa descartada. La clasificación completa sigue al final.
+La estimación de textura RGBA sin compresión/mipmaps es 227,85 MiB; no equivale
+a una medición de memoria en ejecución. Se requiere perfilar en el equipo final.
+
+Archivos creados
+Fase3/Scripts/DiddyGonzalez.Fase3.cs: transición, arena, partes y final.
+Fase3/Scripts/DiddyGonzalez.AtaquesFase3.cs: ataques y selección.
+Fase3/Scripts/PuntoDebilRobotDiddy.cs: partes y daño agregado.
+Fase3/Scripts/ProyectilRobotDiddy.cs: proyectiles, seguimiento y destrucción.
+Fase3/Scripts/DadoRobotDiddy.cs: rebotes y detonación.
+Fase3/Scripts/AnimadorSpriteDiddy.cs: animaciones por cuadros.
+Fase3/Scripts/AmbienteAzoteaDiddy.cs: ambiente y reacciones del escenario.
+Fase3/Originales, recursos preparados, clips, Recursos.json y sus metadatos.
+Assets/Editor/Herramientas/PrepararDiddyFase3.cs: preparación desde Unity.
+Assets/Editor/Pruebas/ProbarDiddyFase3.cs: prueba automatizada preparada.
+Tools/preparar_diddy_fase3.py, integrar_diddy_fase3.py,
+validar_diddy_fase3.py y recursos_diddy_fase3.json: preparación reproducible.
+
+Archivos existentes ajustados para esta fase
+DiddyGonzalez.cs: enganches de actualización, interrupción y final de fase 3.
+CamaraRoboticaDiddy.cs: reutilización de drones con recursos/objetivo de fase 3.
+AmbientacionEscenario.cs: configuración del fondo de la azotea.
+Diddy.controller y DiddyGonzalez.prefab: clips y referencias de recursos.
+LevelManager.cs y ResultadosCombate.cs: resultado final y vuelta al menú.
+ProbarDiddyFase2.cs: ahora espera transición a fase 3, no victoria anticipada.
+Tools/integrar_diddy_fase2.py: delimitación de referencias serializadas para
+evitar duplicados al volver a preparar el prefab.
+No se cambiaron acciones de entrada, escenas ni clips de las fases anteriores
+durante esta tarea. Los cambios previos de ambiente/reaparición se conservaron.
+
+Validación realizada y límites
+Compilación C# de juego y Editor correcta, incluidos los últimos ajustes.
+Validador estático: hashes de 69 originales, referencias de 53 atlas,
+310 cuadros, 15 clips y ausencia de claves/referencias duplicadas en el prefab.
+Volver a integrar produce exactamente el mismo prefab y Animator.
+Cuadros opacos del robot comprobados contra el encuadre por defecto 16:9.
+Altura teórica de salto doble: 3,075 unidades; desniveles de plataformas:
+1,6 / 1,9 / 1,8. Este cálculo no sustituye una prueba de saltos jugando.
+git diff --check sin problemas de espacios.
+
+Pendiente en Unity con licencia funcionando
+Ejecutar ProbarDiddyFase3 desde el menú de pruebas; la prueba está preparada,
+pero no se ejecutó aquí. Revisar también las fases anteriores.
+Comprobar visualmente recortes, escalas, pivotes, piezas dañadas y origen del
+láser/puño durante cada animación. Probar impactos, parry, misiles destructibles,
+salto entre plataformas y avisos de peligro a velocidad normal.
+Probar pérdida de vida, pausa durante fundido/ataques, reintento, victoria,
+progresión, cooperativo y distintos tamaños de pantalla. Ajustar dificultad
+tras jugar y medir memoria/FPS; estos resultados siguen sin verificar.
+
+CLASIFICACIÓN DE ORIGINALES
+
+2772be0e-3c17-46fc-830b-18d4ecad518b.png
+Uso: Escenario/Helicoptero
+Motivo: Imported
+
+38b98bb3-d787-4cc9-ae9d-548510c2499a.png
+Uso: Efectos/Disipacion
+Motivo: Imported
+
+6b14fd26-1d8b-4c50-a1f4-ba810c963be7.png
+Uso: Escenario/Plataforma (recorte industrial)
+Motivo: Imported
+
+73aa974e-6d7f-4d0c-a753-3c52f5f7f788.png
+Uso: None
+Motivo: Cielo separado ya presente en la azotea completa; evita reemplazar el diseno original.
+
+7770a8b0-0de5-4aed-b03a-c12c874dbb2b.png
+Uso: Escenario/Cenizas
+Motivo: Imported
+
+8a94cae5-bc30-4722-a414-b716331b1e03.png
+Uso: Escenario/Azotea
+Motivo: Imported
+
+b224fce3-8687-4f0d-9b00-bdfb78316f61.png
+Uso: None
+Motivo: Ciudad lejana ya integrada en el fondo; evita duplicar edificios.
+
+c3017f61-b742-47d8-a002-2501981b9ecc.png
+Uso: None
+Motivo: Carga espiral alternativa; se eligio Efectos/Carga para la progresion del nucleo.
+
+c6d48c40-24da-4205-8847-1e6e1baa4090.png
+Uso: None
+Motivo: Ciudad cercana ya integrada; evita superponer horizontes distintos.
+
+d13c11ca-f49c-485b-91a3-65b0d8ea813e.png
+Uso: Escenario/Baliza
+Motivo: Imported
+
+dad62b04-e24f-4645-b469-5123bfd5106d.png
+Uso: Efectos/Rayo
+Motivo: Imported
+
+fc498d78-fb8a-43ed-9da7-0400dfb22b92.png
+Uso: None
+Motivo: Escombros y cables alternativos ya representados en el fondo completo.
+
+0007a587-708b-441b-a2c0-bcb12d227e86.png
+Uso: None
+Motivo: Proyectil azul alternativo; se utilizan Energia y Electricidad violetas.
+
+1aab180f-fc97-4d8e-bf90-4aa51f5a7fe8.png
+Uso: Proyectiles/FichaCereza
+Motivo: Imported
+
+1bf55b08-a547-47f8-b386-3d980ba963f4.png
+Uso: None
+Motivo: Restos de engranajes alternativos; se selecciono Restos metalicos.
+
+27ab7316-1b9a-40ef-832a-e5f414fd45e1.png
+Uso: None
+Motivo: Estela azul alternativa; se utiliza Propulsion del misil y sus efectos de impacto.
+
+2d7ddf8c-6021-4bcb-8c32-6251212266ab.png
+Uso: Efectos/Propulsion
+Motivo: Imported
+
+33f80e3f-a346-44e1-83b8-1655eef23fcf.png
+Uso: Proyectiles/Dado
+Motivo: Imported
+
+3f53f7d6-fd8a-433e-90f6-5ebb53053104.png
+Uso: Tragamonedas/Diamante
+Motivo: Imported
+
+46ab62ed-96ef-43cf-98f1-ebfdb343255d.png
+Uso: Proyectiles/MisilCaida
+Motivo: Imported
+
+54ee6760-f301-4729-b8b4-1cc780a99504.png
+Uso: Efectos/AnilloNucleo
+Motivo: Imported
+
+5f07d5bc-4cbb-4ea6-ae44-6bbb33001947.png
+Uso: Efectos/Carga
+Motivo: Imported
+
+5fc3e316-bb8f-4e12-a6ae-f5f907331487.png
+Uso: Drones/DronIdle
+Motivo: Imported
+
+6b28aa17-196c-4c80-9b2e-91218f21e465.png
+Uso: None
+Motivo: Destello azul redundante; se utiliza Fogonazo dorado/violeta.
+
+6d091062-e85f-41da-8dec-9288ff041991.png
+Uso: Proyectiles/FichaDiamante
+Motivo: Imported
+
+7b8b4a56-9b94-4ecf-bef7-10931f2eda6f.png
+Uso: Tragamonedas/Siete
+Motivo: Imported
+
+7be49f24-131d-48d3-aef0-13ab5862aec9.png
+Uso: Proyectiles/Energia
+Motivo: Imported
+
+81db8b74-9b7d-47ba-b252-45444dfe560e.png
+Uso: None
+Motivo: Fragmentos de armadura alternativos; se selecciono Restos.
+
+844ab757-ca14-4bee-b871-f2f9743c97b9.png
+Uso: Lanzamisiles/LanzadorRoto
+Motivo: Imported
+
+868873fe-fe12-4cd9-9bd5-56ad34877684.png
+Uso: None
+Motivo: Cabeza de rayo alternativa; se utiliza el rayo limpio y Fogonazo.
+
+8fef93a1-4f9f-48ca-b7c5-3868a441561f.png
+Uso: Efectos/Restos
+Motivo: Imported
+
+9516e0e4-fad2-4cfe-910a-82e64fac6f73.png
+Uso: Tragamonedas/Cereza
+Motivo: Imported
+
+aaabbd90-a9f1-4ea1-ab24-892e0a1eae4d.png
+Uso: None
+Motivo: Rayo enmarcado redundante; se utiliza Rayo para una trayectoria mas legible.
+
+ad706584-67b5-4557-a18d-86d87c9fce36.png
+Uso: Efectos/Advertencia
+Motivo: Imported
+
+af6744fb-c3a5-44f6-8696-dfb403273cae.png
+Uso: Efectos/Chispas
+Motivo: Imported
+
+Anillo de impacto pulsante rojo violeta.png
+Uso: Efectos/Anillo
+Motivo: Imported
+
+b0d59d9e-6482-4ea3-9ab0-6cbec188f1fe.png
+Uso: Efectos/Fogonazo
+Motivo: Imported
+
+b4e28fe6-f074-41d5-aa06-5b797d3d8b33.png
+Uso: Proyectiles/MisilAscenso
+Motivo: Imported
+
+b78aca1e-fdda-461f-a0c1-d814412714fe.png
+Uso: Efectos/Humo
+Motivo: Imported
+
+c5058e2f-49db-4a88-8e12-48a67ceb5274.png
+Uso: Tragamonedas/Campana
+Motivo: Imported
+
+c639a2ee-cb77-4d91-9e4b-d75f1e1f4211.png
+Uso: Proyectiles/Electricidad
+Motivo: Imported
+
+ce6e1ff0-4169-4826-90f1-88324beacb85.png
+Uso: Proyectiles/FichaPica
+Motivo: Imported
+
+d8c55b4b-f5a0-4959-b215-1c49ffafb134.png
+Uso: Efectos/Explosion
+Motivo: Imported
+
+d9ce2f90-035e-425c-ae96-6dfe55ca922d.png
+Uso: Proyectiles/MisilDirigido
+Motivo: Imported
+
+e6592230-7a97-4524-be59-83d08854172a.png
+Uso: None
+Motivo: Destello dorado redundante con Chispas y Explosion.
+
+ed11bc5d-391d-4db6-8f94-98e6c29cff1c.png
+Uso: None
+Motivo: Advertencia con fondo claro incorporado; se usa Advertencia con transparencia limpia.
+
+Explosión dorada con humo gris.png
+Uso: Efectos/ExplosionHumo
+Motivo: Imported
+
+f32c3512-81fc-43ea-8ec9-7c6bfcdcf0e0.png
+Uso: None
+Motivo: Lluvia de chispas doradas redundante con Chispas y Residuos.
+
+ff53beb6-3426-4aaf-8f05-a1d8265ff831.png
+Uso: Drones/DronDisparo
+Motivo: Imported
+
+Partículas residuales de rayo.png
+Uso: Efectos/Residuos
+Motivo: Imported
+
+Seis lanzadores mecánicos con fondo transparente.png
+Uso: Lanzamisiles/Lanzador
+Motivo: Imported
+
+1ceb503d-3cc2-440e-a8c7-b6b218ac8b6b.png
+Uso: Robot/Tragamonedas
+Motivo: Imported
+
+319cc5b1-ea51-4278-8a2e-70adf9219fbb.png
+Uso: None
+Motivo: Carga alternativa redundante; se utiliza Robot/Cargar.
+
+355d70f8-8a67-4516-9626-bdbdf6b8cc4e.png
+Uso: None
+Motivo: Reposo alternativo redundante; se utiliza el bucle mecanico Idle.
+
+95c545dd-c732-4456-bba6-83941adeca6e.png
+Uso: None
+Motivo: Pose redundante con fondo gris incorporado; se usan las hojas limpias de Idle y Punio.
+
+a4f7b672-ccbe-41f0-af7c-281d5c295954.png
+Uso: Robot/Misiles
+Motivo: Imported
+
+Animación mecánica de robot de casino.png
+Uso: Robot/Idle
+Motivo: Imported
+
+Desmontaje final del robot casino.png
+Uso: Robot/Destruccion
+Motivo: Imported
+
+Encendido del robot casino.png
+Uso: Robot/Encendido
+Motivo: Imported
+
+fc1504dd-6246-4480-a356-fdab24ceaf27.png
+Uso: Robot/Punio
+Motivo: Imported
+
+Robot casino invoca drones cámara.png
+Uso: Robot/Drones
+Motivo: Imported
+
+Robot casino_ reacción al daño.png
+Uso: Robot/Danio
+Motivo: Imported
+
+Robot de casino dañado en reposo.png
+Uso: Robot/Averiado
+Motivo: Imported
+
+Robot de casino dañado_ bucle de espera.png
+Uso: Robot/Critico
+Motivo: Imported
+
+Robot de casino dispara su rayo.png
+Uso: Robot/Disparar
+Motivo: Imported
+
+Robot de casino en sobrecarga eléctrica.png
+Uso: Robot/Sobrecarga
+Motivo: Imported
+
+Robot de casino_ carga del pecho.png
+Uso: Robot/Cargar
+Motivo: Imported
+
+Robot de casino_ lanzamiento de fichas.png
+Uso: Robot/Fichas
+Motivo: Imported
+
+Robot de casino_ recuperación tras el rayo.png
+Uso: Robot/Recuperar
+Motivo: Imported

@@ -16,7 +16,11 @@ public class Health : MonoBehaviour
     public int VidaActual { get; private set; }
     public int VidaMaxima => vidaMaxima;
     public bool Invulnerable { get; set; }
-    public bool EsInvulnerable => Invulnerable || Time.time < invulnerableHasta;
+    public bool EsInvulnerable => Invulnerable || Time.time < invulnerableHasta
+#if UNITY_EDITOR
+        || DepuracionDiddyEditor.Protege(this)
+#endif
+        ;
 
     public event Action<int, int> OnVidaCambiada;
     public event Action OnDanioRecibido;

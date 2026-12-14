@@ -15,7 +15,8 @@ internal static class ResultadosCombate
         var cartel = EstiloTorneo.Caja(area.Contenido, "Cartel de victoria");
         EstiloTorneo.Anclar(cartel, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1060, 900));
         EstiloTorneo.Imagen(cartel, "Franja superior", EstiloTorneo.Oro, .06f, .972f, .88f, .005f);
-        EstiloTorneo.Texto(cartel, "¡VICTORIA!", fuente, 94, .10f, .84f, .80f, .12f, EstiloTorneo.Papel);
+        EstiloTorneo.Texto(cartel, nivel.VictoriaFinalDiddy ? "¡VICTORIA FINAL!" : "¡VICTORIA!", fuente,
+            nivel.VictoriaFinalDiddy ? 68 : 94, .10f, .84f, .80f, .12f, EstiloTorneo.Papel);
         EstiloTorneo.Texto(cartel, jefe, fuente, 41, .10f, .78f, .80f, .055f, EstiloTorneo.Oro);
 
         var medallon = EstiloTorneo.Marco(cartel, "Fondo de Mateo", .06f, .24f, .30f, .51f);
@@ -41,11 +42,12 @@ internal static class ResultadosCombate
         Fila(panel, fuente, "Récord personal", "", record, .04f);
 
         Button revancha = Accion(cartel, fuente, "Revancha", .385f, true);
-        Button volver = Accion(cartel, fuente, "Elegir nivel", .67f, false);
+        Button volver = Accion(cartel, fuente, nivel.VictoriaFinalDiddy ? "Menú principal" : "Elegir nivel", .67f, false);
         revancha.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = volver };
         volver.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = revancha };
         revancha.onClick.AddListener(nivel.ReintentarVictoria);
-        volver.onClick.AddListener(nivel.VolverASeleccion);
+        if (nivel.VictoriaFinalDiddy) volver.onClick.AddListener(nivel.VolverAlMenuPrincipal);
+        else volver.onClick.AddListener(nivel.VolverASeleccion);
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(revancha.gameObject);
         return fondo.gameObject;
     }
