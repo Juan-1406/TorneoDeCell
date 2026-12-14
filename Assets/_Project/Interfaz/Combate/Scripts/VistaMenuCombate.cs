@@ -178,7 +178,7 @@ internal sealed class VistaMenuCombate : MonoBehaviour
         AgregarFilaControl(colMando, fuente, "Agacharse (en suelo)", ("PAD_L3", 36), ("PAD_DOWN", 36));
         AgregarFilaControl(colMando, fuente, "Dash (esquiva rápida)", ("PAD_O", 36));
         AgregarFilaControl(colMando, fuente, "Disparar", ("PAD_SQR", 36), ("R2", 46));
-        AgregarFilaControl(colMando, fuente, "Parry (devolver balas)", ("L2", 46));
+        AgregarFilaControl(colMando, fuente, "Parry (devolver balas)", ("R1 / RB", 88), ("L2 / LT", 88));
         AgregarFilaControl(colMando, fuente, "Fijar apuntado", ("L1", 46));
         AgregarFilaControl(colMando, fuente, "Apuntar (8 direcciones)", ("PAD_R3", 36));
         AgregarFilaControl(colMando, fuente, "Pausar / Volver", ("Options", 80));

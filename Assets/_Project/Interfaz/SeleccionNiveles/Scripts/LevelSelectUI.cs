@@ -162,7 +162,7 @@ public class LevelSelectUI : MonoBehaviour
 
         ComponerCartaConmemorativa(raiz, area, titulo.font);
         menuElegirLado = MenuElegirLado.Crear(raiz, area, fuenteTitulo, fuenteTexto, CargarNivelConfirmado,
-            RestaurarSelector);
+            RestaurarSelector, candado);
     }
 
     private void ComponerNivel(NivelEntrada nivel, RectTransform afiche, float x)

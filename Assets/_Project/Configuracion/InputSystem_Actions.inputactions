@@ -641,6 +641,17 @@
                 },
                 {
                     "name": "",
+                    "id": "963106d8-68e4-422e-8e85-299081446b55",
+                    "path": "<Gamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Parry",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "fbc3fcde-a09b-4107-ace8-c7d3a24003db",
                     "path": "<Keyboard>/space",
                     "interactions": "",

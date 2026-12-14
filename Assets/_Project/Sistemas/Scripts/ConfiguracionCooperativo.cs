@@ -24,7 +24,11 @@ internal static class ConfiguracionCooperativo
     private static bool asignacionConfirmada, cooperativoConfirmado, partidaConDosMandos;
     private static readonly Gamepad[] mandosEnPartida = new Gamepad[2];
     private static readonly Gamepad[] mandosEnSelector = new Gamepad[2];
-    internal static bool TecladoHabilitado => !HayDosMandos && !partidaConDosMandos;
+    internal static bool AsignacionConfirmada => asignacionConfirmada;
+    internal static bool TecladoHabilitado => !HayDosMandos && !partidaConDosMandos &&
+        (!asignacionConfirmada || tecladoEnPartida != LadoJugador.Ninguno);
+    internal static bool UsarAsignacionDeDispositivos => asignacionConfirmada || EsCooperativo || !TecladoHabilitado;
+    internal static string AvisoAsignacion { get; private set; } = "";
     internal static LadoJugador LadoTeclado => !TecladoHabilitado ? LadoJugador.Ninguno :
         asignacionConfirmada ? tecladoEnPartida : ladoTeclado;
     private static readonly LadoJugador[] ladosMando = { LadoJugador.Ninguno, LadoJugador.Ninguno };
@@ -42,6 +46,7 @@ internal static class ConfiguracionCooperativo
         asignacionConfirmada = cooperativoConfirmado = partidaConDosMandos = false;
         ladoTeclado = LadoJugador.Mateo;
         tecladoEnPartida = LadoJugador.Ninguno;
+        AvisoAsignacion = "";
         for (int i = 0; i < 2; i++)
         {
             ladosMando[i] = LadoJugador.Ninguno;
@@ -62,6 +67,7 @@ internal static class ConfiguracionCooperativo
     {
         asignacionConfirmada = cooperativoConfirmado = partidaConDosMandos = false;
         ladoTeclado = LadoJugador.Ninguno;
+        AvisoAsignacion = "";
         // Cada apertura pide una elección explícita, incluso tras cancelar o volver de una partida.
         for (int i = 0; i < ladosMando.Length; i++) ladosMando[i] = LadoJugador.Ninguno;
         ActualizarDispositivos();
@@ -72,8 +78,8 @@ internal static class ConfiguracionCooperativo
     {
         cooperativoConfirmado = EsCooperativo;
         tecladoEnPartida = LadoTeclado;
-        mandosEnPartida[0] = MandoDe(0);
-        mandosEnPartida[1] = cooperativoConfirmado ? MandoDe(1) : null;
+        mandosEnPartida[0] = MandoAsignadoEnSelector(LadoJugador.Mateo);
+        mandosEnPartida[1] = cooperativoConfirmado ? MandoAsignadoEnSelector(LadoJugador.Mateo2) : null;
         partidaConDosMandos = HayDosMandos;
         asignacionConfirmada = true;
         EntradaJugador.ActualizarFiltroDispositivos();
@@ -83,7 +89,7 @@ internal static class ConfiguracionCooperativo
     {
         // Al conectar un segundo mando durante teclado–mando, sustituye al teclado.
         // La asignación queda estable aunque un mando se desconecte temporalmente.
-        if (asignacionConfirmada && cooperativoConfirmado && HayDosMandos && tecladoEnPartida != LadoJugador.Ninguno)
+        if (asignacionConfirmada && HayDosMandos && tecladoEnPartida != LadoJugador.Ninguno)
         {
             int jugador = tecladoEnPartida == LadoJugador.Mateo ? 0 : 1;
             foreach (var mando in MandosConectados)
@@ -92,19 +98,23 @@ internal static class ConfiguracionCooperativo
             partidaConDosMandos = true;
         }
         if (!asignacionConfirmada)
+        {
             for (int i = 0; i < 2; i++)
             {
                 var mando = i < MandosConectados.Count ? MandosConectados[i] : null;
                 if (mandosEnSelector[i] != mando) ladosMando[i] = LadoJugador.Ninguno;
                 mandosEnSelector[i] = mando;
             }
+            if (!TecladoHabilitado) ladoTeclado = LadoJugador.Ninguno;
+            ValidarPresenciaDeMateo();
+        }
         ActualizarLucesMandos();
     }
 
     internal static LadoJugador ObtenerLadoMando(int indiceMando)
     {
         if (indiceMando < 0 || indiceMando >= ladosMando.Length) return LadoJugador.Ninguno;
-        if (asignacionConfirmada && cooperativoConfirmado && indiceMando < MandosConectados.Count)
+        if (asignacionConfirmada && indiceMando < MandosConectados.Count)
         {
             var mando = MandosConectados[indiceMando];
             return mando == mandosEnPartida[0] ? LadoJugador.Mateo :
@@ -116,20 +126,62 @@ internal static class ConfiguracionCooperativo
     internal static void MoverTeclado(int delta)
     {
         if (!TecladoHabilitado || asignacionConfirmada) return;
-        ladoTeclado = SiguienteLado(ladoTeclado, delta, LadoJugador.Mateo, LadoJugador.Mateo2);
+        AvisoAsignacion = "";
+        ladoTeclado = SiguienteLado(ladoTeclado, delta, 0);
+        ValidarPresenciaDeMateo();
+        ActualizarLucesMandos();
     }
 
     internal static void MoverMando(int indiceMando, int delta)
     {
         if (asignacionConfirmada || indiceMando < 0 || indiceMando >= ladosMando.Length || indiceMando >= MandosConectados.Count) return;
-        ladosMando[indiceMando] = SiguienteLado(ladosMando[indiceMando], delta, LadoJugador.Mateo, LadoJugador.Mateo2);
+        AvisoAsignacion = "";
+        ladosMando[indiceMando] = SiguienteLado(ladosMando[indiceMando], delta, indiceMando + 1);
+        ValidarPresenciaDeMateo();
         ActualizarLucesMandos();
     }
 
-    private static LadoJugador SiguienteLado(LadoJugador actual, int delta, LadoJugador min, LadoJugador max)
+    private static LadoJugador SiguienteLado(LadoJugador actual, int delta, int dispositivo)
     {
-        int siguiente = Mathf.Clamp((int)actual + delta, (int)min, (int)max);
-        return (LadoJugador)siguiente;
+        var destino = (LadoJugador)Mathf.Clamp((int)actual + delta, -1, 1);
+        if (destino == actual || destino == LadoJugador.Ninguno) return destino;
+        if (destino == LadoJugador.Mateo2 && !OcupadoPorOtro(LadoJugador.Mateo, dispositivo))
+        {
+            AvisoAsignacion = $"Elige a {IdentidadJugadores.Principal} con otro dispositivo primero.";
+            return actual;
+        }
+        if (OcupadoPorOtro(destino, dispositivo))
+        {
+            string nombre = destino == LadoJugador.Mateo ? IdentidadJugadores.Principal : IdentidadJugadores.Cooperativo;
+            AvisoAsignacion = $"{nombre} ya tiene un dispositivo asignado.";
+            return actual;
+        }
+        return destino;
+    }
+
+    private static bool OcupadoPorOtro(LadoJugador lado, int dispositivo)
+    {
+        if (dispositivo != 0 && LadoTeclado == lado) return true;
+        for (int i = 0; i < Mathf.Min(2, MandosConectados.Count); i++)
+            if (dispositivo != i + 1 && ladosMando[i] == lado) return true;
+        return false;
+    }
+
+    private static Gamepad MandoAsignadoEnSelector(LadoJugador lado)
+    {
+        for (int i = 0; i < Mathf.Min(2, MandosConectados.Count); i++)
+            if (ladosMando[i] == lado) return MandosConectados[i];
+        return null;
+    }
+
+    private static void ValidarPresenciaDeMateo()
+    {
+        if (TieneJugadorEn(LadoJugador.Mateo)) return;
+        bool habiaLucas = ladoTeclado == LadoJugador.Mateo2;
+        if (habiaLucas) ladoTeclado = LadoJugador.Ninguno;
+        for (int i = 0; i < ladosMando.Length; i++)
+            if (ladosMando[i] == LadoJugador.Mateo2) { ladosMando[i] = LadoJugador.Ninguno; habiaLucas = true; }
+        if (habiaLucas) AvisoAsignacion = $"{IdentidadJugadores.Cooperativo} volvió al centro: elige a {IdentidadJugadores.Principal} primero.";
     }
 
     internal static bool TieneJugadorEn(LadoJugador lado)
@@ -144,6 +196,8 @@ internal static class ConfiguracionCooperativo
     internal static bool UsaTeclado(int indiceJugador)
     {
         if (!TecladoHabilitado) return false;
+        if (asignacionConfirmada)
+            return tecladoEnPartida == (indiceJugador == 0 ? LadoJugador.Mateo : LadoJugador.Mateo2);
         if (!EsCooperativo) return !EntradaJugador.UsaMando;
         LadoJugador lado = indiceJugador == 0 ? LadoJugador.Mateo : LadoJugador.Mateo2;
         return LadoTeclado == lado;
@@ -151,7 +205,7 @@ internal static class ConfiguracionCooperativo
 
     internal static Gamepad MandoDe(int indiceJugador)
     {
-        if (asignacionConfirmada && cooperativoConfirmado)
+        if (asignacionConfirmada)
         {
             var mando = mandosEnPartida[Mathf.Clamp(indiceJugador, 0, 1)];
             return mando != null && mando.added && mando.enabled ? mando : null;
@@ -165,7 +219,7 @@ internal static class ConfiguracionCooperativo
 
     internal static bool UsaMandoJugador(int indiceJugador)
     {
-        if (!EsCooperativo && TecladoHabilitado) return EntradaJugador.UsaMando && EntradaJugador.MandoActivo != null;
+        if (!UsarAsignacionDeDispositivos) return EntradaJugador.UsaMando && EntradaJugador.MandoActivo != null;
         return MandoDe(indiceJugador) != null && !UsaTeclado(indiceJugador);
     }
 
