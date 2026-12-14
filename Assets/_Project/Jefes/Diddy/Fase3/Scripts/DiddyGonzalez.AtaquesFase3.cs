@@ -37,7 +37,7 @@ public sealed partial class DiddyGonzalez
             AtaqueRobot3Actual=ultimoAtaqueRobot3=ataque;enAtaqueRobot3=true;EstadoRobot3="Preparacion";
             yield return EjecutarAtaqueRobot3((AtaqueRobot)ataque);
             enAtaqueRobot3=false;AtaquesCompletados++;EstadoRobot3="Recuperacion";Pose3(IdleRobot3);
-            yield return new WaitForSeconds(ataque==9?recuperacionJackpot3:recuperacionRobot3*(EtapaRobot3==1?1.15f:EtapaRobot3==2?1f:.8f));
+            yield return new WaitForSeconds(ataque==0?recuperacionLluvia3:ataque==3?recuperacionFichas3:ataque==9?recuperacionJackpot3:recuperacionRobot3*(EtapaRobot3==1?1.15f:EtapaRobot3==2?1f:.8f));
             EstadoRobot3="Idle";
         }
     }
@@ -48,7 +48,7 @@ public sealed partial class DiddyGonzalez
             case AtaqueRobot.Lluvia:yield return LluviaRobot3();break;
             case AtaqueRobot.Teledirigidos:yield return TeledirigidosRobot3();break;
             case AtaqueRobot.Rayo:yield return RayoRobot3();break;
-            case AtaqueRobot.Fichas:yield return FichasRobot3();break;
+            case AtaqueRobot.Fichas:yield return RafagaNormalFichas3();break;
             case AtaqueRobot.Punio:yield return PunioRobot3();break;
             case AtaqueRobot.Drones:yield return DronesRobot3();break;
             case AtaqueRobot.Tragamonedas:yield return TragamonedasRobot3();break;
@@ -75,31 +75,8 @@ public sealed partial class DiddyGonzalez
     private Vector2 SalidaMisil3(int puerto)=>LanzadorRobot3+Vector2.right*((puerto%3-1)*.22f);
     private IEnumerator LluviaRobot3()
     {
-        if(!ParteViva3(0))yield break;
-        Mensaje("¡MISILES AL CIELO!\nBusca el hueco entre las marcas.");yield return AbrirLanzador3();
-        int cantidad=2+EtapaRobot3;
-        for(int i=0;i<cantidad&&ParteViva3(0);i++)
-        {
-            Vector2 salida=SalidaMisil3(i);
-            EmitirRobot3("MisilAscenso",salida,Vector2.up,12f,1.3f,1f,false,true,false,false,90);
-            Fx3("Propulsion",salida,.65f);Sonido2(.5f);yield return new WaitForSeconds(.17f);
-        }
-        yield return new WaitForSeconds(.55f);
-        if(!ParteViva3(0)){yield return CerrarLanzador3();yield break;}
-        int seguro=Mathf.Clamp(Mathf.RoundToInt((ObjetivoFase3.x+.5f)/1.9f),0,6);
-        var columnas=new List<int>();for(int i=0;i<7;i++)if(i!=seguro)columnas.Add(i);
-        var marcas=new List<SpriteRenderer>();var destinos=new List<float>();
-        for(int i=0;i<cantidad&&columnas.Count>0;i++)
-        {
-            int indice=Random.Range(0,columnas.Count);float x=-.5f+columnas[indice]*1.9f;columnas.RemoveAt(indice);destinos.Add(x);
-            // Projectiles pass through these platforms and impact the main floor.
-            marcas.Add(AdvertenciaRobot3("Caida anunciada",new Vector2(x,suelo+.12f),1.7f));
-        }
-        for(float t=0;t<advertenciaMisiles3&&ParteViva3(0);t+=Time.deltaTime)yield return null;
-        foreach(var a in marcas)RetirarAvisoRobot3(a);
-        if(ParteViva3(0))foreach(float x in destinos)
-            EmitirRobot3("MisilCaida",new Vector2(x,12f),Vector2.down,9f,3f,1.1f,false,true,false,false,-90);
-        yield return CerrarLanzador3();yield return new WaitForSeconds(1.1f);
+        var variante=(VarianteLluviaDiddy)(siguienteLluvia3++%3);
+        yield return EjecutarLluvia3(variante);
     }
     private IEnumerator TeledirigidosRobot3()
     {
@@ -314,6 +291,13 @@ public sealed partial class DiddyGonzalez
         var bala=Instantiate(flashPrefab,punto,Quaternion.identity);var cuadros=DibujosFase3(dibujo);
         bala.DispararNota(cuadros[0],rumbo,rapidez,danioRobot3,duracion);bala.PermiteParry=parry;
         var visual=bala.GetComponent<SpriteRenderer>();visual.color=parry?new Color(1,.5f,.82f):Color.white;
+        if(dibujo=="MisilAscenso"||dibujo=="MisilCaida"||dibujo=="MisilDirigido"||
+            dibujo=="FichaCereza"||dibujo=="FichaDiamante"||dibujo=="FichaPica")
+        {
+            // FlashDiddy blanquea la textura; estos recursos ya tienen su propio color.
+            visual.sharedMaterial=material;
+            bala.ConservarSpriteAlReflejar();
+        }
         float escala=ancho/cuadros[0].bounds.size.x;bala.transform.localScale=Vector3.one*escala;
         var circulo=bala.GetComponent<CircleCollider2D>();
         if(misil)

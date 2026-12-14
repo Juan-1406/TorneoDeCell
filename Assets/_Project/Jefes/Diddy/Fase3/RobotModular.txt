@@ -1,0 +1,35 @@
+ESTADO ACTUAL: IMPLEMENTACIÓN MODULAR SUSPENDIDA.
+Se restauró el robot completo. Consultar RobotRestaurado.txt y
+RecursosModularesNecesarios.txt. Lo siguiente documenta el intento anterior,
+no la representación activa del combate.
+
+# Robot modular de Diddy: migración progresiva
+
+Se revisaron las hojas de `Animaciones Robot nuevas`, los recursos importados, el prefab, los clips y las anclas de combate. Son fotogramas completos; faltan superficies ocultas para separar limpiamente los brazos. La hoja Manos contiene la palma abierta; la hoja actualmente importada como Fichas corresponde a daño. Solo la ráfaga normal pasa a usar Manos, sin reimportar las demás animaciones.
+
+## Implementado
+
+- Adaptador visual dentro del SpriteRenderer existente, con Base y Torso compuesto separados por geometría en tiempo de ejecución. Se reutiliza la textura original, sin reducir resolución ni escribir imágenes. La placa inferior usa la pose neutral fija; destrucción vuelve a la imagen completa. El corte de la placa es configurable y requiere inspección visual en Play Mode.
+- Jerarquía preparada para cabina, Diddy, ambos brazos/manos, lanzador, tragamonedas, núcleo, ruleta, puntos de disparo, hitboxes y efectos. Los nodos pendientes son puntos de organización sin imágenes nuevas; los colliders originales siguen siendo autoritativos.
+- Palma abierta de Manos, espera de 1,1 segundos después de abrir, brillo dorado independiente y aumento previo a cada salva. Emisión desde el ancla original de la palma; cierre al finalizar. No se simula retroceso independiente deformando todo el robot.
+- Velocidad 15 -> 12; intervalos escalonada 0,20 -> 0,25, abanico 0,80 -> 1,00, muros 1,50 -> 1,875 segundos. Se conserva el cálculo previo de seguridad entre muros, las trayectorias y las cantidades.
+- Misiles, protección de cabina, daño, componentes destructibles, controles y fases 1/2 conservan su lógica. La separación visual no administra salud ni reactiva hitboxes.
+
+## Imágenes necesarias para completar la modularidad
+
+Entregar PNG RGBA separados, mismo diseño, orientación, iluminación, escala/píxeles por unidad y pose de referencia. Incluir una composición neutral de registro con pivotes, manteniendo el rostro a su resolución original.
+
+1. Torso limpio, con superficies completas detrás de brazos, cabina, núcleo, ruleta, tragamonedas y lanzador. Base hidráulica completa independiente, con solape de unión.
+2. Para cada brazo: hombro/tapa que oculte la articulación, brazo superior completo, antebrazo completo y puño cerrado; superficies que continúen bajo cada unión. El brazo emisor necesita mano cerrada, dedos abriéndose, palma completamente abierta y cierre, con muñeca consistente. Esto permite elevación y retroceso local por salva.
+3. Cabina completa con cristal separado y piloto Diddy separado, conservando cara/gorra/barba/ropa. Expresiones en el mismo encuadre si se animará el piloto.
+4. Lanzamisiles completo cerrado, despliegue y abierto, incluyendo fondo de su compartimento.
+5. Carcasa de tragamonedas y rodillos/símbolos separados; núcleo/cañón y su aro separados; ruleta completa y su soporte.
+6. Variantes dañadas/destruidas de cada componente anterior, o carcasa vacía/restos que permitan ocultarlo sin revelar huecos no dibujados.
+
+Los brazos y demás piezas aún incluidas en el torso compuesto NO se consideran separados. No se han recortado partes incompletas ni usado diseños antiguos. Para migrar cada pieza se debe sustituir también el torso compuesto por el torso limpio; superponer el brazo encima del dibujo completo duplicaría sus siluetas.
+
+## Validación
+
+La prueba de Editor ProbarFichasDiddy incluye espera sin disparos durante la anticipación, estabilidad de la base, cantidades de los tres patrones, pausa, reinicio, destrucción de componentes y conservación del acceso a lluvia de misiles. Ejecutar en una sesión de Unity con licencia disponible y revisar visualmente: unión Base/Torso, inmovilidad del torso durante Manos, rostro, palma/anclas y estados dañados. Compilar externamente no valida renderizado, importación de Unity ni Play Mode.
+
+Resultado de esta revisión: compilación externa de Assembly-CSharp y Assembly-CSharp-Editor sin errores (advertencias de campos serializados ya existentes). Prueba geométrica de fichas: 11429 comprobaciones correctas. Se intentó iniciar Unity batch dos veces; el proceso terminó sin generar el log ni ejecutar el arnés. No se afirma validación en Play Mode ni confirmación visual del montaje.

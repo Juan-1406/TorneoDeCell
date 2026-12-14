@@ -4,6 +4,47 @@ using UnityEngine;
 
 public sealed partial class DiddyGonzalez
 {
+    private int siguienteFichasEditor3;
+    internal bool ProbarFichasEditor()
+    {
+        if(!Fase3Activa||transicionRobot3||terminando||vida.VidaActual<=0||jugador.VidaActual<=0||SesionJuego.EnReaparicion||SesionJuego.EnPausa)
+        {
+            Debug.LogWarning("[Diddy pruebas] T: entra a la fase 3 y reanuda el combate para probar las fichas.",this);return false;
+        }
+        var variante=(VarianteFichasDiddy)(siguienteFichasEditor3++%3);
+        StopAllCoroutines();LimpiarPeligrosRobot3();enAtaqueRobot3=true;AtaqueRobot3Actual=3;
+        Debug.Log("[Diddy pruebas] T: fichas "+(char)('A'+(int)variante)+" - "+variante,this);
+        StartCoroutine(EnsayarFichasEditor3(variante));return true;
+    }
+    private IEnumerator EnsayarFichasEditor3(VarianteFichasDiddy variante)
+    {
+        yield return EjecutarPatronFichas3(variante);
+        enAtaqueRobot3=false;Pose3(IdleRobot3);EstadoRobot3="Recuperacion";
+        yield return new WaitForSeconds(Mathf.Max(0,recuperacionFichas3-1f));yield return CombateRobot3();
+    }
+    private int siguienteLluviaEditor3;
+    internal bool ProbarLluviaEditor()
+    {
+        if(!Fase3Activa||transicionRobot3||terminando||vida.VidaActual<=0||jugador.VidaActual<=0||SesionJuego.EnReaparicion||SesionJuego.EnPausa)
+        {
+            Debug.LogWarning("[Diddy pruebas] P: entra a la fase 3 y reanuda el combate para probar la lluvia.",this);return false;
+        }
+        if(!ParteViva3(0))
+        {
+            Debug.LogWarning("[Diddy pruebas] Lanzador destruido: pulsa O para restaurar la fase antes de usar P.",this);return false;
+        }
+        var variante=(VarianteLluviaDiddy)(siguienteLluviaEditor3++%3);
+        StopAllCoroutines();LimpiarPeligrosRobot3();enAtaqueRobot3=true;AtaqueRobot3Actual=0;
+        Debug.Log("[Diddy pruebas] P: lluvia "+(char)('A'+(int)variante)+" - "+variante,this);
+        StartCoroutine(EnsayarLluviaEditor3(variante));return true;
+    }
+    private IEnumerator EnsayarLluviaEditor3(VarianteLluviaDiddy variante)
+    {
+        yield return EjecutarLluvia3(variante);
+        enAtaqueRobot3=false;Pose3(IdleRobot3);EstadoRobot3="Recuperacion";
+        yield return new WaitForSeconds(Mathf.Max(0,recuperacionLluvia3-1f));
+        yield return CombateRobot3();
+    }
     private bool PrepararDepuracionEditor()
     {
         var depuracion = DepuracionDiddyEditor.Asegurar(this);

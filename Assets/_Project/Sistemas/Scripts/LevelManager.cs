@@ -21,7 +21,9 @@ public class LevelManager : MonoBehaviour
     private bool cambiandoEscena;
     private bool victoria;
     internal bool VictoriaFinalDiddy => victoria && jefe != null && jefe.TryGetComponent(out DiddyGonzalez diddy) && diddy.Fase3Activa;
-    private EstadisticasNivel estadisticas;
+    // Preserve the live statistics through Editor assembly reloads; Awake still
+    // obtains the current attempt's data normally when a scene starts.
+    [SerializeField, HideInInspector] private EstadisticasNivel estadisticas;
     private PlayerParry parry;
     private SegundaFaseRenato faseRenato;
     private PadrePasta fasePadre;

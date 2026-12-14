@@ -20,7 +20,7 @@ public sealed class DepuracionDiddyEditor : MonoBehaviour
     private InputActionMap atajos;
     private readonly Queue<Key> pendientes = new Queue<Key>();
     private static double siguienteRevision;
-    private static readonly Key[] teclas = { Key.J, Key.K, Key.L, Key.I, Key.U, Key.O };
+    private static readonly Key[] teclas = { Key.J, Key.K, Key.L, Key.I, Key.U, Key.O, Key.P, Key.T };
     internal bool Lista { get; set; } = true;
     internal int FaseActual => jefe.Fase3Activa ? 3 : jefe.Fase2Activa ? 2 : 1;
     internal static bool InvulnerabilidadActiva => invulnerable;
@@ -84,7 +84,7 @@ public sealed class DepuracionDiddyEditor : MonoBehaviour
         if (escenaPendiente != gameObject.scene.path) invulnerable = false;
         actual = this;
         Debug.Log("[Diddy pruebas] Controlador activo en " + gameObject.scene.name +
-            ". J/K/L: fases; I: invulnerabilidad; U: salud/vidas; O: reiniciar. Enfoca Game.", this);
+            ". J/K/L: fases; I: invulnerabilidad; U: salud/vidas; O: reiniciar; P: lluvia; T: fichas A/B/C. Enfoca Game.", this);
     }
 
     internal bool ConsumirDestino(out int fase)
@@ -159,6 +159,8 @@ public sealed class DepuracionDiddyEditor : MonoBehaviour
                 break;
             case Key.U: RestaurarMateo(); break;
             case Key.O: CambiarFase(FaseActual); break;
+            case Key.P: jefe.ProbarLluviaEditor(); break;
+            case Key.T: jefe.ProbarFichasEditor(); break;
         }
     }
 
@@ -224,7 +226,7 @@ public sealed class DepuracionDiddyEditor : MonoBehaviour
         if (!Application.isPlaying || jefe == null) return;
         if (estilo == null) estilo = new GUIStyle(GUI.skin.box) { fontSize = 12, alignment = TextAnchor.MiddleLeft, wordWrap = true };
         string texto = "DIDDY · EDITOR | Fase " + FaseActual + " | Invulnerabilidad: " + (invulnerable ? "ACTIVA" : "desactivada") +
-            "\nJ/K/L: fases 1/2/3 · I: invulnerabilidad · U: salud/vidas · O: reiniciar";
+            "\nJ/K/L: fases 1/2/3 · I: invulnerabilidad · U: salud/vidas · O: reiniciar · P: lluvia · T: fichas A/B/C";
         float ancho = Mathf.Min(550f, Screen.width - 16f);
         GUI.Box(new Rect(8f, Screen.height - 68f, ancho, 60f), texto, estilo);
     }

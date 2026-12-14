@@ -1,0 +1,124 @@
+TORNEO DE CELL — RESTAURACIÓN DEL ROBOT COMPLETO
+
+Resultado de la corrección
+Se suspendió la separación modular. La fase 3 usa los 19 clips del robot
+completo de RobotNuevo, conservando todos los PNG, atlas y originales anteriores.
+No se cambió el SpriteRenderer inicial del prefab: ese sprite pertenece a la
+fase 1 y debe seguir existiendo allí. Al preparar fase 3 se activa el renderer
+original, se selecciona explícitamente Idle de RobotNuevo y se muestrea el
+Animator; cada Pose3 también selecciona primero su sprite correcto.
+Se retira/desactiva el adaptador anterior y su jerarquía RobotDiddy si quedan
+en una sesión recargada. No se crean nuevas piezas ni representaciones de respaldo.
+Diddy está dibujado dentro de la cabina en las hojas del robot completo.
+
+Causa de la representación incorrecta
+VisualModularRobotDiddy ocultaba el SpriteRenderer autoritativo y clonaba su
+sprite activo como torso mediante Sprite.Create/OverrideGeometry. El origen
+podía ser un sprite de otra fase: no había una validación del diseño ni una
+inicialización explícita de la pose completa antes de construir el montaje.
+Las referencias del prefab, recursos y clips correctos del robot seguían intactas.
+El adaptador además no disponía de piezas independientes ni superficies ocultas:
+la jerarquía añadida no equivalía a un robot modular realmente dibujado por partes.
+No se atribuye el problema a culling: el Animator del prefab ya era AlwaysAnimate.
+La corrección elimina esa ruta visual y el posible sprite heredado de otra fase.
+El archivo VisualModularRobotDiddy.cs se conserva, pero el combate ya no lo crea.
+
+NullReferenceException: stack trace encontrado
+Archivo revisado: C:/Users/aagui/AppData/Local/Unity/Editor/Editor.log.
+Las excepciones comenzaron inmediatamente después de una recompilación y
+MonoManager ReloadAssembly; se encontraron 1.696 registros de cada una:
+
+NullReferenceException: Object reference not set to an instance of an object
+  at LevelManager.ActualizarReloj () in Assets/_Project/Sistemas/Scripts/LevelManager.cs:103
+  at LevelManager.Update () in Assets/_Project/Sistemas/Scripts/LevelManager.cs:93
+
+NullReferenceException: Object reference not set to an instance of an object
+  at VisualDashMateo.LateUpdate () in Assets/_Project/Jugador/Mateo/Scripts/VisualDashMateo.cs:103
+
+Esas líneas corresponden a la versión del registro anterior a esta corrección.
+En LevelManager, estadisticas era un objeto gestionado de una clase no serializable;
+se perdía al recargar scripts, y el reloj intentaba escribir estadisticas.Segundos.
+En VisualDashMateo, el array readonly residuos se reconstruía con entradas nulas;
+Awake no volvía a crear los hijos durante esa recarga. El bucle accedía a
+residuos[i].enabled. No era una referencia a una pieza mecánica.
+
+Se hicieron serializables EstadisticasNivel y sus tres valores, y se conserva
+el campo de LevelManager. Los arrays de referencias, posiciones y tiempos del
+visual de dash ahora se serializan y siguen ocultos en el Inspector. No se
+añadieron retornos por null ni se omitieron actualizaciones para ocultar errores.
+No se cambiaron las fórmulas de puntuación, velocidad del dash, controles o colisiones.
+Las modificaciones compartidas se limitan a conservar esos datos en recargas.
+
+Estabilidad y calidad
+Se mantiene la posición del jefe (-7,8, suelo), escala visual 2,5 y posición
+local cero del cuerpo. Los 19 clips/111 cuadros usan los atlas RobotNuevo y
+el mismo pivote de base; no contienen curvas de posición ni de escala.
+La comprobación del borde opaco central de la placa contra el pivote común
+da un margen de -1 a +1 píxel entre los cuadros existentes.
+No se volvió a recortar, comprimir, generar o reducir las imágenes. Se conserva
+la resolución y rostro del robot completo aprobado.
+
+Combate conservado
+Sin cambios en DiddyGonzalez.LluviaFase3.cs, PatronLluviaDiddy, sus parámetros,
+sprites, trayectorias, avisos, refugios o tecla P.
+Sin cambios en DiddyGonzalez.FichasFase3.cs ni sus tres patrones. Se conservaron
+velocidad 12, preparación de palma 1,1 s tras abrirla, elevación 0,35 s y aviso
+previo a cada salva 0,1 s; intervalos 0,25 / 1 / 1,875 s y recuperación 1,25 s.
+Se sigue usando la hoja completa Manos con brillo dorado independiente, sin
+necesitar un brazo modular. Los métodos de preparación/aviso/cierre permanecen.
+Sin cambios en los demás ataques, componentes, hitboxes, anclas, salud, plataformas,
+escenario, reaparición, selección de fases ni teclas J/K/L/I/U/O/P/T.
+No se modificaron escenas, imágenes, clips, controller ni fases 1/2 u otros jefes.
+
+Archivos de esta corrección
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/DiddyGonzalez.Fase3.cs:
+  renderer/pose completa e inicialización visual de fase 3.
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/DiddyGonzalez.ModularFase3.cs:
+  suspensión modular; conserva la anticipación y brillo de fichas.
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/VisualModularRobotDiddy.cs:
+  limpieza de su jerarquía al retirar un adaptador anterior.
+Assets/_Project/Jefes/Diddy/Prefabs/DiddyGonzalez.prefab:
+  retirada únicamente de los dos parámetros del corte modular experimental.
+Assets/_Project/Sistemas/Scripts/LevelManager.cs y PuntuacionNivel.cs:
+  persistencia serializada de estadísticas durante recarga de scripts.
+Assets/_Project/Jugador/Mateo/Scripts/VisualDashMateo.cs:
+  persistencia de arrays de representación del dash.
+Assets/Editor/Pruebas/ProbarFichasDiddy.cs:
+  comprueba robot completo estable, en vez de exigir el montaje incorrecto.
+Assets/Editor/Pruebas/ProbarRobotCompletoDiddy.cs (nuevo):
+  recorrido de restauración, 19 poses, serialización y anticipación preparado.
+Estos informes y la nota de suspensión de RobotModular.txt.
+
+Validación y límites
+Compilación C# de juego y Editor con referencias de Unity 6000.3.26f1: correcta.
+Compilación sin UNITY_EDITOR: correcta. Las pruebas de geometría de lluvia y
+fichas siguen disponibles; sus implementaciones no cambiaron en esta corrección.
+Comprobación de referencias a los atlas correctos, pivotes, clips, transformaciones
+y hashes de recursos/ataques conservados. git diff --check sin errores de espacios.
+
+NO SE REALIZARON PRUEBAS EN PLAY MODE. El intento de ejecutar
+ProbarRobotCompletoDiddy.Run terminó con código 1, aserciones WMI y problemas
+de inicio de Unity antes de ejecutar el recorrido. No se considera validación
+completa por compilar. Registro: C:/workspace/diddy-recovery/playmode.log.
+El recorrido preparado prueba el robot correcto, 19 poses y transformaciones,
+retirada de un montaje heredado, persistencia de estadísticas y residuos por
+serialización, dos plataformas, cuatro componentes, brillo de palma y tecla P.
+La serialización no sustituye una prueba real de recarga de scripts en Play.
+
+Para probar manualmente
+Salir de Play y volver a entrar una vez: la sesión anterior ya tenía estado
+transitorio perdido. Esto no requiere resetear rama, archivos ni progreso.
+Entrar a Diddy y pulsar L; comprobar robot completo apoyado y Diddy en cabina.
+Usar P para los misiles y T para fichas; verificar todas las variantes,
+anticipación, velocidad reducida, impactos, partes destruidas, reaparición y UI.
+Comprobar también la transición normal desde fase 2 y la destrucción final.
+Observar Console y probar una recompilación controlada de scripts para verificar
+que los dos errores del registro no se repitan. Revisar el rostro y alineación
+en movimiento: la inspección estática no acredita ese resultado visual.
+
+Modularidad futura
+No hay piezas independientes completas suficientes. No se forzarán recortes del
+robot completo. La lista exacta de recursos y articulaciones está en
+RecursosModularesNecesarios.txt; hasta disponer de ellos queda activo el robot completo.
+
+Rama pruebas-benja. Cambios locales anteriores conservados. Sin reset, commit ni push.

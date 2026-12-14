@@ -18,7 +18,7 @@ public sealed partial class DiddyGonzalez
     [SerializeField,Range(1.8f,3f)] private float escalaRobot3=2.5f;
     [SerializeField,Range(-9f,-6f)] private float posicionRobotX3=-7.8f;
     [Header("Robot - balance")]
-    [SerializeField,Min(.6f)] private float advertenciaMisiles3=1.2f,cargaRayo3=1.5f;
+    [SerializeField,Min(.6f)] private float cargaRayo3=1.5f;
     [SerializeField,Min(.3f)] private float duracionRayo3=1.2f,preparacionPunio3=.7f;
     [SerializeField,Min(.6f)] private float advertenciaExplosion3=1f;
     [SerializeField,Min(.6f)] private float recuperacionRobot3=1.6f,recuperacionJackpot3=2.8f;
@@ -81,8 +81,12 @@ public sealed partial class DiddyGonzalez
         if(nombre!="Danio")finReaccionRobot3=0;
         poseRobot3=nombre;inicioPoseRobot3=Time.time;poseDelSet=null;
         cuerpo.transform.localScale=Vector3.one*escalaRobot3;cuerpo.flipX=false;
+        cuerpo.enabled=true;animador.enabled=true;
+        // Never expose the renderer's previous-phase sprite while changing states.
+        cuerpo.sprite=DibujosFase3(nombre)[0];
         velocidadPoseRobot3=duracion>0?DibujosFase3(nombre).Length/(12f*duracion):1f;
         animador.speed=velocidadPoseRobot3;animador.Play("Fase3"+nombre,0,0);
+        animador.Update(0f);
     }
     private Vector2 AnclaRobot3(int tipo)
     {
@@ -176,6 +180,7 @@ public sealed partial class DiddyGonzalez
         r.transform.position=new Vector3(0,centroCam,0);
         transform.position=new Vector3(posicionRobotX3,suelo,0);
         cuerpo.transform.localPosition=Vector3.zero;cuerpo.flipX=false;cuerpo.transform.localScale=Vector3.one*escalaRobot3;
+        PrepararVisualCompletoRobot3();
         var jugadores=new List<Health>();var cajas=new List<Collider2D>();
         foreach(var h in FindObjectsByType<Health>(FindObjectsSortMode.None)) if(h.CompareTag("Player")&&h.gameObject.scene==gameObject.scene){jugadores.Add(h);cajas.Add(h.GetComponent<Collider2D>());}
         participantesRobot3=jugadores.ToArray();cuerposRobot3=cajas.ToArray();
@@ -263,6 +268,7 @@ public sealed partial class DiddyGonzalez
         {
             lanzadorRobot3.enabled=true;lanzadorRobot3.color=new Color(.4f,.36f,.4f);
             foreach(var misil in FindObjectsByType<ProyectilRobotDiddy>(FindObjectsSortMode.None))misil.CancelarLanzador(this);
+            LimpiarLluvia3();
         }
         if(indice==1)foreach(var s in simbolosRobot3)if(s!=null)s.enabled=false;
         if(indice==2)
@@ -321,6 +327,8 @@ public sealed partial class DiddyGonzalez
     }
     private void LimpiarPeligrosRobot3()
     {
+        LimpiarPatronFichas3();
+        LimpiarLluvia3();
         JackpotEnCurso3=false;
         LimpiarFlashes();
         foreach(var d in dronesRobot3)if(d!=null){d.gameObject.SetActive(false);Destroy(d.gameObject);}dronesRobot3.Clear();

@@ -7,9 +7,11 @@ public sealed class VisualDashMateo : MonoBehaviour
     [SerializeField, Range(.08f, .3f)] private float duracionResiduo = .14f;
     [SerializeField, Range(.015f, .06f)] private float intervaloResiduo = .03f;
     [SerializeField, Range(.1f, .5f)] private float opacidadResiduo = .26f;
-    private readonly SpriteRenderer[] residuos = new SpriteRenderer[6];
-    private readonly Vector3[] posiciones = new Vector3[6];
-    private readonly float[] nacimientos = new float[6];
+    // These runtime children already exist after a script reload. Readonly managed
+    // arrays were reset to null entries because Awake is not run again then.
+    [SerializeField, HideInInspector] private SpriteRenderer[] residuos = new SpriteRenderer[6];
+    [SerializeField, HideInInspector] private Vector3[] posiciones = new Vector3[6];
+    [SerializeField, HideInInspector] private float[] nacimientos = new float[6];
     private PlayerMovement movimiento;
     private AnimacionAccionesMateo acciones;
     private SpriteRenderer original;

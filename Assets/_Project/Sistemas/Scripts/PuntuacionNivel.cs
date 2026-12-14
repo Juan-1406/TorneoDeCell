@@ -68,10 +68,14 @@ internal sealed class PuntuacionNivel
     }
 }
 
+[Serializable]
 internal sealed class EstadisticasNivel
 {
+    [field: SerializeField]
     internal int ParrysPerfectos { get; set; }
+    [field: SerializeField]
     internal int DanioRecibido { get; set; }
+    [field: SerializeField]
     internal float Segundos { get; set; }
 }
 

@@ -1,0 +1,134 @@
+TORNEO DE CELL — PATRONES DE RÁFAGA DE FICHAS
+
+Uso
+En Unity Editor, entrar a Diddy, enfocar Game y pulsar L para la fase 3.
+T ejecuta manualmente A -> B -> C -> A. La consola identifica la variante.
+La tecla T se comprobó libre antes de asignarla. P conserva la lluvia de misiles.
+J/K/L, I, U y O siguen operativos. La ejecución manual solo compila con UNITY_EDITOR.
+Al pulsar T se limpian los peligros anteriores y se inicia la variante elegida.
+
+Patrones de la ráfaga normal
+A — Escalonada: tres disparos horizontales, uno por altura. Las secuencias rotan
+entre baja/media/alta, alta/media/baja y baja/alta/media. Alturas sobre el suelo:
+0,7 / 4 / 6,35. La baja requiere salto desde suelo; las otras alcanzan las zonas
+de las plataformas. La media queda por encima del salto básico desde el suelo,
+evitando obligar a saltar la baja para chocar inmediatamente con la media.
+
+B — Abanico: tres salvas de cinco fichas simultáneas. Se fija una dirección de
+referencia al preparar el ataque, sin perseguir ni volver a apuntar al jugador.
+Semiamplitud 50 grados, separación de 25 grados y variación de -4 / 0 / +4
+grados entre salvas. Las direcciones siempre avanzan hacia la arena.
+Las guías anuncian el primer abanico. A seis unidades de la mano, los huecos
+geométricos permiten el cuerpo de pie; cerca del emisor es necesario retirarse,
+cambiar de altura o usar dash. El mensaje de preparación indica tomar distancia.
+
+C — Muros: tres columnas horizontales consecutivas, con hueco inferior, medio
+y superior. Centros del hueco sobre suelo: 1,15 / 3,5 / 5,8; altura libre: 3.
+Las filas de fichas no invaden esa abertura. Un marco verde acompaña cada muro.
+El inferior contiene a Mateo de pie en suelo; el medio, sobre la plataforma
+de altura 2,2; el superior, sobre la plataforma de altura 4,6. El doble salto
+desde la plataforma inferior también puede entrar en el hueco superior.
+Con los valores iniciales los muros contienen 10, 10 y 9 fichas (29 en total).
+No se emite un muro cerrado. El intervalo puede ampliarse si el margen de
+reposicionamiento/jump calculado resulta mayor que el valor configurado.
+
+Preparación y origen
+Se usa la animación nueva Fase3Fichas. Se preparan/abren los dedos, se sostiene
+la pose de emisión y se reproducen los cuadros finales al cerrar, antes del reposo.
+El Animator se muestrea al abrir la mano para sincronizar su ancla y el disparo.
+Todas las fichas nacen en la mano. En A/C, se despliegan durante 0,18 s hacia su
+altura o fila sin collider de daño; después se arman y viajan horizontalmente.
+Ese despliegue visible permite formar las filas sin teletransportar fichas ni
+inventar nuevos cañones en el robot. El abanico sale directamente de la mano.
+Una vez armadas, las trayectorias son rectas y de velocidad constante; no hay
+homing ni ondulación. La ráfaga espera a que terminen sus proyectiles antes
+de cerrar y recuperar, incluyendo las fichas reflejadas que sigan en vuelo.
+
+Valores del Inspector (prefab existente)
+VelocidadPatronesFichas3: 15 unidades/s, rango 12–18.
+PreparacionPatronesFichas3: 0,7 s, rango 0,6–0,8.
+IntervaloEscalonadas3: 0,2 s, rango 0,15–0,25.
+IntervaloAbanicos3: 0,8 s, rango 0,6–0,9.
+IntervaloMuros3: 1,5 s, rango 1–1,5 y corrección de seguridad si procede.
+RecuperacionFichas3: 1,25 s, rango 1–1,5.
+AlturasEscalonadas3: (0,7; 4; 6,35).
+AlturasHuecos3: (1,15; 3,5; 5,8).
+AlturaHuecoFichas3: 3. PasoMuroFichas3: 0,7. AltoMuroFichas3: 9,8.
+AperturaAbanicoFichas3: 50; VariacionAbanicoFichas3: 4.
+DiametroFichaPatron3: 0,65; radio de daño: 35 % del diámetro (0,2275).
+DespliegueFichas3: 0,18 s.
+El parámetro anterior rapidezFichas3=5,8 se conserva para la lógica anterior
+utilizada por Jackpot/tragamonedas; no controla esta nueva ráfaga normal.
+
+Recursos y colisiones
+Se reutilizan las hojas FichaCereza, FichaDiamante y FichaPica con sus ocho cuadros
+de giro a 12 fps, además del fogonazo/sonido existentes. Sin imágenes nuevas ni
+cambios a texturas, compresión, sprites o diseño general del robot.
+Se reutilizan Bullet, ProyectilRobotDiddy y la animación por cuadros existentes.
+Solo las fichas de la nueva ráfaga habilitan el despliegue/limpieza de límites
+nuevo. Se usan detección continua e interpolación de Rigidbody2D.
+Al armar una ficha se ignoran explícitamente las parejas de colisión con las
+plataformas locales. Esto evita que el collider temporalmente desactivado
+durante el despliegue pierda el filtro. No se modifica la matriz global.
+Las fichas salen al alcanzar los límites de escenario/cámara o su vida máxima.
+Algunas se marcan rosas para usar el parry existente; Health y las protecciones
+de dash/invulnerabilidad conservan el comportamiento del juego.
+
+Compatibilidad y selección
+La ráfaga normal alterna A/B/C, con un contador independiente de la depuración.
+La rutina FichasRobot3 anterior permanece intacta: se conserva para las llamadas
+de TragamonedasRobot3 y JackpotRobot3. Sus cuerpos, patrones y tiempos no cambian.
+La lluvia y los demás ataques tampoco se modificaron. La recuperación especial
+de 1,25 s solo corresponde al ataque normal de fichas (índice 3).
+Las fichas eran independientes de lanzador, núcleo y tragamonedas: se conserva
+esa relación. Destruir esas piezas no inutiliza arbitrariamente las manos.
+Muerte, reaparición, reinicio, cambio de fase y final limpian fichas y guías por
+la limpieza existente de fase 3. La pausa congela emisión, despliegue y movimiento.
+
+Archivos creados
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/DiddyGonzalez.FichasFase3.cs
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/PatronFichasDiddy.cs
+Assets/Editor/Pruebas/ProbarFichasDiddy.cs
+Tools/PruebasPatronFichasDiddy.cs
+Este informe y los metadatos de los archivos nuevos de Assets.
+
+Archivos anteriores modificados
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/DiddyGonzalez.AtaquesFase3.cs:
+  selección de nueva ráfaga normal y su recuperación; funciones anteriores intactas.
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/DiddyGonzalez.Fase3.cs:
+  conexión a limpieza de fichas/guías.
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/ProyectilRobotDiddy.cs:
+  despliegue y límites solo para fichas de patrones; lógica de lluvia intacta.
+Assets/_Project/Jefes/Diddy/Scripts/DiddyGonzalez.PruebasEditor.cs:
+  entrada manual de fichas y alternancia independiente A/B/C.
+Assets/_Project/Jefes/Diddy/Scripts/DepuracionDiddyEditor.cs:
+  tecla T, indicador y mensaje de ayuda.
+Assets/_Project/Jefes/Diddy/Prefabs/DiddyGonzalez.prefab:
+  parámetros nuevos de ráfaga normal.
+
+Validación completada
+11.429 comprobaciones ejecutadas sobre el código real de planificación:
+órdenes de A, cinco ángulos de B, separación, direcciones hacia la arena,
+huecos de C con distintos tamaños/pasos/radios, ausencia de fichas en el
+suelo, cabida del cuerpo de 2 unidades, alcance por salto y margen entre muros.
+La escena revisada tiene velocidad 8, salto 10, salto aéreo 0,9 y gravedad x3.
+La altura teórica del salto doble es 3,075; desniveles 2,2 y 2,4 alcanzables.
+Estos son cálculos geométricos y no acreditan dificultad ni trayectos jugando.
+Compilación C# de juego y Editor con referencias de Unity 6000.3.26f1 correcta.
+Compilación sin UNITY_EDITOR correcta; la función manual ProbarFichasEditor no
+aparece en la DLL correspondiente. No equivale a un build completo del juego.
+Hashes verifican que escenas, controles, imágenes, animaciones y código de
+lluvia dedicado siguen intactos. Comparación del código confirma intactas las
+funciones anteriores de fichas, tragamonedas, Jackpot y emisor compartido.
+git diff --check sin errores de espacios. Sin commit ni push, rama pruebas-benja.
+
+Pendiente de Play Mode
+NO SE EJECUTARON PRUEBAS EN PLAY MODE. Unity se bloqueó al inicializar licencia
+con rechazo del canal LicenseClient y aserciones WMI. Se detuvo únicamente el
+proceso batch de prueba tras 45 segundos. Registro: C:/workspace/diddy-chips/playmode.log.
+ProbarFichasDiddy.Run quedó preparado para probar T/A/B/C, cantidades, plataformas,
+pausa, invulnerabilidad, limpieza, relación con piezas destruidas y conservación de P.
+Revisar manualmente animación/origen, nitidez, telegráficos, límites, colisiones,
+parry y esquive real en cada variante; en especial la transición entre huecos
+medio/superior y el espacio del abanico a distintas distancias. Ajustar el
+balance después de jugar. Los cálculos no sustituyen esas comprobaciones.

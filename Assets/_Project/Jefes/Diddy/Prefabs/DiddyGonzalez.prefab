@@ -2223,6 +2223,38 @@ MonoBehaviour:
     lanzadores:
     rodillos:
     cabinas:
+  cantidadLluvia3: 8
+  coberturaLluvia3: 0.78
+  limitesLluvia3: {x: -3.5, y: 14}
+  avisoLluvia3: 0.8
+  intervaloLluvia3: 0.18
+  ascensoLluvia3: 24
+  descensoLluvia3: 32
+  salidaLluvia3: 0.055
+  recuperacionLluvia3: 1.5
+  anchoMisilLluvia3: 1.15
+  radioExplosionLluvia3: 0.85
+  anchoExplosionLluvia3: 2.2
+  rapidezEsquivaLluvia3: 6
+  margenRefugioLluvia3: 0.7
+  impulsoLluvia3: 0.025
+  velocidadPatronesFichas3: 12
+  levantarManoFichas3: 0.35
+  avisoSalvaFichas3: 0.1
+  preparacionPatronesFichas3: 1.1
+  intervaloEscalonadas3: 0.25
+  intervaloAbanicos3: 1
+  intervaloMuros3: 1.875
+  recuperacionFichas3: 1.25
+  alturasEscalonadas3: {x: 0.7, y: 4, z: 6.35}
+  alturasHuecos3: {x: 1.15, y: 3.5, z: 5.8}
+  alturaHuecoFichas3: 3
+  pasoMuroFichas3: 0.7
+  altoMuroFichas3: 9.8
+  aperturaAbanicoFichas3: 50
+  variacionAbanicoFichas3: 4
+  diametroFichaPatron3: 0.65
+  despliegueFichas3: 0.18
   preparacion: 0.7
   descanso: 0.4
   rapidezFlash: 8

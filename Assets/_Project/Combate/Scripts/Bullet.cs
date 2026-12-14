@@ -49,6 +49,9 @@ public class Bullet : MonoBehaviour
     internal bool PermiteParry { get; set; } = true;
     public bool EsReflejable => isActiveAndEnabled && PermiteParry && gameObject.layer == LayerMask.NameToLayer("EnemyBullet");
 
+    // Conserva el arte animado del proyectil en lugar del flash heredado del prefab.
+    internal void ConservarSpriteAlReflejar() => spriteReflejado = null;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();

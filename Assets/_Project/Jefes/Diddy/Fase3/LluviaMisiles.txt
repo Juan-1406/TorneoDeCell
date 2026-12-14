@@ -1,0 +1,112 @@
+TORNEO DE CELL — LLUVIA DE MISILES DE DIDDY
+
+Uso para pruebas
+En Unity Editor, entrar a Diddy, enfocar Game y pulsar L para la fase 3.
+P ejecuta la lluvia y alterna A -> B -> C -> A. Si se pulsa mientras está
+atacando, limpia el ataque anterior y comienza la siguiente variante.
+I conserva el interruptor de invulnerabilidad; U restaura salud/vidas.
+Si el lanzador está destruido, P avisa: pulsar O para restaurar la fase.
+P y la ejecución manual existen exclusivamente bajo UNITY_EDITOR.
+Se comprobó que P no estaba usada por los controles o sistemas existentes.
+
+Patrones
+A: barrido consecutivo de izquierda a derecha; refugio a la derecha.
+B: barrido consecutivo de derecha a izquierda; refugio a la izquierda.
+C: bombardeo por zonas; el refugio rota entre centro, izquierda y derecha.
+Los impactos son posiciones calculadas y ordenadas, no columnas aleatorias.
+La selección normal también recorre A/B/C; su contador es independiente de P.
+
+Secuencia
+Preparación y refugio verde -> apertura del lanzador -> ocho salidas rápidas
+hacia arriba -> espera hasta que salgan de pantalla -> avisos rojos y flecha
+de dirección -> descensos escalonados -> impactos/explosiones -> cierre -> reposo.
+Cada aviso rojo permanece hasta que su misil impacta, se cancela o expira.
+El refugio se anuncia durante la preparación y permanece durante la lluvia.
+
+Inspector, valores iniciales en el prefab existente
+Cantidad: 8 (configurable entre 6 y 9).
+Cobertura: 0,78 (rango 0,75 a 0,80).
+Límites de referencia: x=-3,5 a 14; el extremo derecho se ajusta al suelo/cámara.
+Advertencia base: 0,8 s. Intervalo entre descensos: 0,18 s (rango 0,15–0,25).
+Ascenso: 24 unidades/s. Descenso: 32 unidades/s. Intervalo de salida: 0,055 s.
+Recuperación después del cierre: 1,5 s.
+Ancho del misil: 1,15. Explosión: ancho 2,2; radio máximo de daño 0,85.
+Referencia conservadora de movimiento para esquive: 6 unidades/s.
+Margen interior del refugio: 0,7. Impulso de cámara: 0,025.
+
+Esquive
+La advertencia se amplía si la distancia al refugio lo requiere, considerando
+el tiempo que tarda el misil en llegar hasta la altura del jugador. Se calcula
+para todos los participantes vivos. No se supone invulnerabilidad de dash.
+La velocidad real de Mateo en la escena revisada es 8 unidades/s; la referencia
+de 6 es conservadora. No se cambiaron movimiento, salto, dash, disparo ni escudo.
+El cálculo acredita alcance geométrico caminando, no una prueba real de reflejos,
+recorridos con obstáculos o dificultad. Esos puntos requieren Play Mode.
+Las plataformas no bloquean misiles y no ofrecen inmunidad por permanecer
+en ellas; los barridos A/B cubren sus centros con la configuración inicial.
+Una plataforma situada dentro del refugio de C sí constituye un refugio válido.
+
+Visuales y colisiones
+Se reutilizan MisilAscenso, MisilCaida, Propulsion, Humo, Explosion y ExplosionHumo.
+No se generó ni modificó arte. Los recursos preparados conservan su importación.
+Los cuerpos de los misiles de lluvia usan el primer fotograma estable: las
+hojas originales estaban centradas incluyendo llamas de longitudes diferentes,
+lo que desplazaba el cuerpo al animarlas. La propulsión independiente sí anima.
+Se ajustaron su posición detrás de la cola y la emisión de humo detrás del
+motor tanto en ascenso como descenso, manteniendo la orientación existente.
+Esto se aplica solo a misiles etiquetados como lluvia; no cambia teledirigidos.
+Las explosiones reproducen todos sus cuadros; el daño se aplica en el momento
+del estallido, con radio limitado al tamaño visible. Los impactos añaden un
+impulso breve y moderado, limitado en frecuencia.
+
+Se conserva el Bullet existente, su hitbox de cápsula y las parejas de colisión
+locales de las plataformas de fase 3. El suelo principal sigue deteniendo el
+misil; una colisión directa con Mateo puede hacerlo explotar antes de tocar suelo.
+Se conserva Health para daño/invulnerabilidad y la lógica de escudo/parry.
+No se cambió la matriz global ni el comportamiento de otros niveles.
+La lluvia usa detección continua y límites verticales adaptados a la cámara.
+
+Limpieza y componentes
+Romper el lanzador cancela sus misiles activos y los efectos/avisos de lluvia.
+No vuelve a habilitarse sin restaurar la fase. Muerte/reaparición, cambio de
+fase, reinicio y destrucción del jefe limpian la lluvia mediante el sistema
+existente. Las explosiones pendientes dejan de causar daño al cancelarse.
+La pausa detiene las corrutinas, física y animaciones con el tiempo del juego.
+
+Archivos de la implementación
+Fase3/Scripts/DiddyGonzalez.LluviaFase3.cs: configuración/secuencia de esta lluvia.
+Fase3/Scripts/PatronLluviaDiddy.cs: cálculo puro de impactos/refugio/advertencia.
+Fase3/Scripts/ProyectilRobotDiddy.cs: extensión del misil existente solo para lluvia.
+Fase3/Scripts/DiddyGonzalez.AtaquesFase3.cs: delegación de lluvia y su recuperación.
+Fase3/Scripts/DiddyGonzalez.Fase3.cs: conexión a limpieza y retirada del campo viejo.
+Scripts/DepuracionDiddyEditor.cs y DiddyGonzalez.PruebasEditor.cs: tecla P.
+Prefabs/DiddyGonzalez.prefab: parámetros de lluvia expuestos y configurados.
+Tools/PruebasPatronLluviaDiddy.cs: pruebas ejecutables del plan real de producción.
+Assets/Editor/Pruebas/ProbarLluviaDiddy.cs: recorrido de Play Mode preparado.
+No se creó otro controlador ni otro sistema de misiles. Los demás ataques,
+fases 1/2, controles, escenas, imágenes y animaciones se conservaron.
+
+Validación completada
+109.625 comprobaciones ejecutadas sobre el código real de planificación:
+6–9 misiles, coberturas 75/78/80 %, los tres patrones y las variantes de C,
+orden, límites, refugio sin columnas, margen frente a explosiones y tiempo
+conservador para alcanzarlo desde distintos puntos/alturas.
+Comprobación de que A/B alcanzan las posiciones horizontales de ambas plataformas.
+Compilación C# de juego y Editor con referencias de Unity 6000.3.26f1 correcta.
+Compilación sin UNITY_EDITOR correcta, sin incluir la depuración ni ProbarLluviaEditor.
+Verificación por hashes de preservación de imágenes, escenas, controles y demás
+archivos anteriores fuera del alcance. git diff --check sin errores de espacios.
+
+Pendiente de Play Mode
+No se realizaron pruebas en Play Mode: el intento de Unity quedó bloqueado
+en la inicialización de licencia, con errores del canal LicenseClient y WMI.
+Se detuvo únicamente el proceso batch lanzado para la prueba tras 45 segundos.
+El recorrido preparado ProbarLluviaDiddy.Run comprueba las teclas, A/B/C, pausa,
+impactos, invulnerabilidad, destrucción del lanzador, reaparición, cuerpo estable
+y colocación de la propulsión. No se afirma que ese recorrido haya pasado.
+Registros de los intentos: C:/workspace/diddy-rain/playmode.log y playmode-resume.log.
+Falta comprobar visualmente nitidez/cola/humo, salida exacta de los cañones,
+sincronización de avisos e impactos, explosiones completas, paso por plataformas,
+hitboxes a velocidad real y dificultad al esquivar con salto/dash.
+
+Rama pruebas-benja. Cambios locales anteriores conservados. Sin commit ni push.

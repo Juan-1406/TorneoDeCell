@@ -1,0 +1,134 @@
+ROBOT DE DIDDY — LISTA DE ARTE PARA MODULARIDAD FUTURA
+
+Estado actual: modularidad suspendida; se conserva el robot completo.
+Se necesitan 25 recursos independientes, del MISMO robot casino aprobado.
+En los recursos con varios estados, entregar un PNG por pose/cuadro con el
+nombre de la pieza y sufijo de estado/número. Ninguna pieza es provisional.
+
+Reglas comunes
+PNG RGBA transparente, sin fondo, texto, marcas, halo blanco/negro ni sombra
+de suelo incrustada. Vista frontal de tres cuartos mirando a la DERECHA de
+pantalla, con iluminación y proporciones idénticas a RobotNuevo/Idle.
+Izquierda/derecha en esta lista SIEMPRE se refieren a la pantalla.
+No reflejar automáticamente un brazo para crear el otro: el diseño es asimétrico.
+
+Entregar una composición neutral de registro, además de las piezas aisladas.
+Referencia actual: celda 640x544, punto de apoyo de base en (320,524), medido
+desde arriba/izquierda. Preferible dibujar a 1280x1088, con apoyo en (640,1048)
+y misma pose; 240 PPU conserva las dimensiones actuales de mundo con escala 2,5.
+Mantener este lienzo y registro entre poses. Si se exportan recortes ajustados,
+acompañar sus desplazamientos respecto al lienzo y las coordenadas de cada pivote.
+No agrupar piezas en una imagen si después requieren movimiento independiente.
+Todas las superficies bajo uniones deben estar dibujadas completas, con solape:
+una articulación no puede descubrir bordes cortados, transparencias o partes faltantes.
+
+RECURSOS EXACTOS
+Nombre | Posición/orientación | Pivote/articulación | Contenido visible y estados
+
+01_BaseFija.png | placa inferior horizontal sobre el suelo, misma perspectiva |
+  centro del borde inferior, ancla del robot | placa completa y soportes inferiores,
+  sin torso ni sombra externa; normal, dañada y colapso/restos. No rebota ni se eleva.
+
+02_TorsoMecanico.png | centro sobre la base | unión inferior central con la base |
+  chasis completo, pedestal y mecanismos estructurales; SIN brazos, cabina,
+  tragamonedas, núcleo, ruleta o lanzador incrustados. Dibujar el metal oculto
+  detrás de todos esos módulos. Normal, dañado y crítico/destruido.
+
+03_TapaHombroIzq.png | hombro izquierdo, bajo la ruleta | centro de hombro |
+  tapa completa con solape sobre brazo superior; normal, dañada y rota.
+04_TapaHombroDer.png | hombro derecho, bajo el lanzador | centro de hombro |
+  tapa completa con solape; normal, dañada y rota.
+
+05_BrazoSuperiorIzq.png | desde hombro izquierdo hacia codo izquierdo |
+  extremo proximal en el hombro | brazo completo bajo ambas tapas; neutral,
+  elevación y daño si cambia el dibujo, sin antebrazo o mano incrustados.
+06_BrazoSuperiorDer.png | hombro derecho a codo derecho | centro de hombro |
+  misma integridad de superficies; neutral, elevación y daño.
+
+07_AntebrazoIzq.png | codo izquierdo hacia muñeca izquierda | centro del codo |
+  antebrazo completo y puño mecánico de muñeca SIN mano; neutral, extensión de
+  golpe (si cambia la geometría), dañado y roto. El eje de extensión debe coincidir
+  con la dirección del golpe, sin cambiar el diámetro de la articulación.
+08_AntebrazoDer.png | codo derecho hacia muñeca derecha | centro del codo |
+  completo detrás de la muñeca; neutral, extensión, dañado y roto.
+
+09_ManoIzq.png | extremo del antebrazo izquierdo | centro de muñeca |
+  palma, dorso y dedos completos según pose; cerrada, apertura en 4–6 cuadros,
+  abierta sostenida, disparo/retroceso en 3–4 cuadros y cierre inverso. Incluir
+  superficie trasera que queda debajo de la muñeca; dañada/rota.
+10_ManoDer.png | extremo del antebrazo derecho, mano emisora | centro de muñeca |
+  mismos estados, con la palma y salida de proyectiles claramente identificables.
+  Mantener la palma y muñeca en el mismo registro; no dibujar fichas o fogonazos
+  pegados a ella: los efectos independientes existentes los proporciona Unity.
+
+11_CabinaCarcasa.png | parte superior central | montaje inferior sobre torso |
+  carcasa completa, marco y asiento interior; sin Diddy ni cristal incrustados.
+  Normal, abierta si existe mecánica, dañada y destruida. Dibujar interior oculto.
+12_CristalCabina.png | capa frontal sobre la carcasa | mismo registro de cabina |
+  cúpula/cristal y reflejos con transparencia real; limpio, agrietado y roto.
+  Sin piloto, sin torso mecánico ni fondo pintado dentro del cristal.
+
+13_PilotoDiddy.png | SENTADO dentro de la cabina, a escala del asiento |
+  pelvis/asiento y punto de unión del cuello | cuerpo del piloto con chaqueta,
+  manos y mandos; SIN cámara ni pose de otras fases. Cabeza separada para el
+  siguiente recurso; neutral, accionar controles, recibir daño y derrota.
+14_CabezaDiddy.png | sobre el cuello del piloto | unión del cuello |
+  rostro, gorra y contorno de cabeza completos; neutral, concentración, enfado,
+  daño, sorpresa y derrota. Conservar nitidez y encuadre; sin cuerpo gigante,
+  cámara, cabina o piezas mecánicas. Mantener la misma escala entre expresiones.
+
+15_LanzadorCarcasa.png | detrás del hombro derecho | montaje inferior al torso |
+  compartimento completo y fondo interior, sin tapa ni tubos incrustados;
+  normal, dañado y vacío/roto. La espalda debe existir aun al retirar la tapa.
+16_TapaLanzador.png | cubre el compartimento derecho | bisagra trasera de apertura |
+  tapa completa incluyendo su cara interior; cerrada y apertura/cierre en 4–6
+  cuadros si la perspectiva exige nuevas superficies. Mismo eje y tamaño.
+17_BateriaCanones.png | dentro del compartimento derecho, orientada hacia arriba |
+  soporte inferior del conjunto | los cañones completos con bocas identificables;
+  recogida, despliegue, abierta sostenida, retroceso de disparo y rota. Sin
+  misiles, llama o humo incrustados; se reutilizan los recursos actuales.
+
+18_CarcasaTragamonedas.png | frontal central del torso, encima del núcleo |
+  ancla fija central | carcasa, marco, fondo y huecos, SIN rodillos incrustados;
+  normal, dañada y rota/vacía. Debe poder retirarse cada rodillo sin descubrir vacío.
+19_RodilloIzq.png | ventana izquierda | centro del eje horizontal del rodillo |
+  cereza, campana, diamante, siete; giro y detención en registro idéntico, apagado/daño.
+20_RodilloCentro.png | ventana central | centro de su eje horizontal |
+  mismos símbolos/estados, ajustados a la perspectiva de esta ventana.
+21_RodilloDer.png | ventana derecha | centro de su eje horizontal |
+  mismos símbolos/estados, con su perspectiva propia. No incluir el marco.
+
+22_CarcasaNucleo.png | frontal abdominal, debajo de tragamonedas |
+  centro del anillo de energía | marco/soporte completos, interior y conexión
+  mecánica sin lente incrustada; normal, dañado y roto/vacío.
+23_LenteNucleo.png | dentro del anillo abdominal | centro exacto de salida del rayo |
+  lente/iris completos; reposo, apertura, carga creciente, disparo sostenido,
+  recuperación y roto. Conservar el círculo y centro entre estados. El rayo
+  exterior y partículas seguirán siendo efectos independientes, sin pintarlos aquí.
+
+24_SoporteRuleta.png | hombro izquierdo, delante de su tapa según referencia |
+  montaje fijo al hombro | soporte/eje completos sin disco; normal, dañado y roto.
+25_DiscoRuleta.png | encima del soporte, en el plano oblicuo original |
+  centro real del disco/eje | disco completo con sectores y símbolos; reposo,
+  giro en 8–12 cuadros manteniendo la MISMA elipse exterior, frenado y roto.
+  No rotar la elipse entera en 2D cambiando su inclinación; dibujar el giro de
+  sus sectores en la perspectiva fija. Sin soporte o brazo incrustados.
+
+Registro de articulaciones que debe acompañar a los PNG
+Apoyo de base; montaje del torso; ambos hombros, codos y muñecas; centro de
+palma emisora; asiento y cuello del piloto; montaje de cabina/cristal;
+bisagra de tapa, soporte y bocas de los cañones; centros de cada rodillo;
+centro de lente/cañón y eje de ruleta. Marcar las coordenadas en un archivo
+de texto aparte, no pintar cruces o etiquetas sobre las piezas exportadas.
+
+Capas y oclusión
+Entregar la composición neutral indicando qué pieza pasa delante/detrás de
+otra. Las tapas de hombro ocultan los extremos de los brazos; los manguitos
+de muñeca ocultan las manos; el marco de cabina y el cristal se superponen al
+piloto; las carcasas ocultan los bordes de los rodillos y de la lente.
+Los estados destruidos deben permitir mostrar metal/interior/restos completos
+sin volver a dibujar una pieza intacta cuando otro módulo cambie de animación.
+
+Hasta recibir y revisar estos recursos independientes, NO activar el adaptador
+modular ni recortar partes incompletas de las hojas actuales. El combate debe
+seguir usando el robot completo que ya conserva su diseño y animaciones.
