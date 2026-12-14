@@ -12,6 +12,17 @@ public sealed partial class DiddyGonzalez
     private bool fotoFase1Sostenida;
     private bool accionFase1EnCurso;
     private SpriteRenderer reticulaFase1;
+    private AvisoDisparoDiddy avisoDisparoFase1;
+    private float aperturaAvisoFase1, huecoAvisoFase1;
+    [Header("Lectura y esquiva - fase 1")]
+    [SerializeField, Range(.25f, .65f)] private float anchoEstrellasFase1 = .45f;
+
+    private void AnunciarTrayectoriaFase1(Vector2 origen, Vector2 blanco, float apertura, float hueco, float duracion)
+    {
+        if (avisoDisparoFase1 == null) avisoDisparoFase1 = AvisoDisparoDiddy.Crear(marca.transform, material, marca);
+        avisoDisparoFase1.Configurar(origen, blanco, apertura, hueco, duracion);
+        marca.startColor = marca.endColor = Color.clear;
+    }
     private bool Fase1Activa => !SegundaToma && fase1AguaFX != null && fase1AguaFX.Length > 0;
     public string AnimacionFase1 => estadoFase1;
     private Vector2 SalidaAguaFase1 => (Vector2)transform.position + new Vector2(2f,2.4f);
@@ -122,7 +133,11 @@ public sealed partial class DiddyGonzalez
         reticulaFase1.transform.localScale = new Vector3(zona.size.x/reticulaFase1.sprite.bounds.size.x,
             zona.size.y/reticulaFase1.sprite.bounds.size.y,1);
     }
-    private void OcultarReticula() { if (reticulaFase1 != null) reticulaFase1.enabled = false; }
+    private void OcultarReticula()
+    {
+        if (reticulaFase1 != null) reticulaFase1.enabled = false;
+        if (avisoDisparoFase1 != null) avisoDisparoFase1.Ocultar();
+    }
     private void DestelloFase1()
     {
         if (Fase1Activa) ImpactoSpriteDiddy.Crear(Origen,fase1FlashFX,25,12f,0,1.6f);

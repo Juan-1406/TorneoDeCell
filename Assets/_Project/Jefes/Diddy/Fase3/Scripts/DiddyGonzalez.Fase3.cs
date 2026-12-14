@@ -59,12 +59,6 @@ public sealed partial class DiddyGonzalez
     private float finReaccionRobot3,proximaReaccionRobot3;
     private int ultimoAtaqueRobot3=-1;
     private float anguloRayoRobot3,largoRayoRobot3,grosorRayoRobot3;
-    private sealed class ControlRobot3
-    {
-        public Health salud; public PlayerMovement movimiento;public PlayerShooting disparo;public PlayerParry parry;public Rigidbody2D rb;
-        public bool mover,bloquear,defender,simular,invulnerable;
-    }
-    private readonly List<ControlRobot3> controlesRobot3=new List<ControlRobot3>();
     private Dictionary<string,RecursoRobot> mapaRecursosRobot3;
     private RecursoRobot Recurso3(string nombre)
     {
@@ -112,6 +106,9 @@ public sealed partial class DiddyGonzalez
     }
     private void ComenzarFase3()
     {
+        if (Fase3Activa || CambiandoDeFase || terminando) return;
+        transicionRobot3 = true;
+        RecuperarCorazonTransicion(2);
         StopAllCoroutines();LimpiarFase2();LimpiarFlashes();OcultarReticula();marca.enabled=false;
         foreach(Transform panel in marca.transform) Destroy(panel.gameObject);
         Fase3Activa=true;Fase2Activa=false;ListaTerceraFase=true;SegundaFaseCompletada?.Invoke();
@@ -120,51 +117,24 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator EntrarRobot3()
     {
-        transicionRobot3=true;EstadoRobot3="Transicion";
+        EstadoRobot3="Transicion";
         while(SesionJuego.EnReaparicion||jugador.MuerteTemporal&&jugador.VidaActual==0) yield return null;
-        BloquearControles3();
-        var velo=new GameObject("Fundido hacia la azotea",typeof(Canvas));
-        var canvas=velo.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=180;
-        fundidoFase2=new GameObject("Negro",typeof(RectTransform),typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
-        fundidoFase2.transform.SetParent(velo.transform,false);fundidoFase2.rectTransform.anchorMin=Vector2.zero;fundidoFase2.rectTransform.anchorMax=Vector2.one;
-        fundidoFase2.rectTransform.offsetMin=fundidoFase2.rectTransform.offsetMax=Vector2.zero;fundidoFase2.raycastTarget=false;
-        yield return Fundir2(0,1);
+        BuscarParticipanteActivo();
+        PresentacionCambio(3);
+        yield return vistaTransicion.Cerrar();
         PrepararAzotea3();Pose3("Encendido",2.1f);animador.speed=0;
-        yield return Fundir2(1,0);
-        if(fundidoFase2!=null) Destroy(fundidoFase2.transform.parent.gameObject);
-        fundidoFase2=null;
-        EstadoRobot3="Encendido";Mensaje("LA ÚLTIMA APUESTA\n¡La casa siempre gana, Mateo!");
+        yield return vistaTransicion.Presentar();
+        EstadoRobot3="Encendido";
+        StartCoroutine(VolumenCambio(1, 1.4f));
         animador.speed=velocidadPoseRobot3;inicioPoseRobot3=Time.time;
+        yield return vistaTransicion.Abrir();
         impulso?.GenerateImpulse(.065f);
-        yield return new WaitForSeconds(2.1f);
+        yield return new WaitForSeconds(1.15f);
+        yield return vistaTransicion.Terminar();
+        Mensaje("LA ÚLTIMA APUESTA\n¡La casa siempre gana, Mateo!");
         vida.Invulnerable=false;
         for(int i=0;i<partesRobot3.Count;i++) partesRobot3[i].Salud.Invulnerable=i==3;
-        LiberarControles3();foreach(var h in participantesRobot3) h.DarInvulnerabilidad(1.6f);
-        transicionRobot3=false;StartCoroutine(CombateRobot3());
-    }
-    private void BloquearControles3()
-    {
-        controlesRobot3.Clear();
-        foreach(var h in FindObjectsByType<Health>(FindObjectsSortMode.None))
-        {
-            if(!h.CompareTag("Player")||h.gameObject.scene!=gameObject.scene) continue;
-            var c=new ControlRobot3 { salud=h,movimiento=h.GetComponent<PlayerMovement>(),disparo=h.GetComponent<PlayerShooting>(),parry=h.GetComponent<PlayerParry>(),rb=h.GetComponent<Rigidbody2D>() };
-            c.mover=c.movimiento!=null&&c.movimiento.enabled;c.bloquear=c.disparo!=null&&c.disparo.BloqueadoPorDialogo;c.defender=c.parry!=null&&c.parry.enabled;
-            c.invulnerable=h.Invulnerable&&!(c.movimiento!=null&&c.movimiento.HaciendoDash);
-            c.simular=c.rb!=null&&c.rb.simulated;
-            if(c.movimiento!=null)c.movimiento.enabled=false;if(c.disparo!=null)c.disparo.BloqueadoPorDialogo=true;if(c.parry!=null)c.parry.enabled=false;
-            if(c.rb!=null){c.rb.linearVelocity=Vector2.zero;c.rb.simulated=false;} h.Invulnerable=true;controlesRobot3.Add(c);
-        }
-    }
-    private void LiberarControles3()
-    {
-        foreach(var c in controlesRobot3)
-        {
-            if(c.salud==null)continue;
-            if(c.movimiento!=null)c.movimiento.enabled=c.mover;if(c.disparo!=null)c.disparo.BloqueadoPorDialogo=c.bloquear;if(c.parry!=null)c.parry.enabled=c.defender;
-            if(c.rb!=null)c.rb.simulated=c.simular;c.salud.Invulnerable=c.invulnerable;
-        }
-        controlesRobot3.Clear();
+        FinalizarCambio();StartCoroutine(CombateRobot3());
     }
     private void PrepararAzotea3()
     {
@@ -189,7 +159,7 @@ public sealed partial class DiddyGonzalez
         Physics2D.SyncTransforms();
         foreach(var h in participantesRobot3)
         {
-            var reap=h.GetComponent<ReaparicionMateo>();if(reap!=null){reap.ConfigurarPuntoSeguro(puntoSeguro3,ground);reap.ValidarAparicionInicial();}
+            ConfigurarEntradaParticipante(h, puntoSeguro3, ground, -1);
         }
         Plataforma3(4.8f,2.2f,3.2f);Plataforma3(.8f,4.6f,3f);
         var baseRobot=new GameObject("Base mecanica solida");baseRobot.layer=LayerMask.NameToLayer("Ground");baseRobot.transform.SetParent(transform,false);
@@ -220,6 +190,7 @@ public sealed partial class DiddyGonzalez
         humoGlobalRobot3=Visual3("Humo del robot averiado",(Vector2)transform.position+new Vector2(-1.7f,5.2f),DibujosFase3("Humo")[0],1.8f,cuerpo.sortingOrder+1);
         humoGlobalRobot3.transform.SetParent(transform,true);humoGlobalRobot3.color=new Color(.6f,.55f,.65f,.3f);humoGlobalRobot3.enabled=false;
         humoGlobalRobot3.gameObject.AddComponent<AnimadorSpriteDiddy>().Configurar(humoGlobalRobot3,DibujosFase3("Humo"),6f);
+        PrepararPanelRobot3();
         ActualizarPuntosRobot3();Physics2D.SyncTransforms();
     }
     private void Plataforma3(float x,float h,float ancho)
@@ -288,13 +259,13 @@ public sealed partial class DiddyGonzalez
             humo.gameObject.AddComponent<AnimadorSpriteDiddy>().Configurar(humo,DibujosFase3("Humo"),6f);humoPartes3.Add(humo);
             if(!ParteViva3(0)&&!ParteViva3(1)&&!ParteViva3(2))
             {
-                partesRobot3[3].Salud.Invulnerable=false;partesRobot3[3].name="Cabina vulnerable";
-                Mensaje("¡LA CABINA ESTÁ EXPUESTA!\nSube a las plataformas y termina la apuesta.");
+                RevelarCabina3();
             }
         }
     }
     private void ReanudarRobot3()
     {
+        presentandoCabina3 = false;
         if(transicionRobot3||terminando)return;
         StopAllCoroutines();LimpiarPeligrosRobot3();enAtaqueRobot3=false;Pose3(IdleRobot3);EstadoRobot3="Reaparicion";
         StartCoroutine(EsperarRobot3());
@@ -307,7 +278,7 @@ public sealed partial class DiddyGonzalez
     private void DestruirRobot3()
     {
         if(terminando)return;
-        terminando=true;EstadoRobot3="Destruccion";StopAllCoroutines();LimpiarPeligrosRobot3();BloquearControles3();
+        terminando=true;EstadoRobot3="Destruccion";StopAllCoroutines();LimpiarPeligrosRobot3();BloquearParticipantes();
         foreach(var r in piezasRotas3)if(r!=null)r.enabled=false;
         foreach(var p in partesRobot3)p.GetComponent<Collider2D>().enabled=false;
         StartCoroutine(DerrotaRobot3());
@@ -323,12 +294,13 @@ public sealed partial class DiddyGonzalez
         }
         animador.speed=0f;cuerpo.color=new Color(.55f,.52f,.58f);if(lanzadorRobot3!=null)lanzadorRobot3.enabled=false;
         Mensaje("LA CASA PERDIÓ\n¡La última apuesta es de Mateo!");
-        LiberarControles3();vida.ConfirmarMuerte();enabled=false;
+        LiberarParticipantes();vida.ConfirmarMuerte();enabled=false;
     }
     private void LimpiarPeligrosRobot3()
     {
         LimpiarPatronFichas3();
         LimpiarLluvia3();
+        MostrarPasoJackpot(-1, "");
         JackpotEnCurso3=false;
         LimpiarFlashes();
         foreach(var d in dronesRobot3)if(d!=null){d.gameObject.SetActive(false);Destroy(d.gameObject);}dronesRobot3.Clear();
@@ -342,7 +314,7 @@ public sealed partial class DiddyGonzalez
     private void CancelarRobot3()
     {
         if(!Fase3Activa)return;
-        LimpiarPeligrosRobot3();LiberarControles3();if(animador!=null)animador.speed=0f;
+        LimpiarPeligrosRobot3();LiberarParticipantes();if(animador!=null)animador.speed=0f;
         foreach(var p in partesRobot3)if(p!=null)p.GetComponent<Collider2D>().enabled=false;
     }
     private SpriteRenderer Visual3(string nombre,Vector2 posicion,Sprite sprite,float ancho,int orden)

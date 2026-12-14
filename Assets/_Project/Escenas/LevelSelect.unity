@@ -230,24 +230,28 @@ MonoBehaviour:
     etiqueta: {fileID: 962179619}
     retrato: {fileID: -1162088669, guid: ed8f903ddb1b1674389d9fa7bd720400, type: 3}
     escenario: {fileID: 21300000, guid: 2b522a271af92614ca86b2737152d47e, type: 3}
+    ilustracion: {fileID: 21300000, guid: f1e3d23006338bc459c273d4578d93a1, type: 3}
   - nombre: Padre Pasta
     escena: Level2_PadrePasta
     boton: {fileID: 530094040}
     etiqueta: {fileID: 437165499}
     retrato: {fileID: 21300000, guid: 533fbcd20896598896c307ebc54f109d, type: 3}
     escenario: {fileID: 21300000, guid: f8c2aa52e60b4d57a73d5789eac0d416, type: 3}
+    ilustracion: {fileID: 21300000, guid: ac72996dacdc02d4a8a37e671d4f50c6, type: 3}
   - nombre: "Diddy Gonz\xE1lez"
     escena: Level3_Diddy
     boton: {fileID: 866789407}
     etiqueta: {fileID: 1307406665}
     retrato: {fileID: 1595262289, guid: 657f496d4028e1c4c98a232a432de24d, type: 3}
     escenario: {fileID: 21300000, guid: a18a5314d91741a0a7c3d2e3cd95c50c, type: 3}
+    ilustracion: {fileID: 21300000, guid: dd60742989d2bb74086570ecfcfe1745, type: 3}
   - nombre: JBL La Voz
     escena: Level4_JBL
     boton: {fileID: 903613043}
     etiqueta: {fileID: 1404416410}
     retrato: {fileID: 0}
     escenario: {fileID: 21300000, guid: 033a8c8220f64c3b8e45a083635d6628, type: 3}
+    ilustracion: {fileID: 21300000, guid: aab1e03928f48424aa0566efbfc8eba7, type: 3}
   cargador: {fileID: 1580402468}
   botonVolver: {fileID: 696476419}
   fondoAfiche: {fileID: 2800000, guid: 2dfecdafe324436f9c9729426d57d480, type: 3}

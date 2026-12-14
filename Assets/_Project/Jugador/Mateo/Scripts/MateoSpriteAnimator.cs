@@ -49,6 +49,17 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
     [SerializeField] private Transform firePoint;
 
     private Color tinteJugador = Color.white;
+    private bool poseTransicion;
+    private float ladoTransicion;
+
+    internal void PosarEnTransicion(float lado)
+    {
+        poseTransicion = true; ladoTransicion = lado;
+        if (destello != null) destello.enabled = false;
+        inicioReposo = Time.time;
+    }
+
+    internal void TerminarPoseTransicion() => poseTransicion = false;
 
     internal void AplicarTinteJugador(Color tinte)
     {
@@ -234,9 +245,9 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
             if (destello.enabled) destello.sprite = destellos[indice];
         }
 
-        // En las presentaciones de Renato la física ya está apoyada y suspendida.
+        // En las presentaciones la física ya está apoyada y suspendida.
         // EnSueloVisual no se actualiza cuando PlayerMovement está deshabilitado.
-        if (gameObject.scene.name == "Level1_Renato" && movimiento != null && !movimiento.enabled &&
+        if ((gameObject.scene.name == "Level1_Renato" || poseTransicion) && movimiento != null && !movimiento.enabled &&
             body != null && !body.simulated && reposo != null && GetComponent<Health>().VidaActual > 0)
         {
             if (acciones != null)
@@ -244,6 +255,7 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
                 acciones.CancelarDefensa();
                 if (acciones.Imagen != null) acciones.Imagen.enabled = false;
             }
+            if (poseTransicion) spriteRenderer.flipX = ladoTransicion < 0;
             MostrarPoseAnclada(reposo, 1f, 0f);
             return;
         }

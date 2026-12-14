@@ -43,6 +43,9 @@ public static class ProbarDispositivosCooperativos
         foreach (var g in externos) InputSystem.DisableDevice(g);
         try
         {
+            yield return Capturar("Rivales-del-torneo", 1280, 720);
+            yield return Capturar("Rivales-panoramico", 2560, 1080);
+            yield return Capturar("Rivales-vertical", 1080, 2340);
             yield return Recorrido();
             SceneManager.LoadScene("LevelSelect"); yield return null; yield return null;
             // También comprueba las funciones existentes del selector, su bloqueo y las apariencias.
