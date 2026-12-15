@@ -22,9 +22,9 @@ public sealed partial class DiddyGonzalez
     [SerializeField,Min(.3f)] private float duracionRayo3=1.2f,preparacionPunio3=.7f;
     [SerializeField,Min(.6f)] private float advertenciaExplosion3=1f;
     [SerializeField,Min(.6f)] private float recuperacionRobot3=1.6f,recuperacionJackpot3=2.8f;
-    [SerializeField,Range(2,3)] private int maximoDronesRobot3=2;
+    [SerializeField,Range(2,3)] private int maximoDronesRobot3=3;
     [SerializeField,Range(24,64)] private int maximoBalasRobot3=48;
-    [SerializeField,Min(1)] private int danioRobot3=1,vidaDronRobot3=65;
+    [SerializeField,Min(1)] private int danioRobot3=1,vidaDronRobot3=40;
     [SerializeField,Min(1f)] private float rapidezFichas3=5.8f,rapidezMisil3=4.4f;
     [SerializeField,Range(25,85)] private float giroMisil3=55f;
     public bool Fase3Activa { get; private set; }
@@ -253,6 +253,7 @@ public sealed partial class DiddyGonzalez
         if(indice==1)foreach(var s in simbolosRobot3)if(s!=null)s.enabled=false;
         if(indice==2)
         {
+            LimpiarRayoPortales3();
             if(cargaRobot3!=null)cargaRobot3.enabled=false;
             if(rayoRobot3!=null)rayoRobot3.enabled=false;
         }
@@ -307,6 +308,8 @@ public sealed partial class DiddyGonzalez
     }
     private void LimpiarPeligrosRobot3()
     {
+        LimpiarVigilancia3();
+        LimpiarRayoPortales3();
         LimpiarPatronFichas3();
         LimpiarLluvia3();
         MostrarPasoJackpot(-1, "");

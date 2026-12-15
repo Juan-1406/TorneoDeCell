@@ -1,0 +1,140 @@
+DRONES DE VIGILANCIA - FASE 3
+
+Implementacion
+Se amplio CamaraRoboticaDiddy, que ya existia. El nuevo modo coordinado solo se
+activa mediante IniciarVigilancia3, desde el mismo DiddyGonzalez. La fase 2 sigue
+usando Iniciar y sus rutinas anteriores. No hay otro controlador de camaras,
+prefabs duplicados ni cambios en los controles de Mateo.
+
+Git
+Rama pruebas-benja. El indice no tenia conflictos sin resolver antes de editar.
+Se conservaron los cambios locales, incluidos los del rayo y .vscode/settings.json.
+No se hizo reset, commit ni push.
+
+Patrones
+A - Formacion: tres camaras en una linea superior. Mantienen separacion uniforme,
+se desplazan horizontalmente con cambios suaves de sentido y disparan hacia
+abajo por turnos. El sentido inicial alterna en cada ejecucion de A.
+B - Fotografia: dos camaras superiores alternan un unico marco de advertencia.
+Reutiliza DibujarZona y la misma marca fotografica de las fases anteriores,
+sin modificar sus ataques. Sigue a Mateo 0.35 s y queda fija al menos 0.65 s.
+Solo el destello aplica dano una vez; nunca hay dos zonas activas simultaneas.
+C - Coordinado: dos extremos opuestos disparan hacia el interior. Secuencia
+baja/media/alta a suelo + 0.7/3.4/5.8; alterna quien dispara primero, con 0.16 s
+entre ambos. La preparacion espera a que los drones alcancen la altura prevista.
+Las fichas, la lluvia, el rayo, Jackpot, tragamonedas y otros ataques no cambian.
+
+Duracion y recuperacion
+El presupuesto de 9 s empieza al preparar al robot e incluye el despliegue y el
+trayecto hasta la formacion. Si falta tiempo para una advertencia completa,
+se omite esa salva en lugar de disparar sin aviso. La recuperacion posterior
+dura 1.5 s e incluye retirada/desvanecimiento o destruccion de las camaras.
+El robot no elige otro ataque mientras la rutina de vigilancia esta activa.
+Destruir todos los drones inicia recuperacion y no vuelve a crearlos.
+Los turnos de camaras destruidas quedan vacios; las supervivientes no aceleran.
+
+Recursos existentes reutilizados
+Fase3/Drones/Sprites/DronIdle.png: 6 cuadros.
+Fase3/Drones/Sprites/DronDisparo.png: 6 cuadros.
+Sprites/Fase2/DronDestruccion.png: secuencia existente de 8 cuadros, ya usada
+por los drones de fase 3 antes de esta tarea.
+Fase3/Proyectiles/Sprites/Energia.png: 6 cuadros animados, orientados al movimiento.
+Fase3/Efectos/Sprites/Carga.png, Propulsion.png, Residuos.png y ExplosionHumo.png.
+Animacion completa Drones del robot, Sonido2/obturador, Bullet, Health,
+ProyectilRobotDiddy, AnimadorSpriteDiddy y el material Sprites/Default existente.
+Los proyectiles de este ataque conservan su RGB original y su sprite al parry.
+No se editaron texturas, importadores, materiales ni animaciones originales.
+
+Limite del recurso de apertura
+La hoja Drones actual muestra a Diddy accionando el mando; no contiene una
+compuerta abriendose. La preparacion usa ese gesto y una senal luminosa en la
+carcasa existente del hombro izquierdo. Las camaras salen de ese punto y vuelan
+hacia sus puestos. No se invento una puerta ni se separo el robot en piezas.
+Para mostrar una apertura mecanica real falta esta imagen especifica:
+Robot_despliegue_drones_hombro.png, spritesheet de 6 cuadros del robot completo,
+misma vista frontal en tres cuartos, proporciones y posicion del diseno actual,
+PNG transparente y base/pivote inferior comun. Estados: preparacion del mando,
+apertura de la carcasa del hombro izquierdo, abertura iluminada, salida de camara,
+cierre y reposo. Conservar cabina con Diddy y todos los elementos del robot.
+No hacen falta nuevos sprites de camaras, proyectiles ni explosiones.
+
+Parametros del Inspector
+maximoDronesRobot3 = 3; B/C despliegan dos. Reducir el limite reduce tambien A.
+vidaDronRobot3 = 40: cuatro impactos normales del prefab Bala de Mateo (10 de dano).
+preparacionVigilancia3 = 1 s
+velocidadVigilancia3 = 5 unidades/s
+proyectilVigilancia3 = 12 unidades/s
+avisoVigilancia3 = 0.7 s
+fotoVigilancia3 = 1 s; seguimientoVigilancia3 = 0.35 s
+intervaloVigilancia3 = 0.9 s entre inicios de rafagas. La foto conserva su
+advertencia completa y 0.12 s de destello aunque requiera mas tiempo.
+duracionVigilancia3 = 9 s
+recuperacionVigilancia3 = 1.5 s
+salidaVigilancia3 = 0.14 s entre camaras
+limitesVigilancia3 = [-3.5, 13], recortados contra suelo y camara.
+tamanoFotoVigilancia3 = 3 x 3 unidades
+salidaNormalizadaVigilancia3 = [0.23, 0.55] dentro del cuadro del robot completo.
+La altura superior se obtiene del suelo/camara, hasta suelo + 7.2 unidades.
+
+Salud, colisiones y limpieza
+Hitbox trigger de 1.5 x 1 por camara, que gira con su orientacion visual; no
+bloquea fisicamente al jugador ni a las plataformas. Salud individual, reaccion
+breve al dano, destruccion y explosion con recursos existentes.
+Las balas usan Bullet y Health existentes; las rosadas permiten el parry actual.
+Los proyectiles atraviesan exclusivamente las plataformas locales de esta fase,
+sin editar la matriz global. La fotografia respeta escudo activo, dash protegido,
+invulnerabilidad y reaparicion, y no hace dano durante el aviso.
+Al destruir una camara se cancela su advertencia y sus proyectiles propios.
+Las balas se retiran al salir de la arena; las reflejadas conservan espacio para
+regresar al robot. Al terminar o cancelar se eliminan camaras, balas, avisos,
+efectos y eventos de muerte. Tambien se cancela si muere cualquier participante
+cooperativo, al reiniciar/cambiar fase, al derrotar al robot o salir del nivel.
+Se conserva la disponibilidad original: drones desde la etapa 2, sin agregar
+dependencia de lanzamisiles, nucleo o tragamonedas que no existia anteriormente.
+El modo de pruebas permite ensayarlos directamente en fase 3.
+
+Depuracion (solo UNITY_EDITOR)
+H: A -> B -> C -> A. Se comprobo libre en scripts y InputSystem_Actions.
+Se anuncia en Console y el indicador muestra letra/nombre durante el ataque.
+Se conservan J/K/L, I, U, O, P, T e Y.
+
+Archivos modificados
+Assets/_Project/Jefes/Diddy/Scripts/CamaraRoboticaDiddy.cs
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/DiddyGonzalez.AtaquesFase3.cs
+Assets/_Project/Jefes/Diddy/Fase3/Scripts/DiddyGonzalez.Fase3.cs
+Assets/_Project/Jefes/Diddy/Scripts/DepuracionDiddyEditor.cs
+Assets/_Project/Jefes/Diddy/Scripts/DiddyGonzalez.PruebasEditor.cs
+Nuevos: Fase3/Scripts/DiddyGonzalez.VigilanciaFase3.cs,
+Fase3/Scripts/PatronVigilanciaDiddy.cs, Assets/Editor/Pruebas/ProbarVigilanciaDiddy.cs,
+Tools/PruebasPatronVigilanciaDiddy.cs, este documento y sus .meta correspondientes.
+
+Validacion realizada
+32.555 comprobaciones matematicas aprobadas: limites de formacion, velocidad,
+espacios seguros, fijacion fotografica, salto/dash actuales, salud y alcance.
+Compilacion C# de runtime, Editor/pruebas y sin UNITY_EDITOR sin errores.
+Referencias de todos los cuadros y recursos principales verificadas en el prefab.
+Comparacion de hashes contra el estado previo: solo cinco archivos preexistentes
+cambiaron. Las demas rutinas de ataque conservan exactamente su contenido.
+git diff --check sin errores de formato; indice sin conflictos pendientes.
+
+Play Mode PENDIENTE
+Unity no llego a ejecutar ProbarVigilanciaDiddy.Run. Salio con codigo 1 durante
+el inicio, tras rechazar LicenseClient-aagui y emitir assertions SUCCEEDED(hr),
+wmiOpened y ERROR_SUCCESS == status. No se realizaron pruebas visuales ni se
+comprobo una consola de combate libre de excepciones.
+El recorrido de Play preparado cubre H A/B/C, cantidades, pausa, colisiones con
+balas del prefab original, destruccion, foto fijada, reinicio, muerte, cambio de
+fase, salida y acceso conservado a P/T/Y, con capturas de los tres patrones.
+La prueba de dano instancia la bala original sin velocidad para aislar el
+contacto con un dron movil; apuntado/intercepcion reales requieren prueba manual.
+
+Prueba manual pendiente
+Entrar a Diddy, enfocar Game, pulsar L y luego H, dejando terminar cada variante.
+Revisar salida del hombro, movimientos, orientacion, nitidez, luces, proyectiles,
+foto fijada, las tres alturas de C y los espacios para saltar/caminar/dash.
+Disparar normalmente desde suelo/plataformas y comprobar cuatro impactos por
+camara, turnos vacios y que una camara destruida no siga atacando.
+Probar pausa, escudo, I, muerte y reaparicion, O, K/L, derrota y salida de nivel.
+Repetir en cooperativo. Verificar Console, las camaras de fase 2 y P/T/Y.
+La validacion matematica y de compilacion no acredita la calidad visual ni la
+dificultad final: ambas siguen pendientes dentro de Unity.

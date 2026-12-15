@@ -1,0 +1,123 @@
+RAYO NORMAL DE DIDDY - PORTALES
+
+Alcance
+Implementado dentro del controlador DiddyGonzalez existente, mediante un archivo
+parcial. No hay un segundo controlador del jefe ni nuevos prefabs del combate.
+Solo la seleccion normal AtaqueRobot.Rayo usa los portales. RayoRobot3 y sus
+llamadas desde Jackpot/tragamonedas conservan su implementacion anterior.
+Misiles, fichas, otros ataques, fases 1/2, escenario, plataformas, controles,
+sprites, importadores, materiales y animaciones originales no fueron editados.
+
+Recursos reutilizados
+No se encontro un portal independiente ya utilizado por otro nivel.
+Se reutiliza Fase3/Efectos/Sprites/AnilloNucleo.png (8 cuadros), con su aro dorado
+y energia morada, como entrada/salida animadas con apertura y cierre por escala.
+Tambien se reutilizan Carga.png, Rayo.png y Residuos.png del mismo directorio,
+AnimadorSpriteDiddy, Visual3, anclas LenteRobot3 y las poses completas existentes
+Cargar, Disparar y Recuperar. Se conserva el sonido Sonido2 de energia y el
+impulso de camara existente. No se genero ninguna imagen. No faltan recursos
+para esta version; la integracion visual en movimiento requiere Play Mode.
+
+Patrones
+A: horizontal inferior a suelo + 0.65; las dos plataformas quedan sobre el rayo.
+B: horizontal a la altura del cuerpo de Mateo sobre la plataforma cuya altura
+esta mas cerca de su posicion inicial. Se toma su collider real y se mantiene
+esa altura fija; el suelo queda libre. Puede amenazar cualquiera de los dos apoyos.
+C: vertical desde el limite superior visible hasta el suelo. X se selecciona
+cerca de Mateo al preparar el ataque y se limita para dejar paso a ambos lados.
+Las tres trayectorias se fijan antes de cargar y no siguen al jugador.
+Seleccion normal en ciclo A/B/C para evitar repeticiones consecutivas.
+
+Valores configurables en el Inspector del mismo jefe
+Seccion: Rayo normal - portales A / B / C (no modifica Jackpot)
+cargaPortales3 = 1.5 s
+aperturaPortales3 = 0.5 s
+advertenciaPortales3 = 1 s (minimo; se amplifica si el refugio inferior lo requiere)
+activoPortales3 = 2 s
+cierrePortales3 = 0.5 s
+recuperacionPortales3 = 1.5 s (incluida en la rutina; sin sumar recuperacion generica)
+grosorPortales3 = 0.9 unidades de halo visual
+alturaRayoInferior3 = 0.65 unidades sobre el suelo
+limitesRayoPortales3 = [-3.5, 13], recortados contra suelo y camara actuales
+velocidadReferenciaPortales3 = 6 unidades/s, conservadora respecto a Mateo (8)
+intervaloDanioPortales3 = 1 s por participante; tambien se respeta Health
+impulsoPortales3 = 0.035 al comenzar el disparo
+
+El aviso de trayectoria se muestra desde el inicio de la carga, por lo que con
+los valores iniciales existen 3 s de anticipacion. La comprobacion de refugio
+agrega margen de despegue/doble salto y no requiere un dash perfecto. Se calculan
+las alturas de B desde las plataformas actuales; no se mueve ningun apoyo.
+
+Presentacion y dano
+Brillo morado creciente, particulas del nucleo, dos anillos animados y trayectoria
+morada fina sobre una banda translucida. Durante el disparo hay un tramo visible
+entre la cintura y la entrada y otro que emerge de la salida. El segundo usa
+Rayo.png animado con centro luminoso y bordes morados, particulas electricas y
+destello breve. Se desvanece al cerrar. El primer tramo nunca causa dano.
+Portales/efectos no tienen colliders fisicos. Solo se consulta la capa Player
+mediante el filtro del combate, por lo que las plataformas no bloquean el rayo.
+La caja de dano ocupa el centro del halo (72% de su grosor); la banda del aviso
+coincide exactamente con esa caja, longitud y angulo.
+El dano sigue siendo danioRobot3, usando Health. No afecta a un jugador muerto,
+invulnerable, en dash protegido o durante la ventana activa de PlayerParry.
+No se refleja el rayo. Se limita la frecuencia de dano para evitar vaciar salud
+en un fotograma; las vidas/reaparicion siguen perteneciendo al sistema existente.
+No hay dano durante preparacion ni durante el desvanecimiento.
+
+Cancelacion
+La limpieza existente de peligros cancela estos efectos al reiniciar/cambiar
+fase, morir, derrotar al robot o abandonar el nivel. Ademas, destruir el nucleo
+o morir cualquiera de los participantes cancela inmediatamente el dano y oculta
+el grupo completo antes de Destroy. Se retiran los eventos de muerte y se usa
+una version de ejecucion para que una rutina anterior no afecte al nuevo ataque.
+Los relojes y las animaciones respetan pausa y Time.timeScale.
+
+Depuracion, solo UNITY_EDITOR
+L: fase 3. Y: rayo A -> B -> C -> A. Cada pulsacion y variante aparecen en Console.
+Y se comprobo libre en InputSystem_Actions.inputactions y en los scripts.
+Se conservan J/K/L, I, U, O, P (misiles) y T (fichas). Y esta integrado en el
+InputActionMap local del mismo DepuracionDiddyEditor. No modifica entradas Player.
+Si el nucleo esta destruido, Y se rechaza con aviso; O restaura la fase.
+
+Archivos editados
+Fase3/Scripts/DiddyGonzalez.AtaquesFase3.cs: ruta normal y recuperacion del rayo.
+Fase3/Scripts/DiddyGonzalez.Fase3.cs: ganchos de cancelacion y limpieza.
+../Scripts/DepuracionDiddyEditor.cs: tecla Y, log y ayuda.
+../Scripts/DiddyGonzalez.PruebasEditor.cs: ensayo del rayo en el controlador existente.
+
+Archivos nuevos
+Fase3/Scripts/DiddyGonzalez.RayoPortalesFase3.cs: secuencia, efectos y dano del rayo normal.
+Fase3/Scripts/PlanRayoPortalesDiddy.cs: geometria inmutable y margen de refugio.
+Assets/Editor/Pruebas/ProbarRayoPortalesDiddy.cs: recorrido de Play Mode preparado.
+Tools/PruebasPlanRayoPortalesDiddy.cs: pruebas ejecutables sin Unity.
+Este documento y los .meta correspondientes a los nuevos archivos de Assets.
+
+Validacion realizada
+340 comprobaciones de geometria, refugios y movilidad actual aprobadas. Incluyen
+ambas plataformas, alturas, doble salto de Mateo (10 y 9 con gravedad 29.43),
+margenes horizontales, tiempo para llegar caminando, y rechazo de arena invalida.
+Compilacion C# con referencias de Unity para runtime, Editor/pruebas y sin
+UNITY_EDITOR completada sin errores. git diff --check sin errores de formato.
+Comparacion de hashes contra el estado previo para preservar los archivos fuera
+del alcance; revision de que el cuerpo del rayo antiguo y Jackpot no cambiaron.
+
+Play Mode y validacion visual PENDIENTES
+El intento batch con ProbarRayoPortalesDiddy.Run no llego a ejecutar las pruebas.
+El inicio de Unity registro fallo wmiOpened, conexion a LicenseClient rechazada
+y Licensing is not yet initialized. Se cerro solo la instancia de prueba tras
+45 segundos, sin interferir con una instancia del usuario.
+No se afirma que la consola durante el combate este libre de excepciones ni que
+la calidad visual y la dificultad hayan sido comprobadas en movimiento.
+
+Prueba manual pendiente
+Enfocar Game, entrar a Diddy y pulsar L. Pulsar Y tres veces, dejando terminar
+cada ataque, para revisar A/B/C. Probar desde suelo y ambas plataformas, moverse
+durante C, comprobar union cintura/entrada, apertura/cierre, nitidez, escudo,
+dash, invulnerabilidad, pausa, perdida de vida, O, K/L, derrota y salida de nivel.
+Destruir el nucleo durante la carga y durante el disparo: no debe quedar energia
+activa ni dano. Repetir en cooperativo. Revisar Console y los ataques P y T.
+El recorrido automatizado preparado comprueba variantes, recursos, un solo par
+de portales, posicion fija, pausa, dano limitado, escudo/invulnerabilidad,
+cancelaciones, componentes restaurados y acceso conservado a P/T.
+
+Rama pruebas-benja. Cambios locales anteriores conservados. Sin reset, commit ni push.

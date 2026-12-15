@@ -4,6 +4,45 @@ using UnityEngine;
 
 public sealed partial class DiddyGonzalez
 {
+    private int siguienteVigilanciaEditor3;
+    internal bool ProbarVigilanciaEditor()
+    {
+        if(!Fase3Activa||transicionRobot3||terminando||vida.VidaActual<=0||jugador.VidaActual<=0||SesionJuego.EnReaparicion||SesionJuego.EnPausa)
+        {
+            Debug.LogWarning("[Diddy pruebas] H: entra a fase 3 y reanuda el combate para probar drones.",this);return false;
+        }
+        var variante=(VarianteVigilanciaDiddy)(siguienteVigilanciaEditor3++%3);
+        StopAllCoroutines();LimpiarPeligrosRobot3();enAtaqueRobot3=true;AtaqueRobot3Actual=5;
+        Debug.Log("[Diddy pruebas] H: drones "+(char)('A'+(int)variante)+" - "+variante,this);
+        StartCoroutine(EnsayarVigilanciaEditor3(variante));return true;
+    }
+    private IEnumerator EnsayarVigilanciaEditor3(VarianteVigilanciaDiddy variante)
+    {
+        yield return EjecutarVigilancia3(variante);
+        enAtaqueRobot3=false;Pose3(IdleRobot3);EstadoRobot3="Idle";yield return CombateRobot3();
+    }
+    private int siguienteRayoEditor3;
+    internal bool ProbarRayoEditor()
+    {
+        if(!Fase3Activa||transicionRobot3||terminando||vida.VidaActual<=0||jugador.VidaActual<=0||SesionJuego.EnReaparicion||SesionJuego.EnPausa)
+        {
+            Debug.LogWarning("[Diddy pruebas] Y: entra a la fase 3 y reanuda el combate para probar el rayo.",this);return false;
+        }
+        if(!ParteViva3(2))
+        {
+            Debug.LogWarning("[Diddy pruebas] Nucleo destruido: pulsa O para restaurarlo antes de usar Y.",this);return false;
+        }
+        var variante=(VarianteRayoDiddy)(siguienteRayoEditor3++%3);
+        StopAllCoroutines();LimpiarPeligrosRobot3();enAtaqueRobot3=true;AtaqueRobot3Actual=2;
+        Debug.Log("[Diddy pruebas] Y: rayo "+(char)('A'+(int)variante)+" - "+variante,this);
+        StartCoroutine(EnsayarRayoEditor3(variante));return true;
+    }
+    private IEnumerator EnsayarRayoEditor3(VarianteRayoDiddy variante)
+    {
+        yield return EjecutarRayoPortales3(variante);
+        enAtaqueRobot3=false;Pose3(IdleRobot3);EstadoRobot3="Idle";
+        yield return CombateRobot3();
+    }
     private int siguienteFichasEditor3;
     internal bool ProbarFichasEditor()
     {
