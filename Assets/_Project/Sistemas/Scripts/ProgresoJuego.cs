@@ -23,10 +23,14 @@ public static class ProgresoJuego
     private const int TotalJefes = 4;
     private const string FaseUnoPadrePasta = "padre_pasta_fase_1_superada";
     private const string PrefijoRecord = "record_nivel_";
+    private const string PrefijoRecordCooperativo = "record_coop_nivel_";
 
-    internal static int GuardarRecordNivel(string escena, int puntos)
+    internal static int RecordNivel(string escena) => Mathf.Clamp(PlayerPrefs.GetInt(PrefijoRecord + escena, 0), 0, PuntuacionNivel.Maximo);
+
+    internal static int GuardarRecordNivel(string escena, int puntos) => GuardarRecord(PrefijoRecord + escena, puntos);
+    internal static int GuardarRecordCooperativo(string escena, int puntos) => GuardarRecord(PrefijoRecordCooperativo + escena, puntos);
+    private static int GuardarRecord(string clave, int puntos)
     {
-        string clave = PrefijoRecord + escena;
         int guardado = PlayerPrefs.GetInt(clave, -1);
         int record = Mathf.Max(Mathf.Clamp(guardado, 0, PuntuacionNivel.Maximo), Mathf.Clamp(puntos, 0, PuntuacionNivel.Maximo));
         if (DesbloqueoPruebasActivo) return record;
@@ -104,7 +108,10 @@ public static class ProgresoJuego
             PlayerPrefs.DeleteKey(Prefijo + i);
         }
         foreach (string escena in new[] { "Level1_Renato", "Level2_PadrePasta", "Level3_Diddy", "Level4_Diddy", "Level3_JBL", "Level4_JBL" })
+        {
             PlayerPrefs.DeleteKey(PrefijoRecord + escena);
+            PlayerPrefs.DeleteKey(PrefijoRecordCooperativo + escena);
+        }
         PlayerPrefs.Save();
         SesionJuego.Reiniciar();
     }

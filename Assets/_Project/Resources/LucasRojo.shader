@@ -4,6 +4,7 @@ Shader "Torneo/Mateo/SegundoJugador"
     {
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
         _Color ("Color", Color) = (1,1,1,1)
+        _EnergiaRoja ("Pistola y energía rojas", Range(0,1)) = 0
         [HideInInspector] _RendererColor ("Renderer Color", Color) = (1,1,1,1)
         [HideInInspector] _Flip ("Flip", Vector) = (1,1,1,1)
         [PerRendererData] _AlphaTex ("External Alpha", 2D) = "white" {}
@@ -34,6 +35,7 @@ Shader "Torneo/Mateo/SegundoJugador"
             #include "UnitySprites.cginc"
             #include "UnityUI.cginc"
             float4 _ClipRect;
+            float _EnergiaRoja;
             struct Salida
             {
                 float4 vertex : SV_POSITION;
@@ -56,10 +58,13 @@ Shader "Torneo/Mateo/SegundoJugador"
             fixed4 frag(Salida i) : SV_Target
             {
                 fixed4 c = SampleSpriteTexture(i.uv);
-                // Cambia únicamente la tela verde: rostro, pelo, arma y suelas conservan su color.
+                // La tela y el brillo de la pistola usan rojo, conservando piel, pelo y tonos neutros.
                 float verde = smoothstep(.005, .025, c.g - max(c.r, c.b));
                 float3 rojo = c.g * float3(3.80, .45, .65);
+                float energia = _EnergiaRoja * (1 - verde) * smoothstep(.18, .35, c.b - c.r) * smoothstep(.25, .50, c.b);
+                float3 armaRoja = float3(max(c.b, c.g), c.r + (c.g - c.r) * .16, c.r + (c.b - c.r) * .10);
                 c.rgb = lerp(c.rgb, saturate(rojo), verde);
+                c.rgb = lerp(c.rgb, armaRoja, energia);
                 c *= i.color;
                 #ifdef UNITY_UI_CLIP_RECT
                 c.a *= UnityGet2DClipping(i.local, _ClipRect);

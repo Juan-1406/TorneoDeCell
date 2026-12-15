@@ -16,6 +16,7 @@ public class RecompensasCombate : MonoBehaviour
     private readonly HashSet<RecogibleCombate> objetos = new HashSet<RecogibleCombate>();
     private PlayerParry parry;
     private PlayerShooting disparo;
+    private PlayerShooting disparoAdicional;
     private float siguientePremio;
     private Coroutine caducidadMensaje;
     private string mensaje;
@@ -54,6 +55,11 @@ public class RecompensasCombate : MonoBehaviour
         if (parry != null) parry.ParryPerfecto -= AlParryPerfecto;
         jugador.OnMuerte -= AlMorirJugador;
         jugador = activo; disparo = jugador.GetComponent<PlayerShooting>(); parry = jugador.GetComponent<PlayerParry>();
+        if (disparoAdicional == disparo)
+        {
+            disparoAdicional.CambioDuracionMejora -= ActualizarIndicador;
+            disparoAdicional = null;
+        }
         jugador.OnMuerte += AlMorirJugador;
         if (disparo != null) disparo.CambioDuracionMejora += ActualizarIndicador;
         if (parry != null) parry.ParryPerfecto += AlParryPerfecto;
@@ -64,6 +70,7 @@ public class RecompensasCombate : MonoBehaviour
         if (parry != null) parry.ParryPerfecto -= AlParryPerfecto;
         if (jugador != null) jugador.OnMuerte -= AlMorirJugador;
         if (jefe != null) jefe.OnMuerte -= Terminar;
+        if (disparoAdicional != null) disparoAdicional.CambioDuracionMejora -= ActualizarIndicador;
         Terminar();
     }
 
@@ -103,12 +110,22 @@ public class RecompensasCombate : MonoBehaviour
         IntentarCrear(prefab, probabilidadParry, jugador.transform.position);
     }
 
-    public void AlRecoger(RecogibleCombate item)
+    public void AlRecoger(RecogibleCombate item) => RegistrarRecogida(item, jugador);
+
+    internal void RegistrarRecogida(RecogibleCombate item, Health recogedor)
     {
         objetos.Remove(item);
+        var fuente = recogedor != null ? recogedor.GetComponent<PlayerShooting>() : null;
+        if (fuente != null && fuente != disparo && fuente != disparoAdicional)
+        {
+            if (disparoAdicional != null) disparoAdicional.CambioDuracionMejora -= ActualizarIndicador;
+            disparoAdicional = fuente; disparoAdicional.CambioDuracionMejora += ActualizarIndicador;
+        }
         if (gameObject.scene.name == "Level1_Renato") FindFirstObjectByType<EfectosRenatoFinal>()?.Recoger();
-        MostrarMensaje(item.Tipo == RecogibleCombate.TipoRecompensa.Curacion
-            ? "Vida recuperada" : "Disparo rápido activado");
+        string nombre = ConfiguracionCooperativo.EsCooperativo && recogedor != null
+            ? (recogedor.GetComponent<PlayerMovement>().IndiceJugador == 1 ? IdentidadJugadores.Cooperativo : IdentidadJugadores.Principal).ToUpperInvariant() + " · " : "";
+        MostrarMensaje(nombre + (item.Tipo == RecogibleCombate.TipoRecompensa.Curacion
+            ? "Vida recuperada" : "Disparo rápido activado"));
     }
 
     public void Retirar(RecogibleCombate item) => objetos.Remove(item);
@@ -132,11 +149,24 @@ public class RecompensasCombate : MonoBehaviour
     private void ActualizarIndicador()
     {
         if (Finalizado || textoRecompensas == null) return;
-        int segundos = disparo != null ? Mathf.CeilToInt(disparo.SegundosMejora) : 0;
-        string buff = segundos > 0 ? $"Disparo rápido · {segundos} s" : "";
+        string buff = IndicadorMejora(disparo), adicional = IndicadorMejora(disparoAdicional);
+        if (buff.Length > 0 && adicional.Length > 0)
+            buff = $"Disparo rápido · {Nombre(disparo)} {Mathf.CeilToInt(disparo.SegundosMejora)} s / {Nombre(disparoAdicional)} {Mathf.CeilToInt(disparoAdicional.SegundosMejora)} s";
+        else if (adicional.Length > 0) buff = adicional;
         HudCombate.MostrarIndicador(textoRecompensas, string.IsNullOrEmpty(mensaje) ? buff :
             mensaje + (buff.Length == 0 ? "" : "\n" + buff));
     }
+
+    private string IndicadorMejora(PlayerShooting fuente)
+    {
+        int segundos = fuente != null ? Mathf.CeilToInt(fuente.SegundosMejora) : 0;
+        if (segundos <= 0) return "";
+        string nombre = ConfiguracionCooperativo.EsCooperativo ? Nombre(fuente) + " · " : "";
+        return nombre + $"Disparo rápido · {segundos} s";
+    }
+
+    private static string Nombre(PlayerShooting fuente) => fuente.GetComponent<PlayerMovement>().IndiceJugador == 1
+        ? IdentidadJugadores.Cooperativo : IdentidadJugadores.Principal;
 
     public void Terminar()
     {
@@ -144,6 +174,7 @@ public class RecompensasCombate : MonoBehaviour
         Finalizado = true;
         if (caducidadMensaje != null) StopCoroutine(caducidadMensaje);
         if (disparo != null) disparo.LimpiarMejora();
+        if (disparoAdicional != null) disparoAdicional.LimpiarMejora();
         foreach (var item in new List<RecogibleCombate>(objetos))
             if (item != null) { item.gameObject.SetActive(false); Destroy(item.gameObject); }
         objetos.Clear();

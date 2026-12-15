@@ -20,6 +20,7 @@ public class LevelManager : MonoBehaviour
     private bool combateFinalizado;
     private bool cambiandoEscena;
     private bool victoria;
+    internal bool NuevoRecordPersonal { get; private set; }
     internal bool PermiteReaparicionJugador => !combateFinalizado && !cambiandoEscena;
     internal bool VictoriaFinalDiddy => victoria && jefe != null && jefe.TryGetComponent(out DiddyGonzalez diddy) && diddy.Fase3Activa;
     // Preserve the live statistics through Editor assembly reloads; Awake still
@@ -77,26 +78,40 @@ public class LevelManager : MonoBehaviour
         if (jugador2 != null)
         {
             jugador2.OnMuerte -= AlMorirJugador2;
-            jugador2.DanioAplicado -= ContarDanio;
+            jugador2.DanioAplicado -= ContarDanio2;
             jugador2.OnDanioRecibido -= AlRecibirGolpeJugador;
         }
         if (jefe != null) jefe.OnMuerte -= AlVencerJefe;
         if (parry != null) parry.BloqueoConfirmado -= ContarParryPerfecto;
-        if (parry2 != null) parry2.BloqueoConfirmado -= ContarParryPerfecto;
+        if (parry2 != null) parry2.BloqueoConfirmado -= ContarParryPerfecto2;
     }
 
     private bool Registrando => !combateFinalizado && !cambiandoEscena && !SesionJuego.EnReaparicion;
 
     private void ContarParryPerfecto(Vector2 contacto, bool perfecto)
     {
-        if (Registrando && perfecto) estadisticas.ParrysPerfectos++;
+        RegistrarParry(0, perfecto);
+    }
+    private void ContarParryPerfecto2(Vector2 contacto, bool perfecto) => RegistrarParry(1, perfecto);
+    private void RegistrarParry(int indice, bool perfecto)
+    {
+        if (!Registrando || !perfecto) return;
+        estadisticas.ParrysPerfectos++;
+        estadisticas.Jugador(indice).ParrysPerfectos++;
     }
 
     private void AlRecibirGolpeJugador() => BancoAudioTorneo.Reproducir(BancoAudioTorneo.GolpeJugador, .55f);
 
     private void ContarDanio(int cantidad)
     {
-        if (Registrando) estadisticas.DanioRecibido += cantidad;
+        RegistrarDanio(0, cantidad);
+    }
+    private void ContarDanio2(int cantidad) => RegistrarDanio(1, cantidad);
+    private void RegistrarDanio(int indice, int cantidad)
+    {
+        if (!Registrando) return;
+        estadisticas.DanioRecibido += cantidad;
+        estadisticas.Jugador(indice).DanioRecibido += cantidad;
     }
 
     private void Update()
@@ -165,10 +180,11 @@ public class LevelManager : MonoBehaviour
             anim2.AplicarAspectoCooperativo();
         parry2 = copia.GetComponent<PlayerParry>();
         jugador2.OnMuerte += AlMorirJugador2;
-        jugador2.DanioAplicado += ContarDanio;
+        jugador2.DanioAplicado += ContarDanio2;
         jugador2.OnDanioRecibido += AlRecibirGolpeJugador;
-        if (parry2 != null) parry2.BloqueoConfirmado += ContarParryPerfecto;
+        if (parry2 != null) parry2.BloqueoConfirmado += ContarParryPerfecto2;
         FindFirstObjectByType<HudCombate>()?.ActivarModoCooperativo(jugador2);
+        SeguimientoCamaraCooperativo.Iniciar(jugador, jugador2);
     }
 
     private void AlMorirJugador()
@@ -180,6 +196,7 @@ public class LevelManager : MonoBehaviour
             return;
         }
         ActualizarReloj();
+        if (jugador.MuerteTemporal) estadisticas.Jugador(0).VidasExtraUsadas++;
         SesionJuego.VidasExtra--;
         ActualizarTexto();
         if (jugador.MuerteTemporal) StartCoroutine(reaparicion.Ejecutar(retardo));
@@ -201,6 +218,7 @@ public class LevelManager : MonoBehaviour
     {
         ActualizarReloj();
         bool puedeVolver = SesionJuego.GastarVidaExtra(caido.GetComponent<PlayerMovement>().IndiceJugador);
+        if (puedeVolver) estadisticas.Jugador(caido.GetComponent<PlayerMovement>().IndiceJugador).VidasExtraUsadas++;
         ActualizarTexto();
         bool companeroVivo = companero != null && companero.gameObject.activeInHierarchy && companero.VidaActual > 0;
         if (puedeVolver)
@@ -327,7 +345,11 @@ public class LevelManager : MonoBehaviour
         if (!ProgresoJuego.JefeDerrotado(idJefe)) ProgresoJuego.MarcarDerrotado(idJefe);
 
         ResultadoNivel puntuacionFinal = puntuacion.Calcular(estadisticas);
-        int record = ProgresoJuego.GuardarRecordNivel(gameObject.scene.name, puntuacionFinal.Total);
+        NuevoRecordPersonal = !ConfiguracionCooperativo.EsCooperativo &&
+            puntuacionFinal.Total > ProgresoJuego.RecordNivel(gameObject.scene.name);
+        int record = ConfiguracionCooperativo.EsCooperativo
+            ? ProgresoJuego.GuardarRecordCooperativo(gameObject.scene.name, puntuacionFinal.Total)
+            : ProgresoJuego.GuardarRecordNivel(gameObject.scene.name, puntuacionFinal.Total);
         Canvas canvas = textoVidas != null ? textoVidas.GetComponentInParent<Canvas>() : null;
         if (canvas == null || jugador == null)
         {

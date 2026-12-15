@@ -324,14 +324,15 @@ public static class ProbarProgresoJuego
             "La victoria de Padre Pasta registra el combate completo y conserva el indicador anterior");
         var pantalla = GameObject.Find("Resultados del combate");
         string[] textos = pantalla.GetComponentsInChildren<TMPro.TMP_Text>().Select(t => t.text).ToArray();
-        Check(new[] { "Parrys perfectos", "1", "800", "Daño recibido", "4", 1167.ToString("N0"), "Tiempo", 2500.ToString("N0"),
-                "Puntuación final", 4467.ToString("N0"), "Récord personal", 5000.ToString("N0"), "Clasificación", "D" }.All(textos.Contains) &&
+        Check(new[] { "Parrys perfectos", "1", "Daño recibido", "4", "Vidas extra usadas", "TIEMPO",
+                "PUNTUACIÓN FINAL", "4.467", "RÉCORD PERSONAL", "5.000", "CLASIFICACIÓN", "D" }.All(textos.Contains) &&
             PlayerPrefs.GetInt(RecordPadrePasta) == 5000,
             "El marcador desglosa la partida y conserva un récord superior al puntaje actual");
         float tiempoFinal = SegundosDePartida();
         yield return new WaitForSecondsRealtime(.1f);
         Check(Mathf.Approximately(tiempoFinal, SegundosDePartida()), "El cronómetro se detiene con la victoria");
         CapturarInterfaz("Resultados-PadrePasta");
+        yield return new WaitForSecondsRealtime(.2f);
         PulsarRevancha(pantalla);
         yield return null;
         yield return null;

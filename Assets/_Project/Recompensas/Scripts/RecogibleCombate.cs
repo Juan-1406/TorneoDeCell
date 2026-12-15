@@ -14,6 +14,7 @@ public class RecogibleCombate : MonoBehaviour
     [SerializeField, Range(4f,20f)] private float fotogramasPorSegundo=10f;
     private static readonly Sprite[] figuras = new Sprite[2];
     private Health jugador;
+    private Health companero;
     private RecompensasCombate director;
     private CircleCollider2D zona;
     private SpriteRenderer imagen;
@@ -44,6 +45,7 @@ public class RecogibleCombate : MonoBehaviour
     public void Configurar(Health objetivo, RecompensasCombate propietario)
     {
         jugador = objetivo;
+        companero = null;
         director = propietario;
     }
 
@@ -104,31 +106,47 @@ public class RecogibleCombate : MonoBehaviour
         if (restante < 3f) color.a *= 0.45f + 0.55f * Mathf.Abs(Mathf.Sin(Time.time * 9f));
         imagen.color = color;
         if (demora > 0f) imagen.color = Color.Lerp(color, Color.white, 0.6f);
-        if (jugador == null || jugador.VidaActual <= 0 || demora > 0f) return;
-        var colliderJugador = jugador.GetComponent<Collider2D>();
-        if (colliderJugador == null || !colliderJugador.enabled) return;
+        if (demora > 0f) return;
+        if (companero == null && ConfiguracionCooperativo.EsCooperativo)
+            foreach (var salud in FindObjectsByType<Health>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (salud != jugador && salud.CompareTag("Player") && salud.gameObject.scene == gameObject.scene)
+                { companero = salud; break; }
         float radio = zona.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.y));
         Vector2 centro = transform.TransformPoint(zona.offset);
-        if (((Vector2)colliderJugador.ClosestPoint(centro) - centro).sqrMagnitude <= radio * radio)
-            IntentarRecoger();
+        float distanciaJugador = Distancia(jugador, centro), distanciaCompanero = Distancia(companero, centro);
+        // Quien toca la recompensa recibe el efecto; el otro puede intentarlo si no le sirve al primero.
+        Health primero = distanciaJugador <= distanciaCompanero ? jugador : companero;
+        Health segundo = primero == jugador ? companero : jugador;
+        if (Mathf.Min(distanciaJugador, distanciaCompanero) <= radio * radio && IntentarRecogerPara(primero)) return;
+        if (Mathf.Max(distanciaJugador, distanciaCompanero) <= radio * radio) IntentarRecogerPara(segundo);
     }
 
-    public bool IntentarRecoger()
+    private float Distancia(Health candidato, Vector2 centro)
+    {
+        if (candidato == null || !candidato.gameObject.activeInHierarchy || candidato.VidaActual <= 0) return float.PositiveInfinity;
+        var colision = candidato.GetComponent<Collider2D>();
+        return colision != null && colision.enabled ? (colision.ClosestPoint(centro) - centro).sqrMagnitude : float.PositiveInfinity;
+    }
+
+    public bool IntentarRecoger() => IntentarRecogerPara(jugador);
+
+    private bool IntentarRecogerPara(Health recogedor)
     {
         if (consumido || demora > 0f || SesionJuego.EnPausa || Time.timeScale == 0f ||
-            jugador == null || jugador.VidaActual <= 0 || (director != null && director.Finalizado)) return false;
+            recogedor == null || !recogedor.gameObject.activeInHierarchy || !recogedor.CompareTag("Player") ||
+            recogedor.gameObject.scene != gameObject.scene || recogedor.VidaActual <= 0 || (director != null && director.Finalizado)) return false;
         bool recogido;
-        if (tipo == TipoRecompensa.Curacion) recogido = jugador.Curar(puntosCuracion);
+        if (tipo == TipoRecompensa.Curacion) recogido = recogedor.Curar(puntosCuracion);
         else
         {
-            var disparo = jugador.GetComponent<PlayerShooting>();
+            var disparo = recogedor.GetComponent<PlayerShooting>();
             recogido = disparo != null && disparo.isActiveAndEnabled;
             if (recogido) disparo.MejorarCadenciaTemporal(multiplicadorCadencia, duracionMejora);
         }
         if (!recogido) return false;
         consumido = true;
         FeedbackCombate.Emitir(this, colorBase, 10, 3f);
-        if (director != null) director.AlRecoger(this);
+        if (director != null) director.RegistrarRecogida(this, recogedor);
         gameObject.SetActive(false);
         Destroy(gameObject);
         return true;

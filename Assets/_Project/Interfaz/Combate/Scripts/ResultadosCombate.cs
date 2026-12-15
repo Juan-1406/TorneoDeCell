@@ -1,7 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 internal static class ResultadosCombate
 {
@@ -9,91 +7,54 @@ internal static class ResultadosCombate
         string jefe, string logro, EstadisticasNivel estadisticas, ResultadoNivel puntos,
         int record, string clasificacion, LevelManager nivel)
     {
+        if (ConfiguracionCooperativo.EsCooperativo)
+            return ResultadosCooperativo.Mostrar(canvas, fuente, mateo, jefe, logro, estadisticas, puntos, record, clasificacion, nivel);
         var fondo = EstiloTorneo.Imagen(canvas.transform, "Resultados del combate", EstiloTorneo.Tinta, 0, 0, 1, 1);
         fondo.raycastTarget = true;
         var area = AreaSeguraCombate.Crear(fondo.transform, "Área segura de resultados");
-        var cartel = EstiloTorneo.Caja(area.Contenido, "Cartel de victoria");
-        EstiloTorneo.Anclar(cartel, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1060, 900));
-        EstiloTorneo.Imagen(cartel, "Franja superior", EstiloTorneo.Oro, .06f, .972f, .88f, .005f);
-        EstiloTorneo.Texto(cartel, nivel.VictoriaFinalDiddy ? "¡VICTORIA FINAL!" : "¡VICTORIA!", fuente,
-            nivel.VictoriaFinalDiddy ? 68 : 94, .10f, .84f, .80f, .12f, EstiloTorneo.Papel);
-        EstiloTorneo.Texto(cartel, jefe, fuente, 41, .10f, .78f, .80f, .055f, EstiloTorneo.Oro);
-
-        var medallon = EstiloTorneo.Marco(cartel, "Fondo de Mateo", .06f, .24f, .30f, .51f);
-        if (ConfiguracionCooperativo.EsCooperativo)
+        var cartel = EstiloTorneo.Caja(area.Contenido, "Victoria de Mateo");
+        EstiloTorneo.Anclar(cartel, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1440, 900));
+        void Ajustar(Vector2 disponible)
         {
-            var retratoMateo = EstiloTorneo.Imagen(medallon.transform, "Mateo", Color.white, .04f, .26f, .52f, .70f);
-            retratoMateo.sprite = mateo;
-            retratoMateo.preserveAspect = true;
-            retratoMateo.enabled = mateo != null;
-
-            var retratoLucas = EstiloTorneo.Imagen(medallon.transform, "Lucas", Color.white, .44f, .26f, .52f, .70f);
-            retratoLucas.material = AspectoCooperativo.Cargar()?.rojo;
-            retratoLucas.sprite = mateo;
-            retratoLucas.preserveAspect = true;
-            retratoLucas.enabled = mateo != null;
-
-            var etiquetaCoop = EstiloTorneo.Texto(medallon.transform, "COOPERATIVO · MATEO & LUCAS", fuente, 18, .04f, .23f, .92f, .07f, EstiloTorneo.Foco);
-            etiquetaCoop.fontStyle = FontStyles.Bold;
+            float escala = Mathf.Min((disponible.x - 48) / 1440, (disponible.y - 48) / 900);
+            cartel.localScale = Vector3.one * Mathf.Max(.01f, escala);
         }
-        else
-        {
-            var retrato = EstiloTorneo.Imagen(medallon.transform, "Mateo", Color.white, .07f, .25f, .86f, .72f);
-            retrato.sprite = mateo;
-            retrato.preserveAspect = true;
-            retrato.enabled = mateo != null;
-        }
-        EstiloTorneo.Imagen(medallon.transform, "Base de clasificación", EstiloTorneo.Tinta, .035f, .025f, .93f, .22f);
-        EstiloTorneo.Texto(medallon.transform, "Clasificación", fuente, 31, .06f, .045f, .65f, .18f, EstiloTorneo.Papel);
-        EstiloTorneo.Texto(medallon.transform, clasificacion, fuente, 64, .71f, .03f, .23f, .21f, EstiloTorneo.Oro);
-        var cinta = EstiloTorneo.Imagen(cartel, "Cinta", EstiloTorneo.Oro, .06f, .145f, .30f, .069f);
-        EstiloTorneo.Texto(cinta.transform, logro, fuente, 34, .025f, .03f, .95f, .94f, EstiloTorneo.Tinta);
-
-        var panel = EstiloTorneo.Marco(cartel, "Marcador", .385f, .24f, .555f, .51f).transform;
-        EstiloTorneo.Texto(panel, "Puntos", fuente, 28, .77f, .865f, .16f, .10f, EstiloTorneo.Oro)
-            .alignment = TextAlignmentOptions.MidlineRight;
-        int centesimas = Mathf.FloorToInt(estadisticas.Segundos * 100f);
-        string tiempo = $"{centesimas / 6000:00}:{centesimas / 100 % 60:00}.{centesimas % 100:00}";
-        Fila(panel, fuente, "Parrys perfectos", estadisticas.ParrysPerfectos.ToString(), puntos.Parry, .705f);
-        Fila(panel, fuente, "Daño recibido", estadisticas.DanioRecibido.ToString(), puntos.Danio, .543f);
-        Fila(panel, fuente, "Tiempo", tiempo, puntos.Tiempo, .381f);
-        Fila(panel, fuente, "Puntuación final", "", puntos.Total, .202f, true);
-        Fila(panel, fuente, "Récord personal", "", record, .04f);
-
-        Button revancha = Accion(cartel, fuente, "Revancha", .385f, true);
-        Button volver = Accion(cartel, fuente, nivel.VictoriaFinalDiddy ? "Menú principal" : "Elegir nivel", .67f, false);
-        revancha.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = volver };
-        volver.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = revancha };
-        revancha.onClick.AddListener(nivel.ReintentarVictoria);
-        if (nivel.VictoriaFinalDiddy) volver.onClick.AddListener(nivel.VolverAlMenuPrincipal);
-        else volver.onClick.AddListener(nivel.VolverASeleccion);
-        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(revancha.gameObject);
+        area.CambioDeTamano += Ajustar; Ajustar(area.Contenido.rect.size);
+        var titulo = EstiloTorneo.Texto(cartel, nivel.VictoriaFinalDiddy ? "¡VICTORIA FINAL!" : "¡VICTORIA!", fuente, 86, 0, 0, 1, 1, EstiloTorneo.Oro);
+        EstiloTorneo.Anclar(titulo.rectTransform, new Vector2(.5f, 1), Vector2.zero, new Vector2(1360, 92));
+        var subtitulo = EstiloTorneo.Texto(cartel, jefe + " · " + logro, fuente, 34, 0, 0, 1, 1, EstiloTorneo.Papel);
+        EstiloTorneo.Anclar(subtitulo.rectTransform, new Vector2(.5f, 1), new Vector2(0, -96), new Vector2(1360, 44));
+        CrearTarjeta(cartel, fuente, mateo, estadisticas);
+        ElementosResultadosCombate.CrearResultado(cartel, fuente, estadisticas, puntos.Total, record, clasificacion,
+            false, nivel.NuevoRecordPersonal, -620);
+        ElementosResultadosCombate.CrearAcciones(fondo.gameObject, cartel, fuente, nivel);
         return fondo.gameObject;
     }
 
-    private static void Fila(Transform panel, TMP_FontAsset fuente, string nombre, string dato, int puntos,
-        float y, bool destacada = false)
+    private static void CrearTarjeta(RectTransform cartel, TMP_FontAsset fuente, Sprite pose, EstadisticasNivel datos)
     {
-        const float alto = .145f;
-        EstiloTorneo.Imagen(panel, nombre, destacada ? EstiloTorneo.Oro : EstiloTorneo.Tinta, .035f, y, .93f, alto);
-        EstiloTorneo.Texto(panel, nombre, fuente, 27, .065f, y, .43f, alto, destacada ? EstiloTorneo.Tinta : EstiloTorneo.Papel)
-            .alignment = TextAlignmentOptions.MidlineLeft;
-        if (dato.Length > 0)
-            EstiloTorneo.Texto(panel, dato, fuente, 31, .50f, y, .24f, alto, EstiloTorneo.Papel)
-                .alignment = TextAlignmentOptions.MidlineRight;
-        EstiloTorneo.Texto(panel, puntos.ToString("N0"), fuente, destacada ? 46 : 36, .77f, y, .16f, alto,
-            destacada ? EstiloTorneo.Tinta : EstiloTorneo.Oro)
-            .alignment = TextAlignmentOptions.MidlineRight;
+        Color azul = ConfiguracionCooperativo.ColorMateo;
+        var tarjeta = PlacaCombate.Crear(cartel, "Resultados de Mateo", new Color32(16, 28, 47, 255), azul, 5, 25, true);
+        EstiloTorneo.Anclar(tarjeta.rectTransform, new Vector2(.5f, 1), new Vector2(0, -154), new Vector2(1360, 440));
+        tarjeta.Degradar(null, new Color32(12, 19, 32, 255));
+        var cabecera = PlacaCombate.Crear(tarjeta.transform, "Cabecera", Color.Lerp(azul, EstiloTorneo.Tinta, .79f), Color.clear, 0, 20, true);
+        EstiloTorneo.Ubicar(cabecera.rectTransform, .005f, .78f, .99f, .208f);
+        EstiloTorneo.Texto(cabecera.transform, IdentidadJugadores.Principal.ToUpperInvariant(), fuente, 56, .03f, .06f, .94f, .88f, EstiloTorneo.Papel);
+        var retrato = EstiloTorneo.Imagen(tarjeta.transform, "Celebración de Mateo", Color.white, .05f, .065f, .27f, .66f);
+        retrato.sprite = pose; retrato.preserveAspect = true; retrato.enabled = pose != null;
+        CrearFila(tarjeta.transform, fuente, "Parrys perfectos", datos.ParrysPerfectos, .51f);
+        CrearFila(tarjeta.transform, fuente, "Daño recibido", datos.DanioRecibido, .31f);
+        CrearFila(tarjeta.transform, fuente, "Vidas extra usadas", datos.Jugador(0).VidasExtraUsadas, .11f);
     }
 
-    private static Button Accion(Transform padre, TMP_FontAsset fuente, string nombre, float x, bool principal)
+    private static void CrearFila(Transform padre, TMP_FontAsset fuente, string nombre, int valor, float y)
     {
-        Image baseBoton = EstiloTorneo.Imagen(padre, nombre, Color.white, x, .135f, .27f, .089f);
-        baseBoton.raycastTarget = true;
-        Button boton = baseBoton.gameObject.AddComponent<Button>();
-        boton.targetGraphic = baseBoton;
-        var texto = EstiloTorneo.Texto(boton.transform, nombre, fuente, 34, 0, 0, 1, 1, EstiloTorneo.Papel);
-        EstiloTorneo.Boton(boton, texto, principal);
-        return boton;
+        var fila = PlacaCombate.Crear(padre, nombre, EstiloTorneo.Tinta, EstiloTorneo.Acero, 1.5f, 3);
+        EstiloTorneo.Ubicar(fila.rectTransform, .35f, y, .62f, .155f);
+        EstiloTorneo.Imagen(fila.transform, "Acento", ConfiguracionCooperativo.ColorMateo, .02f, .16f, .01f, .68f);
+        var etiqueta = EstiloTorneo.Texto(fila.transform, nombre, fuente, 42, .055f, .06f, .75f, .88f, EstiloTorneo.Papel);
+        etiqueta.alignment = TextAlignmentOptions.MidlineLeft;
+        var dato = EstiloTorneo.Texto(fila.transform, valor.ToString("N0", ElementosResultadosCombate.Cultura), fuente, 48, .82f, .06f, .15f, .88f, EstiloTorneo.Papel);
+        dato.name = "Valor de " + nombre; dato.alignment = TextAlignmentOptions.MidlineRight;
     }
 }

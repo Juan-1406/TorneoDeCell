@@ -71,12 +71,24 @@ internal sealed class PuntuacionNivel
 [Serializable]
 internal sealed class EstadisticasNivel
 {
+    [SerializeField] private EstadisticasJugador mateo = new EstadisticasJugador();
+    [SerializeField] private EstadisticasJugador lucas = new EstadisticasJugador();
+    internal EstadisticasJugador Jugador(int indice) => indice == 1
+        ? lucas ??= new EstadisticasJugador() : mateo ??= new EstadisticasJugador();
     [field: SerializeField]
     internal int ParrysPerfectos { get; set; }
     [field: SerializeField]
     internal int DanioRecibido { get; set; }
     [field: SerializeField]
     internal float Segundos { get; set; }
+}
+
+[Serializable]
+internal sealed class EstadisticasJugador
+{
+    [field: SerializeField] internal int ParrysPerfectos { get; set; }
+    [field: SerializeField] internal int DanioRecibido { get; set; }
+    [field: SerializeField] internal int VidasExtraUsadas { get; set; }
 }
 
 internal readonly struct ResultadoNivel
