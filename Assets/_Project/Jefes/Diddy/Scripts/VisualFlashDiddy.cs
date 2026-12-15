@@ -127,11 +127,13 @@ public sealed class VisualFlashDiddy : MonoBehaviour
         Vector2 paso = cuerpo.linearVelocity * Time.fixedDeltaTime;
         float radio = colision.radius*Mathf.Abs(transform.lossyScale.x);
         int cantidad = Physics2D.CircleCast(cuerpo.position,radio,paso.normalized,suelo,contactos,paso.magnitude);
-        if (cantidad > 0)
+        for (int i = 0; i < cantidad; i++)
         {
-            cuerpo.position = contactos[0].centroid;
+            if (contactos[i].collider == null || contactos[i].collider.usedByEffector) continue;
+            cuerpo.position = contactos[i].centroid;
             transform.position = cuerpo.position;
             bala.Terminar(true);
+            return;
         }
     }
     private void Despedir(bool impacto)

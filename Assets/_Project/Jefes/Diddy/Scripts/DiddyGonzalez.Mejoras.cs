@@ -13,15 +13,12 @@ public sealed partial class DiddyGonzalez
         if (faseSuperada < 1 || faseSuperada > 2) return;
         int marcaTransicion = 1 << (faseSuperada - 1);
         if ((transicionesCuradas & marcaTransicion) != 0) return;
-        // Se consume al completar la fase, incluso si todos están con la salud llena.
+        // Al superar la fase 1 y la fase 2 de Diddy se suma +1 vida extra.
         transicionesCuradas |= marcaTransicion;
-        foreach (var salud in FindObjectsByType<Health>(FindObjectsSortMode.None))
-        {
-            if (!salud.CompareTag("Player") || salud.gameObject.scene != gameObject.scene ||
-                !salud.gameObject.activeInHierarchy || salud.VidaActual <= 0) continue;
-            int limite = Mathf.Min(3, salud.VidaMaxima);
-            if (salud.VidaActual < limite) salud.Curar(Mathf.Min(1, limite - salud.VidaActual));
-        }
+        SesionJuego.VidasExtra++;
+        FindFirstObjectByType<LevelManager>()?.ActualizarTextoVidas();
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.VidaExtra, .55f, 1f, 1f);
+        vistaMejoras?.Avisar("FASE " + faseSuperada + " SUPERADA · ¡VIDA EXTRA +1!", EstiloTorneo.Energia, 2.2f);
     }
     private bool accionAvisada1;
     private bool aturdidoPorFlotador1, comboFase2, presentandoCabina3, cabinaRevelada3;

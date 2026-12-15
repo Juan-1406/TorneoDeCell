@@ -450,6 +450,7 @@ public class EnemigoMenor : MonoBehaviour
         direccionPicada = (objetivoAtaque - cuerpo.position).normalized;
         picadaInterrumpida = false;
         EstadoActual = EstadoEnemigo.Carga;
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.CellCarga, .32f);
         float recorrido = Vector2.Distance(cuerpo.position, objetivoAtaque) + 1.5f;
         float duracion = Mathf.Min(1.2f, recorrido / velocidadPicada);
         for (float tiempo = 0f; tiempo < duracion && !picadaInterrumpida; tiempo += Time.deltaTime)
@@ -469,6 +470,7 @@ public class EnemigoMenor : MonoBehaviour
         yield return new WaitForSeconds(Mathf.Max(0.45f, avisoAtaque));
         if (!PuedeActuar) yield break;
         velocidadX = 0f; EstadoActual = EstadoEnemigo.Carga;
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.CellCarga, .32f);
         yield return new WaitForSeconds(duracionCarga);
         EstadoActual = EstadoEnemigo.Recuperacion;
         yield return new WaitForSeconds(0.55f);
@@ -497,6 +499,7 @@ public class EnemigoMenor : MonoBehaviour
                     if(gameObject.scene.name=="Level1_Renato")VisualProyectilNeon.Destello(bala.transform.position,2,.3f);
                 }
                 flashHasta = Time.time + 0.08f;
+                BancoAudioTorneo.Reproducir(BancoAudioTorneo.CellDisparo, .30f);
                 if (presentacion != null) presentacion.PulsoDisparo(direccion.normalized);
                 if (ronda < disparosRafaga - 1) yield return new WaitForSeconds(intervaloRafaga);
             }
@@ -540,6 +543,7 @@ public class EnemigoMenor : MonoBehaviour
     {
         if (eliminado) return;
         eliminado = true; StopAllCoroutines();
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.CellMuerte, .38f);
         if (presentacion != null) presentacion.MostrarDerrota();
         if (recompensas != null) recompensas.IntentarCrear(recompensaPrefab, probabilidadRecompensa, transform.position);
         Eliminado?.Invoke(this); gameObject.SetActive(false); Destroy(gameObject);

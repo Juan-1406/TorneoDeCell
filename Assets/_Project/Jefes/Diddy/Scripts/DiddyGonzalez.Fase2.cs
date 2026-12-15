@@ -198,7 +198,7 @@ public sealed partial class DiddyGonzalez
         var bala = EmitirDesde(desde,(destino-desde).normalized,5.3f,false);
         if (bala != null) bala.GetComponent<VisualFlashDiddy>().AnimarAdjunto(DibujosFase2("Proyectil"),null,.65f);
         DestelloDiddy.Emitir(desde,new Color(.6f,.8f,1f),4);
-        Sonido2(.6f);
+        audioEfectos?.PlayOneShot(BancoAudioTorneo.DronDisparo, .45f);
     }
     private IEnumerator Focos2()
     {
@@ -278,7 +278,8 @@ public sealed partial class DiddyGonzalez
             yield return null;
         }
         RetirarEfecto2(energia);
-        Pose2("Disparar",duracionRayoFase2); impulso?.GenerateImpulse(.08f); Sonido2(1f);
+        Pose2("Disparar",duracionRayoFase2); impulso?.GenerateImpulse(.08f);
+        audioEfectos?.PlayOneShot(BancoAudioTorneo.RobotRayo, .65f);
         var rayo=CrearVisual2("Rayo horizontal activo",DibujosFase2("Rayo")[2],LenteFase2,1,24); efectosFase2.Add(rayo);
         float sentido=cuerpo.flipX?-1:1;
         for(float t=0;t<duracionRayoFase2;t+=Time.deltaTime)
@@ -299,21 +300,53 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator Embestida2()
     {
-        Mensaje("¡HAZTE A UN LADO!\nSalta o usa tu dash.");
-        float destino=transform.position.x>0?izquierdaFase2:derechaFase2;
-        cuerpo.flipX=destino<transform.position.x; Pose2("Idle");
-        marca.enabled=true;
-        DibujarZona(new Bounds(new Vector3((destino+transform.position.x)*.5f,suelo+.4f),new Vector3(Mathf.Abs(destino-transform.position.x),.75f,1)),new Color(1,.5f,.2f,.6f));
-        yield return new WaitForSeconds(avisoCarreraFase2); marca.enabled=false; Pose2("Correr");
-        while(Mathf.Abs(transform.position.x-destino)>.05f)
+        Mensaje("¡EMBESTIDA!\nSalta o usa tu dash para esquivarlo.");
+        float destino = transform.position.x > 0 ? izquierdaFase2 : derechaFase2;
+        float inicioX = transform.position.x;
+        float sentido = Mathf.Sign(destino - inicioX);
+        cuerpo.flipX = sentido < 0f;
+        Pose2("Caminar");
+        vistaMejoras?.Avisar("¡EMBESTIDA DE DIDDY!", new Color(1f, .52f, .18f, 1f), avisoCarreraFase2);
+        audioEfectos?.PlayOneShot(BancoAudioTorneo.DiddyEmbestidaAviso, .55f);
+
+        marca.enabled = true;
+        Bounds carril = new Bounds(new Vector3((destino + inicioX) * .5f, suelo + .95f),
+            new Vector3(Mathf.Abs(destino - inicioX) + 1.2f, 1.9f, 1f));
+        for (float t = 0f; t < avisoCarreraFase2; t += Time.deltaTime)
         {
-            float antes=transform.position.x;
-            float despues=Mathf.MoveTowards(antes,destino,correrFase2*Time.deltaTime);
-            transform.position=new Vector3(despues,suelo,0);
-            DanioZona2(new Bounds(new Vector3((antes+despues)*.5f,suelo+1.1f),new Vector3(Mathf.Abs(despues-antes)+1.9f,2.1f,1)));
+            float pulso = .55f + .45f * Mathf.PingPong(t * 9f, 1f);
+            Color colorAviso = Color.Lerp(new Color(1f, .55f, .15f, .85f), new Color(1f, .22f, .14f, 1f), pulso);
+            DibujarZona(carril, colorAviso);
+            transform.position = new Vector3(inicioX - sentido * Mathf.Min(.35f, t * .6f), suelo, 0);
             yield return null;
         }
-        Pose2("Idle"); yield return new WaitForSeconds(.3f);
+
+        marca.enabled = false;
+        Pose2("Correr");
+        impulso?.GenerateImpulse(.045f);
+        audioEfectos?.PlayOneShot(BancoAudioTorneo.Dash, .7f);
+        float siguienteEstela = 0f;
+        float distanciaTotal = Mathf.Max(.1f, Mathf.Abs(destino - transform.position.x));
+        while (Mathf.Abs(transform.position.x - destino) > .05f)
+        {
+            float antes = transform.position.x;
+            float progreso = 1f - Mathf.Clamp01(Mathf.Abs(destino - antes) / distanciaTotal);
+            float factorVelocidad = Mathf.Lerp(.75f, 1.35f, Mathf.Sin(progreso * Mathf.PI * .75f + .25f));
+            float despues = Mathf.MoveTowards(antes, destino, correrFase2 * factorVelocidad * Time.deltaTime);
+            transform.position = new Vector3(despues, suelo, 0);
+            if (Time.time >= siguienteEstela)
+            {
+                siguienteEstela = Time.time + .065f;
+                DestelloDiddy.Emitir(new Vector2(despues - sentido * .6f, suelo + .85f), new Color(1f, .62f, .25f), 3);
+            }
+            DanioZona2(new Bounds(new Vector3((antes + despues) * .5f, suelo + 1.15f),
+                new Vector3(Mathf.Abs(despues - antes) + 2.1f, 2.2f, 1f)));
+            yield return null;
+        }
+        impulso?.GenerateImpulse(.05f);
+        audioEfectos?.PlayOneShot(BancoAudioTorneo.GolpeJefe, .55f);
+        Pose2("Idle");
+        yield return new WaitForSeconds(.35f);
     }
     private IEnumerator Fotografia2()
     {

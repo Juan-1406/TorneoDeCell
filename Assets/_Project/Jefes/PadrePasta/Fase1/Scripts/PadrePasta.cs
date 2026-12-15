@@ -105,6 +105,7 @@ public sealed partial class PadrePasta : MonoBehaviour
     private Material materialLineas;
     private VisualCombatePadrePasta visual;
     private VisualParlantesPadrePasta visualParlantes;
+    private AudioSource audioMusica;
 
     private bool ContratiempoActivo => habilitarContratiempo && SegundaFaseActiva && !ProcesionAlcanzada;
     private float Rapidez(float valor) => valor * (ContratiempoActivo ? Mathf.Max(1f, multiplicadorVelocidad) : 1f);
@@ -211,10 +212,29 @@ public sealed partial class PadrePasta : MonoBehaviour
         brilloMicrofono.enabled = false;
         if (restaurarProcesion) EntrarEnProcesion(true);
         else StartCoroutine(Combate());
+
+        audioMusica = gameObject.AddComponent<AudioSource>();
+        audioMusica.playOnAwake = false;
+        audioMusica.loop = true;
+        audioMusica.volume = .36f;
+        audioMusica.clip = BancoAudioTorneo.MusicaPadrePasta();
+        audioMusica.Play();
     }
 
     private void Update()
     {
+        if (audioMusica != null)
+        {
+            if (SesionJuego.EnPausa || Time.timeScale <= 0f)
+            {
+                if (audioMusica.isPlaying) audioMusica.Pause();
+            }
+            else if (!audioMusica.isPlaying && vida.VidaActual > 0)
+            {
+                audioMusica.UnPause();
+                if (!audioMusica.isPlaying && audioMusica.clip != null) audioMusica.Play();
+            }
+        }
         if (jugador == null || !jugador.gameObject.activeInHierarchy || jugador.VidaActual <= 0)
         {
             Health activo = ConfiguracionCooperativo.ObtenerSaludActiva(jugador);
@@ -329,6 +349,7 @@ public sealed partial class PadrePasta : MonoBehaviour
         CerrarProcesion();
         AvisoPatron?.Invoke("");
         vida.OnDanioRecibido -= Reaccionar;
+        if (audioMusica != null && audioMusica.isPlaying) audioMusica.Stop();
         StopAllCoroutines();
         if (parryJugador != null) parryJugador.ProyectilDevuelto -= AlDevolverNota;
         AmenazasSimultaneas = 0;
@@ -929,6 +950,7 @@ public sealed partial class PadrePasta : MonoBehaviour
         Color tono = nota == notaRosada && notaRosada != null ? RosadoParry :
             nota == notaNaranja ? new Color(1f, .7f, .25f) : new Color(.35f, .85f, 1f);
         proyectil.gameObject.AddComponent<VisualNotaPadrePasta>().Configurar(materialLineas, duracionEstela, visual, particulasViajePorSegundo, tono);
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.NotaLanzamiento, .24f, .92f, 1.12f);
         return proyectil;
     }
 

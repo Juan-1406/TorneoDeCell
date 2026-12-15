@@ -76,7 +76,8 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     private Health vida;
     private Collider2D hurtbox, colisionJugador;
     private Material material;
-    private LineRenderer marca;
+    private LineRenderer marca, marcaInterior;
+    private SpriteRenderer rellenoMarca;
     private AudioSource audioEfectos, audioMusica;
     private CinemachineImpulseSource impulso;
     private Ataque ultimo;
@@ -115,9 +116,20 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         marca.transform.SetParent(transform, false);
         marca.sharedMaterial = material;
         marca.positionCount = 5;
-        marca.widthMultiplier = .045f;
+        marca.widthMultiplier = .085f;
         marca.sortingOrder = 24;
         marca.enabled = false;
+        marcaInterior = new GameObject("Marco interior").AddComponent<LineRenderer>();
+        marcaInterior.transform.SetParent(marca.transform, false);
+        marcaInterior.sharedMaterial = material;
+        marcaInterior.positionCount = 5;
+        marcaInterior.widthMultiplier = .03f;
+        marcaInterior.sortingOrder = 25;
+        rellenoMarca = new GameObject("Relleno anunciado").AddComponent<SpriteRenderer>();
+        rellenoMarca.transform.SetParent(marca.transform, false);
+        rellenoMarca.sprite = FeedbackCombate.Punto;
+        rellenoMarca.sortingOrder = 23;
+        if (musica == null) musica = BancoAudioTorneo.MusicaDiddy(false);
         audioEfectos = gameObject.AddComponent<AudioSource>();
         audioEfectos.playOnAwake = false;
         audioEfectos.volume = volumen;
@@ -145,7 +157,16 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         vida.OnDanioRecibido -= Reaccionar;
         poseDelSet = null;
         StopAllCoroutines();
-        if (marca != null) { marca.enabled = false; foreach (Transform panel in marca.transform) Destroy(panel.gameObject); }
+        if (marca != null)
+        {
+            marca.enabled = false;
+            if (rellenoMarca != null) rellenoMarca.enabled = false;
+            if (marcaInterior != null) marcaInterior.enabled = false;
+            foreach (Transform panel in marca.transform)
+                if (rellenoMarca == null || panel != rellenoMarca.transform)
+                    if (marcaInterior == null || panel != marcaInterior.transform)
+                        Destroy(panel.gameObject);
+        }
         CancelarRobot3();
         LimpiarFase2();
         CancelarCambioDeFase();
@@ -765,9 +786,40 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     }
     private void DibujarZona(Bounds b, Color color)
     {
+        if (marca == null) return;
+        bool oculto = color.a <= .01f;
         marca.SetPositions(new[]{new Vector3(b.min.x,b.min.y),new Vector3(b.min.x,b.max.y),
             new Vector3(b.max.x,b.max.y),new Vector3(b.max.x,b.min.y),new Vector3(b.min.x,b.min.y)});
         marca.startColor = marca.endColor = color;
+        if (marcaInterior != null)
+        {
+            marcaInterior.enabled = !oculto;
+            if (!oculto)
+            {
+                Vector3 margen = new Vector3(Mathf.Min(.12f, b.extents.x * .2f), Mathf.Min(.12f, b.extents.y * .2f), 0f);
+                marcaInterior.SetPositions(new[]{
+                    new Vector3(b.min.x + margen.x, b.min.y + margen.y),
+                    new Vector3(b.min.x + margen.x, b.max.y - margen.y),
+                    new Vector3(b.max.x - margen.x, b.max.y - margen.y),
+                    new Vector3(b.max.x - margen.x, b.min.y + margen.y),
+                    new Vector3(b.min.x + margen.x, b.min.y + margen.y)
+                });
+                marcaInterior.startColor = marcaInterior.endColor = Color.Lerp(color, Color.white, .45f);
+            }
+        }
+        if (rellenoMarca != null)
+        {
+            rellenoMarca.enabled = !oculto;
+            if (!oculto)
+            {
+                rellenoMarca.transform.position = b.center;
+                Vector2 tam = rellenoMarca.sprite != null ? (Vector2)rellenoMarca.sprite.bounds.size : Vector2.one;
+                rellenoMarca.transform.localScale = new Vector3(
+                    b.size.x / Mathf.Max(.01f, tam.x),
+                    b.size.y / Mathf.Max(.01f, tam.y), 1f);
+                rellenoMarca.color = new Color(color.r, color.g, color.b, Mathf.Clamp01(color.a * .26f));
+            }
+        }
     }
     private void Impactar(Bounds zona)
     {

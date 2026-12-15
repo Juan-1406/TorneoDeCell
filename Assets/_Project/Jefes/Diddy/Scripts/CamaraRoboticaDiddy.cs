@@ -71,6 +71,7 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
     }
     private IEnumerator Destruir()
     {
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.DronDestruido, .45f);
         DestelloDiddy.Emitir(transform.position,new Color(1,.6f,.2f),8);
         yield return Animar("DronDestruccion",.8f,false); Destroy(gameObject);
     }

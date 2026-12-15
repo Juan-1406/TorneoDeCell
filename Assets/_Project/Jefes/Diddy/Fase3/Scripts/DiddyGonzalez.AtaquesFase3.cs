@@ -86,7 +86,7 @@ public sealed partial class DiddyGonzalez
         {
             Vector2 salida=SalidaMisil3(i);
             EmitirRobot3("MisilDirigido",salida,new Vector2(1,.35f),rapidezMisil3,6f,1.3f,false,true,true,false,0);
-            Sonido2(.65f);yield return new WaitForSeconds(.8f);
+            audioEfectos?.PlayOneShot(BancoAudioTorneo.RobotMisil, .55f); yield return new WaitForSeconds(.8f);
         }
         yield return CerrarLanzador3();
     }
@@ -111,7 +111,8 @@ public sealed partial class DiddyGonzalez
         }
         RetirarAvisoRobot3(linea);if(cargaRobot3!=null)Destroy(cargaRobot3.gameObject);cargaRobot3=null;
         if(!ParteViva3(2)){Pose3("Recuperar",.6f);yield return new WaitForSeconds(.6f);yield break;}
-        Pose3("Disparar",duracionRayo3);EstadoRobot3="Rayo";impulso?.GenerateImpulse(.08f);Sonido2(1f);
+        Pose3("Disparar",duracionRayo3);EstadoRobot3="Rayo";impulso?.GenerateImpulse(.08f);
+        audioEfectos?.PlayOneShot(BancoAudioTorneo.RobotRayo, .68f);
         rayoRobot3=Visual3("Rayo robot activo",LenteRobot3,DibujosFase3("Rayo")[0],1f,24);
         largoRayoRobot3=(13.3f-LenteRobot3.x)/Mathf.Max(.7f,rumbo.x);grosorRayoRobot3=.62f;
         for(float t=0;t<duracionRayo3&&ParteViva3(2);t+=Time.deltaTime)
@@ -186,6 +187,7 @@ public sealed partial class DiddyGonzalez
     {
         if(terminando||SesionJuego.EnReaparicion)return;
         EmitirRobot3("Electricidad",desde,(objetivo-desde).normalized,5.4f,4f,.65f,false,false,false,false,0);Fx3("Fogonazo",desde,.5f);
+        audioEfectos?.PlayOneShot(BancoAudioTorneo.DronDisparo, .45f);
     }
     private IEnumerator TragamonedasRobot3()
     {
@@ -229,7 +231,8 @@ public sealed partial class DiddyGonzalez
     internal void ExplotarDado3(Vector2 punto)
     {
         if(terminando||SesionJuego.EnReaparicion)return;
-        Fx3("Explosion",punto,2.8f);Fx3("Anillo",punto,2.8f);StartCoroutine(ExplosionDadoSincronizada3(punto));Sonido2(.85f);
+        Fx3("Explosion",punto,2.8f);Fx3("Anillo",punto,2.8f);StartCoroutine(ExplosionDadoSincronizada3(punto));
+        audioEfectos?.PlayOneShot(BancoAudioTorneo.RobotExplosion, .65f);
     }
     private IEnumerator ExplosionDadoSincronizada3(Vector2 punto)
     {

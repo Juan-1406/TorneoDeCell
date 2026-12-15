@@ -326,32 +326,22 @@ public static class ProbarMejorasDiddy
 
     private static IEnumerator FaseDos()
     {
-        // Salud llena y jugador inactivo: la transición se consume sin reservar curaciones.
-        jugadores[0].RestaurarVida(3); jugadores[1].RestaurarVida(1);
-        jugadores[1].gameObject.SetActive(false);
+        int vidasAntes = SesionJuego.VidasExtra;
         Invocar("RecuperarCorazonTransicion", 1);
-        Check(jugadores[0].VidaActual == 3 && jugadores[1].VidaActual == 1,
-            "La curación no supera tres corazones y excluye jugadores inactivos.");
-        jugadores[0].RestaurarVida(1);
+        Check(SesionJuego.VidasExtra == vidasAntes + 1,
+            "Superar la fase 1 entrega exactamente una vida extra.");
         Invocar("RecuperarCorazonTransicion", 1);
-        Check(jugadores[0].VidaActual == 1, "Estar con salud llena consume la curación: no se puede reclamar después de recibir daño.");
+        Check(SesionJuego.VidasExtra == vidasAntes + 1, "Repetir la transición de la fase 1 no entrega otra vida extra.");
         typeof(DiddyGonzalez).GetField("transicionesCuradas", Privado).SetValue(jefe, 0);
         jugadores[1].gameObject.SetActive(true);
         jugadores[0].RestaurarVida(1); jugadores[1].RestaurarVida(2);
         foreach (var jugador in jugadores) jugador.Invulnerable = true;
         int vidasExtra = SesionJuego.VidasExtra;
-        int cambiosMateo = 0, cambiosLucas = 0;
-        Action<int, int> cambioMateo = (actual, maximo) => cambiosMateo++;
-        Action<int, int> cambioLucas = (actual, maximo) => cambiosLucas++;
-        jugadores[0].OnVidaCambiada += cambioMateo; jugadores[1].OnVidaCambiada += cambioLucas;
         Invocar("ComenzarFase2");
-        Check(jugadores[0].VidaActual == 2 && jugadores[1].VidaActual == 3,
-            "Superar la fase 1 cura exactamente un corazón a cada jugador vivo.");
+        Check(SesionJuego.VidasExtra == vidasExtra + 1,
+            "Superar la fase 1 suma una vida extra al contador.");
         Invocar("ComenzarFase2"); Invocar("RecuperarCorazonTransicion", 1);
-        Check(cambiosMateo == 1 && cambiosLucas == 1,
-            "La transición cura y notifica al HUD una sola vez por jugador aunque se repita la llamada.");
-        jugadores[0].OnVidaCambiada -= cambioMateo; jugadores[1].OnVidaCambiada -= cambioLucas;
-        Check(SesionJuego.VidasExtra == vidasExtra, "La transición de la fase 1 no repone vidas extra.");
+        Check(SesionJuego.VidasExtra == vidasExtra + 1, "La transición de fase 1 entrega la vida extra una sola vez.");
         yield return ComprobarTransicion(2);
         yield return Esperar(() => jefe.Fase2Activa && !(bool)Campo("transicionFase2"), "La transición al centro de apuestas se completa.");
         jefe.StopAllCoroutines();
@@ -426,14 +416,15 @@ public static class ProbarMejorasDiddy
         jugadores[1].RestaurarVida(0);
         int vidasExtra = SesionJuego.VidasExtra;
         Invocar("ComenzarFase3");
-        Check(jugadores[0].VidaActual == 3 && jugadores[1].VidaActual == 0,
-            "Superar la fase 2 cura al jugador vivo hasta tres corazones sin revivir al caído.");
+        Check(jugadores[0].VidaActual == 2 && jugadores[1].VidaActual == 0 && SesionJuego.VidasExtra == vidasExtra + 1,
+            "Superar la fase 2 entrega una vida extra sin revivir al jugador caído.");
         Invocar("ComenzarFase3"); Invocar("RecuperarCorazonTransicion", 2);
-        Check(jugadores[0].VidaActual == 3 && jugadores[1].VidaActual == 0 && SesionJuego.VidasExtra == vidasExtra,
-            "Repetir la transición de la fase 2 no cura de nuevo, no revive ni entrega vidas extra.");
+        Check(jugadores[0].VidaActual == 2 && jugadores[1].VidaActual == 0 && SesionJuego.VidasExtra == vidasExtra + 1,
+            "Repetir la transición de la fase 2 no entrega vidas extra adicionales.");
         jugadores[1].RestaurarVida(2); jugadores[1].Invulnerable = true;
         Invocar("RecuperarCorazonTransicion", 2);
-        Check(jugadores[1].VidaActual == 2, "Un jugador que vuelve después de la transición no recibe una curación pendiente.");
+        Check(jugadores[1].VidaActual == 2 && SesionJuego.VidasExtra == vidasExtra + 1,
+            "Un jugador que vuelve después de la transición no vuelve a reclamar la vida extra.");
         yield return ComprobarTransicion(3);
         yield return Esperar(() => jefe.Fase3Activa && !(bool)Campo("transicionRobot3"), "La transición al robot mantiene ambos jugadores.");
         jefe.StopAllCoroutines();

@@ -191,6 +191,7 @@ public class PlayerMovement : MonoBehaviour
     private void Saltar()
     {
         float fuerza;
+        bool esDobleSalto = false;
         if (enSuelo || Time.time - ultimoApoyo <= margenSaltoEnBorde)
         {
             fuerza = fuerzaSalto;
@@ -201,10 +202,12 @@ public class PlayerMovement : MonoBehaviour
         {
             saltosAereosRestantes--;
             fuerza = fuerzaSalto * multiplicadorSaltoAereo;
+            esDobleSalto = true;
             if (saltosAereosRestantes == saltosAereos - 1) InstanteDobleSalto = Time.time;
         }
         else return;
 
+        BancoAudioTorneo.Reproducir(esDobleSalto ? BancoAudioTorneo.DobleSalto : BancoAudioTorneo.Salto, .34f);
         CambiarPostura(false);
         PlataformaActual = null;
         velocidadApoyo = Vector2.zero;
@@ -265,6 +268,7 @@ public class PlayerMovement : MonoBehaviour
         if (Mathf.Abs(direccionDash) < .1f) direccionDash = direccionMirada;
         InicioDash = Time.time;
         CambiarPostura(false);
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.Dash, .38f);
 
         gravedadAntesDash = rb.gravityScale;
         invulnerableAntesDash = vida.Invulnerable;
@@ -318,6 +322,7 @@ public class PlayerMovement : MonoBehaviour
         if (cuerpo == null || agachado == Agachado) return;
 
         Agachado = agachado;
+        if (agachado) BancoAudioTorneo.Reproducir(BancoAudioTorneo.Agachar, .26f);
         float altura = agachado ? tamanoDePie.y * AlturaAgachado : tamanoDePie.y;
         cuerpo.size = new Vector2(tamanoDePie.x, altura);
         // Baja el centro junto con la parte superior para conservar el contacto de los pies.

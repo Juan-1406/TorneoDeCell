@@ -53,6 +53,7 @@ public class LevelSelectUI : MonoBehaviour
 
     private void Start()
     {
+        BancoAudioTorneo.AsegurarMusicaMenu(BancoAudioTorneo.MusicaMenu(), .22f);
         if (!mostrarBotonesPruebas) ProgresoJuego.EstablecerDesbloqueoPruebas(false);
         Componer();
         ProgresoJuego.AlCambiarDesbloqueoPruebas += Actualizar;

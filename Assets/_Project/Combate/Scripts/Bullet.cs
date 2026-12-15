@@ -183,11 +183,14 @@ public class Bullet : MonoBehaviour
                 recibioDanio = jefe.RecibirDisparoRenato(danio);
             else
                 recibioDanio = vida.RecibirDanio(danio);
+            if (recibioDanio && gameObject.layer == capaJugador)
+                BancoAudioTorneo.Reproducir(BancoAudioTorneo.GolpeJefe, .22f);
             if (recibioDanio || usaBarridoNeon && neon != null && vida.EsInvulnerable) Terminar(true);
             return;
         }
 
-        if ((!usaBarridoNeon || neon == null) && other.gameObject.layer == LayerMask.NameToLayer("Ground"))
+        if ((!usaBarridoNeon || neon == null) && !other.usedByEffector &&
+            other.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
             Terminar(true);
         }
@@ -195,6 +198,8 @@ public class Bullet : MonoBehaviour
 
     internal void Terminar(bool impacto) {
         if(terminado)return;terminado=true;
+        if (impacto && proyectilRenato != null)
+            BancoAudioTorneo.Reproducir(BancoAudioTorneo.MocoImpacto, .35f);
         Finalizo?.Invoke(impacto);
         foreach(var c in GetComponents<Collider2D>())c.enabled=false;
         if(rb!=null){rb.linearVelocity=Vector2.zero;rb.simulated=false;}
@@ -204,6 +209,7 @@ public class Bullet : MonoBehaviour
     {
         if (gameObject.scene.name != "Level1_Renato") { Disparar(direccion); return; }
         rb.linearVelocity = direccion.normalized * velocidad;
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.MocoLanzamiento, .32f);
         VisualMoco();
         expira = Time.time + Mathf.Max(10f, tiempoVida);
     }

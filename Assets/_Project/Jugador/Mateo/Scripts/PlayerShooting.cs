@@ -96,6 +96,7 @@ public class PlayerShooting : MonoBehaviour
         GameObject bala = Instantiate(balaPrefab, origen, Quaternion.identity);
         Bullet proyectil = bala.GetComponent<Bullet>();
         proyectil.Disparar(direccion);
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.DisparoJugador, .26f);
         if (visual != null) visual.MostrarDisparo(origen, direccion, lado);
         if (VisualProyectilNeon.AnimaDisparoMateo(gameObject.scene.name)) VisualProyectilNeon.Destello(origen, 0, .25f);
         DisparoCreado?.Invoke(proyectil, origen);

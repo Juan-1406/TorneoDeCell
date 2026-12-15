@@ -38,6 +38,7 @@ public class LevelManager : MonoBehaviour
 
     private void Awake()
     {
+        BancoAudioTorneo.DetenerMusicaMenu();
         if (jugador != null)
         {
             jugador.PermiteReaparicion = true;
@@ -58,6 +59,7 @@ public class LevelManager : MonoBehaviour
         {
             jugador.OnMuerte += AlMorirJugador;
             jugador.DanioAplicado += ContarDanio;
+            jugador.OnDanioRecibido += AlRecibirGolpeJugador;
         }
         if (jefe != null) jefe.OnMuerte += AlVencerJefe;
         if (parry != null) parry.BloqueoConfirmado += ContarParryPerfecto;
@@ -69,11 +71,13 @@ public class LevelManager : MonoBehaviour
         {
             jugador.OnMuerte -= AlMorirJugador;
             jugador.DanioAplicado -= ContarDanio;
+            jugador.OnDanioRecibido -= AlRecibirGolpeJugador;
         }
         if (jugador2 != null)
         {
             jugador2.OnMuerte -= AlMorirJugador2;
             jugador2.DanioAplicado -= ContarDanio;
+            jugador2.OnDanioRecibido -= AlRecibirGolpeJugador;
         }
         if (jefe != null) jefe.OnMuerte -= AlVencerJefe;
         if (parry != null) parry.BloqueoConfirmado -= ContarParryPerfecto;
@@ -86,6 +90,8 @@ public class LevelManager : MonoBehaviour
     {
         if (Registrando && perfecto) estadisticas.ParrysPerfectos++;
     }
+
+    private void AlRecibirGolpeJugador() => BancoAudioTorneo.Reproducir(BancoAudioTorneo.GolpeJugador, .55f);
 
     private void ContarDanio(int cantidad)
     {
@@ -159,6 +165,7 @@ public class LevelManager : MonoBehaviour
         parry2 = copia.GetComponent<PlayerParry>();
         jugador2.OnMuerte += AlMorirJugador2;
         jugador2.DanioAplicado += ContarDanio;
+        jugador2.OnDanioRecibido += AlRecibirGolpeJugador;
         if (parry2 != null) parry2.BloqueoConfirmado += ContarParryPerfecto;
         FindFirstObjectByType<HudCombate>()?.ActivarModoCooperativo(jugador2);
     }
@@ -278,6 +285,8 @@ public class LevelManager : MonoBehaviour
         return true;
     }
 #endif
+
+    internal void ActualizarTextoVidas() => ActualizarTexto();
 
     private void ActualizarTexto()
     {

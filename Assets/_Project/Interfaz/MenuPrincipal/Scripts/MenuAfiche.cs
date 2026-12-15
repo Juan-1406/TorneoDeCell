@@ -66,11 +66,12 @@ public sealed class MenuAfiche : MonoBehaviour
             imagenTitulo.material = materialTitulo;
         }
         pista = gameObject.AddComponent<AudioSource>();
-        pista.playOnAwake = false; pista.clip = musica; pista.loop = true;
+        pista.playOnAwake = false; pista.clip = BancoAudioTorneo.MusicaMenu(); pista.loop = true;
         pista.volume = 0; pista.spatialBlend = 0;
         efectos = gameObject.AddComponent<AudioSource>();
         efectos.playOnAwake = false; efectos.spatialBlend = 0; efectos.volume = .42f;
-        if (musica != null) pista.Play();
+        BancoAudioTorneo.DetenerMusicaMenu();
+        pista.Play();
         if (papel != null) efectos.PlayOneShot(papel, .18f);
         jugar.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = salir, selectOnDown = salir };
         salir.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = jugar, selectOnDown = jugar };

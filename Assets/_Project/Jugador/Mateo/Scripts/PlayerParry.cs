@@ -73,6 +73,7 @@ public class PlayerParry : MonoBehaviour
         siguienteParry = Time.time + recargaParry;
         if (escudo != null) escudo.SetActive(true);
         // El intento es visible aunque no haya proyectiles. El premio exige un bloqueo confirmado.
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.ParryIntento, .32f);
         visual.Intentar(ventanaParry);
         GetComponent<MateoSpriteAnimator>()?.IntentarParry(ventanaParry);
         if (escudo != null)
@@ -105,6 +106,7 @@ public class PlayerParry : MonoBehaviour
                 direccion = (Vector2)Camera.main.ScreenToWorldPoint(EntradaJugador.Puntero) - (Vector2)bala.transform.position;
         }
         bool perfecto = Time.time - inicioParry <= Mathf.Min(ventanaPerfecta, ventanaParry);
+        BancoAudioTorneo.Reproducir(perfecto ? BancoAudioTorneo.ParryPerfecto : BancoAudioTorneo.ParryExito, .48f, .98f, 1.02f);
         bala.Reflejar(direccion);
         bala.NotificarParry(perfecto);
         if (perfecto && bala.TryGetComponent(out ProyectilRenato moco)) moco.PausaPerfecta();

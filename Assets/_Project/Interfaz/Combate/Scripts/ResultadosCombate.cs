@@ -20,10 +20,28 @@ internal static class ResultadosCombate
         EstiloTorneo.Texto(cartel, jefe, fuente, 41, .10f, .78f, .80f, .055f, EstiloTorneo.Oro);
 
         var medallon = EstiloTorneo.Marco(cartel, "Fondo de Mateo", .06f, .24f, .30f, .51f);
-        var retrato = EstiloTorneo.Imagen(medallon.transform, "Mateo", Color.white, .07f, .25f, .86f, .72f);
-        retrato.sprite = mateo;
-        retrato.preserveAspect = true;
-        retrato.enabled = mateo != null;
+        if (ConfiguracionCooperativo.EsCooperativo)
+        {
+            var retratoMateo = EstiloTorneo.Imagen(medallon.transform, "Mateo", Color.white, .04f, .26f, .52f, .70f);
+            retratoMateo.sprite = mateo;
+            retratoMateo.preserveAspect = true;
+            retratoMateo.enabled = mateo != null;
+
+            var retratoLucas = EstiloTorneo.Imagen(medallon.transform, "Lucas", ConfiguracionCooperativo.ColorMateo2, .44f, .26f, .52f, .70f);
+            retratoLucas.sprite = mateo;
+            retratoLucas.preserveAspect = true;
+            retratoLucas.enabled = mateo != null;
+
+            var etiquetaCoop = EstiloTorneo.Texto(medallon.transform, "COOPERATIVO · MATEO & LUCAS", fuente, 18, .04f, .23f, .92f, .07f, EstiloTorneo.Foco);
+            etiquetaCoop.fontStyle = FontStyles.Bold;
+        }
+        else
+        {
+            var retrato = EstiloTorneo.Imagen(medallon.transform, "Mateo", Color.white, .07f, .25f, .86f, .72f);
+            retrato.sprite = mateo;
+            retrato.preserveAspect = true;
+            retrato.enabled = mateo != null;
+        }
         EstiloTorneo.Imagen(medallon.transform, "Base de clasificación", EstiloTorneo.Tinta, .035f, .025f, .93f, .22f);
         EstiloTorneo.Texto(medallon.transform, "Clasificación", fuente, 31, .06f, .045f, .65f, .18f, EstiloTorneo.Papel);
         EstiloTorneo.Texto(medallon.transform, clasificacion, fuente, 64, .71f, .03f, .23f, .21f, EstiloTorneo.Oro);

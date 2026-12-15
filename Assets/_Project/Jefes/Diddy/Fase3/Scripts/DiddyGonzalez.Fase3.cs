@@ -125,6 +125,11 @@ public sealed partial class DiddyGonzalez
         PrepararAzotea3();Pose3("Encendido",2.1f);animador.speed=0;
         yield return vistaTransicion.Presentar();
         EstadoRobot3="Encendido";
+        if (audioMusica != null)
+        {
+            audioMusica.clip = BancoAudioTorneo.MusicaDiddy(true);
+            audioMusica.Play();
+        }
         StartCoroutine(VolumenCambio(1, 1.4f));
         animador.speed=velocidadPoseRobot3;inicioPoseRobot3=Time.time;
         yield return vistaTransicion.Abrir();
@@ -161,7 +166,8 @@ public sealed partial class DiddyGonzalez
         {
             ConfigurarEntradaParticipante(h, puntoSeguro3, ground, -1);
         }
-        Plataforma3(4.8f,2.2f,3.2f);Plataforma3(.8f,4.6f,3f);
+        Plataforma3(4.8f, 2.2f, 3.2f, new Vector2(1.35f, .22f), .85f, 0f);
+        Plataforma3(.8f, 4.6f, 3f, new Vector2(1.55f, .28f), .72f, Mathf.PI);
         var baseRobot=new GameObject("Base mecanica solida");baseRobot.layer=LayerMask.NameToLayer("Ground");baseRobot.transform.SetParent(transform,false);
         baseRobot.transform.localPosition=Vector3.up*.275f;var apoyo=baseRobot.AddComponent<BoxCollider2D>();apoyo.size=new Vector2(6.6f,.55f);
         // The new body sheet already contains the launcher. Only its destroyed
@@ -193,18 +199,20 @@ public sealed partial class DiddyGonzalez
         PrepararPanelRobot3();
         ActualizarPuntosRobot3();Physics2D.SyncTransforms();
     }
-    private void Plataforma3(float x,float h,float ancho)
+    private void Plataforma3(float x, float h, float ancho, Vector2 amplitud, float frecuencia, float fase)
     {
-        var go=new GameObject("Plataforma industrial "+h);go.layer=LayerMask.NameToLayer("Ground");go.transform.SetParent(azotea3,false);
-        Sprite s=DibujosFase3("Plataforma")[0];float factor=ancho/s.bounds.size.x;float alto=s.bounds.size.y*factor;
-        go.transform.position=new Vector3(x,suelo+h-alto*.5f,0);
-        var r=go.AddComponent<SpriteRenderer>();r.sprite=s;r.sortingOrder=7;
+        var go = new GameObject("Plataforma industrial " + h); go.layer = LayerMask.NameToLayer("Ground"); go.transform.SetParent(azotea3, false);
+        Sprite s = DibujosFase3("Plataforma")[0]; float factor = ancho / s.bounds.size.x; float alto = s.bounds.size.y * factor;
+        go.transform.position = new Vector3(x, suelo + h - alto * .5f, 0);
+        var r = go.AddComponent<SpriteRenderer>(); r.sprite = s; r.sortingOrder = 7;
         // Scale only the picture; collider dimensions remain in world units.
-        var visual=new GameObject("Dibujo industrial").AddComponent<SpriteRenderer>();visual.transform.SetParent(go.transform,false);
-        visual.sprite=s;visual.sortingOrder=7;visual.transform.localScale=Vector3.one*factor;Destroy(r);
-        var col=go.AddComponent<BoxCollider2D>();col.size=new Vector2(ancho,.2f);col.offset=new Vector2(0,alto*.5f-.1f);col.usedByEffector=true;
-        var ef=go.AddComponent<PlatformEffector2D>();ef.useOneWay=true;ef.useOneWayGrouping=true;ef.surfaceArc=165f;
-        go.AddComponent<PlataformaRobotDiddy>().Configurar(col);
+        var visual = new GameObject("Dibujo industrial").AddComponent<SpriteRenderer>(); visual.transform.SetParent(go.transform, false);
+        visual.sprite = s; visual.sortingOrder = 7; visual.transform.localScale = Vector3.one * factor; Destroy(r);
+        var col = go.AddComponent<BoxCollider2D>(); col.size = new Vector2(ancho, .2f); col.offset = new Vector2(0, alto * .5f - .1f); col.usedByEffector = true;
+        var ef = go.AddComponent<PlatformEffector2D>(); ef.useOneWay = true; ef.useOneWayGrouping = true; ef.surfaceArc = 165f;
+        var comp = go.AddComponent<PlataformaRobotDiddy>();
+        comp.Configurar(col);
+        comp.ConfigurarMovimiento(amplitud, frecuencia, fase);
     }
     private void ActualizarPuntosRobot3()
     {
@@ -235,6 +243,7 @@ public sealed partial class DiddyGonzalez
     internal void ComponenteDestruido3(int indice,Vector2 punto)
     {
         Fx3("ExplosionHumo",punto,2.5f);Fx3("Restos",punto,2f);impulso?.GenerateImpulse(.035f);
+        audioEfectos?.PlayOneShot(BancoAudioTorneo.RobotExplosion, .7f);
         if(indice==0&&lanzadorRobot3!=null)
         {
             lanzadorRobot3.enabled=true;lanzadorRobot3.color=new Color(.4f,.36f,.4f);
