@@ -105,7 +105,10 @@ public sealed partial class PadrePasta : MonoBehaviour
     private Material materialLineas;
     private VisualCombatePadrePasta visual;
     private VisualParlantesPadrePasta visualParlantes;
-    private AudioSource audioMusica;
+    private AudioSource audioMusica, audioAtaques;
+    [SerializeField, Range(0f, 1f)] private float volumenAtaques = .65f;
+    private bool ataquesPausados;
+    private float siguienteNota;
 
     private bool ContratiempoActivo => habilitarContratiempo && SegundaFaseActiva && !ProcesionAlcanzada;
     private float Rapidez(float valor) => valor * (ContratiempoActivo ? Mathf.Max(1f, multiplicadorVelocidad) : 1f);
@@ -212,6 +215,9 @@ public sealed partial class PadrePasta : MonoBehaviour
         brilloMicrofono.sprite = FeedbackCombate.Aro;
         brilloMicrofono.sortingOrder = 23;
         brilloMicrofono.enabled = false;
+        audioAtaques = gameObject.AddComponent<AudioSource>();
+        audioAtaques.playOnAwake = false;
+        audioAtaques.spatialBlend = 0f;
         if (restaurarProcesion) EntrarEnProcesion(true);
         else StartCoroutine(Combate());
 
@@ -225,9 +231,16 @@ public sealed partial class PadrePasta : MonoBehaviour
 
     private void Update()
     {
+        bool pausa = SesionJuego.EnPausa || Time.timeScale <= 0f;
+        if (audioAtaques != null && pausa != ataquesPausados)
+        {
+            ataquesPausados = pausa;
+            if (pausa) audioAtaques.Pause();
+            else audioAtaques.UnPause();
+        }
         if (audioMusica != null)
         {
-            if (SesionJuego.EnPausa || Time.timeScale <= 0f)
+            if (pausa)
             {
                 if (audioMusica.isPlaying) audioMusica.Pause();
             }
@@ -292,6 +305,8 @@ public sealed partial class PadrePasta : MonoBehaviour
 
     private void LimpiarAtaques()
     {
+        audioAtaques?.Stop();
+        siguienteNota = 0f;
         AmenazasSimultaneas = 0;
         if (presentacionProcesion != null)
             foreach (Transform n in presentacionProcesion.Notas) { n.gameObject.SetActive(false); Destroy(n.gameObject); }
@@ -349,6 +364,7 @@ public sealed partial class PadrePasta : MonoBehaviour
     private void OnDisable()
     {
         voces?.Detener();
+        audioAtaques?.Stop();
         CerrarProcesion();
         AvisoPatron?.Invoke("");
         vida.OnDanioRecibido -= Reaccionar;
@@ -687,6 +703,7 @@ public sealed partial class PadrePasta : MonoBehaviour
         }
 
         voces.Reproducir(MomentoVozJefe.AtaquePotente);
+        SonarGolpeParlante();
         FeedbackCombate.Emitir(soporte, new Color32(255, 174, 74, 255), 6, 2f, vibracionAtaquePotente);
         visual.Impacto(soporte.position, new Color(1f, .7f, .25f));
         visualParlantes?.ImpactarSuspendido();
@@ -854,6 +871,7 @@ public sealed partial class PadrePasta : MonoBehaviour
         aviso.SetActive(false);
         Destroy(aviso);
         voces.Reproducir(MomentoVozJefe.AtaquePotente);
+        SonarGolpeParlante();
         LanzarOndasDesde(origen.x, plataforma.Superficie.max.y, .55f);
         visual.Impacto(origen, new Color(1f, .55f, .1f));
         pose = reposo;
@@ -956,8 +974,25 @@ public sealed partial class PadrePasta : MonoBehaviour
         Color tono = nota == notaRosada && notaRosada != null ? RosadoParry :
             nota == notaNaranja ? new Color(1f, .7f, .25f) : new Color(.35f, .85f, 1f);
         proyectil.gameObject.AddComponent<VisualNotaPadrePasta>().Configurar(materialLineas, duracionEstela, visual, particulasViajePorSegundo, tono);
-        BancoAudioTorneo.Reproducir(BancoAudioTorneo.NotaLanzamiento, .24f, .92f, 1.12f);
+        SonarNota(nota == notaNaranja);
         return proyectil;
+    }
+
+    private void SonarNota(bool grave)
+    {
+        // Un abanico o una fila de notas produce un solo acento de salida.
+        if (audioAtaques == null || Time.time < siguienteNota || SesionJuego.EnPausa || Time.timeScale <= 0f) return;
+        siguienteNota = Time.time + .09f;
+        audioAtaques.pitch = grave ? .8f : 1f;
+        audioAtaques.PlayOneShot(BancoAudioTorneo.NotaLanzamiento, volumenAtaques);
+        voces?.Reproducir(MomentoVozJefe.Ataque);
+    }
+
+    private void SonarGolpeParlante()
+    {
+        if (audioAtaques == null || SesionJuego.EnPausa || Time.timeScale <= 0f) return;
+        audioAtaques.pitch = .72f;
+        audioAtaques.PlayOneShot(BancoAudioTorneo.GolpeJefe, volumenAtaques);
     }
 
     private void AjustarNota(Bullet nota, float radio) => FranjaEsquiva.AjustarProyectil(nota, radio * escalaNotas);

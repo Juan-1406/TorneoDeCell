@@ -86,11 +86,17 @@ public static class ProbarVocesJefes
         Check(voces != null && Fuente(voces).clip == padre.frases[0].clips[0],
             "La escena real de Padre Pasta reproduce Paaa al empezar.");
         GameObject.FindGameObjectWithTag("Player").GetComponent<Health>().Invulnerable = true;
+        var efectosPadre = (AudioSource)typeof(PadrePasta).GetField("audioAtaques", F).GetValue(jefePadre);
+        yield return Hasta(() => efectosPadre.isPlaying,
+            "La primera ráfaga del muelle tiene sonido propio durante la recarga de Paaa.");
         jefePadre.GetComponent<Health>().RecibirDanio(100000);
         yield return null;
-        Check(!Fuente(voces).isPlaying, "Cambiar a Predicador detiene la frase de la primera barra.");
+        Check(!Fuente(voces).isPlaying && !efectosPadre.isPlaying,
+            "Cambiar a Predicador detiene tanto la voz como la descarga de la primera barra.");
         yield return Hasta(() => jefePadre.GetComponent<Health>().VidaActual > 0,
             "La segunda barra de Padre Pasta se inicia con las voces integradas.");
+        yield return Hasta(() => efectosPadre.isPlaying && Bullet.Activas.Any(),
+            "El primer amén del Predicador suena al viajar sus notas.");
 
         SesionJuego.Reiniciar();
         PermitirReintento("Level1_Renato");
@@ -135,5 +141,18 @@ public static class ProbarVocesJefes
         yield return Hasta(() => Fuente(voces).clip != null && Fuente(voces).clip.name == "Miau" && Fuente(voces).isPlaying,
             "La pose abatida reproduce Miau con prioridad sobre el ataque y la recarga.");
         Check(jefeRenato.GetComponent<Health>().VidaActual == 0, "La frase de derrota puede sonar con la barra agotada.");
+
+        SesionJuego.Reiniciar();
+        PermitirReintento("Level3_Diddy");
+        SceneManager.LoadScene("Level3_Diddy");
+        yield return null; yield return null;
+        var diddy = Object.FindFirstObjectByType<DiddyGonzalez>();
+        diddy.StopAllCoroutines();
+        var efectosDiddy = (AudioSource)typeof(DiddyGonzalez).GetField("audioEfectos", F).GetValue(diddy);
+        efectosDiddy.Stop();
+        var objetoLanzado = typeof(DiddyGonzalez).GetMethod("Objeto", F).Invoke(diddy,
+            new object[] { new Vector2(0, 2), Vector2.right * 6f, 3, false, 6f, .65f });
+        Check(objetoLanzado is Bullet && efectosDiddy.isPlaying,
+            "Los lanzamientos de utilería de Diddy reproducen un efecto desde su fuente de combate.");
     }
 }

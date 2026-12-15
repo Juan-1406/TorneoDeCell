@@ -113,7 +113,8 @@ public sealed partial class DiddyGonzalez
             {ActualizarEntradaPortal3();avisoPortal3.color=new Color(.8f,.35f,1f,.18f+.08f*Mathf.Sin(t*12));yield return null;}
             if(!RayoPortalesVigente3(version))yield break;
             avisoPortal3.enabled=false;linea.enabled=false;EstadoRobot3="Rayo "+(char)('A'+(int)variante);
-            Pose3("Disparar",activoPortales3);impulso?.GenerateImpulse(impulsoPortales3);Sonido2(.8f);
+            Pose3("Disparar",activoPortales3);impulso?.GenerateImpulse(impulsoPortales3);
+            SonarAtaqueDiddy(BancoAudioTorneo.RobotRayo, .8f);
             energiaPortal3=VisualPortal3("Rayo de salida activo","Rayo",inicio,1f,24);
             conexionPortal3=VisualPortal3("Energia cintura a portal - sin danio","Rayo",LenteRobot3,1f,24);
             var destello=VisualPortal3("Destello de apertura del rayo","Carga",inicio,1.5f,28);

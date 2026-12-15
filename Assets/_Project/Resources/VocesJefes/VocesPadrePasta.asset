@@ -13,15 +13,20 @@ MonoBehaviour:
   m_Name: VocesPadrePasta
   m_EditorClassIdentifier: Assembly-CSharp::RecursosVocesJefe
   volumen: 0.85
-  silencioEntreFrases: 9
+  silencioEntreFrases: 4.5
   frases:
   - momento: 0
     clips:
     - {fileID: 8300000, guid: 41c6b416bada44ccb8598cd75baa67c8, type: 3}
     probabilidad: 1
-    descansoDelClip: 24
+    descansoDelClip: 12
+  - momento: 1
+    clips:
+    - {fileID: 8300000, guid: 41c6b416bada44ccb8598cd75baa67c8, type: 3}
+    probabilidad: 0.85
+    descansoDelClip: 12
   - momento: 2
     clips:
     - {fileID: 8300000, guid: 41c6b416bada44ccb8598cd75baa67c8, type: 3}
-    probabilidad: 0.65
-    descansoDelClip: 24
+    probabilidad: 1
+    descansoDelClip: 12

@@ -15,6 +15,8 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
     private PlayerParry parry;
     private CinemachineImpulseSource impulso;
     private bool pausado, cerrado;
+    private VocesCombateJefe voces;
+    private float siguienteLanzamiento;
     private float ultimoSonido = -1f, ultimoShake = -1f;
     public int ImpactosEmitidos { get; private set; }
     internal AudioClip UltimoSonido { get; private set; }
@@ -49,6 +51,7 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
     }
     private void Start()
     {
+        voces = GetComponent<VocesCombateJefe>();
         var player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
@@ -68,10 +71,14 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
         if (recursos != null) Sonar(perfecto ? recursos.parryPerfecto : recursos.parryNormal, perfecto ? 1f : .7f);
         if (perfecto) Emitir(punto, false, 8, new Color(1f, .82f, .2f), 2f);
     }
-    internal void Lanzar(Vector2 origen, Vector2 direccion)
+    internal void Lanzar(Vector2 origen, Vector2 direccion, bool potente = false)
     {
         Emitir(origen, false, 5, new Color(.55f, .95f, .2f), 1.6f, direccion);
-        if (recursos != null) Sonar(recursos.lanzamiento, .75f);
+        if (Time.time < siguienteLanzamiento) return;
+        siguienteLanzamiento = Time.time + .09f;
+        Sonar(recursos?.lanzamiento ?? BancoAudioTorneo.MocoLanzamiento, potente ? 1f : .85f, true);
+        if (potente && voces?.Reproducir(MomentoVozJefe.AtaquePotente) == true) return;
+        voces?.Reproducir(MomentoVozJefe.Ataque);
     }
     internal void Estornudar(Vector2 nariz, Vector2 direccion)
     {
@@ -112,6 +119,7 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
         Emitir(punto, mano, mano ? 18 : 22, mano ? new Color(.73f, .59f, .4f) : new Color(.48f, .87f, .12f), mano ? 3f : 4f);
         Sacudir(fuerza);
         if (recursos != null) Sonar(mano ? recursos.golpeMano : recursos.golpeMoco, 1f);
+        if (mano) voces?.Reproducir(MomentoVozJefe.AtaquePotente);
     }
     internal void Gota(Vector2 punto) => Emitir(punto, false, 1, new Color(.55f, 1f, .18f, .7f), .35f);
     private void Emitir(Vector2 punto, bool tierra, int cantidad, Color tono, float fuerza, Vector2 direccion = default)

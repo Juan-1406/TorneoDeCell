@@ -61,7 +61,8 @@ public sealed partial class DiddyGonzalez
         {
             Vector2 salida=SalidaMisil3(i);
             CrearMisilLluvia3("MisilAscenso",salida,Vector2.up,ascensoLluvia3,90,true,terreno,null,techo+.9f);
-            FxLluvia3("Propulsion",salida,.6f,18f);Sonido2(.45f);
+            FxLluvia3("Propulsion",salida,.6f,18f);
+            SonarAtaqueDiddy(BancoAudioTorneo.RobotMisil, .58f);
             yield return new WaitForSeconds(salidaLluvia3);
         }
         while(ParteViva3(0)&&proyectilesLluvia3.Exists(p=>p!=null&&p.gameObject.activeInHierarchy))yield return null;

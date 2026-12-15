@@ -318,13 +318,12 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             if (tipo == Trayectoria.Guiado) blanco = CuerpoMateo.bounds.center;
             Vector2 salida = CalcularSalida(patron, blanco - nariz, out float vuelo, out float caida);
             var bala = Instantiate(proyectil, nariz, Quaternion.identity);
-            GetComponent<VocesCombateJefe>()?.Reproducir(MomentoVozJefe.AtaquePotente);
             bala.DispararEnergia(this, salida, salida.magnitude, danioDevuelto, danioEnemigos, 0f);
             var moco = bala.GetComponent<ProyectilRenato>();
             moco.ConfigurarGigante();
             moco.ConfigurarVuelo(tipo, caida, marcaPendiente, morado);
             marcaPendiente = null;
-            efectos?.Lanzar(nariz, salida);
+            efectos?.Lanzar(nariz, salida, true);
             if (gesto) efectos?.Estornudar(nariz, salida);
             presentacion.PulsoDisparo(false);
             presentacion.Animador.speed = 1f;

@@ -157,6 +157,7 @@ public sealed partial class DiddyGonzalez
         aviso.transform.localScale=new Vector3(aviso.transform.localScale.x,aviso.transform.localScale.y/alcance,1);
         yield return new WaitForSeconds(preparacionPunio3);RetirarAvisoRobot3(aviso);
         Pose3("Punio",1.05f);EstadoRobot3="Punio";
+        SonarAtaqueDiddy(BancoAudioTorneo.Dash, .75f);
         for(float t=0;t<1.05f;t+=Time.deltaTime)
         {
             if(t>=.35f&&t<=.8f)
@@ -210,6 +211,7 @@ public sealed partial class DiddyGonzalez
             r.gameObject.AddComponent<AnimadorSpriteDiddy>().Configurar(r,DibujosFase3("Dado"),10f);
             var rb=r.gameObject.AddComponent<Rigidbody2D>();rb.bodyType=RigidbodyType2D.Kinematic;
             var dado=r.gameObject.AddComponent<DadoRobotDiddy>();dado.Configurar(this,new Vector2(3.7f+i*1.5f,6f+i));dadosRobot3.Add(dado);
+            SonarAtaqueDiddy(BancoAudioTorneo.GolpeJefe, .58f);
             yield return new WaitForSeconds(.45f);
         }
         yield return new WaitForSeconds(.3f);
@@ -243,6 +245,7 @@ public sealed partial class DiddyGonzalez
         }
         yield return new WaitForSeconds(1.2f);
         foreach(var m in marcas)RetirarAvisoRobot3(m);
+        SonarAtaqueDiddy(BancoAudioTorneo.RobotRayo, .8f);
         foreach(Vector2 p in posiciones){Fx3("Chispas",p+Vector2.up*.5f,2.6f);Fx3("Anillo",p,2.6f);}
         for(float t=0;t<.55f;t+=Time.deltaTime)
         {foreach(Vector2 p in posiciones)DanioCaja3(p+Vector2.up*.42f,new Vector2(2.4f,.85f));yield return null;}
@@ -254,6 +257,7 @@ public sealed partial class DiddyGonzalez
         yield return new WaitForSeconds(.75f);
         Vector2 rumbo=(ObjetivoFase3-ManoRobot3).normalized;
         for(int i=0;i<7;i++)EmitirRobot3("Electricidad",ManoRobot3,Quaternion.Euler(0,0,-54+i*18)*rumbo,5f,4f,.55f,i==3,false,false,false,0);
+        SonarAtaqueDiddy(BancoAudioTorneo.DronDisparo, .65f);
         yield return new WaitForSeconds(.5f);
     }
     private IEnumerator JackpotRobot3()

@@ -117,8 +117,6 @@ public sealed class AtaqueNasalRenato : BossAttack
                 Presentacion.SincronizarPuntoDisparo();
             }
             Vector2 nariz = OrigenDisparo;
-            if (tipo == Tipo.Burbuja && i == 0)
-                Presentacion.GetComponent<VocesCombateJefe>()?.Reproducir(MomentoVozJefe.Ataque);
             float lado = blanco.x < nariz.x ? -1f : 1f;
             float caida = 0f;
             Vector2 salida = (blanco - nariz).normalized * rapidez;

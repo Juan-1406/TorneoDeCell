@@ -79,6 +79,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     private LineRenderer marca;
     private AvisoZonaDiddy avisoZona;
     private AudioSource audioEfectos, audioMusica;
+    private float siguienteSonidoAtaque;
     private CinemachineImpulseSource impulso;
     private Ataque ultimo;
     private bool tieneUltimo, terminando;
@@ -156,6 +157,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         LimpiarFase2();
         CancelarCambioDeFase();
         LimpiarFlashes();
+        if (audioEfectos != null) audioEfectos.Stop();
         if (audioMusica != null) audioMusica.Stop();
         foreach (var activa in olasActivas) if (activa != null) Destroy(activa.gameObject);
         if (vida != null) vida.AplazarMuerte = null;
@@ -410,7 +412,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         if (Time.time >= siguienteDestello)
         {
             siguienteDestello = Time.time + .1f;
-            if (obturador != null) audioEfectos.PlayOneShot(obturador);
+            Sonido2(.85f);
             DestelloDiddy.Emitir(Origen, new Color(1f,.75f,.35f), 5);
             DestelloFase1();
         }
@@ -458,6 +460,13 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     {
         var bala = EmitirDesde(origen, velocidad.normalized, velocidad.magnitude, rosa);
         if (bala == null) return null;
+        SonarAtaqueDiddy(dibujo switch
+        {
+            2 or 3 => salpicadura != null ? salpicadura : BancoAudioTorneo.DiddyAvisoFlotador,
+            4 => BancoAudioTorneo.Dash,
+            5 => BancoAudioTorneo.DronDisparo,
+            _ => obturador != null ? obturador : BancoAudioTorneo.DiddyAvisoFlashes
+        }, .62f);
         var sprite = Fase1Activa ? fase1AguaFX[0] : utileria[dibujo];
         float escala = ancho / sprite.bounds.size.x;
         bala.transform.localScale = Vector3.one * escala;
@@ -595,6 +604,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
                 panel.transform.localScale=Vector3.one*(zona.size.y/panel.sprite.bounds.size.y);
                 if (i==dibujosPanel.Length/2)
                 {
+                    Sonido2(.8f);
                     DestelloFase1();
                     DibujarActor(produccion,4);
                     if (zona.Intersects(colisionJugador.bounds)) jugador.RecibirDanio(danio);
@@ -787,7 +797,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         DestelloFase1();
         DibujarZona(zona,Color.white, zona.size.x > zona.size.y * 3 ? TipoAvisoDiddy.Salto : TipoAvisoDiddy.Fotografia);
         impulso?.GenerateImpulse(.035f);
-        if (obturador != null) audioEfectos.PlayOneShot(obturador);
+        Sonido2(.9f);
         // El flash instantáneo daña una sola vez y coincide con su encuadre anunciado.
         if (zona.Intersects(colisionJugador.bounds)) jugador.RecibirDanio(danio);
     }
@@ -864,7 +874,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         bala.gameObject.AddComponent<VisualFlashDiddy>().AnimarFlotador(dibujosFlotador);
         disparos++;
         MaximoProyectilesObservados = Mathf.Max(MaximoProyectilesObservados,FlashesEnVuelo());
-        if (salpicadura != null) audioEfectos.PlayOneShot(salpicadura,.5f);
+        SonarAtaqueDiddy(salpicadura != null ? salpicadura : BancoAudioTorneo.DiddyAvisoFlotador, .62f);
         yield return new WaitForSeconds(.12f);
         Pose("Celebrar");
         yield return new WaitForSeconds(.43f);
@@ -893,10 +903,18 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         efecto.Iniciar(this,jugador,Fase1Activa ? fase1OlaFX : ola,new Vector2(transform.position.x+sentido*2f,suelo),
             sentido*rapidezOla,alturaOla,danio);
         olasActivas.Add(efecto);
-        if(salpicadura!=null)audioEfectos.PlayOneShot(salpicadura);
+        SonarAtaqueDiddy(salpicadura != null ? salpicadura : BancoAudioTorneo.DiddyAvisoOla, .9f);
         impulso?.GenerateImpulse(.035f);
         yield return new WaitForSeconds(.5f);
         if (ultimoClip) yield return Flotador();
         else { Pose("Mojado"); yield return new WaitForSeconds(.7f); }
+    }
+
+    private void SonarAtaqueDiddy(AudioClip clip, float nivel)
+    {
+        if (audioEfectos == null || clip == null || Time.time < siguienteSonidoAtaque ||
+            SesionJuego.EnPausa || SesionJuego.EnReaparicion || Time.timeScale <= 0f) return;
+        siguienteSonidoAtaque = Time.time + .09f;
+        audioEfectos.PlayOneShot(clip, nivel);
     }
 }

@@ -407,7 +407,7 @@ public sealed partial class DiddyGonzalez
         foreach(var salud in Jugadores2())
             if(zona.Intersects(salud.GetComponent<Collider2D>().bounds)) salud.RecibirDanio(danio);
     }
-    private void Sonido2(float fuerza) { if(obturador!=null) audioEfectos.PlayOneShot(obturador,fuerza); }
+    private void Sonido2(float fuerza) => SonarAtaqueDiddy(obturador != null ? obturador : BancoAudioTorneo.DiddyAvisoFlashes, fuerza);
     private SpriteRenderer CrearVisual2(string nombre,Sprite sprite,Vector2 punto,float ancho,int orden)
     {
         var r=new GameObject(nombre).AddComponent<SpriteRenderer>(); r.sprite=sprite; r.sortingOrder=orden;
