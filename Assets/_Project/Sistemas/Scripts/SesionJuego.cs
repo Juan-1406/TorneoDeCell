@@ -7,6 +7,20 @@ public static class SesionJuego
     public static void RegistrarCinematica(string escena, string id) => cinematicas.Add(escena + ":" + id);
     public const int VidasIniciales = 3;
     public static int VidasExtra = VidasIniciales;
+    public static int VidasExtraLucas = VidasIniciales;
+    internal static int VidasExtraDe(int jugador) => jugador == 1 ? VidasExtraLucas : VidasExtra;
+    internal static bool GastarVidaExtra(int jugador)
+    {
+        if (VidasExtraDe(jugador) <= 0) return false;
+        if (jugador == 1) VidasExtraLucas--; else VidasExtra--;
+        return true;
+    }
+    internal static bool ConcederVidaExtra(int jugador)
+    {
+        if (VidasExtraDe(jugador) >= VidasIniciales) return false;
+        if (jugador == 1) VidasExtraLucas++; else VidasExtra++;
+        return true;
+    }
     public static bool EnPausa;
     internal static bool SoltarEntradaDeMenu;
     internal static string EscenaRepeticion { get; private set; }
@@ -98,6 +112,7 @@ public static class SesionJuego
         EnReaparicion = false;
         SoltarEntradaDeMenu = false;
         VidasExtra = VidasIniciales;
+        VidasExtraLucas = VidasIniciales;
         EnPausa = false;
         LimpiarVidaJefe();
         LimpiarPuntoControlRenato();

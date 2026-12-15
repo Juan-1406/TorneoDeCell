@@ -13,10 +13,11 @@ public sealed class VisualFlashDiddy : MonoBehaviour
     private Sprite[] cuadros;
     private Sprite[] impactoAdjunto;
     private bool adjunto;
+    private bool conservarColorAdjunto;
     private Material materialContorno;
     private bool conContorno;
     private Sprite cuadroContorno;
-    public void AnimarAdjunto(Sprite[] dibujos, Sprite[] impacto, float ancho, bool contorno = false)
+    public void AnimarAdjunto(Sprite[] dibujos, Sprite[] impacto, float ancho, bool contorno = false, bool conservarColor = false)
     {
         if (dibujos == null || dibujos.Length == 0) return;
         float radio = colision.radius*Mathf.Abs(transform.lossyScale.x);
@@ -25,6 +26,7 @@ public sealed class VisualFlashDiddy : MonoBehaviour
         cuadros = dibujos;
         impactoAdjunto = impacto;
         adjunto = true;
+        conservarColorAdjunto = conservarColor;
         nacimiento = Time.time;
         imagen.sprite = dibujos[0];
         conContorno = contorno;
@@ -116,11 +118,12 @@ public sealed class VisualFlashDiddy : MonoBehaviour
         if (secuencia != null)
             imagen.sprite = secuencia[Mathf.FloorToInt((Time.time-nacimiento)*fpsSecuencia)%cuadrosVuelo];
         bool devuelto = gameObject.layer == capaJugador;
-        Color color = devuelto ? new Color(.3f,1f,1f) : bala.EsReflejable ? new Color(1f,.35f,.7f) : new Color(1f,.65f,.12f);
+        bool indicarParry = bala.EsReflejable && !conservarColorAdjunto;
+        Color color = devuelto ? new Color(.3f,1f,1f) : indicarParry ? new Color(1f,.35f,.7f) : new Color(1f,.65f,.12f);
         if (cuadros != null && cuadros.Length > 0)
         {
             imagen.sprite = cuadros[Mathf.FloorToInt((Time.time-nacimiento)*12f)%cuadros.Length];
-            imagen.color = adjunto ? (devuelto ? Color.cyan : bala.EsReflejable ? new Color(1f,.65f,.85f) : Color.white) : bala.EsReflejable ? Color.white : color;
+            imagen.color = adjunto ? (devuelto ? Color.cyan : indicarParry ? new Color(1f,.65f,.85f) : Color.white) : bala.EsReflejable ? Color.white : color;
             transform.rotation = Quaternion.identity;
             if (devuelto) cuerpo.gravityScale = 0f;
         }

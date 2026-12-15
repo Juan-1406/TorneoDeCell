@@ -170,6 +170,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     }
     private void Detener()
     {
+        if (ConfiguracionCooperativo.HayOtroJugadorReapareciendo(jugador)) return;
         if (ConfiguracionCooperativo.HayOtroJugadorVivo(jugador)) { BuscarParticipanteActivo(); return; }
         if (Fase3Activa && jugador.MuerteTemporal) { ReanudarRobot3(); return; }
         if (Fase2Activa && jugador.MuerteTemporal) { ReanudarFase2TrasMuerte(); return; }

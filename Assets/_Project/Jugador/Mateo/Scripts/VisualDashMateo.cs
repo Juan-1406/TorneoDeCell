@@ -106,7 +106,9 @@ public sealed class VisualDashMateo : MonoBehaviour
             if (!residuos[i].enabled) continue;
             // Anclados al mundo aunque el objeto propietario se desplace.
             residuos[i].transform.position = posiciones[i];
-            residuos[i].color = new Color(.35f, .75f, 1f, opacidadResiduo * (1f - edad));
+            residuos[i].color = movimiento.IndiceJugador == 1
+                ? new Color(1f, .75f, .75f, opacidadResiduo * (1f - edad))
+                : new Color(.35f, .75f, 1f, opacidadResiduo * (1f - edad));
         }
         anterior = activo;
     }

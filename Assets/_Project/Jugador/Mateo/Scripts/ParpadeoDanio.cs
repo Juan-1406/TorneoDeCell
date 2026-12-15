@@ -16,12 +16,21 @@ public class ParpadeoDanio : MonoBehaviour
     private void OnDisable()
     {
         if (vida != null) vida.OnDanioRecibido -= Iniciar;
+        RestaurarVisibilidad();
     }
 
     private void Iniciar()
     {
-        StopAllCoroutines();
+        RestaurarVisibilidad();
+        // Un golpe letal no debe dejar oculto el sprite que se reutiliza al reaparecer.
+        if (vida.VidaActual <= 0 || !isActiveAndEnabled) return;
         StartCoroutine(Parpadear());
+    }
+
+    private void RestaurarVisibilidad()
+    {
+        StopAllCoroutines();
+        if (sprite != null) sprite.enabled = true;
     }
 
     private IEnumerator Parpadear()

@@ -40,7 +40,24 @@ public class RecompensasCombate : MonoBehaviour
         if (jefe != null) jefe.OnMuerte += Terminar;
     }
 
-    private void AlMorirJugador() { if (!jugador.MuerteTemporal) Terminar(); }
+    private void AlMorirJugador()
+    {
+        if (!jugador.MuerteTemporal && !ConfiguracionCooperativo.HayOtroJugadorVivo(jugador) &&
+            !ConfiguracionCooperativo.HayOtroJugadorReapareciendo(jugador)) Terminar();
+    }
+    private void Update()
+    {
+        if (Finalizado || jugador == null || jugador.VidaActual > 0 || jugador.MuerteTemporal) return;
+        var activo = ConfiguracionCooperativo.ObtenerSaludActiva(jugador);
+        if (activo == null || activo == jugador || activo.VidaActual <= 0) return;
+        if (disparo != null) disparo.CambioDuracionMejora -= ActualizarIndicador;
+        if (parry != null) parry.ParryPerfecto -= AlParryPerfecto;
+        jugador.OnMuerte -= AlMorirJugador;
+        jugador = activo; disparo = jugador.GetComponent<PlayerShooting>(); parry = jugador.GetComponent<PlayerParry>();
+        jugador.OnMuerte += AlMorirJugador;
+        if (disparo != null) disparo.CambioDuracionMejora += ActualizarIndicador;
+        if (parry != null) parry.ParryPerfecto += AlParryPerfecto;
+    }
     private void OnDisable()
     {
         if (disparo != null) disparo.CambioDuracionMejora -= ActualizarIndicador;

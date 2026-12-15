@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Mateo2Azul
+  m_Name: LucasRojo
   m_Shader: {fileID: 4800000, guid: 6980568f9d5f49cb8233940b7060a501, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0

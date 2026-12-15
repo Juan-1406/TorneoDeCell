@@ -16,6 +16,7 @@ public sealed class HudCombate : MonoBehaviour
     private TMP_Text controles;
     private HealthBarUI barraJugador2;
     private RectTransform contenidoArea;
+    private RectTransform equipoCooperativo;
     private readonly Vector3[] esquinasObstaculo = new Vector3[4];
     internal bool ControlesVisibles
     {
@@ -56,8 +57,8 @@ public sealed class HudCombate : MonoBehaviour
         }
         for (int i = 0; i < 2; i++)
         {
-            if (barraJugador != null) Evitar((RectTransform)barraJugador.transform);
-            if (barraJugador2 != null) Evitar((RectTransform)barraJugador2.transform);
+            if (equipoCooperativo != null) Evitar(equipoCooperativo);
+            else if (barraJugador != null) Evitar((RectTransform)barraJugador.transform);
             if (barraJefe != null) Evitar((RectTransform)barraJefe.transform);
             if (oleadas != null) Evitar(oleadas.transform.parent as RectTransform);
             if (recompensas != null) Evitar(recompensas.transform.parent as RectTransform);
@@ -133,18 +134,19 @@ public sealed class HudCombate : MonoBehaviour
         if (disponible <= 0) return;
         float anchoJugador = Mathf.Min(476f, disponible * .445f);
         float anchoJefe = Mathf.Min(582f, disponible - anchoJugador);
-        EstiloTorneo.Anclar((RectTransform)barraJugador.transform, new Vector2(0, 1),
-            new Vector2(margen, -24), new Vector2(anchoJugador, 124));
-        if (barraJugador2 != null)
-            EstiloTorneo.Anclar((RectTransform)barraJugador2.transform, new Vector2(0, 1),
-                new Vector2(margen, -156), new Vector2(anchoJugador * .86f, 108));
+        if (equipoCooperativo != null)
+            EstiloTorneo.Anclar(equipoCooperativo, new Vector2(0, 1),
+                new Vector2(margen, -24), new Vector2(anchoJugador, 208));
+        else
+            EstiloTorneo.Anclar((RectTransform)barraJugador.transform, new Vector2(0, 1),
+                new Vector2(margen, -24), new Vector2(anchoJugador, 124));
         EstiloTorneo.Anclar((RectTransform)barraJefe.transform, Vector2.one,
             new Vector2(-margen, -24), new Vector2(anchoJefe, 124));
 
         // En pantallas estrechas, los avisos de oleada tienen una fila propia.
         float huecoCentral = tamano.x - 2 * (margen + Mathf.Max(anchoJugador, anchoJefe) + 12);
         bool estrecho = huecoCentral < 465;
-        float y = estrecho ? (barraJugador2 != null ? -280f : -158f) : -24f;
+        float y = estrecho ? (barraJugador2 != null ? -248f : -158f) : -24f;
         YDetalleJefe = estrecho ? y - 192f : -156f;
         float anchoAviso = Mathf.Min(590f, estrecho ? disponible : huecoCentral);
         var arriba = new Vector2(.5f, 1f);
@@ -158,10 +160,29 @@ public sealed class HudCombate : MonoBehaviour
     internal void ActivarModoCooperativo(Health vidaMateo2)
     {
         if (barraJugador == null || vidaMateo2 == null || barraJugador2 != null) return;
-        var copia = Instantiate(barraJugador.gameObject, contenidoArea);
+        equipoCooperativo = PlacaCombate.Crear(contenidoArea, "Salud del equipo", EstiloTorneo.Tinta, EstiloTorneo.Acero, 2, 16).rectTransform;
+        vidas.rectTransform.SetParent(equipoCooperativo, false);
+        var copia = Instantiate(barraJugador.gameObject, equipoCooperativo);
         copia.name = "Barra " + IdentidadJugadores.Cooperativo;
         barraJugador2 = copia.GetComponent<HealthBarUI>();
-        barraJugador2.ConfigurarJugador2(vidaMateo2, contenidoArea, retratoJugador, vidas.font);
+        barraJugador2.ConfigurarJugador2(vidaMateo2, equipoCooperativo, retratoJugador, vidas.font);
+        barraJugador.transform.SetParent(equipoCooperativo, false);
+        EstiloTorneo.Ubicar((RectTransform)barraJugador.transform, .0125f, .509615f, .975f, .461538f);
+        EstiloTorneo.Ubicar((RectTransform)barraJugador2.transform, .0125f, .028846f, .975f, .461538f);
+        var vidasLucas = EstiloTorneo.Texto(equipoCooperativo, "Vidas extra de Lucas", vidas.font, 30, 0, 0, 1, 1, EstiloTorneo.Oro);
+        barraJugador.CompactarParaCooperativo(vidas); barraJugador2.CompactarParaCooperativo(vidasLucas);
+        MostrarVidasExtra(SesionJuego.VidasExtra);
         Distribuir(contenidoArea.rect.size);
+    }
+
+    internal void MostrarVidasExtra(int cantidad)
+    {
+        if (vidas == null) return;
+        if (equipoCooperativo != null)
+        {
+            barraJugador.MostrarVidasPropias(cantidad);
+            barraJugador2.MostrarVidasPropias(SesionJuego.VidasExtraLucas);
+        }
+        else vidas.text = "Vidas extra: " + cantidad;
     }
 }

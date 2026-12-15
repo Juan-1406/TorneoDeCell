@@ -73,12 +73,12 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
     internal void AplicarAspectoCooperativo()
     {
         var aspecto = AspectoCooperativo.Cargar();
-        if (aspecto == null || aspecto.azul == null) return;
+        if (aspecto == null || aspecto.rojo == null) return;
         AplicarTinteJugador(Color.white);
-        spriteRenderer.sharedMaterial = aspecto.azul;
-        acciones?.AplicarMaterial(aspecto.azul);
-        if (respiracion != null) respiracion.sharedMaterial = aspecto.azul;
-        GetComponent<VisualDashMateo>()?.AplicarMaterial(aspecto.azul);
+        spriteRenderer.sharedMaterial = aspecto.rojo;
+        acciones?.AplicarMaterial(aspecto.rojo);
+        if (respiracion != null) respiracion.sharedMaterial = aspecto.rojo;
+        GetComponent<VisualDashMateo>()?.AplicarMaterial(aspecto.rojo);
     }
 
     internal void ConfirmarParry(bool perfecto)
@@ -217,6 +217,8 @@ public sealed class MateoSpriteAnimator : MonoBehaviour
             destello.transform.localScale = Vector3.one * 0.45f;
             destello.sortingLayerID = spriteRenderer.sortingLayerID;
             destello.sortingOrder = spriteRenderer.sortingOrder + 1;
+            if (movimiento != null && movimiento.IndiceJugador == 1)
+                destello.sharedMaterial = AspectoCooperativo.Cargar()?.proyectilRojo;
         }
 
         inicioDestello = Time.time;

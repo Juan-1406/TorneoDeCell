@@ -5,6 +5,7 @@ using UnityEngine;
 public sealed class AspectoCooperativo : ScriptableObject
 {
     public Sprite pose;
-    public Material azul;
+    public Material rojo;
+    public Material proyectilRojo;
     public static AspectoCooperativo Cargar() => Resources.Load<AspectoCooperativo>("AspectoCooperativo");
 }

@@ -150,7 +150,11 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
         if (pausa) { sonidos.Pause(); musica.Pause(); ambiente.Pause(); }
         else { sonidos.UnPause(); if (!cerrado) { musica.UnPause(); ambiente.UnPause(); } }
     }
-    private void AlMorirJugador() { if (!jugador.MuerteTemporal) Cerrar(); }
+    private void AlMorirJugador()
+    {
+        if (!jugador.MuerteTemporal && !ConfiguracionCooperativo.HayOtroJugadorVivo(jugador) &&
+            !ConfiguracionCooperativo.HayOtroJugadorReapareciendo(jugador)) Cerrar();
+    }
     private void OnDisable()
     {
         if (parry != null) parry.BloqueoConfirmado -= AlParry;

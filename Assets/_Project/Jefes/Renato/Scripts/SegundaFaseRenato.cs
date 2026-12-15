@@ -264,9 +264,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
                 Health activo = ConfiguracionCooperativo.ObtenerSaludActiva(jugador);
                 if (activo != null && activo != jugador)
                 {
-                    jugador = activo;
-                    CuerpoMateo = jugador.GetComponent<Collider2D>();
-                    cuerpoJugador = jugador.GetComponent<Rigidbody2D>();
+                    ActualizarJugadorCooperativo();
                 }
             }
             var patron = ElegirPatron();
@@ -548,6 +546,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     private void Interrumpir()
     {
         if (jugador != null && jugador.MuerteTemporal) return;
+        if (ConfiguracionCooperativo.HayOtroJugadorVivo(jugador) || ConfiguracionCooperativo.HayOtroJugadorReapareciendo(jugador)) return;
         if (!FueraDePrimeraFase) return;
         etapa = Etapa.Interrumpida;
         StopAllCoroutines();
@@ -583,9 +582,22 @@ public sealed class SegundaFaseRenato : MonoBehaviour
 
     private void Update()
     {
+        ActualizarJugadorCooperativo();
         // Una pulsación de disparo mantenida durante el diálogo debe soltarse para rearmar.
         if (!rearmarDisparo || PlayerShooting.EntradaDisparoActiva) return;
         rearmarDisparo = false;
         if (disparo != null && !bloqueado) disparo.BloqueadoPorDialogo = disparoPrevio;
+    }
+
+    private void ActualizarJugadorCooperativo()
+    {
+        if (bloqueado || jugador == null || jugador.VidaActual > 0) return;
+        var activo = ConfiguracionCooperativo.ObtenerSaludActiva(jugador);
+        if (activo == null || activo == jugador || activo.VidaActual <= 0) return;
+        jugador.OnMuerte -= Interrumpir;
+        jugador = activo; jugador.OnMuerte += Interrumpir;
+        CuerpoMateo = jugador.GetComponent<Collider2D>(); cuerpoJugador = jugador.GetComponent<Rigidbody2D>();
+        disparo = jugador.GetComponent<PlayerShooting>(); parry = jugador.GetComponent<PlayerParry>();
+        movimiento = jugador.GetComponent<PlayerMovement>(); inicioJugador = jugador.transform.position;
     }
 }

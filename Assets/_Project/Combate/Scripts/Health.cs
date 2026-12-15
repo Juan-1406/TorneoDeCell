@@ -90,7 +90,9 @@ public class Health : MonoBehaviour
     {
         if (VidaActual != 0 || muerteNotificada) return;
         muerteNotificada = true;
-        MuerteTemporal = PermiteReaparicion && SesionJuego.VidasExtra > 1;
+        int indice = TryGetComponent(out PlayerMovement movimiento) ? movimiento.IndiceJugador : 0;
+        MuerteTemporal = PermiteReaparicion && (ConfiguracionCooperativo.EsCooperativo
+            ? SesionJuego.VidasExtraDe(indice) > 0 : SesionJuego.VidasExtra > 1);
         OnMuerte?.Invoke();
         if (destruirAlMorir && !MuerteTemporal) Destroy(gameObject);
     }

@@ -58,8 +58,8 @@ Shader "Torneo/Mateo/SegundoJugador"
                 fixed4 c = SampleSpriteTexture(i.uv);
                 // Cambia únicamente la tela verde: rostro, pelo, arma y suelas conservan su color.
                 float verde = smoothstep(.005, .025, c.g - max(c.r, c.b));
-                float3 azul = c.g * float3(.45, 1.50, 3.80);
-                c.rgb = lerp(c.rgb, saturate(azul), verde);
+                float3 rojo = c.g * float3(3.80, .45, .65);
+                c.rgb = lerp(c.rgb, saturate(rojo), verde);
                 c *= i.color;
                 #ifdef UNITY_UI_CLIP_RECT
                 c.a *= UnityGet2DClipping(i.local, _ClipRect);

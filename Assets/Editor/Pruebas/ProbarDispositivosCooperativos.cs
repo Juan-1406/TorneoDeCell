@@ -223,8 +223,9 @@ public static class ProbarDispositivosCooperativos
         yield return Pulsar(mando1, new GamepadState().WithButton(GamepadButton.DpadDown));
         yield return Pulsar(mando1, new GamepadState().WithButton(GamepadButton.South));
         var controles = Object.FindObjectsByType<TMP_Text>(FindObjectsSortMode.None);
-        Check(controles.Any(t => t.text == "R1 / RB") && controles.Any(t => t.text == "L2 / LT"),
-            "Los controles de pausa muestran R1/RB y L2/LT como botones de parry.");
+        Check(controles.Any(t => t.text == "R1") && controles.Any(t => t.text == "L2") &&
+            controles.All(t => !t.text.Contains("RB") && !t.text.Contains("LT")),
+            "Los controles de pausa muestran solo R1 y L2 de PlayStation para el parry.");
         yield return Capturar("Controles-parry-mando", 1920, 1080);
         yield return Capturar("Controles-parry-vertical", 1080, 2340);
         yield return Pulsar(mando1, new GamepadState().WithButton(GamepadButton.East));

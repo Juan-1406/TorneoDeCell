@@ -15,11 +15,21 @@ public sealed partial class DiddyGonzalez
         if ((transicionesCuradas & marcaTransicion) != 0) return;
         // Cada transición se consume una vez, incluso si ya se alcanzó el máximo.
         transicionesCuradas |= marcaTransicion;
-        if (SesionJuego.VidasExtra >= SesionJuego.VidasIniciales) return;
-        SesionJuego.VidasExtra++;
+        var beneficiados = new List<string>();
+        foreach (var salud in FindObjectsByType<Health>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (!salud.CompareTag("Player") || salud.gameObject.scene != gameObject.scene ||
+                salud.VidaActual <= 0 && !salud.MuerteTemporal) continue;
+            int indice = salud.GetComponent<PlayerMovement>().IndiceJugador;
+            if (SesionJuego.ConcederVidaExtra(indice))
+                beneficiados.Add(indice == 1 ? IdentidadJugadores.Cooperativo : IdentidadJugadores.Principal);
+        }
+        if (beneficiados.Count == 0) return;
         FindFirstObjectByType<LevelManager>()?.ActualizarTextoVidas();
         BancoAudioTorneo.Reproducir(BancoAudioTorneo.VidaExtra, .55f, 1f, 1f);
-        vistaMejoras?.Avisar("FASE " + faseSuperada + " SUPERADA · ¡VIDA EXTRA +1!", EstiloTorneo.Energia, 2.2f);
+        string premio = !ConfiguracionCooperativo.EsCooperativo ? "¡VIDA EXTRA +1!" :
+            beneficiados.Count == 2 ? "+1 VIDA EXTRA PARA AMBOS" : "+1 VIDA EXTRA · " + beneficiados[0].ToUpperInvariant();
+        vistaMejoras?.Avisar("FASE " + faseSuperada + " · " + premio, EstiloTorneo.Energia, 2.2f);
     }
     private bool accionAvisada1;
     private bool aturdidoPorFlotador1, comboFase2, presentandoCabina3, cabinaRevelada3;

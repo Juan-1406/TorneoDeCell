@@ -22,7 +22,7 @@ internal sealed class RegresoJugadorDiddy : MonoBehaviour
         var arte = Object.FindFirstObjectByType<HudCombate>();
         int indice = jugador.GetComponent<PlayerMovement>().IndiceJugador;
         string nombre = indice == 0 ? IdentidadJugadores.Principal : IdentidadJugadores.Cooperativo;
-        Color color = indice == 0 ? EstiloTorneo.Oro : EstiloTorneo.Foco;
+        Color color = indice == 0 ? ConfiguracionCooperativo.ColorMateo : ConfiguracionCooperativo.ColorMateo2;
         if (cooperativo)
         {
             objeto.transform.position = punto;

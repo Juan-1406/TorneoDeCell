@@ -37,6 +37,82 @@ public static class ProbarPulidoDiddy
         typeof(ProbarMenuPausa).GetField("limite", BindingFlags.Static | BindingFlags.NonPublic)
             .SetValue(null, EditorApplication.timeSinceStartup + 360);
     }
+
+    public static void RunDisparos() => Ejecutar("Logs/Diddy-Disparos-Parry", Disparos);
+
+    private static IEnumerator Disparos()
+    {
+        var config = typeof(LevelManager).Assembly.GetType("ConfiguracionCooperativo");
+        config.GetMethod("ReiniciarPorDefecto", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
+        RuntimeAnimatorController controlador = null;
+        float radio = 0;
+        foreach (string escena in new[] { "Level1_Renato", "Level2_PadrePasta", "Level3_Diddy" })
+        {
+            PermitirReintento(escena); SceneManager.LoadScene(escena); yield return null; yield return null;
+            jugadores = GameObject.FindGameObjectsWithTag("Player").Select(g => g.GetComponent<Health>()).ToArray();
+            foreach (var h in jugadores) h.Invulnerable = true;
+            jefe = Object.FindFirstObjectByType<DiddyGonzalez>(); jefe?.StopAllCoroutines();
+            var anteriores = Bullet.Activas.ToArray();
+            typeof(PlayerMovement).GetMethod("OrientarEntrada", Privado).Invoke(jugadores[0].GetComponent<PlayerMovement>(), new object[] { 1f });
+            typeof(PlayerShooting).GetMethod("Disparar", Privado).Invoke(jugadores[0].GetComponent<PlayerShooting>(), null);
+            var bala = Bullet.Activas.Except(anteriores).Single(b => b.gameObject.layer == LayerMask.NameToLayer("PlayerBullet"));
+            var neon = bala.GetComponent<VisualProyectilNeon>();
+            Check(neon != null && bala.GetComponent<SpriteRenderer>().forceRenderingOff, "El disparo real de Mateo utiliza el arte animado en " + escena + ".");
+            var animacion = neon.Imagen.GetComponent<Animator>();
+            float radioActual = bala.GetComponent<CircleCollider2D>().radius * Mathf.Abs(bala.transform.lossyScale.x);
+            if (controlador == null) { controlador = animacion.runtimeAnimatorController; radio = radioActual; }
+            Vector3 escalaVisual = neon.Imagen.transform.lossyScale;
+            Check(animacion.runtimeAnimatorController == controlador && Mathf.Abs(escalaVisual.x - 2) < .001f && Mathf.Abs(escalaVisual.y - 2) < .001f,
+                "El controlador y la escala visual coinciden con el nivel 1 en " + escena + ".");
+            Check(Mathf.Abs(radio - radioActual) < .001f && Mathf.Abs(bala.GetComponent<Rigidbody2D>().linearVelocity.magnitude - 24) < .01f &&
+                (int)typeof(Bullet).GetField("danio", Privado).GetValue(bala) == 10, "El aspecto conserva tamaño de colisión, velocidad y daño del disparo en " + escena + ".");
+            Sprite primero = neon.Imagen.sprite; yield return new WaitForSeconds(.12f);
+            Check(neon.Imagen.sprite != primero, "El proyectil cambia de fotograma durante el vuelo en " + escena + ".");
+            Object.Destroy(bala.gameObject); yield return null;
+        }
+        Invocar("ComenzarFase2");
+        yield return Esperar(() => !Prop("CambiandoDeFase"), "Se prepara la fase 2 para comprobar el parry de cámaras.", 18);
+        jefe.StopAllCoroutines();
+        var pausa = Object.FindFirstObjectByType<PauseManager>(); pausa.Pausar();
+        GameObject.Find("BotonControles").GetComponent<UnityEngine.UI.Button>().onClick.Invoke(); yield return null;
+        var textos = Textos();
+        Check(textos.Any(t => t.text == "R1") && textos.Any(t => t.text == "L2") && textos.All(t => !t.text.Contains("RB") && !t.text.Contains("LT")),
+            "La ayuda del parry de mando muestra R1 y L2 de PlayStation sin equivalentes de Xbox.");
+        yield return Capturar("01-Controles-PlayStation", 1280, 720);
+        yield return Capturar("01-Controles-PlayStation", 1080, 2340);
+        var menu = Vistas("VistaMenuCombate").First(m => m.gameObject.activeInHierarchy);
+        menu.GetType().GetMethod("CerrarControlesSiAbierto", Privado).Invoke(menu, null); pausa.Reanudar();
+        yield return null;
+        var jugador = jugadores[0]; jugador.RestaurarVida(3); jugador.Invulnerable = false;
+        Vector2 centro = jugador.GetComponent<Collider2D>().bounds.center;
+        var antes = Bullet.Activas.ToArray();
+        Invocar("DispararDron2", centro + Vector2.left * 3f, centro);
+        var proyectil = Bullet.Activas.Except(antes).Single();
+        Check(proyectil.EsReflejable, "Los proyectiles emitidos por las cámaras de fase 2 aceptan parry.");
+        Check(Mathf.Abs(proyectil.GetComponent<SpriteRenderer>().bounds.size.x - .80f) < .01f,
+            "El proyectil de cámara tiene un ancho visual de 0,80, mayor que el anterior de 0,65.");
+        yield return null;
+        Color colorDibujo = proyectil.GetComponent<SpriteRenderer>().color, colorEstela = proyectil.GetComponent<TrailRenderer>().startColor;
+        Debug.Log("CAMARA_COLORES dibujo=" + colorDibujo + " estela=" + colorEstela);
+        Check(colorDibujo == Color.white && Vector4.Distance(colorEstela, new Color(1f,.65f,.12f) * new Color(1,1,1,.55f)) < .01f,
+            "El proyectil de cámara conserva el color original del dibujo y de la estela sin teñirse de rosado.");
+        Time.timeScale = 0; yield return Capturar("02-Proyectil-camara-parry", 1280, 720); Time.timeScale = 1;
+        Object.Destroy(proyectil.gameObject);
+        var parry = jugador.GetComponent<PlayerParry>();
+        parry.StartCoroutine((IEnumerator)typeof(PlayerParry).GetMethod("Parry", Privado).Invoke(parry, null));
+        antes = Bullet.Activas.ToArray();
+        Invocar("DispararDron2", centro + Vector2.left * .9f, centro);
+        proyectil = Bullet.Activas.Except(antes).Single();
+        yield return Esperar(() => proyectil != null && proyectil.gameObject.layer == LayerMask.NameToLayer("PlayerBullet"),
+            "La colisión real durante el parry devuelve el disparo de la cámara.", 1);
+        Vector2 haciaDiddy = (Vector2)jefe.GetComponent<Collider2D>().bounds.center - (Vector2)proyectil.transform.position;
+        Check(jugador.VidaActual == 3 && !proyectil.EsReflejable && Vector2.Dot(proyectil.GetComponent<Rigidbody2D>().linearVelocity, haciaDiddy) > 0,
+            "La devolución protege al jugador y dirige el proyectil hacia Diddy.");
+        var vidaJefe = jefe.GetComponent<Health>(); vidaJefe.Invulnerable = false; int hp = vidaJefe.VidaActual;
+        yield return Esperar(() => vidaJefe.VidaActual < hp, "El disparo devuelto alcanza a Diddy y le causa daño.", 5);
+        Check(vidaJefe.VidaActual == hp - 35, "La devolución aplica una sola vez los 35 puntos de daño configurados para los proyectiles de Diddy.");
+        SceneManager.LoadScene("LevelSelect"); yield return null;
+    }
     private static IEnumerator Aislado()
     {
         var mando = Gamepad.current;

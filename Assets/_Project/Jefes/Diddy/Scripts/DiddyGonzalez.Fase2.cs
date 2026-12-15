@@ -196,8 +196,12 @@ public sealed partial class DiddyGonzalez
     internal void DispararDron2(Vector2 desde,Vector2 destino)
     {
         if (!isActiveAndEnabled || terminando || SesionJuego.EnReaparicion || DronesEnEspera2) return;
-        var bala = EmitirDesde(desde,(destino-desde).normalized,5.3f,false);
-        if (bala != null) bala.GetComponent<VisualFlashDiddy>().AnimarAdjunto(DibujosFase2("Proyectil"),null,.65f);
+        var bala = EmitirDesde(desde,(destino-desde).normalized,5.3f,true);
+        if (bala != null)
+        {
+            bala.ConservarSpriteAlReflejar();
+            bala.GetComponent<VisualFlashDiddy>().AnimarAdjunto(DibujosFase2("Proyectil"),null,.80f, conservarColor:true);
+        }
         DestelloDiddy.Emitir(desde,new Color(.6f,.8f,1f),4);
         audioEfectos?.PlayOneShot(BancoAudioTorneo.DronDisparo, .45f);
     }

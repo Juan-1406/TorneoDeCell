@@ -21,6 +21,7 @@ public static class ProbarRegresoMovimientoDiddy
     private static MonoBehaviour[] Vistas => Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None)
         .Where(m => m != null && m.GetType().Name == "RegresoJugadorDiddy").ToArray();
     private static string Etapa(MonoBehaviour vista) => (string)vista.GetType().GetProperty("Etapa", Privado).GetValue(vista);
+    private static int Reserva(Health h) => h.name == IdentidadJugadores.Cooperativo ? SesionJuego.VidasExtraLucas : SesionJuego.VidasExtra;
     private static IEnumerator Esperar(Func<bool> condicion, string texto, float maximo = 16)
     {
         float fin = Time.realtimeSinceStartup + maximo;
@@ -154,14 +155,14 @@ public static class ProbarRegresoMovimientoDiddy
     }
     private static IEnumerator Cooperativo()
     {
-        yield return Cargar(true); SesionJuego.VidasExtra = 5;
+        yield return Cargar(true); SesionJuego.VidasExtra = SesionJuego.VidasExtraLucas = 3;
         var jugadores = GameObject.FindGameObjectsWithTag("Player").Select(g => g.GetComponent<Health>()).ToArray();
         foreach (var h in jugadores) h.Invulnerable = true;
         Check(jugadores.Length == 2, "Se comprueba el regreso tanto de Mateo como de Lucas en cooperativo.");
         foreach (var caido in jugadores)
         {
             var companero = jugadores.First(h => h != caido);
-            int vidas = SesionJuego.VidasExtra; caido.RestaurarVida(3); caido.RecibirDanio(3);
+            int vidas = Reserva(caido); caido.RestaurarVida(3); caido.RecibirDanio(3);
             Check(!caido.gameObject.activeSelf && !SesionJuego.EnReaparicion && Time.timeScale == 1 && Controles(companero),
                 "La caída de " + caido.name + " permite que el compañero continúe jugando.");
             yield return Esperar(() => Vistas.Length > 0 && caido.gameObject.activeSelf, "El compañero vuelve con una señal local de entrada.");
@@ -169,15 +170,17 @@ public static class ProbarRegresoMovimientoDiddy
             Check(Vistas.Length > 0 && SesionJuego.EnPausa, "La pausa conserva la entrada cooperativa."); pausa.Reanudar();
             yield return Capturar("06-Regreso-cooperativo-" + caido.name, 1280, 720);
             yield return Esperar(() => Vistas.Length == 0 && Controles(caido), "Se devuelven los controles del compañero que reaparece.");
-            Check(caido.VidaActual == 3 && !caido.GetComponent<DerrotaMateoRenato>().Reproduciendo && SesionJuego.VidasExtra == vidas - 1,
+            Check(caido.VidaActual == 3 && !caido.GetComponent<DerrotaMateoRenato>().Reproduciendo && Reserva(caido) == vidas - 1,
                 "La entrada local restaura la pose y consume exactamente una vida extra.");
             caido.Invulnerable = true;
         }
         int antes = SesionJuego.VidasExtra;
+        int antesLucas = SesionJuego.VidasExtraLucas;
         foreach (var h in jugadores) { h.RestaurarVida(3); h.RecibirDanio(3); }
         yield return Esperar(() => jugadores.All(h => h.gameObject.activeSelf && h.VidaActual == 3 && Controles(h)) && !SesionJuego.EnReaparicion,
             "Si caen los dos jugadores, ambos pueden volver sin dejar a uno oculto o bloqueado.", 22);
-        Check(SesionJuego.VidasExtra == antes - 2 && Time.timeScale == 1, "La caída doble conserva el contador y el reloj del juego.");
+        Check(SesionJuego.VidasExtra == antes - 1 && SesionJuego.VidasExtraLucas == antesLucas - 1 && Time.timeScale == 1,
+            "La caída doble descuenta una vida propia a cada jugador y conserva el reloj del juego.");
         SesionJuego.VidasExtra = 3;
         jugadores[1].gameObject.SetActive(false); jugadores[0].RestaurarVida(3); jugadores[0].RecibirDanio(3);
         yield return Esperar(() => Vistas.Length > 0, "Se inicia otra entrada para verificar su cancelación.");
@@ -188,7 +191,7 @@ public static class ProbarRegresoMovimientoDiddy
     {
         foreach (bool duranteEntrada in new[] { false, true })
         {
-            yield return Cargar(true); SesionJuego.VidasExtra = 5;
+            yield return Cargar(true); SesionJuego.VidasExtra = SesionJuego.VidasExtraLucas = 3;
             var caido = GameObject.Find(IdentidadJugadores.Cooperativo).GetComponent<Health>();
             caido.RestaurarVida(3); caido.RecibirDanio(3);
             if (duranteEntrada) yield return Esperar(() => Vistas.Length > 0, "Se comprueba el cierre del combate durante la entrada cooperativa.");

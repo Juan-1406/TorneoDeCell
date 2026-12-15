@@ -27,7 +27,8 @@ internal static class ResultadosCombate
             retratoMateo.preserveAspect = true;
             retratoMateo.enabled = mateo != null;
 
-            var retratoLucas = EstiloTorneo.Imagen(medallon.transform, "Lucas", ConfiguracionCooperativo.ColorMateo2, .44f, .26f, .52f, .70f);
+            var retratoLucas = EstiloTorneo.Imagen(medallon.transform, "Lucas", Color.white, .44f, .26f, .52f, .70f);
+            retratoLucas.material = AspectoCooperativo.Cargar()?.rojo;
             retratoLucas.sprite = mateo;
             retratoLucas.preserveAspect = true;
             retratoLucas.enabled = mateo != null;

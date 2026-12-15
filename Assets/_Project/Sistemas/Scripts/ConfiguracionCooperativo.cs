@@ -15,8 +15,8 @@ internal enum LadoJugador
 /// </summary>
 internal static class ConfiguracionCooperativo
 {
-    internal static readonly Color ColorMateo = new Color32(230, 57, 70, 255);      // Rojo
-    internal static readonly Color ColorMateo2 = new Color32(58, 134, 255, 255);    // Azul
+    internal static readonly Color ColorMateo = new Color32(58, 134, 255, 255);    // Azul
+    internal static readonly Color ColorMateo2 = new Color32(230, 57, 70, 255);    // Rojo · Lucas
     internal static readonly Color ColorNeutral = new Color32(95, 108, 128, 255);   // Gris
 
     private static LadoJugador ladoTeclado = LadoJugador.Mateo;
@@ -264,6 +264,14 @@ internal static class ConfiguracionCooperativo
                 vh != excluido && vh.VidaActual > 0)
                 return true;
         }
+        return false;
+    }
+
+    internal static bool HayOtroJugadorReapareciendo(Health excluido)
+    {
+        foreach (var salud in Object.FindObjectsByType<Health>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (salud != excluido && salud.CompareTag("Player") && salud.VidaActual == 0 && salud.MuerteTemporal &&
+                (excluido == null || salud.gameObject.scene == excluido.gameObject.scene)) return true;
         return false;
     }
 }

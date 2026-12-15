@@ -24,12 +24,19 @@ public class HealthBarUI : MonoBehaviour
     private Coroutine impacto;
     private Coroutine recargaFase;
     private int ultimaMaxima;
+    private bool compactaCooperativa;
+    private RectTransform medallon, salud, medidor;
+    private TMP_Text reservaPropia;
 
     internal Sprite RetratoActual => ilustracion != null ? ilustracion.sprite : null;
 
     internal void ConfigurarJugador2(Health nuevoObjetivo, Transform padre, Sprite retrato, TMP_FontAsset fuente)
     {
-        if (objetivo != null) objetivo.OnVidaCambiada -= Actualizar;
+        if (objetivo != null)
+        {
+            objetivo.OnVidaCambiada -= Actualizar;
+            objetivo.OnDanioRecibido -= MostrarImpacto;
+        }
         objetivo = nuevoObjetivo;
         esSegundoJugador = true;
         Componer(padre, IdentidadJugadores.Cooperativo, retrato, fuente, null);
@@ -37,12 +44,14 @@ public class HealthBarUI : MonoBehaviour
         {
             ilustracion.color = Color.white;
             var aspecto = AspectoCooperativo.Cargar();
-            if (aspecto != null) ilustracion.material = aspecto.azul;
+            if (aspecto != null) ilustracion.material = aspecto.rojo;
         }
         if (objetivo != null)
         {
             objetivo.OnVidaCambiada -= Actualizar;
             objetivo.OnVidaCambiada += Actualizar;
+            objetivo.OnDanioRecibido -= MostrarImpacto;
+            objetivo.OnDanioRecibido += MostrarImpacto;
             Actualizar(objetivo.VidaActual, objetivo.VidaMaxima);
         }
     }
@@ -59,11 +68,12 @@ public class HealthBarUI : MonoBehaviour
         slider.navigation = new Navigation { mode = Navigation.Mode.None };
 
         Color acento = esSegundoJugador ? ConfiguracionCooperativo.ColorMateo2 :
-            esJugador ? EstiloTorneo.Energia : EstiloTorneo.Coral;
+            esJugador ? ConfiguracionCooperativo.ColorMateo : EstiloTorneo.Coral;
         var placa = PlacaCombate.Crear(rect, "Placa de vida", EstiloTorneo.Tinta, EstiloTorneo.Acero, 2.5f, 16);
         var foto = EstiloTorneo.Imagen(placa.transform, "Medallón", esJugador
-            ? esSegundoJugador ? new Color32(23, 52, 96, 255) : new Color32(31, 81, 85, 255)
+            ? esSegundoJugador ? new Color32(89, 28, 40, 255) : new Color32(23, 52, 96, 255)
             : new Color32(104, 53, 51, 255), 0, 0, 1, 1);
+        medallon = foto.rectTransform;
         EstiloTorneo.Anclar(foto.rectTransform, new Vector2(esJugador ? 0 : 1, .5f),
             new Vector2(esJugador ? 13 : -13, 0), new Vector2(esJugador ? 80 : 94, 94));
         ilustracion = EstiloTorneo.Retrato(foto.rectTransform, retrato, 1.38f);
@@ -72,6 +82,7 @@ public class HealthBarUI : MonoBehaviour
         EstiloTorneo.Imagen(foto.transform, "Pie del retrato", acento, 0, 0, 1, .045f);
 
         var cuerpo = EstiloTorneo.Caja(placa.transform, "Salud");
+        salud = cuerpo;
         cuerpo.offsetMin = new Vector2(esJugador ? 108 : 18, 3);
         cuerpo.offsetMax = new Vector2(esJugador ? -18 : -122, -3);
         identidad = EstiloTorneo.Texto(cuerpo, nombre.ToUpperInvariant(), fuente, esJugador ? 36 : 39,
@@ -84,6 +95,7 @@ public class HealthBarUI : MonoBehaviour
         cantidad.alignment = TextAlignmentOptions.MidlineRight;
 
         var pista = EstiloTorneo.Imagen(cuerpo, "Medidor", new Color32(55, 65, 83, 255), 0, .34f, 1, .17f);
+        medidor = pista.rectTransform;
         rastro = EstiloTorneo.Imagen(pista.transform, "Daño reciente", EstiloTorneo.Papel, 0, 0, 1, 1).rectTransform;
         relleno = EstiloTorneo.Imagen(pista.transform, "Vida actual", acento, 0, 0, 1, 1);
         slider.fillRect = relleno.rectTransform;
@@ -113,6 +125,34 @@ public class HealthBarUI : MonoBehaviour
             vidas.raycastTarget = false;
         }
         Actualizar(objetivo.VidaActual, objetivo.VidaMaxima);
+    }
+
+    internal void CompactarParaCooperativo(TMP_Text contador)
+    {
+        compactaCooperativa = true;
+        EstiloTorneo.Anclar(medallon, new Vector2(0, .5f), new Vector2(7, 0), new Vector2(58, 76));
+        salud.offsetMin = new Vector2(78, 0); salud.offsetMax = new Vector2(-12, 0);
+        EstiloTorneo.Ubicar(identidad.rectTransform, 0, .60f, .44f, .34f);
+        identidad.fontSize = 30; identidad.fontSizeMax = 30; identidad.fontSizeMin = 26;
+        EstiloTorneo.Ubicar(cantidad.rectTransform, .83f, .60f, .17f, .34f);
+        cantidad.fontSize = 28;
+        EstiloTorneo.Ubicar(estado.rectTransform, .44f, .60f, .37f, .34f);
+        estado.fontSize = 26; estado.alignment = TextAlignmentOptions.MidlineRight;
+        EstiloTorneo.Ubicar(medidor, 0, .41f, 1, .14f);
+        var etiqueta = EstiloTorneo.Texto(salud, "VIDAS EXTRA", identidad.font, 26, 0, 0, .72f, .35f, EstiloTorneo.Papel);
+        etiqueta.alignment = TextAlignmentOptions.MidlineLeft;
+        reservaPropia = contador;
+        contador.rectTransform.SetParent(salud, false);
+        EstiloTorneo.Ubicar(contador.rectTransform, .72f, 0, .28f, .35f);
+        contador.enableAutoSizing = false; contador.fontSize = 26; contador.alignment = TextAlignmentOptions.MidlineRight;
+        Actualizar(objetivo.VidaActual, objetivo.VidaMaxima);
+    }
+
+    internal void MostrarVidasPropias(int cantidad)
+    {
+        if (reservaPropia == null) return;
+        reservaPropia.text = "×" + Mathf.Max(0, cantidad);
+        reservaPropia.color = cantidad > 0 ? EstiloTorneo.Oro : EstiloTorneo.Coral;
     }
 
     private void OnEnable()
@@ -151,8 +191,9 @@ public class HealthBarUI : MonoBehaviour
         if (esJugador)
         {
             bool critica = actual > 0 && actual <= Mathf.Max(1, maxima / 3);
-            estado.text = critica ? "¡CRÍTICA!" : esSegundoJugador ? "JUGADOR 2" : "JUGADOR";
-            Color acento = esSegundoJugador ? ConfiguracionCooperativo.ColorMateo2 : EstiloTorneo.Energia;
+            estado.text = compactaCooperativa && actual <= 0 ? "CAÍDO" :
+                critica ? "¡CRÍTICA!" : compactaCooperativa ? "" : esSegundoJugador ? "JUGADOR 2" : "JUGADOR";
+            Color acento = esSegundoJugador ? ConfiguracionCooperativo.ColorMateo2 : ConfiguracionCooperativo.ColorMateo;
             estado.color = relleno.color = critica ? EstiloTorneo.Oro : acento;
         }
         else if (fasePadre != null && fasePadre.ProcesionAlcanzada && !fasePadre.EnTransicion)

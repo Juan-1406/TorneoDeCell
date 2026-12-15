@@ -437,7 +437,22 @@ public class DirectorOleadas : MonoBehaviour
         foreach (var enemigo in activos) if (enemigo != null) enemigo.enabled = false;
     }
 
-    private void AlMorirJugador() { if (!jugador.MuerteTemporal) Detener(); }
+    private void AlMorirJugador()
+    {
+        if (!jugador.MuerteTemporal && !ConfiguracionCooperativo.HayOtroJugadorVivo(jugador) &&
+            !ConfiguracionCooperativo.HayOtroJugadorReapareciendo(jugador)) Detener();
+    }
+
+    private void Update()
+    {
+        if (detenido || jugador == null || jugador.VidaActual > 0) return;
+        var activo = ConfiguracionCooperativo.ObtenerSaludActiva(jugador);
+        if (activo == null || activo == jugador || activo.VidaActual <= 0) return;
+        jugador.OnMuerte -= AlMorirJugador;
+        jugador = activo; jugador.OnMuerte += AlMorirJugador;
+        disparo = jugador.GetComponent<PlayerShooting>();
+        cinematica?.Vincular(jugador, textoOleadas != null ? textoOleadas.font : null);
+    }
 
     internal bool RefuerzoComprometido
     {

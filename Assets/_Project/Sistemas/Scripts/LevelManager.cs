@@ -200,23 +200,26 @@ public class LevelManager : MonoBehaviour
     private void AlMorirEnCooperativo(Health caido, Health companero)
     {
         ActualizarReloj();
-        SesionJuego.VidasExtra--;
+        bool puedeVolver = SesionJuego.GastarVidaExtra(caido.GetComponent<PlayerMovement>().IndiceJugador);
         ActualizarTexto();
         bool companeroVivo = companero != null && companero.gameObject.activeInHierarchy && companero.VidaActual > 0;
-        if (SesionJuego.VidasExtra > 0)
+        if (puedeVolver)
         {
             if (companeroVivo) StartCoroutine(ReaparecerJuntoACompanero(caido, companero));
-            else StartCoroutine((faseDiddy != null ? caido.GetComponent<ReaparicionMateo>() : reaparicion).Ejecutar(retardo));
-        }
-        else if (companeroVivo)
-        {
-            caido.gameObject.SetActive(false);
+            else StartCoroutine(caido.GetComponent<ReaparicionMateo>().Ejecutar(retardo));
         }
         else
         {
-            FinalizarCombate();
-            SesionJuego.LimpiarPuntoControlRenato();
-            Invoke(nameof(MostrarGameOver), retardo);
+            caido.gameObject.SetActive(false);
+            if (companeroVivo) return;
+            if (companero != null && companero.MuerteTemporal)
+                StartCoroutine(companero.GetComponent<ReaparicionMateo>().Ejecutar(retardo));
+            else
+            {
+                FinalizarCombate();
+                SesionJuego.LimpiarPuntoControlRenato();
+                Invoke(nameof(MostrarGameOver), retardo);
+            }
         }
     }
 
@@ -234,6 +237,7 @@ public class LevelManager : MonoBehaviour
             ? companero.transform.position + Vector3.up * .4f
             : caido.transform.position;
         caido.transform.position = destino;
+        caido.GetComponent<DerrotaMateoRenato>()?.Restaurar();
         caido.gameObject.SetActive(true);
         caido.RestaurarVida(caido.VidaMaxima);
         caido.DarInvulnerabilidad(2f);
@@ -282,6 +286,7 @@ public class LevelManager : MonoBehaviour
             jugador == null || jugador.VidaActual <= 0 ||
             (jugador2 != null && (!jugador2.gameObject.activeInHierarchy || jugador2.VidaActual <= 0))) return false;
         SesionJuego.VidasExtra = Mathf.Max(1, vidas);
+        SesionJuego.VidasExtraLucas = Mathf.Max(1, vidas);
         if (restaurarSalud)
         {
             jugador.Curar(jugador.VidaMaxima);
@@ -296,7 +301,10 @@ public class LevelManager : MonoBehaviour
 
     private void ActualizarTexto()
     {
-        if (textoVidas != null) textoVidas.text = "Vidas extra: " + SesionJuego.VidasExtra;
+        if (textoVidas == null) return;
+        var hud = textoVidas.GetComponentInParent<HudCombate>();
+        if (hud != null) hud.MostrarVidasExtra(SesionJuego.VidasExtra);
+        else textoVidas.text = "Vidas extra: " + SesionJuego.VidasExtra;
     }
 
     private void AlVencerJefe()

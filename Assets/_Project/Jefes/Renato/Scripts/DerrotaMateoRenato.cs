@@ -18,6 +18,7 @@ public sealed class DerrotaMateoRenato : MonoBehaviour
     private void OnDisable() { if (vida != null) vida.OnMuerte -= Mostrar; }
     private void Mostrar()
     {
+        if (!gameObject.activeInHierarchy) return;
         imagenes = GetComponentsInChildren<SpriteRenderer>(true);
         visibles = System.Array.ConvertAll(imagenes, imagen => imagen.enabled);
         var acciones = GetComponent<AnimacionAccionesMateo>();

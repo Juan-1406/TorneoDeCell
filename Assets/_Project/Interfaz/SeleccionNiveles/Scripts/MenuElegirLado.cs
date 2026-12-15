@@ -7,7 +7,7 @@ using UnityEngine.InputSystem.DualShock;
 using UnityEngine.UI;
 
 /// <summary>
-/// Asigna teclado y mandos a Mateo (rojo) o Lucas (azul).
+/// Asigna teclado y mandos a Mateo (azul) o Lucas (rojo).
 /// </summary>
 internal sealed class MenuElegirLado : MonoBehaviour
 {
@@ -100,13 +100,13 @@ internal sealed class MenuElegirLado : MonoBehaviour
         bool segundo = jugador == 1;
         Color acento = segundo ? ConfiguracionCooperativo.ColorMateo2 : ConfiguracionCooperativo.ColorMateo;
         var panel = PlacaCombate.Crear(tarjeta, segundo ? "Lado MATEO 2" : "Lado MATEO",
-            segundo ? new Color32(18, 36, 62, 255) : new Color32(53, 22, 33, 255), acento, 3, 18);
+            segundo ? new Color32(53, 22, 33, 255) : new Color32(18, 36, 62, 255), acento, 3, 18);
         EstiloTorneo.Ubicar(panel.rectTransform, segundo ? .655f : .035f, .22f, .31f, .62f);
 
         string nombre = segundo ? IdentidadJugadores.Cooperativo : IdentidadJugadores.Principal;
         EstiloTorneo.Texto(panel.transform, nombre.ToUpperInvariant(), titulo, 38, .08f, .86f, .84f, .11f,
-            segundo ? new Color32(210, 234, 255, 255) : new Color32(255, 215, 215, 255));
-        EstiloTorneo.Texto(panel.transform, segundo ? "JUGADOR 2 · AZUL" : "JUGADOR 1 · ROJO", fuente,
+            segundo ? new Color32(255, 215, 215, 255) : new Color32(210, 234, 255, 255));
+        EstiloTorneo.Texto(panel.transform, segundo ? "JUGADOR 2 · ROJO" : "JUGADOR 1 · AZUL", fuente,
             22, .08f, .79f, .84f, .06f, EstiloTorneo.Papel).fontStyle = FontStyles.Normal;
 
         var retrato = EstiloTorneo.Caja(panel.transform, "Retrato del jugador");
@@ -240,7 +240,7 @@ internal sealed class MenuElegirLado : MonoBehaviour
         imagen.preserveAspect = true;
         if (segundo)
         {
-            imagen.material = aspecto.azul;
+            imagen.material = aspecto.rojo;
             imagen.rectTransform.localScale = new Vector3(-1, 1, 1);
         }
     }

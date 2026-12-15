@@ -4,7 +4,7 @@ public sealed class VisualProyectilNeon : MonoBehaviour {
  private SpriteRenderer original, imagen; private Animator animator; private TrailRenderer trail;
  private RecursosNeon datos; private int tipo; private bool final; private ParticleSystem gotas;
  public bool Finalizado=>final;
- internal static bool AnimaDisparoMateo(string escena) => escena == "Level1_Renato" || escena == "Level2_PadrePasta";
+ internal static bool AnimaDisparoMateo(string escena) => escena == "Level1_Renato" || escena == "Level2_PadrePasta" || escena == "Level3_Diddy";
  public static VisualProyectilNeon Instalar(Bullet bala,int categoria) {
   string escena = bala.gameObject.scene.name;
   if (categoria == 0 ? !AnimaDisparoMateo(escena) : escena != "Level1_Renato") return null;
@@ -29,6 +29,16 @@ public sealed class VisualProyectilNeon : MonoBehaviour {
   if(gotas==null){gotas=imagen.gameObject.AddComponent<ParticleSystem>();gotas.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);var main=gotas.main;main.maxParticles=12;main.startLifetime=.2f;main.startSize=.035f;main.startSpeed=.25f;main.simulationSpace=ParticleSystemSimulationSpace.World;var e=gotas.emission;e.rateOverTime=8;var r=gotas.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=original.sharedMaterial;r.sortingOrder=imagen.sortingOrder-1;}var m=gotas.main;m.startColor=color;gotas.Play();
  }
  public SpriteRenderer Imagen=>imagen;
+ internal void AplicarIdentidadJugador(int indiceJugador)
+ {
+     if (tipo != 0 || indiceJugador != 1 || imagen == null) return;
+     var aspecto = AspectoCooperativo.Cargar();
+     if (aspecto == null || aspecto.proyectilRojo == null) return;
+     imagen.sharedMaterial = aspecto.proyectilRojo;
+     Color color = ConfiguracionCooperativo.ColorMateo2;
+     trail.startColor = color * .6f;
+     if (gotas != null) { var principal = gotas.main; principal.startColor = color; }
+ }
  internal void DibujarBaba(Sprite cuadro, float ancho, bool horizontal)
  {
      animator.enabled = false;
@@ -59,6 +69,6 @@ public sealed class VisualProyectilNeon : MonoBehaviour {
   if(gotas!=null)gotas.Stop();
   animator.enabled=true;animator.Play(impacto?"Impacto":"Disipacion",0,0);animator.Update(0);Destroy(go,.42f);
  }
- public static void Destello(Vector3 p,int tipo,float escala=.3f){var d=RecursosNeon.Cargar();if(d==null)return;var g=new GameObject("Carga o salida de energia");g.transform.position=p;g.transform.localScale=Vector3.one*escala;var r=g.AddComponent<SpriteRenderer>();r.sortingOrder=30;var a=g.AddComponent<Animator>();a.runtimeAnimatorController=d.controladores[tipo];a.Play("Impacto",0,0);Destroy(g,.32f);}
+ public static void Destello(Vector3 p,int tipo,float escala=.3f,int indiceJugador=0){var d=RecursosNeon.Cargar();if(d==null)return;var g=new GameObject("Carga o salida de energia");g.transform.position=p;g.transform.localScale=Vector3.one*escala;var r=g.AddComponent<SpriteRenderer>();r.sortingOrder=30;if(tipo==0&&indiceJugador==1)r.sharedMaterial=AspectoCooperativo.Cargar()?.proyectilRojo;var a=g.AddComponent<Animator>();a.runtimeAnimatorController=d.controladores[tipo];a.Play("Impacto",0,0);Destroy(g,.32f);}
  private void OnDisable(){if(imagen!=null&&!final)Destroy(imagen.gameObject);}
 }

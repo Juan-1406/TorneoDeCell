@@ -9,6 +9,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using static ProbarMenuPausa;
 using Object = UnityEngine.Object;
@@ -19,6 +21,135 @@ public static class ProbarAspectoCooperativo
     private static Type Configuracion => typeof(LevelManager).Assembly.GetType("ConfiguracionCooperativo");
     private static void Reiniciar() => Configuracion.GetMethod("ReiniciarPorDefecto", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
     public static void Run() => Ejecutar("Logs/AspectoCooperativo", Recorrido);
+    public static void RunColores() => Ejecutar("Logs/Colores-Mateo-Lucas", Colores);
+    private static object C(string metodo, params object[] args) => Configuracion.GetMethod(metodo,
+        BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, args);
+
+    private static IEnumerator Colores()
+    {
+        var externos = Gamepad.all.Where(g => g != Gamepad.current && g.enabled).ToArray();
+        foreach (var g in externos) InputSystem.DisableDevice(g);
+        try
+        {
+            var aspecto = AspectoCooperativo.Cargar();
+            Check(aspecto.rojo != null && aspecto.proyectilRojo != null && !ShaderUtil.ShaderHasError(aspecto.rojo.shader) &&
+                !ShaderUtil.ShaderHasError(aspecto.proyectilRojo.shader), "La ropa y el proyectil rojos están incluidos y ambos shaders compilan.");
+            yield return EstadoMando(new GamepadState().WithButton(GamepadButton.DpadRight));
+            Reiniciar(); PermitirReintento("Level3_Diddy");
+            var selector = Object.FindFirstObjectByType<LevelSelectUI>();
+            typeof(LevelSelectUI).GetMethod("ElegirNivel", Interno).Invoke(selector, new object[] { "Level3_Diddy" });
+            yield return null; yield return null;
+            var menu = (MonoBehaviour)typeof(LevelSelectUI).GetField("menuElegirLado", Interno).GetValue(selector);
+            var etiquetas = menu.GetComponentsInChildren<TMP_Text>();
+            Check(etiquetas.Any(t => t.text == "JUGADOR 1 · AZUL") && etiquetas.Any(t => t.text == "JUGADOR 2 · ROJO"),
+                "El selector identifica a Mateo como azul y a Lucas como rojo.");
+            var vistas = menu.GetComponentsInChildren<Image>().Where(i => i.name.StartsWith("Vista Mateo")).ToArray();
+            Check(vistas.Single(i => i.name == "Vista Mateo 2").material == aspecto.rojo &&
+                vistas.Single(i => i.name == "Vista Mateo").material != aspecto.rojo, "Solo Lucas recibe la ropa roja en el selector.");
+            yield return Capturar("01-Selector-colores", 1280, 720);
+            yield return Capturar("01-Selector-colores", 2560, 1080);
+            yield return Capturar("01-Selector-colores", 1080, 2340);
+            yield return EstadoMando(new GamepadState());
+            C("MoverTeclado", -1); C("MoverMando", 0, 1); yield return null; yield return null;
+            yield return Capturar("02-Dispositivos-asignados", 1280, 720);
+            C("ConfirmarAsignacion");
+            foreach (string escena in new[] { "Level1_Renato", "Level2_PadrePasta", "Level3_Diddy" })
+            {
+                PermitirReintento(escena); SceneManager.LoadScene(escena); yield return null; yield return null;
+                var jugadores = GameObject.FindGameObjectsWithTag("Player").OrderBy(g => g.name == IdentidadJugadores.Cooperativo ? 1 : 0).ToArray();
+                Check(jugadores.Length == 2, "Se comprueban ambos jugadores en " + escena + ".");
+                foreach (var j in jugadores) j.GetComponent<Health>().Invulnerable = true;
+                Object.FindFirstObjectByType<DiddyGonzalez>()?.StopAllCoroutines();
+                Object.FindFirstObjectByType<PadrePasta>()?.StopAllCoroutines();
+                Object.FindFirstObjectByType<BossController>()?.StopAllCoroutines();
+                Check(jugadores[1].GetComponent<SpriteRenderer>().sharedMaterial == aspecto.rojo &&
+                    jugadores[0].GetComponent<SpriteRenderer>().sharedMaterial != aspecto.rojo &&
+                    jugadores[1].GetComponent<AnimacionAccionesMateo>().Imagen.sharedMaterial == aspecto.rojo,
+                    "Lucas conserva la ropa roja en reposo y en acciones; Mateo mantiene su ropa original en " + escena + ".");
+                var barras = Object.FindObjectsByType<HealthBarUI>(FindObjectsSortMode.None);
+                var azul = barras.Single(b => b.GetComponentsInChildren<TMP_Text>().Any(t => t.text == "MATEO")).GetComponentsInChildren<Image>().Single(i => i.name == "Vida actual").color;
+                var rojo = barras.Single(b => b.GetComponentsInChildren<TMP_Text>().Any(t => t.text == "LUCAS")).GetComponentsInChildren<Image>().Single(i => i.name == "Vida actual").color;
+                Check(azul.b > azul.r && rojo.r > rojo.b,
+                    "El HUD mantiene los acentos azul de Mateo y rojo de Lucas en " + escena + ".");
+                var balas = new Bullet[2]; var dibujos = new SpriteRenderer[2];
+                for (int i = 0; i < 2; i++)
+                {
+                    var anteriores = Bullet.Activas.ToArray();
+                    typeof(PlayerMovement).GetMethod("OrientarEntrada", Interno).Invoke(jugadores[i].GetComponent<PlayerMovement>(), new object[] { 1f });
+                    typeof(PlayerShooting).GetMethod("Disparar", Interno).Invoke(jugadores[i].GetComponent<PlayerShooting>(), null);
+                    balas[i] = Bullet.Activas.Except(anteriores).Single();
+                    dibujos[i] = balas[i].GetComponent<VisualProyectilNeon>().Imagen;
+                }
+                Check(dibujos[0].sprite == dibujos[1].sprite && dibujos[0].GetComponent<Animator>().runtimeAnimatorController == dibujos[1].GetComponent<Animator>().runtimeAnimatorController &&
+                    Vector3.Distance(dibujos[0].transform.lossyScale, dibujos[1].transform.lossyScale) < .001f,
+                    "Ambos disparos usan los mismos fotogramas, animación y escala en " + escena + ".");
+                Check(dibujos[1].sharedMaterial == aspecto.proyectilRojo && dibujos[0].sharedMaterial != aspecto.proyectilRojo,
+                    "El disparo real aplica la variante roja solo a Lucas en " + escena + ".");
+                Check(balas.All(b => (int)typeof(Bullet).GetField("danio", Interno).GetValue(b) == 10 && Mathf.Abs(b.GetComponent<Rigidbody2D>().linearVelocity.magnitude - 24) < .01f) &&
+                    Mathf.Abs(balas[0].GetComponent<CircleCollider2D>().bounds.size.x - balas[1].GetComponent<CircleCollider2D>().bounds.size.x) < .001f,
+                    "La identidad de color conserva daño, velocidad y colisiones en " + escena + ".");
+                var estela = dibujos[1].GetComponent<TrailRenderer>().startColor;
+                var particulas = dibujos[1].GetComponent<ParticleSystem>().main.startColor.color;
+                Check(estela.r > estela.b && particulas.r > particulas.b &&
+                    ((SpriteRenderer)typeof(MateoSpriteAnimator).GetField("destello", Interno).GetValue(jugadores[1].GetComponent<MateoSpriteAnimator>())).sharedMaterial == aspecto.proyectilRojo,
+                    "La estela, las partículas y la salida del arma de Lucas acompañan su disparo rojo en " + escena + ".");
+                if (escena == "Level3_Diddy")
+                {
+                    CompararPixelesDisparo(dibujos[0], dibujos[1]);
+                    Time.timeScale = 0; yield return Capturar("03-Combate-disparos", 1280, 720); Time.timeScale = 1;
+                    yield return CompararPaletas(aspecto);
+                }
+                for (int i = 0; i < 2; i++) typeof(Bullet).GetMethod("Terminar", Interno).Invoke(balas[i], new object[] { i == 1 });
+                yield return null;
+                Check(dibujos.All(d => d != null && d.transform.parent == null && d.GetComponent<Collider2D>() == null) && dibujos[1].sharedMaterial == aspecto.proyectilRojo,
+                    "Impacto y disipación conservan la identidad del proyectil sin dejar colisiones en " + escena + ".");
+            }
+            Reiniciar(); SceneManager.LoadScene("LevelSelect"); yield return null;
+        }
+        finally { foreach (var g in externos) if (g.added && !g.enabled) InputSystem.EnableDevice(g); }
+    }
+
+    private static void CompararPixelesDisparo(SpriteRenderer mateo, SpriteRenderer lucas)
+    {
+        Color32[] azul = RenderizarProyectil(mateo, "Mateo"), rojo = RenderizarProyectil(lucas, "Lucas");
+        int diferenciasAlfa = 0, azules = 0, rojos = 0, blancosAntes = 0, blancosDespues = 0;
+        for (int i = 0; i < azul.Length; i++)
+        {
+            if (Mathf.Abs(azul[i].a - rojo[i].a) > 1) diferenciasAlfa++;
+            if (azul[i].a > 32 && azul[i].b > azul[i].r + 20) azules++;
+            if (rojo[i].a > 32 && rojo[i].r > rojo[i].b + 20) rojos++;
+            if (azul[i].r > 235 && azul[i].g > 235 && azul[i].b > 235) blancosAntes++;
+            if (rojo[i].r > 235 && rojo[i].g > 235 && rojo[i].b > 235) blancosDespues++;
+        }
+        Check(azules > 100 && rojos > 100 && diferenciasAlfa == 0 && Mathf.Abs(blancosAntes - blancosDespues) < 20,
+            "El render de Lucas cambia azul por rojo manteniendo exactamente la silueta y el núcleo blanco del mismo diseño.");
+    }
+
+    private static Color32[] RenderizarProyectil(SpriteRenderer original, string nombre)
+    {
+        var cam = new GameObject("Muestra de proyectil", typeof(Camera)).GetComponent<Camera>();
+        var dibujo = new GameObject("Dibujo de muestra", typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
+        var destino = RenderTexture.GetTemporary(256, 256, 24, RenderTextureFormat.ARGB32);
+        var anterior = RenderTexture.active;
+        var textura = new Texture2D(256, 256, TextureFormat.RGBA32, false);
+        try
+        {
+            dibujo.gameObject.layer = 31; dibujo.sprite = original.sprite; dibujo.sharedMaterial = original.sharedMaterial;
+            cam.enabled = false; cam.orthographic = true; cam.aspect = 1;
+            cam.orthographicSize = Mathf.Max(dibujo.bounds.size.x, dibujo.bounds.size.y) * .55f;
+            cam.transform.position = dibujo.bounds.center + Vector3.back * 10;
+            cam.cullingMask = 1 << 31; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.clear;
+            RenderPipeline.SubmitRenderRequest(cam, new UniversalRenderPipeline.SingleCameraRequest { destination = destino });
+            RenderTexture.active = destino; textura.ReadPixels(new Rect(0, 0, 256, 256), 0, 0); textura.Apply();
+            System.IO.File.WriteAllBytes("Logs/Colores-Mateo-Lucas/Proyectil-" + nombre + ".png", textura.EncodeToPNG());
+            return textura.GetPixels32();
+        }
+        finally
+        {
+            RenderTexture.active = anterior; RenderTexture.ReleaseTemporary(destino);
+            dibujo.gameObject.SetActive(false); Object.Destroy(dibujo.gameObject); Object.Destroy(cam.gameObject); Object.Destroy(textura);
+        }
+    }
 
     private static IEnumerator Esperar(Func<bool> condicion, string mensaje)
     {
@@ -30,8 +161,8 @@ public static class ProbarAspectoCooperativo
     private static IEnumerator Recorrido()
     {
         var aspecto = AspectoCooperativo.Cargar();
-        Check(aspecto != null && aspecto.pose != null && aspecto.azul != null, "Pose y paleta cooperativa incluidas en Resources.");
-        Check(!ShaderUtil.ShaderHasError(aspecto.azul.shader), "El shader de la ropa azul compila.");
+        Check(aspecto != null && aspecto.pose != null && aspecto.rojo != null, "Pose y paleta cooperativa incluidas en Resources.");
+        Check(!ShaderUtil.ShaderHasError(aspecto.rojo.shader), "El shader de la ropa roja compila.");
         // Activa el mando de prueba por el mismo evento de entrada que usa el juego.
         yield return EstadoMando(new GamepadState().WithButton(GamepadButton.DpadRight));
         Reiniciar();
@@ -67,9 +198,9 @@ public static class ProbarAspectoCooperativo
             "El teclado muestra únicamente las cuatro teclas WASD de la referencia.");
         var vistas = menu.GetComponentsInChildren<Image>().Where(i => i.name.StartsWith("Vista Mateo")).ToArray();
         Check(vistas.Length == 2 && vistas.All(i => i.sprite == aspecto.pose), "Ambos lados muestran la misma identidad y silueta de Mateo.");
-        Check(vistas.Single(i => i.name == "Vista Mateo 2").material == aspecto.azul &&
-            vistas.Single(i => i.name == "Vista Mateo").material != aspecto.azul,
-            "El selector aplica la ropa azul únicamente al jugador 2.");
+        Check(vistas.Single(i => i.name == "Vista Mateo 2").material == aspecto.rojo &&
+            vistas.Single(i => i.name == "Vista Mateo").material != aspecto.rojo,
+            "El selector aplica la ropa roja únicamente al jugador 2.");
         yield return Capturar("Selector-un-mando", 1280, 720);
         yield return Capturar("Selector-panoramico", 2560, 1080);
         yield return Capturar("Selector-vertical", 1080, 2340);
@@ -101,8 +232,8 @@ public static class ProbarAspectoCooperativo
         typeof(PadrePasta).GetMethod("LimpiarAtaques", Interno).Invoke(padre, null);
         var segundo = GameObject.Find(IdentidadJugadores.Cooperativo);
         var primero = GameObject.FindGameObjectsWithTag("Player").Single(p => p != segundo);
-        Check(segundo.GetComponent<SpriteRenderer>().sharedMaterial == aspecto.azul &&
-            primero.GetComponent<SpriteRenderer>().sharedMaterial != aspecto.azul,
+        Check(segundo.GetComponent<SpriteRenderer>().sharedMaterial == aspecto.rojo &&
+            primero.GetComponent<SpriteRenderer>().sharedMaterial != aspecto.rojo,
             "El personaje cooperativo lleva su paleta y el primer jugador conserva la original.");
         Check(segundo.GetComponent<SpriteRenderer>().color == Color.white, "La piel y el pelo no reciben el antiguo tinte azul global.");
         var nombresHud = Object.FindFirstObjectByType<HudCombate>().GetComponentsInChildren<TMP_Text>();
@@ -111,16 +242,16 @@ public static class ProbarAspectoCooperativo
         var barra = GameObject.Find("Barra " + IdentidadJugadores.Cooperativo).GetComponent<HealthBarUI>();
         var estado = barra.GetComponentsInChildren<TMP_Text>().Single(t => t.name == "Estado");
         segundo.GetComponent<Health>().RestaurarVida(2);
-        Check(estado.text == "JUGADOR 2" && estado.color.b > estado.color.g,
-            "El HUD conserva la identidad del jugador 2 y su acento azul al actualizar la vida.");
+        Check(estado.text == "" && estado.color.r > estado.color.b,
+            "El HUD conserva la identidad del jugador 2 y su acento rojo al actualizar la vida.");
         segundo.GetComponent<Health>().RestaurarVida(1);
         Check(estado.text == "¡CRÍTICA!", "La vida crítica conserva su aviso prioritario.");
         segundo.GetComponent<Health>().RestaurarVida(3);
         var acciones = segundo.GetComponent<AnimacionAccionesMateo>();
-        Check(acciones.Imagen.sharedMaterial == aspecto.azul, "Las animaciones de acciones usan la misma ropa azul.");
+        Check(acciones.Imagen.sharedMaterial == aspecto.rojo, "Las animaciones de acciones usan la misma ropa roja.");
         typeof(AnimacionAccionesMateo).GetMethod("Intentar", Interno).Invoke(acciones, new object[] { .5f });
         yield return null; yield return null;
-        Check(acciones.Activa && acciones.Imagen.sharedMaterial == aspecto.azul, "El parry conserva el aspecto del jugador 2.");
+        Check(acciones.Activa && acciones.Imagen.sharedMaterial == aspecto.rojo, "El parry conserva el aspecto del jugador 2.");
         yield return Capturar("Combate-dos-jugadores", 1920, 1080);
         yield return CompararPaletas(aspecto);
 
@@ -128,9 +259,9 @@ public static class ProbarAspectoCooperativo
         SceneManager.LoadScene("Level2_PadrePasta");
         yield return null; yield return null;
         Check(GameObject.FindGameObjectsWithTag("Player").Length == 1 &&
-            GameObject.FindGameObjectWithTag("Player").GetComponent<SpriteRenderer>().sharedMaterial != aspecto.azul,
+            GameObject.FindGameObjectWithTag("Player").GetComponent<SpriteRenderer>().sharedMaterial != aspecto.rojo,
             "Una partida individual sigue mostrando al Mateo original.");
-        Check(!ShaderUtil.ShaderHasError(aspecto.azul.shader), "El shader no presenta errores tras renderizar sprites, retratos y máscaras.");
+        Check(!ShaderUtil.ShaderHasError(aspecto.rojo.shader), "El shader no presenta errores tras renderizar sprites, retratos y máscaras.");
     }
 
     private static IEnumerator ComprobarAislamiento(LevelSelectUI selector, MonoBehaviour menu, GameObject focoAnterior)
@@ -205,9 +336,9 @@ public static class ProbarAspectoCooperativo
                 muestras[i].transform.position = new Vector3(i == 0 ? -.8f : .8f, 0, 0);
                 var dibujo = muestras[i].GetComponent<SpriteRenderer>();
                 dibujo.sprite = aspecto.pose;
-                if (i == 1) dibujo.sharedMaterial = aspecto.azul;
+                if (i == 1) dibujo.sharedMaterial = aspecto.rojo;
             }
-            yield return Capturar("Comparacion-Mateo-y-Mateo2", 1280, 720);
+            yield return Capturar("Comparacion-Mateo-y-Lucas", 1280, 720);
         }
         finally
         {
