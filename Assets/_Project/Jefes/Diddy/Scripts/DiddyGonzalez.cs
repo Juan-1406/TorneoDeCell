@@ -76,8 +76,8 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     private Health vida;
     private Collider2D hurtbox, colisionJugador;
     private Material material;
-    private LineRenderer marca, marcaInterior;
-    private SpriteRenderer rellenoMarca;
+    private LineRenderer marca;
+    private AvisoZonaDiddy avisoZona;
     private AudioSource audioEfectos, audioMusica;
     private CinemachineImpulseSource impulso;
     private Ataque ultimo;
@@ -119,16 +119,6 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         marca.widthMultiplier = .085f;
         marca.sortingOrder = 24;
         marca.enabled = false;
-        marcaInterior = new GameObject("Marco interior").AddComponent<LineRenderer>();
-        marcaInterior.transform.SetParent(marca.transform, false);
-        marcaInterior.sharedMaterial = material;
-        marcaInterior.positionCount = 5;
-        marcaInterior.widthMultiplier = .03f;
-        marcaInterior.sortingOrder = 25;
-        rellenoMarca = new GameObject("Relleno anunciado").AddComponent<SpriteRenderer>();
-        rellenoMarca.transform.SetParent(marca.transform, false);
-        rellenoMarca.sprite = FeedbackCombate.Punto;
-        rellenoMarca.sortingOrder = 23;
         if (musica == null) musica = BancoAudioTorneo.MusicaDiddy(false);
         audioEfectos = gameObject.AddComponent<AudioSource>();
         audioEfectos.playOnAwake = false;
@@ -160,12 +150,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         if (marca != null)
         {
             marca.enabled = false;
-            if (rellenoMarca != null) rellenoMarca.enabled = false;
-            if (marcaInterior != null) marcaInterior.enabled = false;
-            foreach (Transform panel in marca.transform)
-                if (rellenoMarca == null || panel != rellenoMarca.transform)
-                    if (marcaInterior == null || panel != marcaInterior.transform)
-                        Destroy(panel.gameObject);
+            foreach (Transform panel in marca.transform) Destroy(panel.gameObject);
         }
         CancelarRobot3();
         LimpiarFase2();
@@ -198,7 +183,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         if (Fase1Activa) ActualizarVisualFase1();
         else if (poseDelSet != null) cuerpo.sprite = poseDelSet;
         cuerpo.color = Time.time < reaccionHasta ? new Color(1f,.72f,.68f) : Color.white;
-        if (Fase3Activa) ActualizarPuntosRobot3();
+        if (Fase3Activa) { ActualizarMovimientoRobot3(); ActualizarPuntosRobot3(); }
         ActualizarMejoras();
     }
     private void Update()
@@ -213,7 +198,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     private IEnumerator Combate()
     {
         vida.Invulnerable = true;
-        audioMusica.Play();
+        if (!audioMusica.isPlaying) audioMusica.Play();
         if (!SesionJuego.CinematicaVista(gameObject.scene.name, "diddy.introduccion"))
         {
             SesionJuego.RegistrarCinematica(gameObject.scene.name, "diddy.introduccion");
@@ -411,7 +396,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         var visual = bala.gameObject.AddComponent<VisualFlashDiddy>();
         if (Fase1Activa)
         {
-            visual.AnimarAdjunto(fase1FlashFX, null, anchoEstrellasFase1);
+            visual.AnimarAdjunto(fase1FlashFX, null, anchoEstrellasFase1, true);
             bala.GetComponent<CircleCollider2D>().radius = anchoEstrellasFase1 * .21f / Mathf.Abs(bala.transform.lossyScale.x);
         }
         disparos++;
@@ -436,7 +421,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         foreach (var bala in pendientes)
             if (bala.gameObject.scene==gameObject.scene && bala.gameObject.layer==LayerMask.NameToLayer("EnemyBullet"))
                 bala.Terminar(false);
-        Mensaje("STRIKE DE YOUTUBE\n¡Métete al marco verde!");
+        Mensaje("STRIKE DE YOUTUBE\n¡Busca el refugio del escudo verde!");
         if (Fase1Activa) SenalFase1("PREPARA · BUSCA EL REFUGIO", 0, Mathf.Max(.8f, preparacion));
         Pose("Dirigir");
         poseDelSet = posesStrike[1];
@@ -444,7 +429,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         CentroRefugio = Mathf.Clamp(jugador.transform.position.x+lado*desplazamientoRefugio,-8f,8f);
         var refugio = new Bounds(new Vector3(CentroRefugio,suelo+4.5f),new Vector3(anchoRefugio,9f,1f));
         marca.enabled = true;
-        DibujarZona(refugio,new Color(.3f,1f,.55f,.75f));
+        DibujarZona(refugio,new Color(.3f,1f,.55f,.75f), TipoAvisoDiddy.Refugio);
         if (Fase1Activa) yield return PrepararFotografiaFase1(Mathf.Max(.8f,preparacion));
         else yield return new WaitForSeconds(Mathf.Max(.8f,preparacion));
         if (Fase1Activa) SostenerFotoFase1();
@@ -493,6 +478,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         panel.transform.position = zona.center;
         panel.sortingOrder = 8;
         panel.sprite = Fase1Activa ? fase1ReticulaFX[0] : utileria[1];
+        panel.enabled = !Fase1Activa;
         poseDelSet = posesSobre[1];
         marca.enabled = true;
         for (float t=0; t<avisoPuerta; t+=Time.deltaTime)
@@ -502,7 +488,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
             poseDelSet = posesSobre[Mathf.Min(3,(int)(u*4))];
             panel.color = new Color(1,1,1,.13f+u*.32f);
             panel.transform.localScale = new Vector3(zona.size.x/panel.sprite.bounds.size.x, zona.size.y/panel.sprite.bounds.size.y,1);
-            DibujarZona(zona,new Color(1,.32f,.2f,.6f+u*.4f));
+            DibujarZona(zona,new Color(1,.32f,.2f,.6f+u*.4f), TipoAvisoDiddy.Cierre, u);
             yield return null;
         }
         Impactar(zona);
@@ -583,7 +569,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
             if (Fase1Activa && t >= advertenciaProduccion-.5f+(puerta ? fase1ReticulaFX.Length/2*.07f : 0f) && estadoFase1 == "Idle")
                 IniciarVisualFase1(produccion.categoria == 2 || produccion.categoria == 3 ? "Balde" : "Fotografia");
             float intensidad=.25f+.65f*t/advertenciaProduccion;
-            if (puerta) DibujarZona(zona,new Color(1f,.3f,.5f,intensidad));
+            if (puerta) DibujarZona(zona,new Color(1f,.3f,.5f,intensidad), TipoAvisoDiddy.Cierre, t / advertenciaProduccion);
             else
             {
                 Vector3 hasta = origen+direccion*28f;
@@ -778,48 +764,19 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         for (float t = 0; t < duracion; t += Time.deltaTime)
         {
             if (Fase1Activa && t >= duracion-.5f && estadoFase1 == "Idle") IniciarVisualFase1("Fotografia");
-            if (Fase1Activa) MostrarReticula(zona);
             float u = Mathf.Clamp01(t/duracion);
-            DibujarZona(zona, new Color(1f,.55f,.12f,.3f+.6f*u));
+            DibujarZona(zona, new Color(1f,.55f,.12f,.3f+.6f*u), zona.size.x > zona.size.y * 3 ? TipoAvisoDiddy.Salto : TipoAvisoDiddy.Fotografia, u);
             yield return null;
         }
     }
-    private void DibujarZona(Bounds b, Color color)
+    private void DibujarZona(Bounds b, Color color, TipoAvisoDiddy tipo = TipoAvisoDiddy.Fotografia, float progreso = 1, float sentido = 1)
     {
         if (marca == null) return;
-        bool oculto = color.a <= .01f;
         marca.SetPositions(new[]{new Vector3(b.min.x,b.min.y),new Vector3(b.min.x,b.max.y),
             new Vector3(b.max.x,b.max.y),new Vector3(b.max.x,b.min.y),new Vector3(b.min.x,b.min.y)});
-        marca.startColor = marca.endColor = color;
-        if (marcaInterior != null)
-        {
-            marcaInterior.enabled = !oculto;
-            if (!oculto)
-            {
-                Vector3 margen = new Vector3(Mathf.Min(.12f, b.extents.x * .2f), Mathf.Min(.12f, b.extents.y * .2f), 0f);
-                marcaInterior.SetPositions(new[]{
-                    new Vector3(b.min.x + margen.x, b.min.y + margen.y),
-                    new Vector3(b.min.x + margen.x, b.max.y - margen.y),
-                    new Vector3(b.max.x - margen.x, b.max.y - margen.y),
-                    new Vector3(b.max.x - margen.x, b.min.y + margen.y),
-                    new Vector3(b.min.x + margen.x, b.min.y + margen.y)
-                });
-                marcaInterior.startColor = marcaInterior.endColor = Color.Lerp(color, Color.white, .45f);
-            }
-        }
-        if (rellenoMarca != null)
-        {
-            rellenoMarca.enabled = !oculto;
-            if (!oculto)
-            {
-                rellenoMarca.transform.position = b.center;
-                Vector2 tam = rellenoMarca.sprite != null ? (Vector2)rellenoMarca.sprite.bounds.size : Vector2.one;
-                rellenoMarca.transform.localScale = new Vector3(
-                    b.size.x / Mathf.Max(.01f, tam.x),
-                    b.size.y / Mathf.Max(.01f, tam.y), 1f);
-                rellenoMarca.color = new Color(color.r, color.g, color.b, Mathf.Clamp01(color.a * .26f));
-            }
-        }
+        marca.startColor = marca.endColor = Color.clear;
+        if (avisoZona == null) avisoZona = AvisoZonaDiddy.Crear(marca, material);
+        avisoZona.Mostrar(b, color, tipo, progreso, sentido);
     }
     private void Impactar(Bounds zona)
     {
@@ -827,7 +784,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         Pose("Disparar");
         OcultarReticula();
         DestelloFase1();
-        DibujarZona(zona,Color.white);
+        DibujarZona(zona,Color.white, zona.size.x > zona.size.y * 3 ? TipoAvisoDiddy.Salto : TipoAvisoDiddy.Fotografia);
         impulso?.GenerateImpulse(.035f);
         if (obturador != null) audioEfectos.PlayOneShot(obturador);
         // El flash instantáneo daña una sola vez y coincide con su encuadre anunciado.
@@ -925,7 +882,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
         for(float t=0;t<avisoOla;t+=Time.deltaTime)
         {
             if (Fase1Activa && t >= avisoOla-.4f && estadoFase1 == "Idle") IniciarVisualFase1("InvocarOla");
-            DibujarZona(zona,new Color(.1f,.8f,1f,.3f+.6f*t/avisoOla));
+            DibujarZona(zona,new Color(.1f,.8f,1f,.3f+.6f*t/avisoOla), TipoAvisoDiddy.Ola, t / avisoOla, sentido);
             yield return null;
         }
         marca.enabled = false;

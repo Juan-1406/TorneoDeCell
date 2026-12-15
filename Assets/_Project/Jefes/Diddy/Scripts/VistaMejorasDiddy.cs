@@ -14,6 +14,9 @@ internal sealed class VistaMejorasDiddy : MonoBehaviour
     private float finAviso;
     private readonly TMP_Text[] nombres = new TMP_Text[4], efectos = new TMP_Text[4], pasos = new TMP_Text[4];
     private readonly Image[] barras = new Image[4];
+    private readonly Image[] impactos = new Image[4];
+    private readonly int[] saludAnterior = { -1, -1, -1, -1 };
+    private readonly float[] impactoHasta = new float[4];
     private readonly PlacaCombate[] fondosPaso = new PlacaCombate[4];
     private readonly List<Health> vidas = new List<Health>();
     private readonly List<Action<int, int>> suscripciones = new List<Action<int, int>>();
@@ -44,6 +47,7 @@ internal sealed class VistaMejorasDiddy : MonoBehaviour
         {
             var fila = EstiloTorneo.Caja(panelRobot, "Componente " + Partes[i]);
             EstiloTorneo.Ubicar(fila, .035f, .035f + (3 - i) * .205f, .93f, .19f);
+            impactos[i] = EstiloTorneo.Imagen(fila, "Impacto en " + Partes[i], Color.clear, -.012f, 0, 1.024f, 1);
             nombres[i] = EstiloTorneo.Texto(fila, "", fuente, 24, 0, .51f, 1, .46f, EstiloTorneo.Papel);
             nombres[i].alignment = TextAlignmentOptions.MidlineLeft;
             var fondoBarra = EstiloTorneo.Imagen(fila, "Fondo vida", EstiloTorneo.Acero, 0, .41f, 1, .065f);
@@ -89,6 +93,8 @@ internal sealed class VistaMejorasDiddy : MonoBehaviour
     {
         if (panelAviso == null) return;
         if (panelAviso.gameObject.activeSelf && Time.time >= finAviso) panelAviso.gameObject.SetActive(false);
+        for (int i = 0; i < impactos.Length; i++)
+            if (impactos[i] != null) impactos[i].color = new Color(.68f, .88f, 1f, Mathf.Clamp01((impactoHasta[i] - Time.time) / .32f) * .26f);
     }
 
     internal void PrepararRobot(IReadOnlyList<PuntoDebilRobotDiddy> partes)
@@ -98,6 +104,7 @@ internal sealed class VistaMejorasDiddy : MonoBehaviour
         for (int i = 0; i < partes.Count && i < 4; i++)
         {
             int indice = i;
+            saludAnterior[i] = -1; impactoHasta[i] = 0;
             var salud = partes[i].Salud;
             Action<int, int> actualizar = (actual, maxima) => ActualizarComponente(indice, actual, maxima);
             vidas.Add(salud); suscripciones.Add(actualizar);
@@ -111,6 +118,8 @@ internal sealed class VistaMejorasDiddy : MonoBehaviour
     {
         if (nombres[i] == null || efectos[i] == null || barras[i] == null) return;
         bool destruido = actual <= 0;
+        if (saludAnterior[i] >= 0 && actual < saludAnterior[i]) impactoHasta[i] = Time.time + .32f;
+        saludAnterior[i] = actual;
         nombres[i].text = Partes[i] + " · " + (destruido ? "DESTRUIDO" : actual + "/" + maxima);
         nombres[i].color = destruido ? EstiloTorneo.Energia : EstiloTorneo.Papel;
         barras[i].rectTransform.anchorMax = new Vector2(maxima > 0 ? (float)actual / maxima : 0, 1);

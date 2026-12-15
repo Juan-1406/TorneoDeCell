@@ -16,6 +16,7 @@ public sealed class HudCombate : MonoBehaviour
     private TMP_Text controles;
     private HealthBarUI barraJugador2;
     private RectTransform contenidoArea;
+    private readonly Vector3[] esquinasObstaculo = new Vector3[4];
     internal bool ControlesVisibles
     {
         get => controles != null && controles.gameObject.activeSelf;
@@ -29,6 +30,40 @@ public sealed class HudCombate : MonoBehaviour
     internal TMP_FontAsset Fuente => vidas.font;
     internal float YDetalleJefe { get; private set; } = -156f;
     internal event System.Action DistribucionCambiada;
+
+    // Mueve únicamente al enemigo; las posiciones y el tamaño del HUD permanecen intactos.
+    internal Vector2 EvitarHudConEnemigo(Vector2 punto, Vector2 semitamano)
+    {
+        var camara = Camera.main;
+        if (camara == null || !camara.orthographic) return punto;
+        Vector3 pantalla = camara.WorldToScreenPoint(punto);
+        float escala = camara.pixelHeight / (camara.orthographicSize * 2);
+        Vector2 margen = semitamano * escala + Vector2.one * 12;
+        Rect vista = camara.pixelRect;
+        pantalla.x = Mathf.Clamp(pantalla.x, vista.xMin + margen.x, vista.xMax - margen.x);
+        pantalla.y = Mathf.Clamp(pantalla.y, vista.yMin + margen.y, vista.yMax - margen.y);
+        var canvas = GetComponentInParent<Canvas>();
+        var camaraUi = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+        void Evitar(RectTransform rect)
+        {
+            if (rect == null || !rect.gameObject.activeInHierarchy) return;
+            rect.GetWorldCorners(esquinasObstaculo);
+            Vector2 a = RectTransformUtility.WorldToScreenPoint(camaraUi, esquinasObstaculo[0]);
+            Vector2 b = RectTransformUtility.WorldToScreenPoint(camaraUi, esquinasObstaculo[2]);
+            var obstaculo = Rect.MinMaxRect(a.x, a.y, b.x, b.y);
+            var enemigo = new Rect(pantalla.x - margen.x, pantalla.y - margen.y, margen.x * 2, margen.y * 2);
+            if (enemigo.Overlaps(obstaculo)) pantalla.y = Mathf.Min(pantalla.y, obstaculo.yMin - margen.y);
+        }
+        for (int i = 0; i < 2; i++)
+        {
+            if (barraJugador != null) Evitar((RectTransform)barraJugador.transform);
+            if (barraJugador2 != null) Evitar((RectTransform)barraJugador2.transform);
+            if (barraJefe != null) Evitar((RectTransform)barraJefe.transform);
+            if (oleadas != null) Evitar(oleadas.transform.parent as RectTransform);
+            if (recompensas != null) Evitar(recompensas.transform.parent as RectTransform);
+        }
+        return camara.ScreenToWorldPoint(pantalla);
+    }
 
     private void Awake()
     {

@@ -37,6 +37,61 @@ public static class ProbarMejorasDiddy
             .SetValue(null, UnityEditor.EditorApplication.timeSinceStartup + 500d);
     }
 
+    public static void RunLimiteVidas() => Ejecutar("Logs/Diddy-Limite-Vidas", LimiteVidas);
+
+    private static IEnumerator LimiteVidas()
+    {
+        var externos = Gamepad.all.Where(g => g != Gamepad.current && g.enabled).ToArray();
+        foreach (var mando in externos) InputSystem.DisableDevice(mando);
+        try
+        {
+            var config = typeof(LevelManager).Assembly.GetType("ConfiguracionCooperativo");
+            const BindingFlags estatico = BindingFlags.Static | BindingFlags.NonPublic;
+            foreach (bool cooperativo in new[] { false, true })
+            {
+                config.GetMethod("ReiniciarPorDefecto", estatico).Invoke(null, null);
+                if (cooperativo)
+                {
+                    config.GetMethod("PrepararParaSelector", estatico).Invoke(null, null);
+                    config.GetMethod("MoverTeclado", estatico).Invoke(null, new object[] { -1 });
+                    config.GetMethod("MoverMando", estatico).Invoke(null, new object[] { 0, 1 });
+                    config.GetMethod("ConfirmarAsignacion", estatico).Invoke(null, null);
+                }
+                PermitirReintento("Level3_Diddy"); SceneManager.LoadScene("Level3_Diddy");
+                yield return null; yield return null;
+                jefe = Object.FindFirstObjectByType<DiddyGonzalez>(); jefe.StopAllCoroutines();
+                jugadores = GameObject.FindGameObjectsWithTag("Player").Select(g => g.GetComponent<Health>()).ToArray();
+                foreach (var jugador in jugadores) jugador.Invulnerable = true;
+                Check(jugadores.Length == (cooperativo ? 2 : 1), "Se comprueba el límite de vidas en modo " + (cooperativo ? "cooperativo" : "individual") + ".");
+                var marca = typeof(DiddyGonzalez).GetField("transicionesCuradas", Privado);
+                foreach (int fase in new[] { 1, 2 })
+                foreach (int iniciales in new[] { 0, 1, 2, 3 })
+                {
+                    marca.SetValue(jefe, 0); SesionJuego.VidasExtra = iniciales;
+                    int esperado = new[] { 1, 2, 3, 3 }[iniciales];
+                    Invocar("RecuperarCorazonTransicion", fase);
+                    Check(SesionJuego.VidasExtra == esperado, "Fase " + fase + ": " + iniciales + " vidas extra pasan a " + esperado + ".");
+                    Invocar("RecuperarCorazonTransicion", fase);
+                    Check(SesionJuego.VidasExtra == esperado, "Repetir la recompensa de fase " + fase + " no suma otra vida.");
+                    SesionJuego.VidasExtra--;
+                    Invocar("RecuperarCorazonTransicion", fase);
+                    Check(SesionJuego.VidasExtra == esperado - 1, "Gastar una vida después no permite reclamar otra vez la recompensa de fase " + fase + ".");
+                }
+                marca.SetValue(jefe, 0); SesionJuego.VidasExtra = 2;
+                Invocar("ComenzarFase2");
+                Check(SesionJuego.VidasExtra == 3, "La transición real de fase 1 suma una vida hasta el máximo de 3.");
+                yield return Esperar(() => !Prop<bool>("CambiandoDeFase"), "Termina la transición real al centro de apuestas.");
+                jefe.StopAllCoroutines(); Invocar("ComenzarFase3");
+                Check(SesionJuego.VidasExtra == 3, "La transición real de fase 2 conserva las 3 vidas extra sin superar el máximo.");
+                yield return Esperar(() => !Prop<bool>("CambiandoDeFase"), "Termina la transición real a la azotea.");
+                jefe.StopAllCoroutines();
+            }
+            config.GetMethod("ReiniciarPorDefecto", estatico).Invoke(null, null);
+            SceneManager.LoadScene("LevelSelect"); yield return null;
+        }
+        finally { foreach (var mando in externos) if (mando.added && !mando.enabled) InputSystem.EnableDevice(mando); }
+    }
+
     private static IEnumerator Aislado()
     {
         var mandoPrueba = Gamepad.current;
@@ -328,20 +383,20 @@ public static class ProbarMejorasDiddy
     {
         int vidasAntes = SesionJuego.VidasExtra;
         Invocar("RecuperarCorazonTransicion", 1);
-        Check(SesionJuego.VidasExtra == vidasAntes + 1,
+        Check(SesionJuego.VidasExtra == Mathf.Min(vidasAntes + 1, SesionJuego.VidasIniciales),
             "Superar la fase 1 entrega exactamente una vida extra.");
         Invocar("RecuperarCorazonTransicion", 1);
-        Check(SesionJuego.VidasExtra == vidasAntes + 1, "Repetir la transición de la fase 1 no entrega otra vida extra.");
+        Check(SesionJuego.VidasExtra == Mathf.Min(vidasAntes + 1, SesionJuego.VidasIniciales), "Repetir la transición de la fase 1 no entrega otra vida extra.");
         typeof(DiddyGonzalez).GetField("transicionesCuradas", Privado).SetValue(jefe, 0);
         jugadores[1].gameObject.SetActive(true);
         jugadores[0].RestaurarVida(1); jugadores[1].RestaurarVida(2);
         foreach (var jugador in jugadores) jugador.Invulnerable = true;
         int vidasExtra = SesionJuego.VidasExtra;
         Invocar("ComenzarFase2");
-        Check(SesionJuego.VidasExtra == vidasExtra + 1,
+        Check(SesionJuego.VidasExtra == Mathf.Min(vidasExtra + 1, SesionJuego.VidasIniciales),
             "Superar la fase 1 suma una vida extra al contador.");
         Invocar("ComenzarFase2"); Invocar("RecuperarCorazonTransicion", 1);
-        Check(SesionJuego.VidasExtra == vidasExtra + 1, "La transición de fase 1 entrega la vida extra una sola vez.");
+        Check(SesionJuego.VidasExtra == Mathf.Min(vidasExtra + 1, SesionJuego.VidasIniciales), "La transición de fase 1 entrega la vida extra una sola vez.");
         yield return ComprobarTransicion(2);
         yield return Esperar(() => jefe.Fase2Activa && !(bool)Campo("transicionFase2"), "La transición al centro de apuestas se completa.");
         jefe.StopAllCoroutines();
@@ -416,14 +471,14 @@ public static class ProbarMejorasDiddy
         jugadores[1].RestaurarVida(0);
         int vidasExtra = SesionJuego.VidasExtra;
         Invocar("ComenzarFase3");
-        Check(jugadores[0].VidaActual == 2 && jugadores[1].VidaActual == 0 && SesionJuego.VidasExtra == vidasExtra + 1,
+        Check(jugadores[0].VidaActual == 2 && jugadores[1].VidaActual == 0 && SesionJuego.VidasExtra == Mathf.Min(vidasExtra + 1, SesionJuego.VidasIniciales),
             "Superar la fase 2 entrega una vida extra sin revivir al jugador caído.");
         Invocar("ComenzarFase3"); Invocar("RecuperarCorazonTransicion", 2);
-        Check(jugadores[0].VidaActual == 2 && jugadores[1].VidaActual == 0 && SesionJuego.VidasExtra == vidasExtra + 1,
+        Check(jugadores[0].VidaActual == 2 && jugadores[1].VidaActual == 0 && SesionJuego.VidasExtra == Mathf.Min(vidasExtra + 1, SesionJuego.VidasIniciales),
             "Repetir la transición de la fase 2 no entrega vidas extra adicionales.");
         jugadores[1].RestaurarVida(2); jugadores[1].Invulnerable = true;
         Invocar("RecuperarCorazonTransicion", 2);
-        Check(jugadores[1].VidaActual == 2 && SesionJuego.VidasExtra == vidasExtra + 1,
+        Check(jugadores[1].VidaActual == 2 && SesionJuego.VidasExtra == Mathf.Min(vidasExtra + 1, SesionJuego.VidasIniciales),
             "Un jugador que vuelve después de la transición no vuelve a reclamar la vida extra.");
         yield return ComprobarTransicion(3);
         yield return Esperar(() => jefe.Fase3Activa && !(bool)Campo("transicionRobot3"), "La transición al robot mantiene ambos jugadores.");

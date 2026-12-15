@@ -127,6 +127,7 @@ public sealed partial class DiddyGonzalez
         {
             var foco = CrearVisual2("Foco superior",DibujosFase2("Foco")[0],new Vector2(-9f+i*6f,suelo+11.3f),1.5f,4);
             foco.transform.SetParent(centroApuestas,true); focosFase2.Add(foco);
+            IndicadorFocoDiddy.Crear(this, centroApuestas, new Vector2(-9 + i * 6, suelo + 7.4f), i, aviso.font);
         }
         Physics2D.SyncTransforms();
     }
@@ -182,19 +183,19 @@ public sealed partial class DiddyGonzalez
         {
             float x = i==0 ? izquierdaFase2+.8f : derechaFase2-.8f;
             var go = new GameObject("Cámara robótica"); go.layer = LayerMask.NameToLayer("Enemy");
-            go.transform.position = new Vector3(x,suelo+10f,0);
+            go.transform.position = new Vector3(x,suelo+5.7f,0);
             var salud = go.AddComponent<Health>(); salud.IniciarEtapa(vidaDronFase2);
             var col = go.AddComponent<BoxCollider2D>(); col.isTrigger = true; col.size = new Vector2(1.7f,.9f);
             var rb = go.AddComponent<Rigidbody2D>(); rb.bodyType = RigidbodyType2D.Kinematic;
             var dron = go.AddComponent<CamaraRoboticaDiddy>();
-            dron.Iniciar(this,salud,jugador,new Vector2(x,suelo+6.5f),i);
+            dron.Iniciar(this,salud,jugador,new Vector2(x,suelo+4.9f),i);
             dronesFase2.Add(dron);
         }
         yield return new WaitForSeconds(.4f);
     }
     internal void DispararDron2(Vector2 desde,Vector2 destino)
     {
-        if (!isActiveAndEnabled || terminando || SesionJuego.EnReaparicion) return;
+        if (!isActiveAndEnabled || terminando || SesionJuego.EnReaparicion || DronesEnEspera2) return;
         var bala = EmitirDesde(desde,(destino-desde).normalized,5.3f,false);
         if (bala != null) bala.GetComponent<VisualFlashDiddy>().AnimarAdjunto(DibujosFase2("Proyectil"),null,.65f);
         DestelloDiddy.Emitir(desde,new Color(.6f,.8f,1f),4);
@@ -202,7 +203,7 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator Focos2()
     {
-        Mensaje("LUCES DEL SHOW\nAmarillo avisa; rojo quema."); Pose2("Focos");
+        Mensaje("LUCES DEL SHOW\nCorchetes: prepárate. Franja dentada: peligro."); Pose2("Focos");
         yield return new WaitForSeconds(.5f);
         int seguro = UnityEngine.Random.Range(0,4);
         var activos = new List<int>();
@@ -212,11 +213,13 @@ public sealed partial class DiddyGonzalez
             if (FocoDisponible2(foco) && (!comboFase2 || !refugiosCombo2.Contains(foco))) activos.Add(foco);
         }
         var haces = new List<SpriteRenderer>();
+        var marcas = new List<MarcaHazDiddy>();
         var permitidos = new bool[activos.Count];
         foreach(int i in activos)
         {
             var r=CrearVisual2("Advertencia amarilla",DibujosFase2("Amarillo")[0],new Vector2(-9f+i*6f,suelo+5.5f),1,18);
             efectosFase2.Add(r); haces.Add(r);
+            marcas.Add(MarcaHazDiddy.Crear(centroApuestas, new Vector2(-9 + i * 6, suelo + .10f), material, aviso.font));
             permitidos[haces.Count - 1] = true;
         }
         for(float t=0;t<avisoFocoFase2;t+=Time.deltaTime)
@@ -225,6 +228,7 @@ public sealed partial class DiddyGonzalez
             {
                 permitidos[j] &= FocoDisponible2(activos[j]);
                 haces[j].enabled = permitidos[j];
+                marcas[j].Mostrar(false, permitidos[j]);
                 if (permitidos[j])
                 {
                     AjustarHaz2(haces[j], "Amarillo", t / avisoFocoFase2);
@@ -241,6 +245,7 @@ public sealed partial class DiddyGonzalez
                 var r = haces[j];
                 permitidos[j] &= FocoDisponible2(activos[j]);
                 r.enabled = permitidos[j];
+                marcas[j].Mostrar(true, permitidos[j]);
                 if (!permitidos[j]) continue;
                 AjustarHaz2(r,"Rojo",.4f+.6f*Mathf.PingPong(t*4f,1f));
                 // Cone widens linearly towards the floor; leave broad gaps between beams.
@@ -255,6 +260,7 @@ public sealed partial class DiddyGonzalez
             yield return null;
         }
         foreach(var r in haces) RetirarEfecto2(r);
+        foreach(var m in marcas) if (m != null) Destroy(m.gameObject);
         foreach(int i in activos) focosFase2[i].sprite=DibujosFase2("Foco")[0];
     }
     private void AjustarHaz2(SpriteRenderer r,string hoja,float progreso)
@@ -264,6 +270,7 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator Rayo2()
     {
+        dronesSuspendidosHasta2 = Mathf.Max(dronesSuspendidosHasta2, Time.time + 8f / 12 + cargaRayoFase2 + .25f);
         Mensaje("CÁMARA GIGANTE\n¡Salta cuando termine de cargar!"); Mirar2();
         Pose2("Sacar"); yield return new WaitForSeconds(8f/12f);
         Pose2("Cargar",cargaRayoFase2);
@@ -310,13 +317,14 @@ public sealed partial class DiddyGonzalez
         audioEfectos?.PlayOneShot(BancoAudioTorneo.DiddyEmbestidaAviso, .55f);
 
         marca.enabled = true;
-        Bounds carril = new Bounds(new Vector3((destino + inicioX) * .5f, suelo + .95f),
-            new Vector3(Mathf.Abs(destino - inicioX) + 1.2f, 1.9f, 1f));
+        float salida = inicioX - sentido * .35f;
+        Bounds carril = new Bounds(new Vector3((destino + salida) * .5f, suelo + 1.15f),
+            new Vector3(Mathf.Abs(destino - salida) + 2.1f, 2.2f, 1f));
         for (float t = 0f; t < avisoCarreraFase2; t += Time.deltaTime)
         {
             float pulso = .55f + .45f * Mathf.PingPong(t * 9f, 1f);
             Color colorAviso = Color.Lerp(new Color(1f, .55f, .15f, .85f), new Color(1f, .22f, .14f, 1f), pulso);
-            DibujarZona(carril, colorAviso);
+            DibujarZona(carril, colorAviso, TipoAvisoDiddy.Embestida, t / avisoCarreraFase2, sentido);
             transform.position = new Vector3(inicioX - sentido * Mathf.Min(.35f, t * .6f), suelo, 0);
             yield return null;
         }
@@ -350,6 +358,16 @@ public sealed partial class DiddyGonzalez
     }
     private IEnumerator Fotografia2()
     {
+        fotografiaEnCurso2 = true;
+        try { yield return FotografiaEnfocada2(); }
+        finally
+        {
+            fotografiaEnCurso2 = false;
+            dronesSuspendidosHasta2 = Mathf.Max(dronesSuspendidosHasta2, Time.time + .25f);
+        }
+    }
+    private IEnumerator FotografiaEnfocada2()
+    {
         Health objetivo = ElegirObjetivoFoto2();
         if (objetivo == null) yield break;
         int indice = IndiceParticipante(objetivo);
@@ -364,7 +382,7 @@ public sealed partial class DiddyGonzalez
         for(float t=0;t<.65f;t+=Time.deltaTime)
         {
             if (objetivo == null || objetivo.VidaActual <= 0 || !objetivo.gameObject.activeInHierarchy) { marca.enabled = false; yield break; }
-            zona.center=cajaObjetivo.bounds.center; DibujarZona(zona, Color.Lerp(colorObjetivo, Color.white, .25f)); yield return null;
+            zona.center=cajaObjetivo.bounds.center; DibujarZona(zona, Color.Lerp(colorObjetivo, Color.white, .25f), TipoAvisoDiddy.Fotografia, t / .65f); yield return null;
         }
         DibujarZona(zona,colorObjetivo);
         yield return new WaitForSeconds(.55f);
@@ -395,6 +413,9 @@ public sealed partial class DiddyGonzalez
     private void RetirarEfecto2(SpriteRenderer r) { efectosFase2.Remove(r); if(r!=null) { r.enabled=false; Destroy(r.gameObject); } }
     private void LimpiarFase2()
     {
+        fotografiaEnCurso2 = false; dronesSuspendidosHasta2 = 0;
+        if (centroApuestas != null)
+            foreach (var m in centroApuestas.GetComponentsInChildren<MarcaHazDiddy>()) Destroy(m.gameObject);
         comboFase2 = false; refugiosCombo2.Clear();
         foreach(var r in efectosFase2) if(r!=null) { r.enabled=false; Destroy(r.gameObject); }
         efectosFase2.Clear();

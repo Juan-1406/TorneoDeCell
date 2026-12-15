@@ -159,7 +159,7 @@ public sealed partial class DiddyGonzalez
             marca.enabled=true;
             for(float t=0;t<seguimientoVigilancia3&&VigenteVigilancia3(version)&&d!=null&&d.DisponibleVigilancia3;t+=Time.deltaTime)
             {
-                zona.center=ObjetivoFase3;ZonaFotoVigilancia3=zona;DibujarZona(zona,new Color(1,.25f,.65f,.75f));
+                zona.center=ObjetivoFase3;ZonaFotoVigilancia3=zona;DibujarZona(zona,new Color(1,.25f,.65f,.75f),TipoAvisoDiddy.Fotografia,t/seguimientoVigilancia3);
                 d.ApuntarVigilancia3((Vector2)zona.center-(Vector2)d.transform.position,true);ActualizarBalasVigilancia3();yield return null;
             }
             if(!VigenteVigilancia3(version)||d==null||!d.DisponibleVigilancia3)continue;

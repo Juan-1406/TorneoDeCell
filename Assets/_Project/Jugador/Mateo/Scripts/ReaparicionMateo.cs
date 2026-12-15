@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 // LevelManager conserva las vidas; este componente solo presenta y restaura al jugador.
 [DisallowMultipleComponent, RequireComponent(typeof(Health))]
-public sealed class ReaparicionMateo : MonoBehaviour
+public sealed partial class ReaparicionMateo : MonoBehaviour
 {
     [Header("Aparicion del nivel (opcional: usa la posicion de escena y su Ground)")]
     [SerializeField] private Transform puntoAparicion;
@@ -42,6 +42,11 @@ public sealed class ReaparicionMateo : MonoBehaviour
 
     public IEnumerator Ejecutar(float duracionDerrota)
     {
+        if (gameObject.scene.name == "Level3_Diddy")
+        {
+            yield return EjecutarRegresoDiddy(duracionDerrota);
+            yield break;
+        }
         if (enCurso) yield break;
         enCurso = SesionJuego.EnReaparicion = true;
         escalaPrevia = Time.timeScale;
@@ -305,6 +310,7 @@ public sealed class ReaparicionMateo : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelarRegresoDiddy();
         if (plataformasRetirables != null)
             foreach (var plataforma in plataformasRetirables)
                 if (plataforma != null) plataforma.RestaurarTrasReaparicion();

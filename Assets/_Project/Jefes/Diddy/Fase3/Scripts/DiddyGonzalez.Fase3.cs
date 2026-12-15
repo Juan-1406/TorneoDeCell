@@ -197,6 +197,7 @@ public sealed partial class DiddyGonzalez
         humoGlobalRobot3.transform.SetParent(transform,true);humoGlobalRobot3.color=new Color(.6f,.55f,.65f,.3f);humoGlobalRobot3.enabled=false;
         humoGlobalRobot3.gameObject.AddComponent<AnimadorSpriteDiddy>().Configurar(humoGlobalRobot3,DibujosFase3("Humo"),6f);
         PrepararPanelRobot3();
+        PrepararMovimientoRobot3();
         ActualizarPuntosRobot3();Physics2D.SyncTransforms();
     }
     private void Plataforma3(float x, float h, float ancho, Vector2 amplitud, float frecuencia, float fase)
@@ -308,6 +309,8 @@ public sealed partial class DiddyGonzalez
     }
     private void LimpiarPeligrosRobot3()
     {
+        if (guiaAscenso3 != null) { Destroy(guiaAscenso3.gameObject); guiaAscenso3 = null; }
+        if (escudoCabina3 != null) escudoCabina3.Ocultar();
         LimpiarVigilancia3();
         LimpiarRayoPortales3();
         LimpiarPatronFichas3();

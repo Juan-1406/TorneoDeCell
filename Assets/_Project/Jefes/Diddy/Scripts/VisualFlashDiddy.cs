@@ -13,7 +13,10 @@ public sealed class VisualFlashDiddy : MonoBehaviour
     private Sprite[] cuadros;
     private Sprite[] impactoAdjunto;
     private bool adjunto;
-    public void AnimarAdjunto(Sprite[] dibujos, Sprite[] impacto, float ancho)
+    private Material materialContorno;
+    private bool conContorno;
+    private Sprite cuadroContorno;
+    public void AnimarAdjunto(Sprite[] dibujos, Sprite[] impacto, float ancho, bool contorno = false)
     {
         if (dibujos == null || dibujos.Length == 0) return;
         float radio = colision.radius*Mathf.Abs(transform.lossyScale.x);
@@ -24,7 +27,21 @@ public sealed class VisualFlashDiddy : MonoBehaviour
         adjunto = true;
         nacimiento = Time.time;
         imagen.sprite = dibujos[0];
-        imagen.sharedMaterial = material;
+        conContorno = contorno;
+        if (contorno && materialContorno == null)
+            materialContorno = new Material(Resources.Load<Shader>("ContornoEstrellaDiddy"));
+        imagen.sharedMaterial = contorno ? materialContorno : material;
+        ActualizarContorno();
+    }
+
+    private void ActualizarContorno()
+    {
+        if (!conContorno || imagen.sprite == cuadroContorno) return;
+        cuadroContorno = imagen.sprite;
+        Rect rect = cuadroContorno.textureRect;
+        var textura = cuadroContorno.texture;
+        materialContorno.SetVector("_RectSprite", new Vector4((rect.xMin + .5f) / textura.width,
+            (rect.yMin + .5f) / textura.height, (rect.xMax - .5f) / textura.width, (rect.yMax - .5f) / textura.height));
     }
     private float nacimiento;
     private Sprite objeto, rotura;
@@ -121,6 +138,7 @@ public sealed class VisualFlashDiddy : MonoBehaviour
         }
         estela.startColor = color * new Color(1,1,1,.55f);
         estela.endColor = Color.clear;
+        ActualizarContorno();
     }
     private void FixedUpdate()
     {
@@ -157,5 +175,6 @@ public sealed class VisualFlashDiddy : MonoBehaviour
     {
         if (bala != null) bala.Finalizo -= Despedir;
         if(material != null) Destroy(material);
+        if(materialContorno != null) Destroy(materialContorno);
     }
 }

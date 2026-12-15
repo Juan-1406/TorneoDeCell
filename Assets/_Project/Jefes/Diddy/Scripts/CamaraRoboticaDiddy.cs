@@ -13,6 +13,9 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
     private int indice;
     private bool destruida;
     private bool fase3;
+    private HudCombate hud;
+    private Material materialIdentificacion;
+    private readonly LineRenderer[] esquinas = new LineRenderer[8];
     private bool coordinada,anunciando,retirando;
     private float rapidezVigilancia,anguloVigilancia,disparoHasta,retiradaDesde;
     private SpriteRenderer luzVigilancia,propulsionVigilancia;
@@ -61,6 +64,12 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
         if(coordinada)imagen.enabled=false;
         Destroy(imagen); imagen=visual;
         imagen.transform.localScale=Vector3.one*(1.9f/imagen.sprite.bounds.size.x);
+        if (!fase3)
+        {
+            hud = FindFirstObjectByType<HudCombate>();
+            if (hud != null) transform.position = hud.EvitarHudConEnemigo(transform.position, new Vector2(1.2f, .75f));
+            CrearIdentificacion();
+        }
         vida.OnMuerte+=Morir; vida.OnDanioRecibido+=Reaccion;
         if(!coordinada)StartCoroutine(Rutina());
     }
@@ -73,12 +82,44 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
     {
         if(coordinada){ActualizarVigilancia3();return;}
         if(imagen!=null) imagen.color=Time.time<reaccionHasta?new Color(1f,.5f,.5f):Color.white;
-        if(destruida || jefe==null) return;
+        if(destruida || jefe==null || SesionJuego.EnPausa || Time.timeScale == 0) return;
         if(fase3&&jefe.JugadorFase3Actual!=null)jugador=jefe.JugadorFase3Actual;
         else if (!fase3 && jefe.JugadorFase2Actual != null) jugador = jefe.JugadorFase2Actual;
         Vector2 blanco=destino+new Vector2(Mathf.Sin((Time.time-inicio)*.7f+indice)*1.4f,Mathf.Sin((Time.time-inicio)*2f)*.3f);
-        transform.position=Vector2.MoveTowards(transform.position,blanco,Time.deltaTime*2.7f);
+        Vector2 siguiente=Vector2.MoveTowards(transform.position,blanco,Time.deltaTime*2.7f);
+        if (!fase3 && hud != null) siguiente = hud.EvitarHudConEnemigo(siguiente, new Vector2(1.2f, .75f));
+        transform.position=siguiente;
         imagen.flipX=jugador.transform.position.x<transform.position.x;
+        if (!fase3) ActualizarIdentificacion();
+    }
+
+    private void CrearIdentificacion()
+    {
+        materialIdentificacion = new Material(Shader.Find("Sprites/Default"));
+        for (int i = 0; i < esquinas.Length; i++)
+        {
+            var linea = new GameObject(i < 4 ? "Cámara visible · contorno" : "Cámara visible · esquina").AddComponent<LineRenderer>();
+            linea.transform.SetParent(transform, false); linea.sharedMaterial = materialIdentificacion;
+            linea.useWorldSpace = true; linea.positionCount = 3; linea.sortingOrder = i < 4 ? 17 : 18;
+            linea.startWidth = linea.endWidth = i < 4 ? .12f : .045f;
+            esquinas[i] = linea;
+        }
+        ActualizarIdentificacion();
+    }
+    private void ActualizarIdentificacion()
+    {
+        Bounds caja = imagen.bounds; caja.Expand(new Vector3(.25f, .25f, 0));
+        for (int i = 0; i < esquinas.Length; i++)
+        {
+            int esquina = i % 4;
+            float sx = esquina < 2 ? -1 : 1, sy = esquina % 2 == 0 ? -1 : 1;
+            Vector3 vertice = caja.center + new Vector3(sx * caja.extents.x, sy * caja.extents.y);
+            esquinas[i].SetPosition(0, vertice - new Vector3(sx * .20f, 0));
+            esquinas[i].SetPosition(1, vertice);
+            esquinas[i].SetPosition(2, vertice - new Vector3(0, sy * .20f));
+            Color color = i < 4 ? new Color(.02f, .03f, .06f, .9f) : new Color(1, .85f, .50f, .65f + .12f * Mathf.Sin(Time.time * 3));
+            esquinas[i].startColor = esquinas[i].endColor = color;
+        }
     }
     private void ActualizarVigilancia3()
     {
@@ -107,6 +148,8 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
         yield return Animar("DronIdle",1.7f+indice*.5f,true);
         while(!destruida && jefe!=null && jefe.isActiveAndEnabled)
         {
+            while (!fase3 && jefe != null && jefe.DronesEnEspera2 && !destruida)
+                yield return Animar("DronIdle", .1f, true);
             yield return Animar("DronDisparo",.65f,false);
             if(jugador != null && jugador.VidaActual>0 && (fase3 || !jefe.DronesEnEspera2))
             {
@@ -119,6 +162,7 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
     private void Morir()
     {
         if(destruida) return;
+        foreach (var linea in esquinas) if (linea != null) linea.enabled = false;
         if (!fase3 && jefe != null) jefe.CamaraDestruida2(transform.position);
         destruida=true; GetComponent<Collider2D>().enabled=false; StopAllCoroutines(); StartCoroutine(Destruir());
         if(coordinada&&jefe!=null)
@@ -133,5 +177,9 @@ public sealed class CamaraRoboticaDiddy : MonoBehaviour
         if(!coordinada)DestelloDiddy.Emitir(transform.position,new Color(1,.6f,.2f),8);
         yield return Animar("DronDestruccion",.8f,false); Destroy(gameObject);
     }
-    private void OnDestroy() { if(vida!=null) { vida.OnMuerte-=Morir; vida.OnDanioRecibido-=Reaccion; } }
+    private void OnDestroy()
+    {
+        if(vida!=null) { vida.OnMuerte-=Morir; vida.OnDanioRecibido-=Reaccion; }
+        if (materialIdentificacion != null) Destroy(materialIdentificacion);
+    }
 }

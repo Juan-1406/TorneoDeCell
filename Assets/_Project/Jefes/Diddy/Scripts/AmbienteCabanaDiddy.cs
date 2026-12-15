@@ -25,7 +25,6 @@ public sealed class AmbienteCabanaDiddy : MonoBehaviour
         var ground = GameObject.Find("Ground");
         if (ground == null || !ground.TryGetComponent(out Collider2D colSuelo)) return;
         float suelo = colSuelo.bounds.max.y;
-        PlataformaMadera("Plataforma madera izquierda", -4.6f, suelo + 2.15f, 3.3f, new Vector2(.75f, .18f), .72f, 0f);
         PlataformaMadera("Plataforma madera centro", 0.0f, suelo + 3.70f, 3.5f, new Vector2(1.05f, .22f), .65f, Mathf.PI * .5f);
         PlataformaMadera("Plataforma madera derecha", 4.7f, suelo + 2.15f, 3.3f, new Vector2(.75f, .18f), .72f, Mathf.PI);
     }
@@ -56,6 +55,7 @@ public sealed class AmbienteCabanaDiddy : MonoBehaviour
         ef.surfaceArc = 165f;
 
         var comp = go.AddComponent<PlataformaRobotDiddy>();
+        comp.Configurar(col);
         comp.ConfigurarMovimiento(amplitud, frecuencia, fase);
     }
 

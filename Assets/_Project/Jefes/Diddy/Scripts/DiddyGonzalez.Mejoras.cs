@@ -13,8 +13,9 @@ public sealed partial class DiddyGonzalez
         if (faseSuperada < 1 || faseSuperada > 2) return;
         int marcaTransicion = 1 << (faseSuperada - 1);
         if ((transicionesCuradas & marcaTransicion) != 0) return;
-        // Al superar la fase 1 y la fase 2 de Diddy se suma +1 vida extra.
+        // Cada transición se consume una vez, incluso si ya se alcanzó el máximo.
         transicionesCuradas |= marcaTransicion;
+        if (SesionJuego.VidasExtra >= SesionJuego.VidasIniciales) return;
         SesionJuego.VidasExtra++;
         FindFirstObjectByType<LevelManager>()?.ActualizarTextoVidas();
         BancoAudioTorneo.Reproducir(BancoAudioTorneo.VidaExtra, .55f, 1f, 1f);
@@ -26,8 +27,12 @@ public sealed partial class DiddyGonzalez
     private readonly HashSet<int> refugiosCombo2 = new HashSet<int>();
     private Health ultimoObjetivoFoto2;
     private VistaMejorasDiddy vistaMejoras;
+    private EscudoCabinaDiddy escudoCabina3;
+    private GuiaAscensoDiddy guiaAscenso3;
     private AudioClip sonidoPreparacion, sonidoAccion;
-    internal bool DronesEnEspera2 => comboFase2;
+    private bool fotografiaEnCurso2;
+    private float dronesSuspendidosHasta2;
+    internal bool DronesEnEspera2 => comboFase2 || fotografiaEnCurso2 || Time.time < dronesSuspendidosHasta2;
     internal bool AturdidoPorFlotador => aturdidoPorFlotador1;
     internal bool PresentandoCabina => presentandoCabina3;
     internal int PasoApertura => pasoApertura1;
@@ -62,7 +67,12 @@ public sealed partial class DiddyGonzalez
         if (tipo == 0) accionAvisada1 = false;
         else if (tipo == 1) accionAvisada1 = true;
         if (tipo < 2 && audioEfectos != null)
-            audioEfectos.PlayOneShot(tipo == 0 ? sonidoPreparacion : sonidoAccion, .45f);
+        {
+            AudioClip clip = tipo == 0 ? texto.Contains("FLOTADOR") ? BancoAudioTorneo.DiddyAvisoFlotador :
+                texto.Contains("OLA") ? BancoAudioTorneo.DiddyAvisoOla :
+                texto.Contains("FLASHES") ? BancoAudioTorneo.DiddyAvisoFlashes : sonidoPreparacion : sonidoAccion;
+            audioEfectos.PlayOneShot(clip, .60f);
+        }
     }
 
     private void LimpiarAmenazasSinDisparosDelJugador()
@@ -98,6 +108,7 @@ public sealed partial class DiddyGonzalez
     }
 
     internal bool FocoDisponible2(int indice) => indice >= 0 && indice < 4 && Time.time >= focosApagadosHasta2[indice];
+    internal float TiempoFocoApagado2(int indice) => indice >= 0 && indice < 4 ? Mathf.Max(0, focosApagadosHasta2[indice] - Time.time) : 0;
 
     internal void CamaraDestruida2(Vector2 posicion)
     {
@@ -163,6 +174,12 @@ public sealed partial class DiddyGonzalez
     }
 
     private void PrepararPanelRobot3() => vistaMejoras?.PrepararRobot(partesRobot3);
+    internal void RebotarCabina3(PuntoDebilRobotDiddy cabina)
+    {
+        if (!Fase3Activa || CambiandoDeFase || terminando || !cabina.Salud.EsInvulnerable) return;
+        if (escudoCabina3 == null) escudoCabina3 = EscudoCabinaDiddy.Crear(cabina.transform, material, aviso.font);
+        if (escudoCabina3.Rebotar()) audioEfectos?.PlayOneShot(BancoAudioTorneo.DiddyEscudo, .5f);
+    }
     private void MostrarPasoJackpot(int paso, string ultimo)
     {
         PasoJackpot = paso;
@@ -178,8 +195,10 @@ public sealed partial class DiddyGonzalez
         finReaccionRobot3 = 0;
         MostrarPasoJackpot(-1, "");
         partesRobot3[3].Salud.Invulnerable = false;
+        if (escudoCabina3 != null) escudoCabina3.Ocultar();
         partesRobot3[3].name = "Cabina vulnerable";
         vistaMejoras?.ActualizarCabina();
+        guiaAscenso3 = GuiaAscensoDiddy.Crear(azotea3, material, aviso.font);
         StartCoroutine(PresentarCabina3());
     }
 

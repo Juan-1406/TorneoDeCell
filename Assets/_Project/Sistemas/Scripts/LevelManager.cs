@@ -20,6 +20,7 @@ public class LevelManager : MonoBehaviour
     private bool combateFinalizado;
     private bool cambiandoEscena;
     private bool victoria;
+    internal bool PermiteReaparicionJugador => !combateFinalizado && !cambiandoEscena;
     internal bool VictoriaFinalDiddy => victoria && jefe != null && jefe.TryGetComponent(out DiddyGonzalez diddy) && diddy.Fase3Activa;
     // Preserve the live statistics through Editor assembly reloads; Awake still
     // obtains the current attempt's data normally when a scene starts.
@@ -205,7 +206,7 @@ public class LevelManager : MonoBehaviour
         if (SesionJuego.VidasExtra > 0)
         {
             if (companeroVivo) StartCoroutine(ReaparecerJuntoACompanero(caido, companero));
-            else StartCoroutine(reaparicion.Ejecutar(retardo));
+            else StartCoroutine((faseDiddy != null ? caido.GetComponent<ReaparicionMateo>() : reaparicion).Ejecutar(retardo));
         }
         else if (companeroVivo)
         {
@@ -221,6 +222,11 @@ public class LevelManager : MonoBehaviour
 
     private System.Collections.IEnumerator ReaparecerJuntoACompanero(Health caido, Health companero)
     {
+        if (faseDiddy != null)
+        {
+            yield return caido.GetComponent<ReaparicionMateo>().EjecutarRegresoCooperativoDiddy(companero, retardo);
+            yield break;
+        }
         caido.gameObject.SetActive(false);
         yield return new WaitForSeconds(retardo);
         if (combateFinalizado || caido == null) yield break;

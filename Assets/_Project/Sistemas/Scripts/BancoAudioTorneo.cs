@@ -131,6 +131,21 @@ internal static class BancoAudioTorneo
         return Mathf.Sin(2 * Mathf.PI * f * t) * Mathf.Exp(-t * 5f) * Mathf.Min(1f, t * 300f) * .32f;
     });
 
+    internal static AudioClip DiddyAvisoFlashes => Obtener("DiddyAvisoFlashes", .24f, (t, d) =>
+    {
+        float pulso = t < .075f ? t : t > .12f && t < .195f ? t - .12f : -1;
+        return pulso < 0 ? 0 : Mathf.Sin(2 * Mathf.PI * 1160f * pulso) * Mathf.Sin(Mathf.PI * pulso / .075f) * .28f;
+    });
+    internal static AudioClip DiddyAvisoFlotador => Obtener("DiddyAvisoFlotador", .32f, (t, d) =>
+        (Mathf.Sin(2 * Mathf.PI * (440f * t + 360f * t * t)) + .2f * Mathf.Sin(2 * Mathf.PI * 880f * t)) *
+        Mathf.Sin(Mathf.PI * t / d) * .25f);
+    internal static AudioClip DiddyAvisoOla => Obtener("DiddyAvisoOla", .48f, (t, d) =>
+        (Ruido(t) * .5f + Mathf.Sin(2 * Mathf.PI * (150f * t - 70f * t * t)) * .6f) *
+        Mathf.Sin(Mathf.PI * t / d) * .30f);
+    internal static AudioClip DiddyEscudo => Obtener("DiddyEscudo", .15f, (t, d) =>
+        (Mathf.Sin(2 * Mathf.PI * 1380f * t) + .4f * Mathf.Sin(2 * Mathf.PI * 2070f * t)) *
+        Mathf.Exp(-t * 27f) * Mathf.Min(1, t * 400) * .22f);
+
     internal static AudioClip VidaExtra => Obtener("VidaExtra", .44f, (t, d) =>
     {
         float f = t < .10f ? 523.25f : t < .20f ? 659.25f : t < .30f ? 783.99f : 1046.50f;

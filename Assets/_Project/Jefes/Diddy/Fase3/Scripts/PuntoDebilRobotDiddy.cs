@@ -34,7 +34,11 @@ public sealed class PuntoDebilRobotDiddy : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D otro)
     {
         // The protected cabin still absorbs a shot, rather than letting it damage a part behind it.
-        if(vida!=null&&vida.EsInvulnerable&&otro.gameObject.layer==LayerMask.NameToLayer("PlayerBullet")&&otro.TryGetComponent(out Bullet bala)) bala.Terminar(true);
+        if(vida!=null&&vida.EsInvulnerable&&otro.gameObject.layer==LayerMask.NameToLayer("PlayerBullet")&&otro.TryGetComponent(out Bullet bala))
+        {
+            if (indice == 3 && jefe != null) jefe.RebotarCabina3(this);
+            bala.Terminar(true);
+        }
     }
     private void OnDestroy() { if(vida!=null) { vida.DanioAplicado-=AlDanio; vida.OnMuerte-=AlMorir; } }
 }

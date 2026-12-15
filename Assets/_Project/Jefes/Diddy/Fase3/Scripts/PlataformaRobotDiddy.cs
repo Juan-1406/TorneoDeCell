@@ -14,6 +14,19 @@ public sealed class PlataformaRobotDiddy : MonoBehaviour
     private float fase;
     private bool conMovimiento;
     private Vector3 ultimaPosicion;
+    public Bounds EnvolventeMovimiento
+    {
+        get
+        {
+            Bounds caja = plataforma != null ? plataforma.bounds : GetComponent<Collider2D>().bounds;
+            var imagenes = GetComponentsInChildren<SpriteRenderer>();
+            foreach (var imagen in imagenes)
+                if (imagen.transform != transform || imagenes.Length == 1) caja.Encapsulate(imagen.bounds);
+            caja.center += origen - transform.position;
+            caja.Expand(new Vector3(Mathf.Abs(amplitud.x) * 2, Mathf.Abs(amplitud.y) * 2, 0));
+            return caja;
+        }
+    }
 
     public void Configurar(Collider2D caja)
     {
