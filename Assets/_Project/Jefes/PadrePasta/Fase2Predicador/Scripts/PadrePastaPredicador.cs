@@ -39,6 +39,7 @@ public sealed partial class PadrePasta
     private bool AplazarPrimeraBarra()
     {
         if (!habilitarProcesion || !isActiveAndEnabled) return false;
+        voces?.Detener();
         if (procesionAlcanzada) return ComenzarFinalPredicador();
         procesionAlcanzada = true; EnTransicion = true;
         StopAllCoroutines(); LimpiarAtaques(); escudo.Reiniciar();
@@ -296,6 +297,7 @@ public sealed partial class PadrePasta
         guia.SetActive(false); Destroy(guia);
         if (version != devoluciones) yield break;
         pose = artePredicador.poses[2];
+        voces.Reproducir(MomentoVozJefe.AtaquePotente);
         const float velocidad = 11.5f;
         for (int i = 0; i < angulos.Length; i++)
         {

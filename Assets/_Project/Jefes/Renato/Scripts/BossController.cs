@@ -52,6 +52,7 @@ public class BossController : MonoBehaviour
     private bool iniciado;
     private PresentacionRenato presentacion;
     private SegundaFaseRenato segundaFase;
+    private VocesCombateJefe voces;
     private int faseVisualPendiente = -1;
     private float siguienteManotazo;
     private float siguienteManotazoSuperior;
@@ -68,6 +69,7 @@ public class BossController : MonoBehaviour
 
     private void Awake()
     {
+        voces = VocesCombateJefe.Asegurar(gameObject, "VocesJefes/VocesRenato");
         movimiento = GetComponent<SeguirCamaraX>();
         presentacion = GetComponent<PresentacionRenato>();
         segundaFase = GetComponent<SegundaFaseRenato>();
@@ -86,6 +88,7 @@ public class BossController : MonoBehaviour
 
     private void OnDisable()
     {
+        voces?.Detener();
         DetenerCombate();
         if (vida != null)
         {

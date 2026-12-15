@@ -213,7 +213,7 @@ public sealed class CinematicaRenato : MonoBehaviour
         vista.PoseCinematica(dePie,elevacion);
         yield return null;
         yield return Enfocar(.85f, 1.35f);
-        Sonar(risotada);
+        GetComponent<VocesCombateJefe>()?.ReproducirEscena(MomentoVozJefe.Entrada);
         yield return Actuar(risaClip, .9f, elevacion);
         yield return Dialogos(dialogosIniciales);
         yield return Actuar(ordenClip,.8f,elevacion);
@@ -424,7 +424,12 @@ public sealed class CinematicaRenato : MonoBehaviour
         }
     }
     private void Sonar(AudioClip clip) { if (clip != null && Continuar) audioEntrada.PlayOneShot(clip, volumen); }
-    public void Omitir() { if (EnCurso && !SesionJuego.EnPausa) omitir = true; }
+    public void Omitir()
+    {
+        if (!EnCurso || SesionJuego.EnPausa) return;
+        omitir = true;
+        GetComponent<VocesCombateJefe>()?.Detener();
+    }
     private void Update()
     {
         if (!EnCurso) return;
@@ -460,6 +465,7 @@ public sealed class CinematicaRenato : MonoBehaviour
     private void Restaurar()
     {
         if (!EnCurso) return;
+        GetComponent<VocesCombateJefe>()?.Detener();
         EnCurso = false; enDialogo = false; temblor = 0;
         Etapa = Momento.Ninguno; dialogo?.Cerrar();
         if (interfaz != null) { interfaz.SetActive(false); Destroy(interfaz); }

@@ -129,6 +129,7 @@ public sealed partial class PadrePasta : MonoBehaviour
     private Vector3 posicionParlanteVertical;
     private Vector3 posicionParlanteHorizontal;
     private LineRenderer cable;
+    private VocesCombateJefe voces;
     private PlayerMovement movimientoJugador;
     private int notasDelBorde;
     private int rafagas;
@@ -152,6 +153,7 @@ public sealed partial class PadrePasta : MonoBehaviour
 
     private void Awake()
     {
+        voces = VocesCombateJefe.Asegurar(gameObject, "VocesJefes/VocesPadrePasta");
         vida = GetComponent<Health>();
         cuerpo = GetComponent<SpriteRenderer>();
         pose = reposo;
@@ -346,6 +348,7 @@ public sealed partial class PadrePasta : MonoBehaviour
 
     private void OnDisable()
     {
+        voces?.Detener();
         CerrarProcesion();
         AvisoPatron?.Invoke("");
         vida.OnDanioRecibido -= Reaccionar;
@@ -395,6 +398,7 @@ public sealed partial class PadrePasta : MonoBehaviour
 
     private IEnumerator Combate()
     {
+        voces.Reproducir(MomentoVozJefe.Entrada);
         if (!SegundaFaseActiva) yield return new WaitForSeconds(.85f);
         while (vida.VidaActual > 0)
         {
@@ -682,6 +686,7 @@ public sealed partial class PadrePasta : MonoBehaviour
                 golpeado = jugador.RecibirDanio(danioCaida);
         }
 
+        voces.Reproducir(MomentoVozJefe.AtaquePotente);
         FeedbackCombate.Emitir(soporte, new Color32(255, 174, 74, 255), 6, 2f, vibracionAtaquePotente);
         visual.Impacto(soporte.position, new Color(1f, .7f, .25f));
         visualParlantes?.ImpactarSuspendido();
@@ -848,6 +853,7 @@ public sealed partial class PadrePasta : MonoBehaviour
         plataforma.MostrarSobrecarga(false);
         aviso.SetActive(false);
         Destroy(aviso);
+        voces.Reproducir(MomentoVozJefe.AtaquePotente);
         LanzarOndasDesde(origen.x, plataforma.Superficie.max.y, .55f);
         visual.Impacto(origen, new Color(1f, .55f, .1f));
         pose = reposo;

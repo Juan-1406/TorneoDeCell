@@ -167,6 +167,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     {
         if (etapa == Etapa.Primera)
         {
+            GetComponent<VocesCombateJefe>()?.Detener();
             SesionJuego.ActivarPuntoControlRenato(gameObject.scene.name);
             etapa = Etapa.Transformacion;
             controlador.DetenerCombate();
@@ -177,6 +178,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         }
         else if (etapa == Etapa.Segunda)
         {
+            GetComponent<VocesCombateJefe>()?.Detener();
             etapa = Etapa.Despedida;
             StopAllCoroutines();
             CancelarAtaques();
@@ -316,6 +318,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             if (tipo == Trayectoria.Guiado) blanco = CuerpoMateo.bounds.center;
             Vector2 salida = CalcularSalida(patron, blanco - nariz, out float vuelo, out float caida);
             var bala = Instantiate(proyectil, nariz, Quaternion.identity);
+            GetComponent<VocesCombateJefe>()?.Reproducir(MomentoVozJefe.AtaquePotente);
             bala.DispararEnergia(this, salida, salida.magnitude, danioDevuelto, danioEnemigos, 0f);
             var moco = bala.GetComponent<ProyectilRenato>();
             moco.ConfigurarGigante();
@@ -514,6 +517,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         if (!bloqueado) yield break;
         if (cuerpoJugador != null) cuerpoJugador.simulated = false;
         presentacion.MostrarAbatido();
+        GetComponent<VocesCombateJefe>()?.ReproducirEscena(MomentoVozJefe.Derrota);
         efectos?.Victoria();
         dialogo ??= new DialogoRenato(this, fuente);
         dialogo.Abrir(retratoAbatido, true, Despedida[0], "Haz clic o confirma  ·  1/3");
@@ -536,6 +540,7 @@ public sealed class SegundaFaseRenato : MonoBehaviour
     internal void RecibirEnergiaDevuelta(int cantidad)
     {
         if (!CombateTransformado) return;
+        GetComponent<VocesCombateJefe>()?.Reproducir(MomentoVozJefe.Parry);
         Vida.Invulnerable = false;
         try { Vida.RecibirDanio(cantidad); }
         finally { Vida.Invulnerable = true; }

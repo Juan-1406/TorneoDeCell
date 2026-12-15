@@ -100,7 +100,10 @@ public class LevelManager : MonoBehaviour
         estadisticas.Jugador(indice).ParrysPerfectos++;
     }
 
-    private void AlRecibirGolpeJugador() => BancoAudioTorneo.Reproducir(BancoAudioTorneo.GolpeJugador, .55f);
+    private void AlRecibirGolpeJugador()
+    {
+        BancoAudioTorneo.Reproducir(BancoAudioTorneo.GolpeJugador, .55f);
+    }
 
     private void ContarDanio(int cantidad)
     {
