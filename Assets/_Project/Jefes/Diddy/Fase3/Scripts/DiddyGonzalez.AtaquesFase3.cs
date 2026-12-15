@@ -37,7 +37,7 @@ public sealed partial class DiddyGonzalez
             AtaqueRobot3Actual=ultimoAtaqueRobot3=ataque;enAtaqueRobot3=true;EstadoRobot3="Preparacion";
             yield return EjecutarAtaqueRobot3((AtaqueRobot)ataque);
             enAtaqueRobot3=false;AtaquesCompletados++;EstadoRobot3="Recuperacion";Pose3(IdleRobot3);
-            yield return new WaitForSeconds(ataque==0?recuperacionLluvia3:ataque==3?recuperacionFichas3:ataque==9?recuperacionJackpot3:recuperacionRobot3*(EtapaRobot3==1?1.15f:EtapaRobot3==2?1f:.8f));
+            yield return new WaitForSeconds((ataque==2||ataque==5)?0f:ataque==0?recuperacionLluvia3:ataque==3?recuperacionFichas3:ataque==9?recuperacionJackpot3:recuperacionRobot3*(EtapaRobot3==1?1.15f:EtapaRobot3==2?1f:.8f));
             EstadoRobot3="Idle";
         }
     }
@@ -47,7 +47,7 @@ public sealed partial class DiddyGonzalez
         {
             case AtaqueRobot.Lluvia:yield return LluviaRobot3();break;
             case AtaqueRobot.Teledirigidos:yield return TeledirigidosRobot3();break;
-            case AtaqueRobot.Rayo:yield return RayoRobot3();break;
+            case AtaqueRobot.Rayo:yield return RayoNormalPortales3();break;
             case AtaqueRobot.Fichas:yield return RafagaNormalFichas3();break;
             case AtaqueRobot.Punio:yield return PunioRobot3();break;
             case AtaqueRobot.Drones:yield return DronesRobot3();break;
@@ -169,19 +169,7 @@ public sealed partial class DiddyGonzalez
         impulso?.GenerateImpulse(.035f);
     }
     private IEnumerator DronesRobot3()
-    {
-        Mensaje("OJOS EN EL CIELO\nDerriba las cámaras.");Pose3("Drones",.9f);yield return new WaitForSeconds(.55f);
-        dronesRobot3.RemoveAll(d=>d==null);
-        int limite=Mathf.Min(maximoDronesRobot3,EtapaRobot3==1?1:EtapaRobot3==2?2:3);
-        for(int i=dronesRobot3.Count;i<limite;i++)
-        {
-            var go=new GameObject("Dron de la azotea");go.layer=LayerMask.NameToLayer("Enemy");go.transform.position=ManoRobot3+Vector2.up;
-            var hp=go.AddComponent<Health>();hp.IniciarEtapa(vidaDronRobot3);var col=go.AddComponent<BoxCollider2D>();col.isTrigger=true;col.size=new Vector2(1.7f,.9f);
-            var rb=go.AddComponent<Rigidbody2D>();rb.bodyType=RigidbodyType2D.Kinematic;
-            var dron=go.AddComponent<CamaraRoboticaDiddy>();dron.IniciarFase3(this,hp,jugador,new Vector2(3+i*5f,suelo+7f),i);dronesRobot3.Add(dron);
-        }
-        yield return new WaitForSeconds(.35f);
-    }
+    { yield return VigilanciaNormal3(); }
     internal void DispararDron3(Vector2 desde,Vector2 objetivo)
     {
         if(terminando||SesionJuego.EnReaparicion)return;
