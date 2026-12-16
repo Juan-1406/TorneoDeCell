@@ -139,7 +139,7 @@ public sealed class AtaqueNasalRenato : BossAttack
             bool estallido = tipo == Tipo.Burbuja && i == 0;
             var bala = DispararDesde(nariz, salida, escupitajo: estallido);
             if (bala == null) yield break;
-            if (estallido) efectos.Estornudar(nariz, salida, sonidoImpacto: false);
+            if (estallido) efectos.Estornudar(nariz, salida);
             bala.gameObject.AddComponent<VueloMocoEspecial>().Configurar(tipo, salida, caida, rebotes, suelo.max.y,
                 tipo == Tipo.Lluvia ? marcas[i] : null);
             if (tipo == Tipo.Lluvia) marcas[i] = null; // El proyectil retira su aviso en impacto o parry.

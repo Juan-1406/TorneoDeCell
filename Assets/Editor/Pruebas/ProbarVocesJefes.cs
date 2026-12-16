@@ -54,6 +54,10 @@ public static class ProbarVocesJefes
         yield return Hasta(() => (Transform)objetivo.GetValue(jefe) == jugador.transform, "Renato tiene a Mateo como objetivo.");
         jefe.StopAllCoroutines();
         var efectos = jefe.GetComponent<EfectosRenatoFinal>();
+        var recursos = Resources.Load<RecursosRenatoFinal>("RenatoFinal");
+        var musica = (AudioSource)typeof(EfectosRenatoFinal).GetField("musica", F).GetValue(efectos);
+        Check(musica.isPlaying && musica.loop && musica.clip == recursos.musicaCombate,
+            "La primera barra arranca con el tema de combate en bucle.");
         int impactosAntes = efectos.ImpactosEmitidos;
         jefe.StartCoroutine((IEnumerator)typeof(BossController).GetMethod("DarManotazo", F).Invoke(jefe, null));
         Check(!vozRenato.isPlaying, "La preparación del manotazo todavía no dispara la frase.");
@@ -64,7 +68,6 @@ public static class ProbarVocesJefes
 
         var burbuja = jefe.GetComponentsInChildren<AtaqueNasalRenato>(true).Single(a =>
             (AtaqueNasalRenato.Tipo)typeof(AtaqueNasalRenato).GetField("tipo", F).GetValue(a) == AtaqueNasalRenato.Tipo.Burbuja);
-        var recursos = Resources.Load<RecursosRenatoFinal>("RenatoFinal");
         foreach (var clip in new[] { recursos.carraspeo, recursos.escupitajo })
         {
             Check(clip != null && clip.samples > 0, "El efecto de Renato está referenciado e importado.");
@@ -95,6 +98,11 @@ public static class ProbarVocesJefes
         yield return Hasta(() => (bool)combateTransformado.GetValue(faseRenato), "Renato termina la transformación.");
         Check(!Fuente(vocesRenato).isPlaying || Fuente(vocesRenato).clip != fraseTransformacion,
             "La voz de transición termina antes del combate.");
+        Check(musica.isPlaying && musica.loop && musica.clip == recursos.musicaCombateDorado && musica.pitch == 1f,
+            "La segunda barra cambia al tema Climax en su tempo original.");
+        jugador.GetComponent<Health>().Invulnerable = true;
+        yield return ProbarSalidaDorada(faseRenato, efectos, "Directa", recursos.escupitajoDorado);
+        yield return ProbarSalidaDorada(faseRenato, efectos, "Emergencia", recursos.tosExpulsionCell);
 
         SesionJuego.Reiniciar();
         PermitirReintento("Level2_PadrePasta");
@@ -120,6 +128,26 @@ public static class ProbarVocesJefes
         float sentidoCanon = 0f;
         yield return ComprobarDescarga("Aviso del canon inclinado", 0, sentido => sentidoCanon = sentido);
         yield return ComprobarDescarga("Aviso del canon inclinado", -sentidoCanon);
+    }
+
+    private static IEnumerator ProbarSalidaDorada(SegundaFaseRenato fase, EfectosRenatoFinal efectos, string patron, AudioClip esperado)
+    {
+        var repertorio = (Array)typeof(SegundaFaseRenato).GetField("repertorio", F).GetValue(fase);
+        foreach (var perfil in repertorio)
+        {
+            var tipo = perfil.GetType();
+            bool seleccionado = tipo.GetField("trayectoria").GetValue(perfil).ToString() == patron;
+            tipo.GetField("peso").SetValue(perfil, seleccionado ? 1f : 0f);
+            tipo.GetField("disponible").SetValue(perfil, 0f);
+        }
+
+        int lanzamientos = fase.PatronesCompletados;
+        yield return Hasta(() => fase.PatronActual == patron && fase.PatronesCompletados > lanzamientos,
+            "Se lanza el proyectil dorado del patrón " + patron);
+        var ultimo = typeof(EfectosRenatoFinal).GetProperty("UltimoSonido", F);
+        var fuente = (AudioSource)typeof(EfectosRenatoFinal).GetField("sonidos", F).GetValue(efectos);
+        Check(esperado != null && (AudioClip)ultimo.GetValue(efectos) == esperado && fuente.isPlaying,
+            "La grabación suena al salir el proyectil del patrón " + patron);
     }
 
     private static IEnumerator ProbarPrimeraAparicion()

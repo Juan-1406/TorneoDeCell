@@ -108,3 +108,7 @@ MonoBehaviour:
   recogida: {fileID: 8300000, guid: 5518c83a6bddbfb47abaca096a544dc0, type: 3}
   carraspeo: {fileID: 8300000, guid: ecfb291b122d4d3d9f619aeb8a74d840, type: 3}
   escupitajo: {fileID: 8300000, guid: e85f8e434bdd49079c4a23044c4bbafb, type: 3}
+  tosExpulsionCell: {fileID: 8300000, guid: 4d74855c096741d1a6015f0ab5b7b267, type: 3}
+  escupitajoDorado: {fileID: 8300000, guid: 84eaa0ca25064a5997e66a277ec55471, type: 3}
+  musicaCombate: {fileID: 8300000, guid: 81ef902d27a849dead1ea23e6cd96956, type: 3}
+  musicaCombateDorado: {fileID: 8300000, guid: d32612eec32a4060a0e85df52d357319, type: 3}

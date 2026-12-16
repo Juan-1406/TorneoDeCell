@@ -302,15 +302,14 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             }
             bool emergencia = tipo == Trayectoria.Emergencia;
             if (emergencia) yield return AproximarCell(blanco.x);
-            bool superestornudo = tipo == Trayectoria.Superestornudo;
-            bool gesto = emergencia || superestornudo;
+            bool gesto = emergencia || tipo == Trayectoria.Superestornudo;
             string clip = emergencia ? (morado ? "AtascoMorado" : "AtascoRojo") : "SuperEstornudo";
             float contacto = emergencia ? .94f : .74f;
             if (gesto) presentacion.GestoNasal(clip, blanco.x);
             else presentacion.PrepararDisparoDorado(blanco.x);
             if (!gesto) contacto = PresentacionRenato.InstanteDisparoDorado;
             presentacion.Animador.speed = contacto / aviso;
-            efectos?.Preparar(escupitajo: superestornudo);
+            efectos?.Preparar(escupitajo: gesto);
             var arte = RecursosRenatoFinal.Cargar();
             yield return presentacion.EsperarSalida(gesto ? clip : "RenatoDoradoDisparo", contacto, gesto ? efectos : null,
                 gesto ? null : (System.Action<float>)(t => MostrarCarga(patron, arte, blanco, t)));
@@ -325,8 +324,8 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             moco.ConfigurarGigante();
             moco.ConfigurarVuelo(tipo, caida, marcaPendiente, morado);
             marcaPendiente = null;
-            efectos?.Lanzar(nariz, salida, potente: true, escupitajo: superestornudo);
-            if (gesto) efectos?.Estornudar(nariz, salida, sonidoImpacto: emergencia);
+            efectos?.LanzarDorado(nariz, salida, expulsaCell: emergencia);
+            if (gesto) efectos?.Estornudar(nariz, salida);
             presentacion.PulsoDisparo(false);
             presentacion.Animador.speed = 1f;
             PatronesCompletados++;

@@ -80,7 +80,7 @@ public sealed class AtaqueMocoGiganteRenato : MonoBehaviour
         OrigenLanzamiento = vista.OrigenDisparo;
         EnVuelo = true; moco.enabled = true;
         moco.transform.localScale = Vector3.one * 1.65f;
-        efectos?.Lanzar(OrigenLanzamiento, Destino - OrigenLanzamiento, potente: true, escupitajo: true);
+        efectos?.LanzarDorado(OrigenLanzamiento, Destino - OrigenLanzamiento);
         inicio = Time.time; float gota = 0f;
         while (Time.time - inicio < tiempoVuelo)
         {

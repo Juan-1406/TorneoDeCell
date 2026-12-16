@@ -407,6 +407,7 @@ public class DirectorOleadas : MonoBehaviour
             JefeHabilitado?.Invoke();
             return;
         }
+        jefe.GetComponent<EfectosRenatoFinal>()?.MusicaPrimeraFase();
         controladorJefe.enabled = true;
         JefeHabilitado?.Invoke();
     }
