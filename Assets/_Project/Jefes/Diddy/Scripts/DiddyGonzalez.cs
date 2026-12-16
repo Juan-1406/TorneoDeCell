@@ -16,6 +16,7 @@ public sealed partial class DiddyGonzalez : MonoBehaviour
     [SerializeField] private Sprite flash;
     [SerializeField] private TMP_Text aviso;
     [SerializeField] private AudioClip obturador, musica;
+    [SerializeField] private AudioClip musicaFase2, musicaFase3;
     [SerializeField] private Sprite[] flotador, ola;
     [SerializeField] private AudioClip salpicadura;
     [Header("Secreto en el Lago")]

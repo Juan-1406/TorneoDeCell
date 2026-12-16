@@ -116,7 +116,9 @@ MonoBehaviour:
   flash: {fileID: -196415169, guid: b2c0b02c291da5644b80fd1922e1c044, type: 3}
   aviso: {fileID: 0}
   obturador: {fileID: 8300000, guid: c24871f0aad84124a915686e0de8d124, type: 3}
-  musica: {fileID: 8300000, guid: 62e9e96c217e9a540bc3f7aff05f3b48, type: 3}
+  musica: {fileID: 8300000, guid: ac8e70e065814698804ef0dd04d2dcc1, type: 3}
+  musicaFase2: {fileID: 8300000, guid: 959a290542d84d49b916c6ae1f2b3a4a, type: 3}
+  musicaFase3: {fileID: 8300000, guid: 9a19ec4d198149d893d20b6980421d64, type: 3}
   flotador:
   - {fileID: 1583076379, guid: 63a16c6d7efc3e745ae0e49d2beb64d0, type: 3}
   - {fileID: -373788323, guid: 63a16c6d7efc3e745ae0e49d2beb64d0, type: 3}

@@ -84,6 +84,7 @@ public sealed partial class DiddyGonzalez
         yield return vistaTransicion.Cerrar();
         PrepararArenaFase2();
         Pose2("Idle");
+        CambiarTemaCombate(musicaFase2);
         yield return vistaTransicion.Presentar();
         StartCoroutine(VolumenCambio(1, 1.1f));
         yield return vistaTransicion.Abrir();

@@ -106,6 +106,8 @@ public sealed partial class PadrePasta : MonoBehaviour
     private VisualCombatePadrePasta visual;
     private VisualParlantesPadrePasta visualParlantes;
     private AudioSource audioMusica, audioAtaques;
+    [SerializeField] private AudioClip musicaCombate;
+    [SerializeField, Range(0f, 1f)] private float volumenMusica = .28f;
     [SerializeField, Range(0f, 1f)] private float volumenAtaques = .65f;
     private bool ataquesPausados;
     private float siguienteNota;
@@ -224,8 +226,8 @@ public sealed partial class PadrePasta : MonoBehaviour
         audioMusica = gameObject.AddComponent<AudioSource>();
         audioMusica.playOnAwake = false;
         audioMusica.loop = true;
-        audioMusica.volume = .36f;
-        audioMusica.clip = BancoAudioTorneo.MusicaPadrePasta();
+        audioMusica.volume = volumenMusica;
+        audioMusica.clip = musicaCombate != null ? musicaCombate : BancoAudioTorneo.MusicaPadrePasta();
         audioMusica.Play();
     }
 

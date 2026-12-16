@@ -97,6 +97,7 @@ public sealed partial class PadrePasta
             yield break;
         }
         SesionJuego.RegistrarCinematica(gameObject.scene.name, "padre.procesion");
+        voces?.ReproducirEscena(MomentoVozJefe.Transformacion);
         AvisoPatron?.Invoke("");
         Vector3 desde = transform.position, hasta = new Vector3(ParadaDerechaPredicador, AlturaPredicador, desde.z);
         FeedbackCombate.Emitir(this, new Color(1, .91f, .72f), 12, 2.5f, .045f);

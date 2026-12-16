@@ -1231,3 +1231,5 @@ MonoBehaviour:
   particulasImpacto: 8
   retrocesoVisual: 0.065
   vibracionAtaquePotente: 0.025
+  musicaCombate: {fileID: 8300000, guid: 70a64c4ad5624d5aadfab53a12119d76, type: 3}
+  volumenMusica: 0.28

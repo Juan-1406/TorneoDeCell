@@ -91,6 +91,16 @@ public sealed partial class DiddyGonzalez
         audioEfectos.PlayOneShot(fase == 2 ? sonidoCambio2 : sonidoCambio3, .7f);
     }
 
+    private void CambiarTemaCombate(AudioClip tema)
+    {
+        if (audioMusica == null || tema == null || audioMusica.clip == tema) return;
+        audioMusica.Stop();
+        audioMusica.clip = tema;
+        audioMusica.pitch = 1f;
+        audioMusica.Play();
+        if (audioPausado) audioMusica.Pause();
+    }
+
     private IEnumerator VolumenCambio(float factor, float duracion)
     {
         float desde = audioMusica.volume;

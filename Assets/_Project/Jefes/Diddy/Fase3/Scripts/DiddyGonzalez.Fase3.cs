@@ -125,11 +125,7 @@ public sealed partial class DiddyGonzalez
         PrepararAzotea3();Pose3("Encendido",2.1f);animador.speed=0;
         yield return vistaTransicion.Presentar();
         EstadoRobot3="Encendido";
-        if (audioMusica != null)
-        {
-            audioMusica.clip = BancoAudioTorneo.MusicaDiddy(true);
-            audioMusica.Play();
-        }
+        CambiarTemaCombate(musicaFase3 != null ? musicaFase3 : BancoAudioTorneo.MusicaDiddy(true));
         StartCoroutine(VolumenCambio(1, 1.4f));
         animador.speed=velocidadPoseRobot3;inicioPoseRobot3=Time.time;
         yield return vistaTransicion.Abrir();

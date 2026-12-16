@@ -24,6 +24,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 41c6b416bada44ccb8598cd75baa67c8, type: 3}
     - {fileID: 8300000, guid: b44eb4c4cbaa491994195c57bc44c010, type: 3}
+    - {fileID: 8300000, guid: f6249ae6b01f41328d6fd208fb930972, type: 3}
     probabilidad: 1
     descansoDelClip: 12
   - momento: 2
@@ -36,3 +37,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: b44eb4c4cbaa491994195c57bc44c010, type: 3}
     probabilidad: 1
     descansoDelClip: 12
+  - momento: 7
+    clips:
+    - {fileID: 8300000, guid: 5ad732ec57c74144bf53704c896482a5, type: 3}
+    probabilidad: 1
+    descansoDelClip: 0

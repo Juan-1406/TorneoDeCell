@@ -19,6 +19,10 @@ public static class ProbarVocesJefes
         (AudioSource)typeof(VocesCombateJefe).GetField("fuente", F).GetValue(voces);
     private static void Detener(VocesCombateJefe voces) =>
         typeof(VocesCombateJefe).GetMethod("Detener", F).Invoke(voces, null);
+    private static AudioSource Musica(MonoBehaviour jefe) =>
+        (AudioSource)jefe.GetType().GetField("audioMusica", F).GetValue(jefe);
+    private static bool TemaActivo(AudioSource fuente, string nombre) =>
+        fuente.clip != null && fuente.clip.name == nombre && fuente.isPlaying && fuente.loop && fuente.pitch == 1f && fuente.timeSamples > 0;
 
     private static IEnumerator Hasta(Func<bool> condicion, string mensaje)
     {
@@ -210,7 +214,11 @@ public static class ProbarVocesJefes
         var padre = Resources.Load<RecursosVocesJefe>("VocesJefes/VocesPadrePasta");
         Check(renato != null && padre != null, "Ambos repertorios se cargan desde Resources para las builds.");
         var clips = renato.frases.Concat(padre.frases).SelectMany(f => f.clips).Distinct().ToArray();
-        Check(clips.Length == 15 && clips.All(c => c != null), "Los dos repertorios referencian los quince clips de voz.");
+        Check(clips.All(c => c != null), "Todos los clips de los repertorios tienen una referencia válida.");
+        var vocesDeAtaque = padre.frases.Single(f => f.momento == MomentoVozJefe.Ataque).clips;
+        Check(vocesDeAtaque.Any(c => c.name == "MeRegalaronEstasPapas"), "Los disparos pueden usar la nueva frase de Papi Micky.");
+        var vozPredicador = padre.frases.Single(f => f.momento == MomentoVozJefe.Transformacion).clips.Single();
+        Check(vozPredicador.name == "LlegoLaHora", "La entrada del Predicador tiene su propia frase.");
         foreach (var clip in clips)
         {
             clip.LoadAudioData();
@@ -262,16 +270,23 @@ public static class ProbarVocesJefes
         voces = jefePadre.GetComponent<VocesCombateJefe>();
         Check(voces != null && Fuente(voces).clip == padre.frases[0].clips[0],
             "La escena real de Padre Pasta reproduce Paaa al empezar.");
+        var musicaPadre = Musica(jefePadre);
+        yield return Hasta(() => TemaActivo(musicaPadre, "PadrePasta_LatinIndustries"),
+            "Padre Pasta reproduce Latin Industries en bucle.");
         GameObject.FindGameObjectWithTag("Player").GetComponent<Health>().Invulnerable = true;
         var efectosPadre = (AudioSource)typeof(PadrePasta).GetField("audioAtaques", F).GetValue(jefePadre);
         yield return Hasta(() => efectosPadre.isPlaying,
             "La primera ráfaga del muelle tiene sonido propio durante la recarga de Paaa.");
         jefePadre.GetComponent<Health>().RecibirDanio(100000);
         yield return null;
-        Check(!Fuente(voces).isPlaying && !efectosPadre.isPlaying,
-            "Cambiar a Predicador detiene tanto la voz como la descarga de la primera barra.");
+        Check(jefePadre.EnTransicion && Fuente(voces).isPlaying && Fuente(voces).clip == vozPredicador && !efectosPadre.isPlaying,
+            "La entrada del Predicador reproduce Llegó la hora y detiene la descarga de la primera barra.");
         yield return Hasta(() => jefePadre.GetComponent<Health>().VidaActual > 0,
             "La segunda barra de Padre Pasta se inicia con las voces integradas.");
+        Check(!Fuente(voces).isPlaying || Fuente(voces).clip != vozPredicador,
+            "La voz de entrada termina antes del primer ataque del Predicador.");
+        Check(TemaActivo(musicaPadre, "PadrePasta_LatinIndustries"),
+            "La música del muelle sigue al entrar el Predicador.");
         yield return Hasta(() => efectosPadre.isPlaying && Bullet.Activas.Any(),
             "El primer amén del Predicador suena al viajar sus notas.");
 
@@ -327,6 +342,12 @@ public static class ProbarVocesJefes
         SceneManager.LoadScene("Level3_Diddy");
         yield return null; yield return null;
         var diddy = Object.FindFirstObjectByType<DiddyGonzalez>();
+        var musicaDiddy = Musica(diddy);
+        var vidaDiddy = diddy.GetComponent<Health>();
+        GameObject.FindGameObjectWithTag("Player").GetComponent<Health>().Invulnerable = true;
+        yield return Hasta(() => TemaActivo(musicaDiddy, "Diddy_Patio_DiscoConTutti"),
+            "La primera fase usa Disco con Tutti en bucle.");
+        yield return Hasta(() => !vidaDiddy.EsInvulnerable, "Termina la presentación del patio.");
         diddy.StopAllCoroutines();
         var efectosDiddy = (AudioSource)typeof(DiddyGonzalez).GetField("audioEfectos", F).GetValue(diddy);
         efectosDiddy.Stop();
@@ -334,5 +355,19 @@ public static class ProbarVocesJefes
             new object[] { new Vector2(0, 2), Vector2.right * 6f, 3, false, 6f, .65f });
         Check(objetoLanzado is Bullet && efectosDiddy.isPlaying,
             "Los lanzamientos de utilería de Diddy reproducen un efecto desde su fuente de combate.");
+        Check(vidaDiddy.RecibirDanio(100000), "Se agota la primera barra de Diddy.");
+        yield return Hasta(() => !vidaDiddy.EsInvulnerable && TemaActivo(musicaDiddy, "Diddy_Apuestas_FastTalkin"),
+            "El centro de apuestas cambia a Fast Talkin en bucle.");
+        SesionJuego.EnPausa = true; Time.timeScale = 0f;
+        yield return null; yield return null;
+        int muestraMusica = musicaDiddy.timeSamples;
+        yield return new WaitForSecondsRealtime(.15f);
+        Check(!musicaDiddy.isPlaying && musicaDiddy.timeSamples == muestraMusica, "Pausar congela el tema del centro de apuestas.");
+        SesionJuego.EnPausa = false; Time.timeScale = 1f;
+        yield return Hasta(() => musicaDiddy.isPlaying && musicaDiddy.timeSamples > muestraMusica,
+            "Continuar reanuda el tema desde la misma posición.");
+        Check(vidaDiddy.RecibirDanio(100000), "Se agota la segunda barra de Diddy.");
+        yield return Hasta(() => !vidaDiddy.EsInvulnerable && TemaActivo(musicaDiddy, "Diddy_Azotea_VolatileReaction"),
+            "El robot de la azotea usa Volatile Reaction en bucle.");
     }
 }
