@@ -8,9 +8,8 @@ public sealed class ComicNarrativo : ScriptableObject
     // Se ejecuta tambien al entrar en Play con Domain Reload desactivado.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void IniciarSesion() => vistosEnSesion.Clear();
-    public bool DebeReproducir => Application.isEditor
-        ? string.IsNullOrWhiteSpace(identificador) || !vistosEnSesion.Contains(identificador)
-        : !Visto;
+    // Se muestra una vez por apertura del juego, independientemente del guardado anterior.
+    public bool DebeReproducir => string.IsNullOrWhiteSpace(identificador) || !vistosEnSesion.Contains(identificador);
     [Serializable]
     public sealed class Vineta
     {
