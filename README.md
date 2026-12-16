@@ -53,7 +53,7 @@ Abre la carpeta `Build/Windows` y ejecuta `TorneoDeCell.exe`.
 
 Desde el menú principal podrás acceder a la selección de niveles y configurar los dispositivos para jugar individualmente o en cooperativo local.
 
-## Compartir el jeugo
+## Compartir el juego
 
 Comprime la carpeta `Build/Windows` compelta en un archivo ZIP. La persona que lo reciba debe descomprimirlo antes de abrir `TorneoDeCell.exe`.
 
