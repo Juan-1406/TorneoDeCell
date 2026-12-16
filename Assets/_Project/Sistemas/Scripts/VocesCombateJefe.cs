@@ -64,15 +64,18 @@ public sealed class VocesCombateJefe : MonoBehaviour
         padre != null && (!padre.isActiveAndEnabled || padre.EnTransicion || padre.FinalizandoPredicador);
 
     internal bool Reproducir(MomentoVozJefe momento) => Intentar(momento, false);
+    internal bool ReproducirPrioritaria(MomentoVozJefe momento) => Intentar(momento, false, true);
 
     // La aparición y la derrota tienen prioridad sobre las bromas del combate.
     internal bool ReproducirEscena(MomentoVozJefe momento) => Intentar(momento, true);
+    internal bool VozDeEscenaActiva => narrativa;
 
-    private bool Intentar(MomentoVozJefe momento, bool escena)
+    private bool Intentar(MomentoVozJefe momento, bool escena, bool prioritaria = false)
     {
         if (!Application.isPlaying || !isActiveAndEnabled || repertorio == null || repertorio.frases == null ||
             SesionJuego.EnPausa || SesionJuego.EnReaparicion || Time.timeScale <= 0f || pausada || vida == null ||
-            !escena && (CombateBloqueado || vida.VidaActual <= 0 || fuente.isPlaying || Time.time < siguienteFrase)) return false;
+            !escena && (CombateBloqueado || vida.VidaActual <= 0 ||
+                !prioritaria && (fuente.isPlaying || Time.time < siguienteFrase))) return false;
 
         foreach (var frase in repertorio.frases)
         {
@@ -85,7 +88,7 @@ public sealed class VocesCombateJefe : MonoBehaviour
                 frase.probabilidad < 1f && Random.value >= frase.probabilidad) continue;
             if (candidatos.Count > 1) candidatos.Remove(ultimoClip);
             var elegido = candidatos[Random.Range(0, candidatos.Count)];
-            if (escena) Detener();
+            if (escena || prioritaria) Detener();
             narrativa = escena;
             fuente.clip = elegido;
             fuente.volume = repertorio.volumen;

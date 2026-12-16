@@ -106,3 +106,5 @@ MonoBehaviour:
   ambiente: {fileID: 8300000, guid: 7f61c9435455abd44b1f1b50d99c0a6c, type: 3}
   musica: {fileID: 8300000, guid: 62e9e96c217e9a540bc3f7aff05f3b48, type: 3}
   recogida: {fileID: 8300000, guid: 5518c83a6bddbfb47abaca096a544dc0, type: 3}
+  carraspeo: {fileID: 8300000, guid: ecfb291b122d4d3d9f619aeb8a74d840, type: 3}
+  escupitajo: {fileID: 8300000, guid: e85f8e434bdd49079c4a23044c4bbafb, type: 3}

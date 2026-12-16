@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 489132e99bde44d9909d0a8a5239d0b1
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 0
+    quality: 1
+    conversionMode: 0
+    preloadAudioData: 1
+  platformSettingOverrides: {}
+  forceToMono: 1
+  normalize: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 0
+  userData: 'Recorte de https://www.myinstants.com/es/instant/esta-bien-un-rato-15789/'
+  assetBundleName: 
+  assetBundleVariant: 

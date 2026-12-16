@@ -3,7 +3,7 @@ using UnityEngine;
 
 public sealed partial class PadrePasta
 {
-    private enum PatronProcesion { PredicaDoble, Cortina, EcosEscalera, AmenYEco, CoroDelMuelle, LlamadaYRespuesta, PuenteDeSonido }
+    private enum PatronProcesion { PredicaDoble, Cortina, EcosEscalera, AmenYEco, CoroDelMuelle, LlamadaYRespuesta, PuenteDeSonido, CanonInclinado }
 
     [Header("Nuevos compases del muelle")]
     [SerializeField, Range(2, 4)] private int notasRedoble = 3;
@@ -13,7 +13,11 @@ public sealed partial class PadrePasta
     [SerializeField, Range(8f, 13f)] private float velocidadCoro = 10f;
     [SerializeField, Range(.15f, .6f)] private float descansoProcesion = .23f;
     [SerializeField, Range(.8f, 1.5f)] private float avisoPuente = 1.05f;
+    [SerializeField, Range(.85f, 1.5f)] private float avisoAcorde = 1f;
+    [SerializeField, Range(.85f, 1.5f)] private float avisoCanon = 1f;
+    [SerializeField, Range(8f, 13f)] private float velocidadCanon = 11f;
     private bool redoblePresentado, rebotePresentado, coroPresentado, respuestaPresentada, puentePresentado;
+    private bool acordePresentado, canonPresentado;
 
     private float AvisoEnCadena(float aviso) => fraseEnCurso
         ? Mathf.Max(.64f, aviso * (factorAvisoProcesion - .045f * tramoEnCurso)) : aviso;
@@ -63,16 +67,54 @@ public sealed partial class PadrePasta
             "<b>IDA Y VUELTA · NOTA ALTA</b>\nEl otro parlante responde. Agáchate o salta por encima.", !desdeDerecha);
     }
 
+    private IEnumerator AcordePartido()
+    {
+        acordePresentado = true;
+        int version = devoluciones;
+        bool desdeDerecha = cuerpoJugador.bounds.center.x < (limitesMuelle.x + limitesMuelle.y) * .5f;
+        Vector2 rumbo = desdeDerecha ? Vector2.left : Vector2.right;
+        float borde = desdeDerecha ? limitesMuelle.y : limitesMuelle.x;
+        float entrada = borde + rumbo.x * .85f;
+        Vector2 grave = new Vector2(entrada, alturaMuelle + .32f);
+        Vector2 aguda = new Vector2(entrada, alturaMuelle + movimientoJugador.AlturaVulnerableDePie + .8f);
+        float alcance = limitesMuelle.y - limitesMuelle.x - .35f;
+        float rapidez = Rapidez(velocidadBorde);
+
+        Transform guia = CrearGuiaCompas("Aviso del acorde partido");
+        DibujarFlechas(guia, grave, rumbo, alcance, false, avisoAcorde);
+        DibujarFlechas(guia, aguda, rumbo, alcance, true, avisoAcorde);
+        parlanteHorizontal.transform.position = new Vector2(borde + rumbo.x * .43f, alturaMuelle);
+        parlanteHorizontal.flipX = desdeDerecha;
+        visualParlantes?.PrepararHorizontal(grave, avisoAcorde);
+        pose = avisoHorizontal;
+        AvisoPatron?.Invoke("<b>ACORDE PARTIDO</b>\nSalta la nota baja. La de arriba admite parry.");
+        yield return CargarCompas(grave, avisoAcorde, version);
+        RetirarGuiaCompas(guia);
+        if (version != devoluciones) yield break;
+
+        pose = disparo;
+        voces?.Reproducir(MomentoVozJefe.AtaquePotente);
+        var notaGrave = Lanzar(notaNaranja, grave, rumbo, rapidez, danioBorde, alcance / rapidez);
+        notaGrave.PermiteParry = false;
+        AjustarNota(notaGrave, .17f);
+        notaGrave.GetComponent<SpriteRenderer>().flipX = !desdeDerecha;
+        visualParlantes?.DispararHorizontal(grave);
+        visual.Disparo(grave, rumbo, new Color(1f, .7f, .25f), false);
+        DispararCompas(aguda, rumbo, alcance, rapidez, true);
+        yield return new WaitForSeconds(.18f);
+    }
+
     private PatronProcesion ElegirFrasePredicador(bool elevado)
     {
         if (frasesPredicador < 3) return (PatronProcesion)frasesPredicador;
         if (!coroPresentado) return PatronProcesion.CoroDelMuelle;
         if (!respuestaPresentada) return PatronProcesion.LlamadaYRespuesta;
         if (!puentePresentado) return PatronProcesion.PuenteDeSonido;
+        if (!canonPresentado) return PatronProcesion.CanonInclinado;
 
         float suma = 0f;
         var elegido = PatronProcesion.PredicaDoble;
-        for (int i = 0; i <= (int)PatronProcesion.PuenteDeSonido; i++)
+        for (int i = 0; i <= (int)PatronProcesion.CanonInclinado; i++)
         {
             var candidato = (PatronProcesion)i;
             if (i == ultimoPatronPredicador) continue;
@@ -84,6 +126,7 @@ public sealed partial class PadrePasta
                 PatronProcesion.CoroDelMuelle => frasesEnSector >= 3 ? 1.75f : .95f,
                 PatronProcesion.LlamadaYRespuesta => tramoEnCurso == 2 ? 1.45f : 1f,
                 PatronProcesion.PuenteDeSonido => elevado ? 1f : 1.55f,
+                PatronProcesion.CanonInclinado => elevado ? 1.45f : 1.15f,
                 _ => 1f
             };
             suma += peso;
@@ -123,6 +166,7 @@ public sealed partial class PadrePasta
             if (version != devoluciones) yield break;
 
             pose = disparo;
+            if (salva == 0) voces?.Reproducir(MomentoVozJefe.AtaquePotente);
             for (int i = -1; i <= 1; i++)
             {
                 Vector2 salida = medio + Vector2.right * (i * separacion);
@@ -140,6 +184,55 @@ public sealed partial class PadrePasta
         const float aviso = .84f;
         if (!fraseEnCurso) yield return EsperarAntesDeAviso(aviso, version);
         if (version == devoluciones) yield return DescargaFijadaPredicador(false, aviso, false);
+    }
+
+    private IEnumerator CanonInclinado()
+    {
+        canonPresentado = true;
+        int version = devoluciones;
+        float izquierda = limitesMuelle.x + .8f;
+        float derecha = limitesMuelle.y - .8f;
+        float ancho = derecha - izquierda;
+        float separacion = ancho * .28f;
+        float desvio = ancho * .23f;
+        float sentido = cuerpoJugador.bounds.center.x < (izquierda + derecha) * .5f ? -1f : 1f;
+        float aviso = Mathf.Max(.76f, AvisoEnCadena(avisoCanon));
+        for (int compas = 0; compas < 2; compas++, sentido = -sentido)
+        {
+            yield return EsperarAntesDeAviso(aviso, version);
+            if (version != devoluciones) yield break;
+
+            // Los dos carriles barren la misma mitad, con un hueco entre ellos.
+            float centro = Mathf.Lerp(izquierda, derecha, sentido < 0f ? .32f : .68f);
+            float altura = Mathf.Max(3.65f, cuerpoJugador.bounds.max.y + 1.3f);
+            if (camara != null) altura = Mathf.Min(altura, camara.transform.position.y + camara.orthographicSize - .4f);
+            float llegada = centro - separacion * .5f;
+            Vector2 primeraSalida = new Vector2(llegada - sentido * desvio, altura);
+            Vector2 segundaSalida = primeraSalida + Vector2.right * separacion;
+            Vector2 primerRumbo = new Vector2(sentido * desvio, PisoProcesion(llegada) - altura).normalized;
+            Vector2 segundoRumbo = new Vector2(sentido * desvio, PisoProcesion(llegada + separacion) - altura).normalized;
+            float primerAlcance = AlcancePredicador(primeraSalida, primerRumbo);
+            float segundoAlcance = AlcancePredicador(segundaSalida, segundoRumbo);
+            bool rosaPrimera = compas == 1;
+
+            Transform guia = CrearGuiaCompas("Aviso del canon inclinado");
+            DibujarFlechas(guia, primeraSalida, primerRumbo, primerAlcance, rosaPrimera, aviso);
+            DibujarFlechas(guia, segundaSalida, segundoRumbo, segundoAlcance, !rosaPrimera, aviso);
+            AvisarDescargaPredicador(guia, 0, primeraSalida, primerRumbo, aviso, 2);
+            AvisoPatron?.Invoke(compas == 0
+                ? "<b>CANON INCLINADO</b>\nBusca el hueco o devuelve la rosada."
+                : "<b>CANON INCLINADO · CONTRAGOLPE</b>\nLas notas caen hacia el otro lado.");
+            pose = artePredicador.gestos[1];
+            yield return CargarCompas(primeraSalida, aviso, version);
+            RetirarGuiaCompas(guia);
+            if (version != devoluciones) yield break;
+
+            pose = disparo;
+            if (compas == 0) voces?.Reproducir(MomentoVozJefe.AtaquePotente);
+            DispararCompas(primeraSalida, primerRumbo, primerAlcance, velocidadCanon, rosaPrimera);
+            DispararCompas(segundaSalida, segundoRumbo, segundoAlcance, velocidadCanon, !rosaPrimera);
+            yield return new WaitForSeconds(.14f);
+        }
     }
 
     private IEnumerator PuenteDeSonido()
@@ -200,6 +293,7 @@ public sealed partial class PadrePasta
         }
 
         pose = disparo;
+        voces?.Reproducir(MomentoVozJefe.AtaquePotente);
         var onda = Lanzar(notaNaranja, origenOnda, rumboOnda, rapidezOnda, danioBorde, alcanceOnda / rapidezOnda);
         onda.PermiteParry = false;
         AjustarNota(onda, radioOnda);

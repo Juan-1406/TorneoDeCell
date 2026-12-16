@@ -136,7 +136,7 @@ public sealed partial class PadrePasta : MonoBehaviour
     private PlayerMovement movimientoJugador;
     private int notasDelBorde;
     private int rafagas;
-    internal enum Patron { Rafaga, Abanico, Baja, Alta, Plataforma, Caida, Sobrecarga, Cruce, Contrapunto, Redoble, ReboteDeBorde }
+    internal enum Patron { Rafaga, Abanico, Baja, Alta, Plataforma, Caida, Sobrecarga, Cruce, Contrapunto, Redoble, ReboteDeBorde, AcordePartido }
     internal Patron PatronActual { get; private set; }
     internal int AtaquesCompletados { get; private set; }
     internal bool Expuesto => Time.time < expuestoHasta;
@@ -147,7 +147,7 @@ public sealed partial class PadrePasta : MonoBehaviour
     private ParlanteFlotante[] plataformas;
     private PlayerParry parryJugador;
     private Patron ultimoPatron = (Patron)(-1);
-    private readonly int[] antiguedad = new int[(int)Patron.ReboteDeBorde + 1];
+    private readonly int[] antiguedad = new int[(int)Patron.AcordePartido + 1];
     private int introduccion, desdeCruce = 3, devoluciones, cruces, contrapuntos;
     private float expuestoHasta, permanenciaAltura;
     private bool estabaElevado;
@@ -409,6 +409,7 @@ public sealed partial class PadrePasta : MonoBehaviour
         expuestoHasta = Time.time + recuperacionParry;
         AvisoPatron?.Invoke("<b>¡INTERRUMPIDO!</b>\nPadre Pasta queda expuesto. ¡Dispara!");
         visual.Impacto(bocaMicrofono.position, new Color(1f, .85f, .3f));
+        voces?.Reproducir(MomentoVozJefe.Parry);
         if (ProcesionAlcanzada) AlParryPredicador();
     }
 
@@ -421,7 +422,7 @@ public sealed partial class PadrePasta : MonoBehaviour
             yield return EsperarArenaLibre();
             while (Expuesto) yield return null;
             PatronActual = ElegirPatron();
-            AmenazasSimultaneas = PatronActual == Patron.Cruce ? 2 : 1;
+            AmenazasSimultaneas = PatronActual is Patron.Cruce or Patron.AcordePartido ? 2 : 1;
             MaximoAmenazas = Mathf.Max(MaximoAmenazas, AmenazasSimultaneas);
             switch (PatronActual)
             {
@@ -436,6 +437,7 @@ public sealed partial class PadrePasta : MonoBehaviour
                 case Patron.Contrapunto: yield return Contrapunto(); break;
                 case Patron.Redoble: yield return RedobleMicrofono(); break;
                 case Patron.ReboteDeBorde: yield return ReboteDeBorde(); break;
+                case Patron.AcordePartido: yield return AcordePartido(); break;
             }
             yield return EsperarArenaLibre();
             AmenazasSimultaneas = 0;
@@ -463,6 +465,7 @@ public sealed partial class PadrePasta : MonoBehaviour
             ultimoPatron != Patron.Plataforma && PlataformaCercana() != null) return Patron.Plataforma;
         if (permanenciaAltura > 4f && !estabaElevado && antiguedad[(int)Patron.Baja] >= 3 &&
             ultimoPatron != Patron.Baja) return Patron.Baja;
+        if (!acordePresentado) return Patron.AcordePartido;
         if (!redoblePresentado && ultimoPatron != Patron.Redoble) return Patron.Redoble;
         if (!rebotePresentado && ultimoPatron != Patron.ReboteDeBorde) return Patron.ReboteDeBorde;
         Patron elegido = Patron.Rafaga;
@@ -580,6 +583,7 @@ public sealed partial class PadrePasta : MonoBehaviour
             if (abanico)
             {
                 pose = disparo;
+                if (repeticion == 0) voces?.Reproducir(MomentoVozJefe.AtaquePotente);
                 foreach (Vector2 r in rumbos)
                 {
                     float viaje = Alcance(origen, r) / rapidez;
@@ -926,6 +930,7 @@ public sealed partial class PadrePasta : MonoBehaviour
         Destroy(aviso);
         MostrarAviso(senalesHorizontales, parlanteHorizontal, false);
         pose = disparo;
+        voces?.Reproducir(MomentoVozJefe.AtaquePotente);
         Bullet baja = Lanzar(notaNaranja, borde, direccionBorde, velocidadBorde, danioBorde, recorrido / velocidadBorde);
         visualParlantes?.DispararHorizontal(borde);
         baja.PermiteParry = false;

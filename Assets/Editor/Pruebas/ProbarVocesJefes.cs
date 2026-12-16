@@ -12,6 +12,7 @@ public static class ProbarVocesJefes
 {
     private const BindingFlags F = BindingFlags.Instance | BindingFlags.NonPublic;
     public static void Run() => Ejecutar("Logs/VocesJefes", Pruebas);
+    public static void AtaquesNuevos() => Ejecutar("Logs/RenatoYPadre", PruebasAtaquesNuevos);
     private static bool Decir(VocesCombateJefe voces, MomentoVozJefe momento) =>
         (bool)typeof(VocesCombateJefe).GetMethod("Reproducir", F).Invoke(voces, new object[] { momento });
     private static AudioSource Fuente(VocesCombateJefe voces) =>
@@ -26,6 +27,154 @@ public static class ProbarVocesJefes
         Check(condicion(), mensaje);
     }
 
+    private static IEnumerator PruebasAtaquesNuevos()
+    {
+        yield return ProbarPrimeraAparicion();
+        SesionJuego.Reiniciar();
+        PermitirReintento("Level1_Renato");
+        SesionJuego.GuardarProgresoOleadas("Level1_Renato", 3);
+        SceneManager.LoadScene("Level1_Renato");
+        yield return null; yield return null;
+        var cine = Object.FindFirstObjectByType<CinematicaRenato>();
+        var jugador = GameObject.FindGameObjectWithTag("Player");
+        jugador.GetComponent<Health>().Invulnerable = true;
+        yield return Hasta(() => cine.EnCurso, "Renato llega al combate.");
+        var jefe = Object.FindFirstObjectByType<BossController>();
+        var vocesRenato = jefe.GetComponent<VocesCombateJefe>();
+        var vozRenato = Fuente(vocesRenato);
+        yield return Hasta(() => vozRenato.isPlaying && vozRenato.clip.name == "QueriToo",
+            "Renato dice Queri too en la entrada después de los Cells.");
+        yield return Hasta(() => vozRenato.isPlaying && vozRenato.clip.name == "RisaTrasLosCells",
+            "La risa adjunta suena después de Queri too.");
+        yield return Hasta(() => cine.Etapa == CinematicaRenato.Momento.Dialogo, "Aparece el diálogo posterior a los Cells.");
+        yield return ConfirmarDialogo(cine);
+        yield return Hasta(() => !cine.EnCurso && jefe.enabled, "La primera barra de Renato está activa.");
+        Check(!vozRenato.isPlaying, "La cinemática deja sonar la risa antes de devolver el control.");
+        var objetivo = typeof(BossController).GetField("objetivo", F);
+        yield return Hasta(() => (Transform)objetivo.GetValue(jefe) == jugador.transform, "Renato tiene a Mateo como objetivo.");
+        jefe.StopAllCoroutines();
+        var efectos = jefe.GetComponent<EfectosRenatoFinal>();
+        int impactosAntes = efectos.ImpactosEmitidos;
+        jefe.StartCoroutine((IEnumerator)typeof(BossController).GetMethod("DarManotazo", F).Invoke(jefe, null));
+        Check(!vozRenato.isPlaying, "La preparación del manotazo todavía no dispara la frase.");
+        yield return Hasta(() => efectos.ImpactosEmitidos > impactosAntes, "La mano toca la cancha.");
+        Check(vozRenato.isPlaying && vozRenato.clip.name == "MeRioToaLaNocheCorto",
+            "Me río toa la noxe suena con el impacto del manotazo.");
+        yield return new WaitForSeconds(.6f);
+
+        var burbuja = jefe.GetComponentsInChildren<AtaqueNasalRenato>(true).Single(a =>
+            (AtaqueNasalRenato.Tipo)typeof(AtaqueNasalRenato).GetField("tipo", F).GetValue(a) == AtaqueNasalRenato.Tipo.Burbuja);
+        var recursos = Resources.Load<RecursosRenatoFinal>("RenatoFinal");
+        foreach (var clip in new[] { recursos.carraspeo, recursos.escupitajo })
+        {
+            Check(clip != null && clip.samples > 0, "El efecto de Renato está referenciado e importado.");
+            clip.LoadAudioData();
+            yield return Hasta(() => clip.loadState == AudioDataLoadState.Loaded, "Audio cargado: " + clip.name);
+            var muestras = new float[clip.samples * clip.channels];
+            Check(clip.GetData(muestras, 0) && muestras.Any(v => Mathf.Abs(v) > .005f), "El audio se decodifica: " + clip.name);
+        }
+        var ultimo = typeof(EfectosRenatoFinal).GetProperty("UltimoSonido", F);
+        jefe.StartCoroutine(burbuja.Ejecutar(jugador.transform));
+        Check((AudioClip)ultimo.GetValue(efectos) == recursos.carraspeo && !Bullet.Activas.Any(),
+            "Renato carraspea durante la preparación.");
+        yield return Hasta(() => (AudioClip)ultimo.GetValue(efectos) == recursos.escupitajo && Bullet.Activas.Any(),
+            "El escupitajo coincide con la salida del ataque.");
+
+        var repertorioRenato = Resources.Load<RecursosVocesJefe>("VocesJefes/VocesRenato");
+        var fraseTransformacion = repertorioRenato.frases.Single(f => f.momento == MomentoVozJefe.Transformacion).clips.Single();
+        Check(fraseTransformacion.name == "MeRioToaLaNoche" && fraseTransformacion.length < 4.4f,
+            "La voz adjunta cabe en la transformación de Renato.");
+        jefe.StopAllCoroutines();
+        Check(jefe.GetComponent<Health>().RecibirDanio(100000), "Se agota la primera barra de Renato.");
+        var faseRenato = jefe.GetComponent<SegundaFaseRenato>();
+        yield return Hasta(() => Fuente(vocesRenato).clip == fraseTransformacion && Fuente(vocesRenato).isPlaying,
+            "La transformación reproduce el audio adjunto.");
+        Check((bool)typeof(SegundaFaseRenato).GetProperty("DurantePresentacion", F).GetValue(faseRenato),
+            "El audio sale antes de la segunda barra.");
+        var combateTransformado = typeof(SegundaFaseRenato).GetProperty("CombateTransformado", F);
+        yield return Hasta(() => (bool)combateTransformado.GetValue(faseRenato), "Renato termina la transformación.");
+        Check(!Fuente(vocesRenato).isPlaying || Fuente(vocesRenato).clip != fraseTransformacion,
+            "La voz de transición termina antes del combate.");
+
+        SesionJuego.Reiniciar();
+        PermitirReintento("Level2_PadrePasta");
+        SceneManager.LoadScene("Level2_PadrePasta");
+        yield return null; yield return null;
+        var padre = Object.FindFirstObjectByType<PadrePasta>();
+        var mateo = GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
+        mateo.Invulnerable = true;
+        padre.StopAllCoroutines();
+        var vocesPadre = padre.GetComponent<VocesCombateJefe>();
+        var repertorioPadre = Resources.Load<RecursosVocesJefe>("VocesJefes/VocesPadrePasta");
+        yield return Hasta(() => !Fuente(vocesPadre).isPlaying, "Termina la voz de entrada de Papi Micky.");
+        yield return new WaitForSeconds(repertorioPadre.silencioEntreFrases + .1f);
+        padre.StartCoroutine((IEnumerator)typeof(PadrePasta).GetMethod("AcordePartido", F).Invoke(padre, null));
+        yield return ComprobarDescarga("Aviso del acorde partido", 0);
+        Check(Fuente(vocesPadre).isPlaying && Fuente(vocesPadre).clip.name == "Gorilones",
+            "Papi Micky dice Gorilones al disparar el acorde.");
+        padre.StopAllCoroutines();
+        padre.GetComponent<Health>().RecibirDanio(100000);
+        yield return Hasta(() => padre.SegundaFaseActiva && !padre.EnTransicion, "Papi Micky llega a Predicador.");
+        padre.StopAllCoroutines();
+        padre.StartCoroutine((IEnumerator)typeof(PadrePasta).GetMethod("CanonInclinado", F).Invoke(padre, null));
+        float sentidoCanon = 0f;
+        yield return ComprobarDescarga("Aviso del canon inclinado", 0, sentido => sentidoCanon = sentido);
+        yield return ComprobarDescarga("Aviso del canon inclinado", -sentidoCanon);
+    }
+
+    private static IEnumerator ProbarPrimeraAparicion()
+    {
+        SesionJuego.Reiniciar();
+        PermitirReintento("Level1_Renato");
+        SceneManager.LoadScene("Level1_Renato");
+        yield return null; yield return null;
+        var cine = Object.FindFirstObjectByType<CinematicaRenato>();
+        var voz = Fuente(cine.GetComponent<VocesCombateJefe>());
+        yield return Hasta(() => voz.isPlaying && voz.clip.name == "QueriToo", "La primera aparición conserva Queri too.");
+        yield return Hasta(() => cine.Etapa == CinematicaRenato.Momento.Dialogo, "Renato anuncia el combate desde el mirador.");
+        yield return ConfirmarDialogo(cine);
+        yield return Hasta(() => cine.Etapa == CinematicaRenato.Momento.Retirada && voz.isPlaying &&
+            voz.clip.name == "MeRioToaLaNocheCorto", "Me río toa la noxe suena al retirarse del mirador.");
+        yield return Hasta(() => !cine.EnCurso, "La presentación termina y arranca la oleada.");
+    }
+
+    private static IEnumerator ConfirmarDialogo(CinematicaRenato cine)
+    {
+        yield return null;
+        yield return Tecla(UnityEngine.InputSystem.Key.Enter);
+        if (cine.Etapa != CinematicaRenato.Momento.Dialogo) yield break;
+        var dialogo = typeof(CinematicaRenato).GetField("dialogo", F).GetValue(cine);
+        var area = (RectTransform)dialogo.GetType().GetField("areaClic", F).GetValue(dialogo);
+        yield return Clic(RectTransformUtility.WorldToScreenPoint(null, area.TransformPoint(area.rect.center)));
+    }
+
+    private static IEnumerator ComprobarDescarga(string nombreGuia, float sentidoEsperado, Action<float> registrarSentido = null)
+    {
+        int capaEnemiga = LayerMask.NameToLayer("EnemyBullet");
+        var anteriores = Bullet.Activas.ToArray();
+        Transform guia = null;
+        yield return Hasta(() => (guia = GameObject.Find(nombreGuia)?.transform) != null, "Visible: " + nombreGuia);
+        var lineas = guia.GetComponentsInChildren<LineRenderer>().Where(l => l.name.StartsWith("Trayectoria")).ToArray();
+        Check(lineas.Length == 2, "Cada nota tiene su propia línea de aviso.");
+        Vector2[] origenes = lineas.Select(l => (Vector2)l.GetPosition(0)).ToArray();
+        Vector2[] rumbos = lineas.Select(l => ((Vector2)(l.GetPosition(1) - l.GetPosition(0))).normalized).ToArray();
+        Bullet[] disparadas = Array.Empty<Bullet>();
+        yield return Hasta(() =>
+        {
+            disparadas = Bullet.Activas.Where(n => n.gameObject.layer == capaEnemiga && !anteriores.Contains(n)).ToArray();
+            return disparadas.Length == 2;
+        }, "Disparan las dos notas del compás.");
+        Check(guia == null || !guia.gameObject.activeInHierarchy, "El aviso desaparece al disparar.");
+        Check(disparadas.Count(n => n.EsReflejable) == 1, "Solo una de las dos notas admite parry.");
+        Check(disparadas.All(n => Enumerable.Range(0, 2).Any(i =>
+            Vector2.Dot(n.GetComponent<Rigidbody2D>().linearVelocity.normalized, rumbos[i]) > .9999f &&
+            Mathf.Abs(Vector2.Dot((Vector2)n.transform.position - origenes[i], Vector2.Perpendicular(rumbos[i]))) < .025f)),
+            "Las notas viajan por las trayectorias anunciadas.");
+        float sentido = Mathf.Sign(rumbos[0].x);
+        if (sentidoEsperado != 0f) Check(sentido == sentidoEsperado, "El segundo compás invierte el barrido.");
+        registrarSentido?.Invoke(sentido);
+    }
+
     private static IEnumerator Pruebas()
     {
         SesionJuego.Reiniciar();
@@ -33,7 +182,7 @@ public static class ProbarVocesJefes
         var padre = Resources.Load<RecursosVocesJefe>("VocesJefes/VocesPadrePasta");
         Check(renato != null && padre != null, "Ambos repertorios se cargan desde Resources para las builds.");
         var clips = renato.frases.Concat(padre.frases).SelectMany(f => f.clips).Distinct().ToArray();
-        Check(clips.Length == 4 && clips.All(c => c != null), "Los cuatro audios del ZIP están referenciados.");
+        Check(clips.Length == 15 && clips.All(c => c != null), "Los dos repertorios referencian los quince clips de voz.");
         foreach (var clip in clips)
         {
             clip.LoadAudioData();
@@ -131,11 +280,14 @@ public static class ProbarVocesJefes
             "Un golpe no letal activa la reacción Miau en el instante del daño.");
         jefeRenato.GetComponent<Health>().RecibirDanio(100000);
         yield return null;
-        Check(!Fuente(voces).isPlaying, "La transformación de Renato corta el audio del combate anterior.");
+        var vozTransformacion = renato.frases.Single(f => f.momento == MomentoVozJefe.Transformacion).clips.Single();
+        Check(!Fuente(voces).isPlaying || Fuente(voces).clip == vozTransformacion,
+            "La transformación corta la voz anterior y da prioridad a su propia frase.");
         yield return Hasta(() => jefeRenato.GetComponent<Health>().VidaActual > 0,
             "La segunda barra de Renato se inicia correctamente.");
-        yield return Hasta(() => Fuente(voces).clip != null && Fuente(voces).clip.name == "QueriToo" && Fuente(voces).isPlaying,
-            "El lanzamiento real del gigante activa QueriToo.");
+        var vocesPotentes = renato.frases.Single(f => f.momento == MomentoVozJefe.AtaquePotente).clips;
+        yield return Hasta(() => vocesPotentes.Contains(Fuente(voces).clip) && Fuente(voces).isPlaying,
+            "El lanzamiento del gigante activa una frase del repertorio de ataques potentes.");
         var segunda = jefeRenato.GetComponent<SegundaFaseRenato>();
         typeof(SegundaFaseRenato).GetMethod("RecibirEnergiaDevuelta", F).Invoke(segunda, new object[] { 100000 });
         yield return Hasta(() => Fuente(voces).clip != null && Fuente(voces).clip.name == "Miau" && Fuente(voces).isPlaying,

@@ -23,11 +23,16 @@ MonoBehaviour:
   - momento: 1
     clips:
     - {fileID: 8300000, guid: 58a1a0d5ede646d9b2de581dd7398190, type: 3}
+    - {fileID: 8300000, guid: 937e466a0bd6459eba9438521415a756, type: 3}
+    - {fileID: 8300000, guid: 8647ced712ee43aba0b358fc6d0b51b1, type: 3}
     probabilidad: 1
     descansoDelClip: 8
   - momento: 2
     clips:
     - {fileID: 8300000, guid: 21158f34c86d4675b9956cc168e762b8, type: 3}
+    - {fileID: 8300000, guid: 5f5147c6e92048f7b1555e7d6760bb48, type: 3}
+    - {fileID: 8300000, guid: 6bbf716c4b864b8c83c05a0ab1b0907b, type: 3}
+    - {fileID: 8300000, guid: 681ff19a53da44b7ac4d817aa7fe2f5e, type: 3}
     probabilidad: 1
     descansoDelClip: 10
   - momento: 3
@@ -38,6 +43,7 @@ MonoBehaviour:
   - momento: 4
     clips:
     - {fileID: 8300000, guid: a90fe2a81cdb4910bdec24eb07136128, type: 3}
+    - {fileID: 8300000, guid: 489132e99bde44d9909d0a8a5239d0b1, type: 3}
     probabilidad: 1
     descansoDelClip: 18
   - momento: 6
@@ -45,3 +51,23 @@ MonoBehaviour:
     - {fileID: 8300000, guid: a90fe2a81cdb4910bdec24eb07136128, type: 3}
     probabilidad: 1
     descansoDelClip: 18
+  - momento: 7
+    clips:
+    - {fileID: 8300000, guid: afce194d83cb4cf29701d85cc7348196, type: 3}
+    probabilidad: 1
+    descansoDelClip: 0
+  - momento: 8
+    clips:
+    - {fileID: 8300000, guid: c09dab8f226f4d60b9e50315fdf3db1d, type: 3}
+    probabilidad: 1
+    descansoDelClip: 0
+  - momento: 9
+    clips:
+    - {fileID: 8300000, guid: c09dab8f226f4d60b9e50315fdf3db1d, type: 3}
+    probabilidad: 1
+    descansoDelClip: 2.5
+  - momento: 10
+    clips:
+    - {fileID: 8300000, guid: 0d83323a710c48b8bbf1a9c3133abee1, type: 3}
+    probabilidad: 1
+    descansoDelClip: 0

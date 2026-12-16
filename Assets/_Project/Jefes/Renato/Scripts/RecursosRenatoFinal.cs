@@ -7,5 +7,6 @@ public sealed class RecursosRenatoFinal : ScriptableObject
     public Sprite[] gota, curva, nube, charco, burbuja, salpicar, cellRojo, cellMorado;
     public AudioClip lanzamiento, traslado, golpeMoco, golpeMano, transformacion, derrota,
         parryNormal, parryPerfecto, ambiente, musica, recogida;
+    public AudioClip carraspeo, escupitajo;
     internal static RecursosRenatoFinal Cargar() => Resources.Load<RecursosRenatoFinal>("RenatoFinal");
 }

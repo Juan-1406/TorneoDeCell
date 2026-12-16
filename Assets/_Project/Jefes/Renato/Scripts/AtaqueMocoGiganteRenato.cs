@@ -65,6 +65,7 @@ public sealed class AtaqueMocoGiganteRenato : MonoBehaviour
         sombra.transform.localScale = new Vector3(escalaAviso, escalaAviso * .24f, 1f);
         aviso.enabled = sombra.enabled = cuentaImpacto.enabled = true;
         vista.PrepararMocoGigante(objetivoX);
+        efectos?.Preparar(escupitajo: true);
         float inicio = Time.time;
         while (Time.time - inicio < advertencia)
         {
@@ -79,7 +80,7 @@ public sealed class AtaqueMocoGiganteRenato : MonoBehaviour
         OrigenLanzamiento = vista.OrigenDisparo;
         EnVuelo = true; moco.enabled = true;
         moco.transform.localScale = Vector3.one * 1.65f;
-        efectos?.Lanzar(OrigenLanzamiento, Destino - OrigenLanzamiento, true);
+        efectos?.Lanzar(OrigenLanzamiento, Destino - OrigenLanzamiento, potente: true, escupitajo: true);
         inicio = Time.time; float gota = 0f;
         while (Time.time - inicio < tiempoVuelo)
         {

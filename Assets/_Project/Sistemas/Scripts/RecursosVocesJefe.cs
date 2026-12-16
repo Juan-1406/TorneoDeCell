@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum MomentoVozJefe { Entrada, Ataque, AtaquePotente, Danio, Parry, Acierto, Derrota }
+public enum MomentoVozJefe { Entrada, Ataque, AtaquePotente, Danio, Parry, Acierto, Derrota, Transformacion, Retirada, Manotazo, RisaEntrada }
 
 [CreateAssetMenu(menuName = "Torneo/Voces de jefe")]
 public sealed class RecursosVocesJefe : ScriptableObject

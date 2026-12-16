@@ -71,22 +71,27 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
         if (recursos != null) Sonar(perfecto ? recursos.parryPerfecto : recursos.parryNormal, perfecto ? 1f : .7f);
         if (perfecto) Emitir(punto, false, 8, new Color(1f, .82f, .2f), 2f);
     }
-    internal void Lanzar(Vector2 origen, Vector2 direccion, bool potente = false)
+    internal void Lanzar(Vector2 origen, Vector2 direccion, bool potente = false, bool escupitajo = false)
     {
         Emitir(origen, false, 5, new Color(.55f, .95f, .2f), 1.6f, direccion);
         if (Time.time < siguienteLanzamiento) return;
         siguienteLanzamiento = Time.time + .09f;
-        Sonar(recursos?.lanzamiento ?? BancoAudioTorneo.MocoLanzamiento, potente ? 1f : .85f, true);
+        AudioClip salida = escupitajo ? recursos?.escupitajo : null;
+        Sonar(salida ?? recursos?.lanzamiento ?? BancoAudioTorneo.MocoLanzamiento, potente ? 1f : .85f, true);
         if (potente && voces?.Reproducir(MomentoVozJefe.AtaquePotente) == true) return;
         voces?.Reproducir(MomentoVozJefe.Ataque);
     }
-    internal void Estornudar(Vector2 nariz, Vector2 direccion)
+    internal void Estornudar(Vector2 nariz, Vector2 direccion, bool sonidoImpacto = true)
     {
         Emitir(nariz, false, 12, new Color(.65f, .95f, .22f), 3f, direccion);
-        if (recursos != null) Sonar(recursos.golpeMoco, .8f, true);
+        if (sonidoImpacto) Sonar(recursos?.golpeMoco, .8f, true);
         Sacudir(.045f);
     }
-    internal void Preparar() { if (recursos != null) Sonar(recursos.traslado, .28f); }
+    internal void Preparar(bool escupitajo = false)
+    {
+        if (escupitajo && recursos?.carraspeo != null) Sonar(recursos.carraspeo, .85f, true);
+        else Sonar(recursos?.traslado, .28f);
+    }
     internal void Recoger() { if (recursos != null) Sonar(recursos.recogida, .75f, true); }
     internal void Traslado() { if (recursos != null) Sonar(recursos.traslado, .7f); }
     internal void PolvoEntrada(Vector2 punto)
@@ -106,9 +111,9 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
     {
         if (musica != null) musica.volume = volumenMusica * Mathf.Lerp(.35f, 1f, Mathf.Clamp01(progreso));
     }
-    internal void Transicion()
+    internal void Transicion(bool suenaVoz)
     {
-        if (recursos != null) Sonar(recursos.transformacion, 1f, true);
+        if (recursos != null) Sonar(recursos.transformacion, suenaVoz ? .48f : 1f, true);
         musica.volume = volumenMusica * .4f; Sacudir(.06f);
         Emitir(GetComponent<PresentacionRenato>().Cuerpo.bounds.center, false, 24, new Color(1f, .78f, .2f), 2.8f);
     }
@@ -118,8 +123,8 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
         ImpactosEmitidos++;
         Emitir(punto, mano, mano ? 18 : 22, mano ? new Color(.73f, .59f, .4f) : new Color(.48f, .87f, .12f), mano ? 3f : 4f);
         Sacudir(fuerza);
-        if (recursos != null) Sonar(mano ? recursos.golpeMano : recursos.golpeMoco, 1f);
-        if (mano) voces?.Reproducir(MomentoVozJefe.AtaquePotente);
+        bool suenaVoz = mano && voces?.ReproducirPrioritaria(MomentoVozJefe.Manotazo) == true;
+        if (recursos != null) Sonar(mano ? recursos.golpeMano : recursos.golpeMoco, suenaVoz ? .75f : 1f);
     }
     internal void Gota(Vector2 punto) => Emitir(punto, false, 1, new Color(.55f, 1f, .18f, .7f), .35f);
     private void Emitir(Vector2 punto, bool tierra, int cantidad, Color tono, float fuerza, Vector2 direccion = default)

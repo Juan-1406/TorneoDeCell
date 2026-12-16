@@ -193,7 +193,7 @@ public sealed partial class PadrePasta
             bool elevado = cuerpoJugador.bounds.min.y > alturaMuelle + .8f;
             PatronProcesion patron = ElegirFrasePredicador(elevado);
             PatronPredicadorActual = patron.ToString();
-            AmenazasSimultaneas = patron == PatronProcesion.AmenYEco ? 2 :
+            AmenazasSimultaneas = patron is PatronProcesion.AmenYEco or PatronProcesion.CanonInclinado ? 2 :
                 patron == PatronProcesion.CoroDelMuelle || patron == PatronProcesion.PuenteDeSonido ? 3 : 1;
             MaximoAmenazas = Mathf.Max(MaximoAmenazas, AmenazasSimultaneas);
             switch (patron)
@@ -205,6 +205,7 @@ public sealed partial class PadrePasta
                 case PatronProcesion.CoroDelMuelle: yield return CoroDelMuelle(); break;
                 case PatronProcesion.LlamadaYRespuesta: yield return LlamadaYRespuesta(); break;
                 case PatronProcesion.PuenteDeSonido: yield return PuenteDeSonido(); break;
+                case PatronProcesion.CanonInclinado: yield return CanonInclinado(); break;
             }
             AmenazasSimultaneas = 0; frasesPredicador++; AtaquesCompletados++; ultimoPatronPredicador = (int)patron;
             pose = artePredicador.poses[0];

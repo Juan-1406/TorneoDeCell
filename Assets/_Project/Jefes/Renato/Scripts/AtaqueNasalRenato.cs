@@ -64,7 +64,7 @@ public sealed class AtaqueNasalRenato : BossAttack
         Vector2 blanco = cuerpoObjetivo.bounds.center;
         var efectos = Presentacion.GetComponent<EfectosRenatoFinal>();
         Presentacion.Preparar(this);
-        efectos.Preparar();
+        efectos.Preparar(escupitajo: tipo == Tipo.Burbuja);
         if (tipo == Tipo.Lluvia)
         {
             float centro = Mathf.Clamp(blanco.x, suelo.min.x + 4f, suelo.max.x - 4f);
@@ -136,9 +136,10 @@ public sealed class AtaqueNasalRenato : BossAttack
                 caida = 2f * Mathf.Pow((subida + bajada) / vuelo, 2f);
                 salida = new Vector2((destinos[i].x - nariz.x)/vuelo, Mathf.Sqrt(2f * caida * (altura-nariz.y)));
             }
-            var bala = DispararDesde(nariz, salida);
+            bool estallido = tipo == Tipo.Burbuja && i == 0;
+            var bala = DispararDesde(nariz, salida, escupitajo: estallido);
             if (bala == null) yield break;
-            if (tipo == Tipo.Burbuja && i == 0) efectos.Estornudar(nariz, salida);
+            if (estallido) efectos.Estornudar(nariz, salida, sonidoImpacto: false);
             bala.gameObject.AddComponent<VueloMocoEspecial>().Configurar(tipo, salida, caida, rebotes, suelo.max.y,
                 tipo == Tipo.Lluvia ? marcas[i] : null);
             if (tipo == Tipo.Lluvia) marcas[i] = null; // El proyectil retira su aviso en impacto o parry.

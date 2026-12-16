@@ -207,7 +207,8 @@ public sealed class SegundaFaseRenato : MonoBehaviour
         director.OcultarObjetivo();
         dialogo.Abrir(retratoDorado, false, "¡La pelea sigue!", InstruccionFaseDorada);
         presentacion.Transformarse(duracionTransformacion);
-        efectos?.Transicion();
+        bool suenaVoz = GetComponent<VocesCombateJefe>()?.ReproducirEscena(MomentoVozJefe.Transformacion) == true;
+        efectos?.Transicion(suenaVoz);
         float lectura = Mathf.Min(3.4f, duracionTransformacion);
         yield return new WaitForSeconds(lectura);
         dialogo.Cerrar();
@@ -301,14 +302,15 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             }
             bool emergencia = tipo == Trayectoria.Emergencia;
             if (emergencia) yield return AproximarCell(blanco.x);
-            bool gesto = emergencia || tipo == Trayectoria.Superestornudo;
+            bool superestornudo = tipo == Trayectoria.Superestornudo;
+            bool gesto = emergencia || superestornudo;
             string clip = emergencia ? (morado ? "AtascoMorado" : "AtascoRojo") : "SuperEstornudo";
             float contacto = emergencia ? .94f : .74f;
             if (gesto) presentacion.GestoNasal(clip, blanco.x);
             else presentacion.PrepararDisparoDorado(blanco.x);
             if (!gesto) contacto = PresentacionRenato.InstanteDisparoDorado;
             presentacion.Animador.speed = contacto / aviso;
-            efectos?.Preparar();
+            efectos?.Preparar(escupitajo: superestornudo);
             var arte = RecursosRenatoFinal.Cargar();
             yield return presentacion.EsperarSalida(gesto ? clip : "RenatoDoradoDisparo", contacto, gesto ? efectos : null,
                 gesto ? null : (System.Action<float>)(t => MostrarCarga(patron, arte, blanco, t)));
@@ -323,8 +325,8 @@ public sealed class SegundaFaseRenato : MonoBehaviour
             moco.ConfigurarGigante();
             moco.ConfigurarVuelo(tipo, caida, marcaPendiente, morado);
             marcaPendiente = null;
-            efectos?.Lanzar(nariz, salida, true);
-            if (gesto) efectos?.Estornudar(nariz, salida);
+            efectos?.Lanzar(nariz, salida, potente: true, escupitajo: superestornudo);
+            if (gesto) efectos?.Estornudar(nariz, salida, sonidoImpacto: emergencia);
             presentacion.PulsoDisparo(false);
             presentacion.Animador.speed = 1f;
             PatronesCompletados++;

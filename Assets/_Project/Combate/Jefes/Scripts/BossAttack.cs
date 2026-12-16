@@ -24,7 +24,7 @@ public abstract class BossAttack : MonoBehaviour
         DispararDesde(OrigenDisparo, direccion);
     }
 
-    protected Bullet DispararDesde(Vector2 origen, Vector2 direccion)
+    protected Bullet DispararDesde(Vector2 origen, Vector2 direccion, bool escupitajo = false)
     {
         if (balaPrefab == null || direccion.sqrMagnitude < 0.001f) return null;
 
@@ -40,7 +40,7 @@ public abstract class BossAttack : MonoBehaviour
         GameObject bala = Instantiate(balaPrefab, origen, Quaternion.identity);
         var proyectil = bala.GetComponent<Bullet>();
         proyectil.DispararMoco(direccion);
-        GetComponentInParent<EfectosRenatoFinal>()?.Lanzar(origen, direccion);
+        GetComponentInParent<EfectosRenatoFinal>()?.Lanzar(origen, direccion, escupitajo: escupitajo);
         ProyectilEmitido?.Invoke(proyectil);
         return proyectil;
     }

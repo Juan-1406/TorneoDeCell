@@ -35,7 +35,7 @@ public sealed class CinematicaRenato : MonoBehaviour
     [SerializeField, Range(.01f, .2f)] private float sacudidaGrito = .10f;
     [SerializeField] private Key teclaOmitir = Key.Tab;
 
-    public enum Momento { Ninguno, Presentacion, Caida, Aterrizaje, Incorporacion, Grito, Lentes, Dialogo, Nombre, Regreso }
+    public enum Momento { Ninguno, Presentacion, Caida, Aterrizaje, Incorporacion, Grito, Lentes, Dialogo, Nombre, Regreso, Retirada }
     public Momento Etapa { get; private set; }
     public bool EnCurso { get; private set; }
     internal bool EnDialogo => EnCurso && enDialogo;
@@ -217,6 +217,9 @@ public sealed class CinematicaRenato : MonoBehaviour
         yield return Actuar(risaClip, .9f, elevacion);
         yield return Dialogos(dialogosIniciales);
         yield return Actuar(ordenClip,.8f,elevacion);
+        if (!Continuar) yield break;
+        Etapa = Momento.Retirada;
+        GetComponent<VocesCombateJefe>()?.ReproducirEscena(MomentoVozJefe.Retirada);
         // Retrocede y baja detrás del muro; la máscara impide verlo atravesar la cancha.
         float altura = vista.Cuerpo.bounds.size.y + .3f;
         yield return Animar(.75f,t=>{
@@ -271,8 +274,12 @@ public sealed class CinematicaRenato : MonoBehaviour
             encuadre = Vector3.Lerp(origen, centro, t); zoom = Mathf.Lerp(zoomOrigen, medio, t);
         });
         yield return Esperar(.18f);
+        if (!Continuar) yield break;
         Etapa = Momento.Grito;
-        Sonar(sonidoGrito); Sonar(energia);
+        var voces = GetComponent<VocesCombateJefe>();
+        bool suenaEntrada = voces?.ReproducirEscena(MomentoVozJefe.Entrada) == true;
+        if (!suenaEntrada) Sonar(sonidoGrito);
+        Sonar(energia);
         // Un anillo breve de la misma familia de impactos que ya usa el combate.
         CrearLineasImpacto();
         origen = encuadre; zoomOrigen = zoom;
@@ -290,7 +297,11 @@ public sealed class CinematicaRenato : MonoBehaviour
                 foreach (var linea in lineasImpacto) linea.enabled = t >= .28f && t < .48f;
         });
         temblor = 0; audioEntrada.Stop();
-        yield return Esperar(.4f);
+        while (Continuar && voces?.VozDeEscenaActiva == true) yield return null;
+        if (!Continuar) yield break;
+        if (voces?.ReproducirEscena(MomentoVozJefe.RisaEntrada) == true) yield return Actuar(risaClip, .4f);
+        else yield return Esperar(.4f);
+        if (!Continuar) yield break;
         Etapa = Momento.Lentes;
         vista.PoseCinematica(lentes);
         Vector3 focoLentes=CentroJefe();float tamanoLentes=TamanoEncuadre(1.4f);
@@ -310,6 +321,7 @@ public sealed class CinematicaRenato : MonoBehaviour
         yield return Animar(.15f, t => cartel.anchoredPosition = new Vector2(Mathf.Lerp(0, 1400, t), -150));
         cartelNombre.SetActive(false);
         yield return Regresar(.85f);
+        while (Continuar && voces?.VozDeEscenaActiva == true) yield return null;
     }
 
     private bool Continuar => EnCurso && !omitir;
