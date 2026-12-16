@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 727a4c01ad1c4ca0ad92c05ac264b910
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 0
+    quality: 1
+    conversionMode: 0
+    preloadAudioData: 1
+  platformSettingOverrides: {}
+  forceToMono: 1
+  normalize: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 0
+  userData: 'Recorte de https://tuna.voicemod.net/sound/cd7d59dc-4c34-4bee-b18d-2dd5c88ade92 (38.710-39.820 s)'
+  assetBundleName: 
+  assetBundleVariant: 

@@ -39,7 +39,7 @@ public sealed class CinematicaRenato : MonoBehaviour
     public Momento Etapa { get; private set; }
     public bool EnCurso { get; private set; }
     internal bool EnDialogo => EnCurso && enDialogo;
-    private bool omitir, enDialogo, entradaJefe, entradaTerminada;
+    private bool omitir, enDialogo, entradaTerminada;
     private Health jugador;
     private TMP_FontAsset fuente;
     private PresentacionRenato vista;
@@ -88,7 +88,7 @@ public sealed class CinematicaRenato : MonoBehaviour
         yield return null;
         if (!isActiveAndEnabled || jugador == null || jugador.VidaActual <= 0) yield break;
         SesionJuego.RegistrarCinematica(gameObject.scene.name, id);
-        Preparar(segunda);
+        Preparar();
         try
         {
             yield return EsperarApoyo(jugador, () => Continuar);
@@ -152,9 +152,9 @@ public sealed class CinematicaRenato : MonoBehaviour
         return destino;
     }
 
-    private void Preparar(bool segunda)
+    private void Preparar()
     {
-        entradaJefe = segunda; omitir = false; EnCurso = true; pausaPrevia = false; controlaCamara = false;
+        omitir = false; EnCurso = true; pausaPrevia = false; controlaCamara = false;
         camara = Camera.main;
         if (camara != null)
         {
@@ -196,7 +196,7 @@ public sealed class CinematicaRenato : MonoBehaviour
             audioEntrada.playOnAwake = false; audioEntrada.spatialBlend = 0;
         }
         CrearInterfaz();
-        if (segunda) efectos?.MezclarMusicaEntrada(0f);
+        efectos?.MezclarMusicaEntrada(0f);
     }
 
     private IEnumerator Inicial()
@@ -212,13 +212,16 @@ public sealed class CinematicaRenato : MonoBehaviour
         elevacion += balcon.Apoyo.y - vista.Cuerpo.bounds.min.y;
         vista.PoseCinematica(dePie,elevacion);
         yield return null;
+        Sonar(energia, .55f);
         yield return Enfocar(.85f, 1.35f);
-        GetComponent<VocesCombateJefe>()?.ReproducirEscena(MomentoVozJefe.Entrada);
+        if (GetComponent<VocesCombateJefe>()?.ReproducirEscena(MomentoVozJefe.Entrada) != true) Sonar(risotada);
         yield return Actuar(risaClip, .9f, elevacion);
         yield return Dialogos(dialogosIniciales);
+        Sonar(impactoAterrizaje, .7f);
         yield return Actuar(ordenClip,.8f,elevacion);
         if (!Continuar) yield break;
         Etapa = Momento.Retirada;
+        Sonar(energia, .5f);
         GetComponent<VocesCombateJefe>()?.ReproducirEscena(MomentoVozJefe.Retirada);
         // Retrocede y baja detrás del muro; la máscara impide verlo atravesar la cancha.
         float altura = vista.Cuerpo.bounds.size.y + .3f;
@@ -248,6 +251,7 @@ public sealed class CinematicaRenato : MonoBehaviour
         vista.PoseCinematica(agachado, alto);
         yield return MoverCamara(posicionCamara + Vector3.right * (transform.position.x - posicionCamara.x) * .45f, ortografica, .55f);
         alto = AlturaFueraDePantalla();
+        Sonar(energia, .5f);
         yield return Animar(caida, t => {
             vista.PoseCinematica(agachado, Mathf.Lerp(alto, -.25f, t * t));
             vista.MuestrearCinematica(caidaClip,t*(caidaClip!=null?caidaClip.length:0));
@@ -350,7 +354,7 @@ public sealed class CinematicaRenato : MonoBehaviour
         Vector3 inicio = encuadre; float inicial = zoom;
         yield return Animar(duracion, t => {
             encuadre = Vector3.Lerp(inicio, posicionCamara, t); zoom = Mathf.Lerp(inicial, ortografica, t);
-            if (entradaJefe) efectos?.MezclarMusicaEntrada(t);
+            efectos?.MezclarMusicaEntrada(t);
         });
     }
     private IEnumerator Dialogos(string[] lineas)
@@ -435,11 +439,16 @@ public sealed class CinematicaRenato : MonoBehaviour
             linea.enabled = false;
         }
     }
-    private void Sonar(AudioClip clip) { if (clip != null && Continuar) audioEntrada.PlayOneShot(clip, volumen); }
+    private void Sonar(AudioClip clip, float nivel = 1f)
+    {
+        if (clip != null && Continuar && !SesionJuego.EnPausa && Time.timeScale > 0f)
+            audioEntrada.PlayOneShot(clip, volumen * nivel);
+    }
     public void Omitir()
     {
         if (!EnCurso || SesionJuego.EnPausa) return;
         omitir = true;
+        audioEntrada?.Stop();
         GetComponent<VocesCombateJefe>()?.Detener();
     }
     private void Update()
@@ -487,7 +496,7 @@ public sealed class CinematicaRenato : MonoBehaviour
         lineasImpacto = null;
         if (materialLineas != null) Destroy(materialLineas);
         efectos?.LimpiarPolvoEntrada();
-        if (entradaJefe) efectos?.MezclarMusicaEntrada(1f);
+        efectos?.MezclarMusicaEntrada(1f);
         vista?.TerminarCinematica();
         balcon?.RetirarDelCombate();
         if (moverJefe != null) moverJefe.enabled = movimientoJefePrevio;

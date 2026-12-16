@@ -122,8 +122,9 @@ public static class ProbarVocesJefes
         yield return new WaitForSeconds(repertorioPadre.silencioEntreFrases + .1f);
         padre.StartCoroutine((IEnumerator)typeof(PadrePasta).GetMethod("AcordePartido", F).Invoke(padre, null));
         yield return ComprobarDescarga("Aviso del acorde partido", 0);
-        Check(Fuente(vocesPadre).isPlaying && Fuente(vocesPadre).clip.name == "Gorilones",
-            "Papi Micky dice Gorilones al disparar el acorde.");
+        var vocesPotentesPadre = repertorioPadre.frases.Single(f => f.momento == MomentoVozJefe.AtaquePotente).clips;
+        Check(Fuente(vocesPadre).isPlaying && vocesPotentesPadre.Contains(Fuente(vocesPadre).clip),
+            "Papi Micky reproduce una voz de ataque fuerte al disparar el acorde.");
         padre.StopAllCoroutines();
         padre.GetComponent<Health>().RecibirDanio(100000);
         yield return Hasta(() => padre.SegundaFaseActiva && !padre.EnTransicion, "Papi Micky llega a Predicador.");
@@ -162,12 +163,25 @@ public static class ProbarVocesJefes
         yield return null; yield return null;
         var cine = Object.FindFirstObjectByType<CinematicaRenato>();
         var voz = Fuente(cine.GetComponent<VocesCombateJefe>());
+        var efectos = cine.GetComponent<EfectosRenatoFinal>();
+        var musica = (AudioSource)typeof(EfectosRenatoFinal).GetField("musica", F).GetValue(efectos);
+        yield return Hasta(() => cine.EnCurso && TemaActivo(musica, "Renato_Prepelea_HitTheStreets"),
+            "El mirador tiene su propio tema de prepelea en bucle.");
         yield return Hasta(() => voz.isPlaying && voz.clip.name == "QueriToo", "La primera aparición conserva Queri too.");
         yield return Hasta(() => cine.Etapa == CinematicaRenato.Momento.Dialogo, "Renato anuncia el combate desde el mirador.");
         yield return ConfirmarDialogo(cine);
         yield return Hasta(() => cine.Etapa == CinematicaRenato.Momento.Retirada && voz.isPlaying &&
             voz.clip.name == "MeRioToaLaNocheCorto", "Me río toa la noxe suena al retirarse del mirador.");
+        var audioEntrada = (AudioSource)typeof(CinematicaRenato).GetField("audioEntrada", F).GetValue(cine);
+        Check(audioEntrada.isPlaying, "La retirada tiene un efecto sincronizado con la voz.");
         yield return Hasta(() => !cine.EnCurso, "La presentación termina y arranca la oleada.");
+        var director = Object.FindFirstObjectByType<DirectorOleadas>();
+        var recursos = Resources.Load<RecursosRenatoFinal>("RenatoFinal");
+        var ultimoSonido = typeof(EfectosRenatoFinal).GetProperty("UltimoSonido", F);
+        var sonidos = (AudioSource)typeof(EfectosRenatoFinal).GetField("sonidos", F).GetValue(efectos);
+        yield return Hasta(() => director.Estado == DirectorOleadas.EstadoOleadas.Combate && sonidos.isPlaying &&
+            (AudioClip)ultimoSonido.GetValue(efectos) == recursos.golpeMano, "El primer grupo de Cells entra con señal sonora.");
+        Check(TemaActivo(musica, "Renato_Prepelea_HitTheStreets"), "La percusión sigue durante la oleada.");
     }
 
     private static IEnumerator ConfirmarDialogo(CinematicaRenato cine)
@@ -217,6 +231,10 @@ public static class ProbarVocesJefes
         Check(clips.All(c => c != null), "Todos los clips de los repertorios tienen una referencia válida.");
         var vocesDeAtaque = padre.frases.Single(f => f.momento == MomentoVozJefe.Ataque).clips;
         Check(vocesDeAtaque.Any(c => c.name == "MeRegalaronEstasPapas"), "Los disparos pueden usar la nueva frase de Papi Micky.");
+        Check(vocesDeAtaque.Any(c => c.name == "QueQuieres"), "Las notas normales también pueden activar Que quieres.");
+        var vocesPotentesPadre = padre.frases.Single(f => f.momento == MomentoVozJefe.AtaquePotente).clips;
+        Check(vocesPotentesPadre.Length >= 3 && vocesPotentesPadre.Any(c => c.name == "LevanteLaMano"),
+            "El modo de ataque fuerte incluye Levante la mano y otras dos voces.");
         var vozPredicador = padre.frases.Single(f => f.momento == MomentoVozJefe.Transformacion).clips.Single();
         Check(vozPredicador.name == "LlegoLaHora", "La entrada del Predicador tiene su propia frase.");
         foreach (var clip in clips)
@@ -259,6 +277,12 @@ public static class ProbarVocesJefes
         Check(!fuente.isPlaying, "Desactivar el componente termina la voz.");
         voces.enabled = true;
         Check(!Decir(voces, MomentoVozJefe.Entrada), "Reactivar no reinicia la recarga del clip.");
+        yield return new WaitForSeconds(fuente.clip.length + padre.silencioEntreFrases + .1f);
+        Check(Decir(voces, MomentoVozJefe.AtaquePotente), "Papi Micky puede hablar en el primer ataque fuerte.");
+        var primerAtaque = fuente.clip;
+        yield return new WaitForSeconds(primerAtaque.length + padre.silencioEntreFrases + .1f);
+        Check(Decir(voces, MomentoVozJefe.AtaquePotente) && fuente.clip != primerAtaque,
+            "El siguiente ataque fuerte puede sonar antes de que se recargue la misma frase.");
         Object.Destroy(objeto);
         yield return null;
 
@@ -285,11 +309,12 @@ public static class ProbarVocesJefes
             "La segunda barra de Padre Pasta se inicia con las voces integradas.");
         Check(!Fuente(voces).isPlaying || Fuente(voces).clip != vozPredicador,
             "La voz de entrada termina antes del primer ataque del Predicador.");
-        Check(TemaActivo(musicaPadre, "PadrePasta_LatinIndustries"),
-            "La música del muelle sigue al entrar el Predicador.");
+        yield return Hasta(() => TemaActivo(musicaPadre, "Predicador_RavingEnergy"),
+            "El Predicador cambia a Raving Energy en bucle después de su entrada.");
         yield return Hasta(() => efectosPadre.isPlaying && Bullet.Activas.Any(),
             "El primer amén del Predicador suena al viajar sus notas.");
 
+        yield return ProbarPrimeraAparicion();
         SesionJuego.Reiniciar();
         PermitirReintento("Level1_Renato");
         SceneManager.LoadScene("Level1_Renato");

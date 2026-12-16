@@ -77,6 +77,7 @@ public class DirectorOleadas : MonoBehaviour
     private int entradasEnCurso;
     private PlayerShooting disparo;
     private CinematicaRenato cinematica;
+    private EfectosRenatoFinal efectosRenato;
     internal bool EnCinematica => cinematica != null && cinematica.EnCurso;
     public int EntradasEnCurso => entradasEnCurso;
     public int CupoActual => oleadas[Mathf.Clamp(indiceOleada, 0, oleadas.Length - 1)].maximoSimultaneos;
@@ -100,6 +101,7 @@ public class DirectorOleadas : MonoBehaviour
         if (barraJefe != null) barraJefe.SetActive(false);
         if (jugador != null) disparo = jugador.GetComponent<PlayerShooting>();
         if (jefe != null) cinematica = jefe.GetComponent<CinematicaRenato>();
+        if (jefe != null) efectosRenato = jefe.GetComponent<EfectosRenatoFinal>();
         if (cinematica != null) cinematica.Vincular(jugador, textoOleadas != null ? textoOleadas.font : null);
         if (jefe != null && jefe.TryGetComponent(out SegundaFaseRenato segundaFase))
             segundaFase.Vincular(this, jugador, textoOleadas != null ? textoOleadas.font : null);
@@ -177,6 +179,7 @@ public class DirectorOleadas : MonoBehaviour
                 ? ronda.secuencia.Length : Mathf.Max(1, ronda.enemigos);
             porAparecer = cantidad;
             CambiarEstado(EstadoOleadas.Combate);
+            efectosRenato?.AvisarOleada(false);
             ActualizarTexto();
 
             int lanzadas = 0;
@@ -197,6 +200,7 @@ public class DirectorOleadas : MonoBehaviour
             while (activos.Count > 0 && !detenido) yield return null;
             if (detenido) yield break;
             LimpiarProyectiles();
+            efectosRenato?.AvisarOleada(true);
             SesionJuego.GuardarProgresoOleadas(gameObject.scene.name, indiceOleada + 1);
             OleadaSuperada?.Invoke(indiceOleada + 1);
             if (indiceOleada < oleadas.Length - 1)
@@ -407,7 +411,7 @@ public class DirectorOleadas : MonoBehaviour
             JefeHabilitado?.Invoke();
             return;
         }
-        jefe.GetComponent<EfectosRenatoFinal>()?.MusicaPrimeraFase();
+        efectosRenato?.MusicaPrimeraFase();
         controladorJefe.enabled = true;
         JefeHabilitado?.Invoke();
     }

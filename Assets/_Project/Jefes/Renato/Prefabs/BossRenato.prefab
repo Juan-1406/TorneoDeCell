@@ -1561,6 +1561,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EfectosRenatoFinal
   volumenEfectos: 0.24
   volumenMusica: 0.12
+  volumenPrepelea: 0.18
   volumenAmbiente: 0.035
 --- !u!114 &4194270487577371273
 MonoBehaviour:

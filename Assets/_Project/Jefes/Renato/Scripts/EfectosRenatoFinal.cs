@@ -6,6 +6,7 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
 {
     [SerializeField, Range(0f, .5f)] private float volumenEfectos = .24f;
     [SerializeField, Range(0f, .3f)] private float volumenMusica = .12f;
+    [SerializeField, Range(0f, .3f)] private float volumenPrepelea = .18f;
     [SerializeField, Range(0f, .15f)] private float volumenAmbiente = .035f;
     private RecursosRenatoFinal recursos;
     private AudioSource sonidos, musica, ambiente;
@@ -118,7 +119,12 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
     }
     internal void MezclarMusicaEntrada(float progreso)
     {
-        if (musica != null) musica.volume = volumenMusica * Mathf.Lerp(.35f, 1f, Mathf.Clamp01(progreso));
+        if (musica != null) musica.volume = VolumenTema * Mathf.Lerp(.35f, 1f, Mathf.Clamp01(progreso));
+    }
+    internal void AvisarOleada(bool superada)
+    {
+        if (cerrado || pausado || SesionJuego.EnPausa || Time.timeScale <= 0f) return;
+        Sonar(superada ? recursos?.recogida : recursos?.golpeMano, .85f, true);
     }
     internal void Transicion(bool suenaVoz)
     {
@@ -136,13 +142,15 @@ public sealed class EfectosRenatoFinal : MonoBehaviour
         musica.volume = volumenMusica;
     }
 
+    private float VolumenTema => musica.clip == recursos?.musica ? volumenPrepelea : volumenMusica;
+
     private void CambiarMusica(AudioClip tema)
     {
         if (tema == null || cerrado || musica.clip == tema) return;
         musica.Stop();
         musica.clip = tema;
         musica.pitch = 1f;
-        musica.volume = volumenMusica;
+        musica.volume = VolumenTema;
         musica.Play();
     }
     internal void Impactar(Vector2 punto, bool mano, float fuerza)

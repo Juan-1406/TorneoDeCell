@@ -106,7 +106,7 @@ public sealed partial class PadrePasta : MonoBehaviour
     private VisualCombatePadrePasta visual;
     private VisualParlantesPadrePasta visualParlantes;
     private AudioSource audioMusica, audioAtaques;
-    [SerializeField] private AudioClip musicaCombate;
+    [SerializeField] private AudioClip musicaCombate, musicaPredicador;
     [SerializeField, Range(0f, 1f)] private float volumenMusica = .28f;
     [SerializeField, Range(0f, 1f)] private float volumenAtaques = .65f;
     private bool ataquesPausados;
@@ -220,15 +220,23 @@ public sealed partial class PadrePasta : MonoBehaviour
         audioAtaques = gameObject.AddComponent<AudioSource>();
         audioAtaques.playOnAwake = false;
         audioAtaques.spatialBlend = 0f;
-        if (restaurarProcesion) EntrarEnProcesion(true);
-        else StartCoroutine(Combate());
 
         audioMusica = gameObject.AddComponent<AudioSource>();
         audioMusica.playOnAwake = false;
         audioMusica.loop = true;
-        audioMusica.volume = volumenMusica;
-        audioMusica.clip = musicaCombate != null ? musicaCombate : BancoAudioTorneo.MusicaPadrePasta();
-        audioMusica.Play();
+        AudioClip tema = restaurarProcesion && musicaPredicador != null ? musicaPredicador : musicaCombate;
+        CambiarTema(tema != null ? tema : BancoAudioTorneo.MusicaPadrePasta(), volumenMusica);
+        if (restaurarProcesion) EntrarEnProcesion(true);
+        else StartCoroutine(Combate());
+    }
+
+    private void CambiarTema(AudioClip tema, float volumenInicial)
+    {
+        if (tema == null || audioMusica.clip == tema) return;
+        audioMusica.Stop();
+        audioMusica.clip = tema;
+        audioMusica.volume = volumenInicial;
+        if (!SesionJuego.EnPausa && Time.timeScale > 0f) audioMusica.Play();
     }
 
     private void Update()
@@ -250,6 +258,11 @@ public sealed partial class PadrePasta : MonoBehaviour
             {
                 audioMusica.UnPause();
                 if (!audioMusica.isPlaying && audioMusica.clip != null) audioMusica.Play();
+            }
+            if (!pausa)
+            {
+                float objetivo = procesionAlcanzada && EnTransicion && !SegundaFaseActiva ? volumenMusica * .35f : volumenMusica;
+                audioMusica.volume = Mathf.MoveTowards(audioMusica.volume, objetivo, Time.deltaTime * .45f);
             }
         }
         if (jugador == null || !jugador.gameObject.activeInHierarchy || jugador.VidaActual <= 0)
@@ -992,6 +1005,7 @@ public sealed partial class PadrePasta : MonoBehaviour
         siguienteNota = Time.time + .09f;
         audioAtaques.pitch = grave ? .8f : 1f;
         audioAtaques.PlayOneShot(BancoAudioTorneo.NotaLanzamiento, volumenAtaques);
+        if (grave && ProcesionAlcanzada && voces?.Reproducir(MomentoVozJefe.AtaquePotente) == true) return;
         voces?.Reproducir(MomentoVozJefe.Ataque);
     }
 

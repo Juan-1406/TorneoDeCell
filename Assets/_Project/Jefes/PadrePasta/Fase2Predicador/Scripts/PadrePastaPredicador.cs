@@ -149,6 +149,7 @@ public sealed partial class PadrePasta
         coroPresentado = respuestaPresentada = puentePresentado = false;
         EnTransicion = false; SegundaFaseActiva = true; opacidadCambio = 1;
         presentacionProcesion.TerminarTransicion();
+        CambiarTema(musicaPredicador, volumenMusica * .35f);
         if (!reserva) vida.IniciarEtapa(vidaPredicador);
         else vida.RestaurarVida(vidaProcesionGuardada);
         vida.Invulnerable = false; GetComponent<Collider2D>().enabled = true;
