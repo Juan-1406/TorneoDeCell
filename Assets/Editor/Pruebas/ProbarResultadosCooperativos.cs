@@ -36,11 +36,9 @@ public static class ProbarResultadosCooperativos
     {
         var externos = Gamepad.all.Where(g => g != Gamepad.current && g.enabled).ToArray();
         foreach (var g in externos) InputSystem.DisableDevice(g);
-        bool desbloqueo = ProgresoJuego.DesbloqueoPruebasActivo;
         try
         {
-            ProgresoJuego.EstablecerDesbloqueoPruebas(false); ProbarRecords();
-            ProgresoJuego.EstablecerDesbloqueoPruebas(true);
+            ProbarRecords();
             GuardarPreferencia("record_nivel_Level1_Renato", 9900);
             GuardarPreferencia("record_coop_nivel_Level1_Renato", 6500);
             yield return Recorrido();
@@ -49,7 +47,7 @@ public static class ProbarResultadosCooperativos
         {
             foreach (var pref in Preferencias)
                 if (pref.Value.HasValue) PlayerPrefs.SetInt(pref.Key, pref.Value.Value); else PlayerPrefs.DeleteKey(pref.Key);
-            PlayerPrefs.Save(); ProgresoJuego.EstablecerDesbloqueoPruebas(desbloqueo);
+            PlayerPrefs.Save();
             foreach (var g in externos) if (g.added && !g.enabled) InputSystem.EnableDevice(g);
         }
     }

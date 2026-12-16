@@ -17,7 +17,7 @@ public static class ProbarRobotCompletoDiddy
     private static void Invocar(DiddyGonzalez jefe,string nombre,params object[] args)=>typeof(DiddyGonzalez).GetMethod(nombre,Privado).Invoke(jefe,args);
     private static IEnumerator Pruebas()
     {
-        SesionJuego.Reiniciar();ProgresoJuego.EstablecerDesbloqueoPruebas(true);
+        SesionJuego.Reiniciar();PermitirReintento("Level3_Diddy");
         SceneManager.LoadScene("Level3_Diddy");yield return null;yield return null;
         Sprite deOtraFase=Cuerpo(Object.FindFirstObjectByType<DiddyGonzalez>()).sprite;
         yield return Tecla(Key.L);yield return null;yield return null;

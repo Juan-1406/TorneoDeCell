@@ -37,6 +37,7 @@ public static class ProbarMenuPausa
             throw new InvalidOperationException("Ejecutar la prueba de interfaz en batchmode.");
 
         carpeta = carpetaDeCapturas;
+        RespaldoProgresoPruebas.Iniciar();
         recorrido = prueba;
         Directory.CreateDirectory(carpeta);
         EditorSceneManager.OpenScene("Assets/_Project/Escenas/LevelSelect.unity");

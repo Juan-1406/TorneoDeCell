@@ -55,7 +55,7 @@ public static class ProbarDepuracionDiddy
 
     private static IEnumerator Pruebas()
     {
-        SesionJuego.Reiniciar(); ProgresoJuego.EstablecerDesbloqueoPruebas(true);
+        SesionJuego.Reiniciar(); PermitirReintento("Level3_Diddy");
         SceneManager.LoadScene("Level3_Diddy"); yield return null; yield return null;
         var depuracion = Jefe.GetComponent<DepuracionDiddyEditor>();
         Check(depuracion != null && depuracion.isActiveAndEnabled, "Controlador presente desde el inicio sin derrotar al jefe");

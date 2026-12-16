@@ -2,23 +2,6 @@ using UnityEngine;
 
 public static class ProgresoJuego
 {
-    // Independent of PlayerPrefs and scene/session resets: expires when the game closes.
-    public static bool DesbloqueoPruebasActivo { get; private set; }
-    public static event System.Action AlCambiarDesbloqueoPruebas;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void IniciarDesbloqueoPruebas()
-    {
-        DesbloqueoPruebasActivo = false;
-        AlCambiarDesbloqueoPruebas = null;
-    }
-
-    public static void EstablecerDesbloqueoPruebas(bool activo)
-    {
-        if (DesbloqueoPruebasActivo == activo) return;
-        DesbloqueoPruebasActivo = activo;
-        AlCambiarDesbloqueoPruebas?.Invoke();
-    }
     private const string Prefijo = "jefe_derrotado_";
     private const int TotalJefes = 4;
     private const string FaseUnoPadrePasta = "padre_pasta_fase_1_superada";
@@ -33,7 +16,6 @@ public static class ProgresoJuego
     {
         int guardado = PlayerPrefs.GetInt(clave, -1);
         int record = Mathf.Max(Mathf.Clamp(guardado, 0, PuntuacionNivel.Maximo), Mathf.Clamp(puntos, 0, PuntuacionNivel.Maximo));
-        if (DesbloqueoPruebasActivo) return record;
         if (guardado == record) return record;
 
         PlayerPrefs.SetInt(clave, record);
@@ -45,7 +27,6 @@ public static class ProgresoJuego
 
     public static void MarcarPadrePastaFaseUnoSuperada()
     {
-        if (DesbloqueoPruebasActivo) return;
         PlayerPrefs.SetInt(FaseUnoPadrePasta, 1);
         PlayerPrefs.Save();
     }
@@ -57,7 +38,6 @@ public static class ProgresoJuego
 
     public static void MarcarDerrotado(int id)
     {
-        if (DesbloqueoPruebasActivo) return;
         PlayerPrefs.SetInt(Prefijo + id, 1);
         PlayerPrefs.Save();
     }
@@ -70,14 +50,12 @@ public static class ProgresoJuego
 
     public static bool PuedeJugarNivel(int id)
     {
-        if (DesbloqueoPruebasActivo) return id >= 0;
         if (RegistroMandoFisico.Activo) return (id == 0 || id == 1) && !NivelCompletado(id);
         return id >= 0 && id < TotalJefes && NivelDesbloqueado(id) && !NivelCompletado(id);
     }
 
     public static bool PuedeCargarEscena(string escena)
     {
-        if (DesbloqueoPruebasActivo) return true;
         if (SesionJuego.EscenaRepeticion == escena) return true;
         switch (escena)
         {
@@ -92,16 +70,13 @@ public static class ProgresoJuego
 
     public static bool NivelDesbloqueado(int id)
     {
-        if (DesbloqueoPruebasActivo) return id >= 0;
-        if (id == 0) return true;
-        if (id == 1) return JefeDerrotado(0);
+        if (id == 0 || id == 1) return true;
         if (id == 2) return JefeDerrotado(0) && JefeDerrotado(1);
         return false;
     }
 
     public static void Borrar()
     {
-        if (DesbloqueoPruebasActivo) return;
         PlayerPrefs.DeleteKey(FaseUnoPadrePasta);
         for (int i = 0; i < TotalJefes; i++)
         {

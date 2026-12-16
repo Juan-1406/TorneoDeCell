@@ -123,7 +123,7 @@ public static class ProbarDashDisparo
             Check(!ProgresoJuego.JefeDerrotado(0) && ProgresoJuego.PuedeJugarNivel(1) && ProgresoJuego.PuedeCargarEscena("Level2_PadrePasta"),
                 "Padre Pasta se habilita explícitamente sin una victoria de Renato");
             PlayerPrefs.SetInt(clavesAcceso[1], 1);
-            Check(ProgresoJuego.PuedeJugarNivel(1), "El acceso de pruebas permite repetir Padre Pasta sin borrar su victoria anterior");
+            Check(!ProgresoJuego.PuedeJugarNivel(1), "Completar Padre Pasta conserva la regla normal de reiniciar el progreso para repetir");
         }
         finally
         {

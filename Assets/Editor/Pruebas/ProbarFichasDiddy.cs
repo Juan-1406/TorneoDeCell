@@ -14,7 +14,7 @@ public static class ProbarFichasDiddy
     private static bool Ficha(ProyectilRobotDiddy p)=>(bool)typeof(ProyectilRobotDiddy).GetField("fichaPatron",Privado).GetValue(p);
     private static IEnumerator Pruebas()
     {
-        SesionJuego.Reiniciar();ProgresoJuego.EstablecerDesbloqueoPruebas(true);
+        SesionJuego.Reiniciar();PermitirReintento("Level3_Diddy");
         SceneManager.LoadScene("Level3_Diddy");yield return null;yield return null;
         yield return Tecla(Key.L);yield return null;yield return null;yield return Tecla(Key.I);
         var jefe=Object.FindFirstObjectByType<DiddyGonzalez>();var jugador=GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();int hp=jugador.VidaActual;

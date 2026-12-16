@@ -13,7 +13,7 @@ public static class ProbarLluviaDiddy
     public static void Run()=>Ejecutar("Logs/Diddy-Lluvia",Pruebas);
     private static IEnumerator Pruebas()
     {
-        SesionJuego.Reiniciar();ProgresoJuego.EstablecerDesbloqueoPruebas(true);
+        SesionJuego.Reiniciar();PermitirReintento("Level3_Diddy");
         SceneManager.LoadScene("Level3_Diddy");yield return null;yield return null;
         yield return Tecla(Key.L);yield return null;yield return null;
         var jefe=Object.FindFirstObjectByType<DiddyGonzalez>();

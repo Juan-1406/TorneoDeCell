@@ -170,12 +170,12 @@ public static class ProbarProgresoJuego
         Check(Entradas()[1].estado.text == "Disponible" &&
             Entradas()[1].requisito.text == "" && !Entradas()[1].selloCandado.activeSelf,
             "Padre Pasta aparece disponible, sin candado ni requisito de derrotar a Renato");
-        Check(Entradas()[2].estado.text == "Disponible" && Entradas()[3].estado.text == "En memoria",
-            "El selector conserva Diddy disponible y JBL La Voz como En memoria");
+        Check(Entradas()[2].estado.text == "Bloqueado" && Entradas()[3].estado.text == "En memoria",
+            "El selector mantiene Diddy bloqueado hasta completar ambos niveles y JBL La Voz como En memoria");
         Check(Entradas()[0].boton.interactable && Entradas()[1].boton.interactable,
             "Una partida nueva permite jugar tanto Renato como Padre Pasta");
-        Check(Entradas()[2].boton.interactable && Entradas()[3].boton.interactable,
-            "Diddy mantiene su acceso actual y la carta conmemorativa de JBL La Voz es interactiva");
+        Check(!Entradas()[2].boton.interactable && Entradas()[3].boton.interactable,
+            "Diddy permanece bloqueado y la carta conmemorativa de JBL La Voz es interactiva");
         Check(!ProgresoJuego.JefeDerrotado(0), "La prueba entra con Renato sin derrotar");
         Entradas()[1].boton.onClick.Invoke();
         yield return null; yield return null;

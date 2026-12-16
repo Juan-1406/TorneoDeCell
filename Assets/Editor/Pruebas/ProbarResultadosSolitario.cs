@@ -26,7 +26,7 @@ public static class ProbarResultadosSolitario
     private static object C(string metodo, params object[] args) => typeof(LevelManager).Assembly.GetType("ConfiguracionCooperativo").GetMethod(metodo, S).Invoke(null, args);
     private static readonly Dictionary<string, int?> Preferencias = new Dictionary<string, int?>();
     private static Gamepad[] externos;
-    private static bool desbloqueo, restaurado;
+    private static bool restaurado;
     public static void Run()
     {
         Ejecutar("Logs/Resultados-Solitario", Aislado);
@@ -43,17 +43,16 @@ public static class ProbarResultadosSolitario
     {
         if (restaurado) return; restaurado = true;
         foreach (var p in Preferencias) if (p.Value.HasValue) PlayerPrefs.SetInt(p.Key, p.Value.Value); else PlayerPrefs.DeleteKey(p.Key);
-        PlayerPrefs.Save(); ProgresoJuego.EstablecerDesbloqueoPruebas(desbloqueo);
+        PlayerPrefs.Save();
         foreach (var g in externos) if (g.added && !g.enabled) InputSystem.EnableDevice(g);
         EditorApplication.playModeStateChanged -= AlSalir;
     }
     private static IEnumerator Aislado()
     {
-        restaurado = false; Preferencias.Clear(); desbloqueo = ProgresoJuego.DesbloqueoPruebasActivo;
+        restaurado = false; Preferencias.Clear();
         externos = Gamepad.all.Where(g => g != Gamepad.current && g.enabled).ToArray();
         foreach (var g in externos) InputSystem.DisableDevice(g);
         EditorApplication.playModeStateChanged += AlSalir;
-        ProgresoJuego.EstablecerDesbloqueoPruebas(true);
         try
         {
             yield return Recorrido();
@@ -80,6 +79,7 @@ public static class ProbarResultadosSolitario
         Time.timeScale = 1; SesionJuego.Reiniciar(); C("ReiniciarPorDefecto");
         if (mando) { C("PrepararParaSelector"); C("MoverMando", 0, -1); C("ConfirmarAsignacion"); }
         SesionJuego.RegistrarCinematica(escena, "renato.introduccion"); SesionJuego.RegistrarCinematica(escena, "renato.entrada");
+        PermitirReintento(escena);
         SceneManager.LoadScene(escena); yield return null; yield return null; Obtener();
         yield return Esperar(() => mateo.GetComponent<PlayerMovement>().enabled && !(bool)typeof(PlayerShooting)
             .GetProperty("BloqueadoPorDialogo", P).GetValue(mateo.GetComponent<PlayerShooting>()), "Mateo recibe sus controles en " + escena + ".");

@@ -21,7 +21,7 @@ public static class ProbarRayoPortalesDiddy
     }
     private static IEnumerator Pruebas()
     {
-        SesionJuego.Reiniciar();ProgresoJuego.EstablecerDesbloqueoPruebas(true);
+        SesionJuego.Reiniciar();PermitirReintento("Level3_Diddy");
         SceneManager.LoadScene("Level3_Diddy");yield return null;yield return null;
         yield return Tecla(Key.L);yield return null;yield return null;yield return Tecla(Key.I);
         for(int patron=0;patron<3;patron++)

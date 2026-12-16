@@ -36,7 +36,7 @@ public static class ProbarDiddyFase3
     }
     private static IEnumerator Pruebas()
     {
-        Validar();SesionJuego.Reiniciar();ProgresoJuego.EstablecerDesbloqueoPruebas(true);
+        Validar();SesionJuego.Reiniciar();PermitirReintento("Level3_Diddy");
         SceneManager.LoadScene("Level3_Diddy");yield return null;yield return new WaitForSeconds(3f);
         jefe=Object.FindFirstObjectByType<DiddyGonzalez>();
         var jugador=GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();jugador.Invulnerable=true;
